@@ -16,9 +16,6 @@ on:
         required: true
         default: "main"
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 permissions:
   contents: read
 
@@ -51,7 +48,7 @@ jobs:
             --output /workspace/report.md
 
       - name: Upload AI advisory artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: ai-advisory-scan-report
           path: |
