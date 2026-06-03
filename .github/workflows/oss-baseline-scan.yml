@@ -14,18 +14,24 @@ jobs:
       actions: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
 
       - name: Run zizmor
         id: zizmor
-        continue-on-error: true
-        uses: zizmorcore/zizmor-action@5f14fd08f7cf1cb1609c1e344975f152c7ee938d # v0.5.6
-        with:
-          advanced-security: false
-          annotations: false
-          inputs: .github/workflows
+        shell: bash
+        run: |
+          mkdir -p oss-baseline-results
+          set +e
+          docker run --rm \
+            -v "${{ github.workspace }}:/src" \
+            ghcr.io/zizmorcore/zizmor:v1.4.0 \
+            /src/.github/workflows \
+            > oss-baseline-results/zizmor.txt 2>&1
+          status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          exit 0
 
       - name: Save zizmor summary
         if: always()
@@ -34,18 +40,19 @@ jobs:
           {
             echo "# zizmor GitHub Actions scan"
             echo
-            echo "Outcome: ${{ steps.zizmor.outcome }}"
-            echo "Conclusion: ${{ steps.zizmor.conclusion }}"
+            echo "Exit code: ${{ steps.zizmor.outputs.exit_code }}"
             echo
-            echo "Detailed findings are available in the GitHub Actions job log."
+            echo "Detailed findings are saved in zizmor.txt."
           } > oss-baseline-results/zizmor-summary.md
 
       - name: Upload zizmor artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: oss-baseline-zizmor
-          path: oss-baseline-results/zizmor-summary.md
+          path: |
+            oss-baseline-results/zizmor-summary.md
+            oss-baseline-results/zizmor.txt
           if-no-files-found: warn
 
   dependency-vulnerabilities:
@@ -55,7 +62,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
 
@@ -98,7 +105,7 @@ jobs:
 
       - name: Upload OSV-Scanner artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: oss-baseline-osv-scanner
           path: oss-baseline-results/osv-scanner.txt
@@ -112,11 +119,15 @@ jobs:
       id-token: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
 
+      - name: Prepare Scorecard output directory
+        run: mkdir -p oss-baseline-results
+
       - name: Run OpenSSF Scorecard
+        id: scorecard
         continue-on-error: true
         uses: ossf/scorecard-action@v2.4.3
         with:
@@ -124,9 +135,23 @@ jobs:
           results_format: json
           publish_results: false
 
+      - name: Save Scorecard fallback result
+        if: always()
+        run: |
+          mkdir -p oss-baseline-results
+          if [ ! -f oss-baseline-results/scorecard-results.json ]; then
+            {
+              echo "{"
+              echo "  \"status\": \"scorecard output not produced\","
+              echo "  \"outcome\": \"${{ steps.scorecard.outcome }}\","
+              echo "  \"conclusion\": \"${{ steps.scorecard.conclusion }}\""
+              echo "}"
+            } > oss-baseline-results/scorecard-results.json
+          fi
+
       - name: Upload Scorecard artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: oss-baseline-scorecard
           path: oss-baseline-results/scorecard-results.json
