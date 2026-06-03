@@ -64,32 +64,9 @@ It uploads:
 - `report.md`
 - `evidence.json`
 
-## Local Scanner Examples
+## Local AI Advisory Scanner
 
-The main research baseline runs in GitHub Actions, but local Docker runs are useful before triggering workflows.
-
-### Prototype Deterministic Scanner
-
-From the `ai-supply-chain-agent` repository, build the scanner image:
-
-```bash
-docker build -t ai-supply-chain-agent .
-```
-
-Then scan one target from this repository:
-
-```bash
-docker run --rm \
-  -v /path/to/ai-supply-chain-eval-targets:/workspace \
-  ai-supply-chain-agent \
-  scan /workspace/malicious-npm-postinstall \
-  --mode deterministic \
-  --output /workspace/report.md
-```
-
-This runs the lightweight prototype scanner, not the OSS baseline workflow. The OSS baseline is provided by `.github/workflows/oss-baseline-scan.yml`.
-
-### Local AI Advisory Scanner
+The main research baseline runs in GitHub Actions. Local Docker Compose runs are useful for checking the AI advisory scanner before triggering the self-hosted workflow.
 
 From the `ai-supply-chain-agent` repository, copy `.env.example` to `.env` and point `TARGET_PATH` at this repository:
 
