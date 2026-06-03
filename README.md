@@ -64,7 +64,11 @@ It uploads:
 - `report.md`
 - `evidence.json`
 
-## Local Scanner Example
+## Local Scanner Examples
+
+The main research baseline runs in GitHub Actions, but local Docker runs are useful before triggering workflows.
+
+### Prototype Deterministic Scanner
 
 From the `ai-supply-chain-agent` repository, build the scanner image:
 
@@ -82,4 +86,24 @@ docker run --rm \
   --mode deterministic \
   --output /workspace/report.md
 ```
+
+This runs the lightweight prototype scanner, not the OSS baseline workflow. The OSS baseline is provided by `.github/workflows/oss-baseline-scan.yml`.
+
+### Local AI Advisory Scanner
+
+From the `ai-supply-chain-agent` repository, copy `.env.example` to `.env` and point `TARGET_PATH` at this repository:
+
+```env
+TARGET_PATH=../ai-supply-chain-eval-targets
+```
+
+Then run Ollama and the scanner with Docker Compose:
+
+```bash
+docker compose up -d ollama
+docker compose exec ollama ollama pull qwen2.5-coder
+docker compose run --rm scanner
+```
+
+This writes `report.md` and `evidence.json` into this evaluation repository.
 
