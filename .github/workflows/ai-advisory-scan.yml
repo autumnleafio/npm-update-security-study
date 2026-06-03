@@ -1,0 +1,56 @@
+name: AI advisory supply chain scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      ollama_url:
+        description: "Ollama base URL reachable from the self-hosted runner or container"
+        required: true
+        default: "http://host.docker.internal:11434"
+      ollama_model:
+        description: "Local Ollama model name"
+        required: true
+        default: "qwen2.5-coder"
+      scanner_ref:
+        description: "ai-supply-chain-agent Git ref to build"
+        required: true
+        default: "main"
+
+permissions:
+  contents: read
+
+jobs:
+  ai-advisory:
+    name: AI advisory scan
+    runs-on: self-hosted
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build scanner image
+        run: |
+          docker build \
+            -t ai-supply-chain-agent \
+            "https://github.com/autumnleafio/ai-supply-chain-agent.git#${{ inputs.scanner_ref }}"
+
+      - name: Run AI advisory scan
+        run: |
+          docker run --rm \
+            --add-host=host.docker.internal:host-gateway \
+            -v "${{ github.workspace }}:/workspace" \
+            ai-supply-chain-agent \
+            scan /workspace \
+            --mode ai \
+            --ollama-url "${{ inputs.ollama_url }}" \
+            --ollama-model "${{ inputs.ollama_model }}" \
+            --output /workspace/report.md
+
+      - name: Upload AI advisory artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-advisory-scan-report
+          path: |
+            report.md
+            evidence.json

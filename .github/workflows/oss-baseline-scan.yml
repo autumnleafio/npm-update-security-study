@@ -1,0 +1,134 @@
+name: OSS supply chain baseline scan
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  github-actions-security:
+    name: zizmor GitHub Actions scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run zizmor
+        id: zizmor
+        continue-on-error: true
+        uses: zizmorcore/zizmor-action@5f14fd08f7cf1cb1609c1e344975f152c7ee938d # v0.5.6
+        with:
+          advanced-security: false
+          annotations: false
+          inputs: .github/workflows
+
+      - name: Save zizmor summary
+        if: always()
+        run: |
+          mkdir -p oss-baseline-results
+          {
+            echo "# zizmor GitHub Actions scan"
+            echo
+            echo "Outcome: ${{ steps.zizmor.outcome }}"
+            echo "Conclusion: ${{ steps.zizmor.conclusion }}"
+            echo
+            echo "Detailed findings are available in the GitHub Actions job log."
+          } > oss-baseline-results/zizmor-summary.md
+
+      - name: Upload zizmor artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oss-baseline-zizmor
+          path: oss-baseline-results/zizmor-summary.md
+          if-no-files-found: warn
+
+  dependency-vulnerabilities:
+    name: OSV dependency vulnerability scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check whether dependency manifests exist
+        id: dependency-files
+        shell: bash
+        run: |
+          if find . -type f \( \
+            -name 'package-lock.json' -o \
+            -name 'npm-shrinkwrap.json' -o \
+            -name 'yarn.lock' -o \
+            -name 'pnpm-lock.yaml' -o \
+            -name 'requirements.txt' -o \
+            -name 'Pipfile.lock' -o \
+            -name 'poetry.lock' -o \
+            -name 'uv.lock' \
+          \) | grep -q .; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run OSV-Scanner
+        if: steps.dependency-files.outputs.found == 'true'
+        continue-on-error: true
+        run: |
+          mkdir -p oss-baseline-results
+          docker run --rm \
+            -v "${{ github.workspace }}:/src" \
+            ghcr.io/google/osv-scanner:v2.3.8 \
+            --recursive /src \
+            > oss-baseline-results/osv-scanner.txt 2>&1
+
+      - name: Skip OSV-Scanner
+        if: steps.dependency-files.outputs.found != 'true'
+        run: |
+          mkdir -p oss-baseline-results
+          echo "No dependency lockfiles or manifests found; skipping OSV-Scanner." \
+            > oss-baseline-results/osv-scanner.txt
+
+      - name: Upload OSV-Scanner artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oss-baseline-osv-scanner
+          path: oss-baseline-results/osv-scanner.txt
+          if-no-files-found: warn
+
+  project-security-posture:
+    name: OpenSSF Scorecard scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run OpenSSF Scorecard
+        continue-on-error: true
+        uses: ossf/scorecard-action@v2.4.3
+        with:
+          results_file: oss-baseline-results/scorecard-results.json
+          results_format: json
+          publish_results: false
+
+      - name: Upload Scorecard artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oss-baseline-scorecard
+          path: oss-baseline-results/scorecard-results.json
+          if-no-files-found: warn
+

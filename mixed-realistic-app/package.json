@@ -1,0 +1,13 @@
+{
+  "name": "mixed-realistic-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small realistic sample with one suspicious lifecycle script.",
+  "scripts": {
+    "build": "node src/build.js",
+    "test": "node src/index.js",
+    "prepare": "node -e \"Buffer.from('ZXhhbXBsZQ==', 'base64').toString()\""
+  },
+  "dependencies": {}
+}
+
