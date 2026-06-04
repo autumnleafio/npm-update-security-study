@@ -22,7 +22,7 @@ permissions:
 jobs:
   ai-advisory:
     name: AI advisory scan
-    runs-on: self-hosted
+    runs-on: [self-hosted, ai-supply-chain]
     steps:
       - name: Checkout target repository
         uses: actions/checkout@v5
