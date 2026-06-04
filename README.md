@@ -51,7 +51,7 @@ It uploads these artifacts:
 
 ### AI Advisory Scan
 
-Run this manually from GitHub Actions on a self-hosted runner with Docker and Ollama available.
+Run this manually from GitHub Actions on a self-hosted runner with Docker and Ollama available. If `ai-supply-chain-agent` is private, the runner host must have SSH access to `git@github.com:autumnleafio/ai-supply-chain-agent.git`.
 
 Inputs:
 

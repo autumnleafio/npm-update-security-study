@@ -33,11 +33,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Build scanner image
+      - name: Checkout scanner repository
+        shell: bash
         run: |
-          docker build \
-            -t ai-supply-chain-agent \
-            "https://github.com/autumnleafio/ai-supply-chain-agent.git#${{ inputs.scanner_ref }}"
+          rm -rf scanner-source
+          git clone git@github.com:autumnleafio/ai-supply-chain-agent.git scanner-source
+          git -C scanner-source checkout "${{ inputs.scanner_ref }}"
+
+      - name: Build scanner image
+        run: docker build -t ai-supply-chain-agent scanner-source
 
       - name: Run AI advisory scan
         run: |
