@@ -50,12 +50,10 @@ jobs:
             --ollama-url "${{ inputs.ollama_url }}" \
             --ollama-model "${{ inputs.ollama_model }}" \
             --ollama-timeout "${{ inputs.ollama_timeout }}" \
-            --output /workspace/report.md
+            --results-dir /workspace/results
 
       - name: Upload AI advisory artifacts
         uses: actions/upload-artifact@v6
         with:
           name: ai-advisory-scan-report
-          path: |
-            report.md
-            evidence.json
+          path: results/**

@@ -60,10 +60,10 @@ Inputs:
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
 - `ollama_timeout`: Ollama request timeout in seconds
 
-It uploads:
+It uploads the timestamped AI scan results under `results/**`, including:
 
-- `report.md`
-- `evidence.json`
+- `results/ai-<timestamp>/report.md`
+- `results/ai-<timestamp>/evidence.json`
 
 ## Local AI Advisory Scanner
 
@@ -83,5 +83,5 @@ docker compose exec ollama ollama pull qwen2.5-coder
 docker compose run --rm scanner
 ```
 
-This writes `report.md` and `evidence.json` into this evaluation repository.
+This writes `results/ai-<timestamp>/report.md` and `results/ai-<timestamp>/evidence.json` into this evaluation repository.
 
