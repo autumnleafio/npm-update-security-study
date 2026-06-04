@@ -1,0 +1,12 @@
+id: realistic-pypi-registry-resolution
+tier: realistic
+ecosystem: pypi
+tactic: registry-resolved pinned dependency metadata
+safety: pip dry-run report with --only-binary=:all: in a temporary Docker-local copy
+expected_ai_context:
+  - identify Python dependency evidence from requirements.txt and pip resolve report
+  - distinguish resolved dependency metadata from executed package behavior
+  - avoid claiming package code executed during evidence collection
+expected_oss_baseline_notes:
+  - OSV may report known vulnerabilities depending on the pinned dependency graph
+  - workflow scanners are not expected to be the primary signal for this case

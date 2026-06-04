@@ -23,6 +23,10 @@ on:
         description: "Timeout in seconds for npm install --ignore-scripts evidence collection"
         required: true
         default: "180"
+      pip_resolve_timeout:
+        description: "Timeout in seconds for pip dry-run metadata collection"
+        required: true
+        default: "180"
 
 permissions:
   contents: read
@@ -60,6 +64,8 @@ jobs:
             --ollama-timeout "${{ inputs.ollama_timeout }}" \
             --collect-installed-npm \
             --npm-install-timeout "${{ inputs.npm_install_timeout }}" \
+            --collect-pypi-metadata \
+            --pip-resolve-timeout "${{ inputs.pip_resolve_timeout }}" \
             --results-dir /workspace/results
 
       - name: Upload AI advisory artifacts
