@@ -58,6 +58,7 @@ Inputs:
 - `ollama_url`: Ollama endpoint reachable from the scanner container
 - `ollama_model`: local model name, for example `qwen2.5-coder`
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
+- `ollama_timeout`: Ollama request timeout in seconds
 
 It uploads:
 
