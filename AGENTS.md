@@ -49,7 +49,7 @@ AI advisory workflows should use a self-hosted runner when local Ollama is requi
 ## Expected Layout
 
 - `.github/workflows/`: evaluation workflows
-- `cases/realistic/`: realistic but safe supply chain scenarios
-- `cases/historical-sanitized/`: sanitized historical placeholders or notes
-- `benign-node-app/`: benign comparison fixture
-- `malicious-*`: safe synthetic fixtures with intentionally suspicious-looking patterns
+- `cases/control/`: benign control cases
+- `cases/realistic/local-registry-npm-fixtures/`: npm local-registry fixture case
+- `cases/realistic/pypi-registry-resolution/`: PyPI dependency metadata case
+- `cases/realistic/github-actions-pr-target-risk/`: GitHub Actions workflow risk case

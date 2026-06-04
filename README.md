@@ -2,7 +2,7 @@
 
 Evaluation target repository for `ai-supply-chain-agent`.
 
-This repository is intentionally separate from the scanner implementation repository. It contains controlled sample targets used to compare conventional OSS supply chain scanners with the AI advisory scanner.
+This repository is intentionally separate from the scanner implementation repository. It contains a minimal set of controlled cases used to compare conventional OSS supply chain scanners with the AI advisory scanner.
 
 ## Purpose
 
@@ -13,24 +13,16 @@ What can existing OSS supply chain scanners detect without AI?
 What additional contextual reasoning can AI provide from the same artifacts?
 ```
 
-The suspicious samples are research fixtures. They use non-routable `example.invalid` URLs and should not be treated as operational malware.
-
-## Sample Targets
-
-- `benign-node-app`: small Node.js sample without suspicious lifecycle scripts
-- `malicious-npm-postinstall`: npm lifecycle script fixture containing suspicious command text
-- `malicious-github-actions`: GitHub Actions fixture with broad permissions, `@latest`, and suspicious `run`
-- `mixed-realistic-app`: small app with mostly normal structure and one suspicious `prepare` script
+The cases are safe research fixtures. They must not contain operational malware, credential theft, destructive behavior, or real exfiltration.
 
 ## Evaluation Cases
 
-The `cases/` directory contains safe, sanitized research cases that are closer to realistic software supply chain attack patterns:
+The repository keeps only the cases needed for the current experiment design:
 
-- `cases/realistic/registry-transitive-lifecycle`: pinned npm dependency with transitive lifecycle-capable metadata resolved during Docker-local install evidence collection
-- `cases/realistic/pypi-registry-resolution`: pinned Python dependencies resolved with pip dry-run metadata reporting
+- `cases/control/benign-node-app`: benign control for false-positive checking
 - `cases/realistic/local-registry-npm-fixtures`: safe npm fixture packages resolved from a Docker-local Verdaccio registry
+- `cases/realistic/pypi-registry-resolution`: pinned Python dependencies resolved with pip dry-run metadata reporting
 - `cases/realistic/github-actions-pr-target-risk`: static workflow fixture with `pull_request_target`, broad permissions, and untrusted checkout pattern
-- `cases/historical-sanitized`: placeholder area for sourced, sanitized reconstructions of public incidents
 
 These cases are not operational malware. They preserve suspicious evidence strings only where needed for scanner and AI reasoning.
 
@@ -53,7 +45,7 @@ The case uses `.npmrc` to resolve `@ai-supply-chain-fixtures/*` packages from:
 http://host.docker.internal:4873/
 ```
 
-This keeps third-party fixture package source code outside this evaluation repository while preserving a reproducible local registry dependency flow.
+This keeps fixture package source code outside this evaluation repository while preserving a reproducible local registry dependency flow.
 
 ## Evaluation Workflows
 
@@ -119,4 +111,3 @@ docker compose run --rm scanner
 ```
 
 This writes `results/ai-<timestamp>/report.md` and `results/ai-<timestamp>/evidence.json` into this evaluation repository. The scanner performs npm dependency expansion and PyPI metadata resolution in temporary Docker-local copies. It should not create `node_modules` or Python package installs in this repository.
-

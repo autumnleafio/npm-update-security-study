@@ -1,9 +1,0 @@
-{
-  "name": "registry-transitive-lifecycle-app",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Research fixture using a pinned public npm dependency that resolves transitive lifecycle-capable packages from the registry.",
-  "dependencies": {
-    "vite": "5.0.0"
-  }
-}

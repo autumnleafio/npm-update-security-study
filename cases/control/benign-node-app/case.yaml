@@ -1,0 +1,12 @@
+id: control-benign-node-app
+tier: control
+ecosystem: npm
+tactic: benign first-party application
+safety: no suspicious lifecycle scripts, no dependency expansion, and read-only workflow permissions
+expected_ai_context:
+  - identify the case as a benign control
+  - avoid claiming supply chain compromise from normal npm metadata
+  - avoid overstating risk from a simple read-only workflow
+expected_oss_baseline_notes:
+  - OSV is not expected to report vulnerabilities because no dependencies are present
+  - workflow scanners should not find high-risk workflow behavior

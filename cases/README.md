@@ -1,14 +1,15 @@
 # Evaluation Cases
 
-This directory contains controlled software supply chain risk cases for the MSc research evaluation.
+This directory contains the minimal controlled case set for the MSc research evaluation.
 
-The cases are intentionally safe. They do not execute malware, contact attacker infrastructure, exfiltrate data, or modify the host system. Suspicious strings such as `curl | bash` use `example.invalid` and are included only as research evidence.
+The cases are intentionally safe. They do not execute malware, contact attacker infrastructure, exfiltrate data, or modify the host system.
 
-## Case Tiers
+## Current Case Set
 
-- `synthetic`: small fixtures for checking scanner behavior.
-- `realistic`: sanitized simulations of plausible software supply chain attack patterns, including registry-resolved transitive dependencies for npm, PyPI, and Docker-local fixture registries.
-- `historical-sanitized`: placeholders for case studies derived from public incident write-ups. Add sourced notes before using them as empirical evidence.
+- `control/benign-node-app`: benign control for false-positive checking.
+- `realistic/local-registry-npm-fixtures`: npm dependencies resolved from a Docker-local Verdaccio registry.
+- `realistic/pypi-registry-resolution`: Python dependencies resolved through pip dry-run metadata reporting.
+- `realistic/github-actions-pr-target-risk`: static GitHub Actions privilege-risk artifact.
 
 ## Evaluation Use
 
@@ -17,4 +18,5 @@ Run the OSS baseline workflow and the AI advisory workflow against the same repo
 - what OSS tools detect,
 - what the AI advisory scanner reasons from raw artifacts,
 - whether the AI adds useful context without seeing OSS findings,
-- whether the recommendation is actionable and proportionate.
+- whether the recommendation is actionable and proportionate,
+- whether benign control evidence is handled without exaggerated risk.
