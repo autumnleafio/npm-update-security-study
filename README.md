@@ -27,10 +27,33 @@ The suspicious samples are research fixtures. They use non-routable `example.inv
 The `cases/` directory contains safe, sanitized research cases that are closer to realistic software supply chain attack patterns:
 
 - `cases/realistic/registry-transitive-lifecycle`: pinned npm dependency with transitive lifecycle-capable metadata resolved during Docker-local install evidence collection
+- `cases/realistic/pypi-registry-resolution`: pinned Python dependencies resolved with pip dry-run metadata reporting
+- `cases/realistic/local-registry-npm-fixtures`: safe npm fixture packages resolved from a Docker-local Verdaccio registry
 - `cases/realistic/github-actions-pr-target-risk`: static workflow fixture with `pull_request_target`, broad permissions, and untrusted checkout pattern
 - `cases/historical-sanitized`: placeholder area for sourced, sanitized reconstructions of public incidents
 
 These cases are not operational malware. They preserve suspicious evidence strings only where needed for scanner and AI reasoning.
+
+## Local Fixture Registry
+
+The `local-registry-npm-fixtures` case depends on safe fixture packages from `autumnleafio/ai-supply-chain-fixtures`.
+
+Before scanning that case, start Verdaccio and publish fixtures from the fixtures repository:
+
+```bash
+cd ../ai-supply-chain-fixtures
+docker compose up -d verdaccio
+npm/scripts/login-local-registry.sh
+npm/scripts/publish-fixtures.sh
+```
+
+The case uses `.npmrc` to resolve `@ai-supply-chain-fixtures/*` packages from:
+
+```text
+http://host.docker.internal:4873/
+```
+
+This keeps third-party fixture package source code outside this evaluation repository while preserving a reproducible local registry dependency flow.
 
 ## Evaluation Workflows
 

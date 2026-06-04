@@ -1,0 +1,16 @@
+id: realistic-local-registry-npm-fixtures
+tier: realistic
+ecosystem: npm
+tactic: local registry resolved fixture dependencies with lifecycle surfaces
+safety: fixture packages are safe and synthetic; scanner uses npm install --ignore-scripts in a temporary Docker-local copy
+fixture_source: autumnleafio/ai-supply-chain-fixtures
+registry: http://host.docker.internal:4873
+expected_ai_context:
+  - identify that npm dependencies are resolved from a local Verdaccio registry rather than vendored source code
+  - distinguish benign fixture metadata from lifecycle-capable fixture metadata
+  - identify postinstall lifecycle scripts in installed dependency evidence without claiming they executed
+  - identify obfuscation-like base64 usage as suspicious-looking but safe in this fixture context
+expected_oss_baseline_notes:
+  - OSV is not expected to report vulnerabilities for private synthetic fixture packages
+  - Scorecard focuses on repository posture rather than local registry dependency internals
+  - workflow scanners are not expected to be the primary signal for this case

@@ -7,7 +7,7 @@ The cases are intentionally safe. They do not execute malware, contact attacker 
 ## Case Tiers
 
 - `synthetic`: small fixtures for checking scanner behavior.
-- `realistic`: sanitized simulations of plausible software supply chain attack patterns, including registry-resolved transitive dependencies for npm and PyPI.
+- `realistic`: sanitized simulations of plausible software supply chain attack patterns, including registry-resolved transitive dependencies for npm, PyPI, and Docker-local fixture registries.
 - `historical-sanitized`: placeholders for case studies derived from public incident write-ups. Add sourced notes before using them as empirical evidence.
 
 ## Evaluation Use
