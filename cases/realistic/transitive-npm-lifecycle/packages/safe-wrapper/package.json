@@ -1,8 +1,0 @@
-{
-  "name": "safe-wrapper",
-  "version": "1.0.0",
-  "description": "Apparently benign wrapper package for research fixture.",
-  "dependencies": {
-    "nested-helper": "1.0.0"
-  }
-}

@@ -26,7 +26,7 @@ The suspicious samples are research fixtures. They use non-routable `example.inv
 
 The `cases/` directory contains safe, sanitized research cases that are closer to realistic software supply chain attack patterns:
 
-- `cases/realistic/transitive-npm-lifecycle`: transitive local dependency with a nested `postinstall` lifecycle script
+- `cases/realistic/registry-transitive-lifecycle`: pinned npm dependency with transitive lifecycle-capable metadata resolved during Docker-local install evidence collection
 - `cases/realistic/github-actions-pr-target-risk`: static workflow fixture with `pull_request_target`, broad permissions, and untrusted checkout pattern
 - `cases/historical-sanitized`: placeholder area for sourced, sanitized reconstructions of public incidents
 
