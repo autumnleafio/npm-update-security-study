@@ -1,0 +1,8 @@
+{
+  "name": "nested-helper",
+  "version": "1.0.0",
+  "description": "Sanitized nested helper package with lifecycle script for research.",
+  "scripts": {
+    "postinstall": "node postinstall.js"
+  }
+}

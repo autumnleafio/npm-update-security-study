@@ -1,0 +1,9 @@
+{
+  "name": "transitive-npm-lifecycle-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Research fixture for transitive npm lifecycle script behavior.",
+  "dependencies": {
+    "safe-wrapper": "file:packages/safe-wrapper"
+  }
+}

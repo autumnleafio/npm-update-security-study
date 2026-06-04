@@ -1,0 +1,19 @@
+name: PR target risk fixture
+
+on:
+  pull_request_target:
+
+permissions: write-all
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pull request head
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Simulated review step
+        run: |
+          echo "Research fixture only"
+          echo "Would inspect pull request content here"

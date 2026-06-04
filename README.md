@@ -22,6 +22,16 @@ The suspicious samples are research fixtures. They use non-routable `example.inv
 - `malicious-github-actions`: GitHub Actions fixture with broad permissions, `@latest`, and suspicious `run`
 - `mixed-realistic-app`: small app with mostly normal structure and one suspicious `prepare` script
 
+## Evaluation Cases
+
+The `cases/` directory contains safe, sanitized research cases that are closer to realistic software supply chain attack patterns:
+
+- `cases/realistic/transitive-npm-lifecycle`: transitive local dependency with a nested `postinstall` lifecycle script
+- `cases/realistic/github-actions-pr-target-risk`: static workflow fixture with `pull_request_target`, broad permissions, and untrusted checkout pattern
+- `cases/historical-sanitized`: placeholder area for sourced, sanitized reconstructions of public incidents
+
+These cases are not operational malware. They preserve suspicious evidence strings only where needed for scanner and AI reasoning.
+
 ## Evaluation Workflows
 
 The repository includes two evaluation workflows:
