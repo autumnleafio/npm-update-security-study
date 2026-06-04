@@ -5,5 +5,8 @@
   "description": "Research fixture for transitive npm lifecycle script behavior.",
   "dependencies": {
     "safe-wrapper": "file:packages/safe-wrapper"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }

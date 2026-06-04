@@ -19,6 +19,10 @@ on:
         description: "Ollama request timeout in seconds"
         required: true
         default: "300"
+      npm_install_timeout:
+        description: "Timeout in seconds for npm install --ignore-scripts evidence collection"
+        required: true
+        default: "180"
 
 permissions:
   contents: read
@@ -54,6 +58,8 @@ jobs:
             --ollama-url "${{ inputs.ollama_url }}" \
             --ollama-model "${{ inputs.ollama_model }}" \
             --ollama-timeout "${{ inputs.ollama_timeout }}" \
+            --collect-installed-npm \
+            --npm-install-timeout "${{ inputs.npm_install_timeout }}" \
             --results-dir /workspace/results
 
       - name: Upload AI advisory artifacts

@@ -69,6 +69,7 @@ Inputs:
 - `ollama_model`: local model name, for example `qwen2.5-coder`
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
 - `ollama_timeout`: Ollama request timeout in seconds
+- `npm_install_timeout`: timeout for `npm install --ignore-scripts` evidence collection
 
 It uploads the timestamped AI scan results under `results/**`, including:
 
@@ -93,5 +94,5 @@ docker compose exec ollama ollama pull qwen2.5-coder
 docker compose run --rm scanner
 ```
 
-This writes `results/ai-<timestamp>/report.md` and `results/ai-<timestamp>/evidence.json` into this evaluation repository.
+This writes `results/ai-<timestamp>/report.md` and `results/ai-<timestamp>/evidence.json` into this evaluation repository. The scanner performs npm dependency expansion in a temporary Docker-local copy and should not create `node_modules` in this repository.
 
