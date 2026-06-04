@@ -73,3 +73,8 @@ jobs:
         with:
           name: ai-advisory-scan-report
           path: results/**
+
+      - name: Clean local scan artifacts
+        if: always()
+        run: |
+          rm -rf results scanner-source
