@@ -4,9 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       target_path:
-        description: "Repository-relative directory to scan; use . for the whole repository or cases/... for one case"
+        description: "Repository-relative directory to scan"
         required: true
         default: "."
+        type: choice
+        options:
+          - "."
+          - "cases/control/benign-node-app"
+          - "cases/realistic/local-registry-npm-fixtures"
+          - "cases/realistic/pypi-registry-resolution"
+          - "cases/realistic/github-actions-pr-target-risk"
       ollama_url:
         description: "Ollama base URL reachable from the self-hosted runner or container"
         required: true
