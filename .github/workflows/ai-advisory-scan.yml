@@ -27,6 +27,10 @@ on:
         description: "Timeout in seconds for pip dry-run metadata collection"
         required: true
         default: "180"
+      github_actions_download_timeout:
+        description: "Timeout in seconds for each referenced GitHub Action archive download"
+        required: true
+        default: "60"
 
 permissions:
   contents: read
@@ -66,6 +70,8 @@ jobs:
             --npm-install-timeout "${{ inputs.npm_install_timeout }}" \
             --collect-pypi-metadata \
             --pip-resolve-timeout "${{ inputs.pip_resolve_timeout }}" \
+            --collect-github-actions-dependencies \
+            --github-actions-download-timeout "${{ inputs.github_actions_download_timeout }}" \
             --results-dir /workspace/results
 
       - name: Upload AI advisory artifacts

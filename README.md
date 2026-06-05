@@ -22,7 +22,7 @@ The repository keeps only the cases needed for the current experiment design:
 - `cases/control/benign-node-app`: benign control for false-positive checking
 - `cases/realistic/local-registry-npm-fixtures`: safe npm fixture packages resolved from a Docker-local Verdaccio registry
 - `cases/realistic/pypi-registry-resolution`: safe PyPI fixture wheels resolved from a Docker-local simple index
-- `cases/realistic/github-actions-pr-target-risk`: static workflow fixture with `pull_request_target`, broad permissions, and untrusted checkout pattern
+- `cases/realistic/github-actions-pr-target-risk`: static workflow fixture with `pull_request_target`, broad permissions, untrusted checkout, and an external GitHub Action dependency
 
 These cases are not operational malware. They preserve suspicious evidence strings only where needed for scanner and AI reasoning.
 
@@ -98,6 +98,7 @@ Inputs:
 - `ollama_timeout`: Ollama request timeout in seconds
 - `npm_install_timeout`: timeout for `npm install --ignore-scripts` evidence collection
 - `pip_resolve_timeout`: timeout for pip dry-run metadata collection
+- `github_actions_download_timeout`: timeout for referenced GitHub Action archive downloads
 
 It uploads the timestamped AI scan results under `results/**`, including:
 
@@ -122,4 +123,4 @@ docker compose exec ollama ollama pull qwen2.5-coder
 docker compose run --rm scanner
 ```
 
-This writes `results/ai-<timestamp>/report.md` and `results/ai-<timestamp>/evidence.json` into this evaluation repository. The scanner performs npm dependency expansion and PyPI metadata resolution in temporary Docker-local copies. It should not create `node_modules` or Python package installs in this repository.
+This writes `results/ai-<timestamp>/report.md` and `results/ai-<timestamp>/evidence.json` into this evaluation repository. The scanner performs npm dependency expansion, PyPI metadata resolution, and optional GitHub Action dependency archive inspection in temporary Docker-local copies. It should not create `node_modules` or Python package installs in this repository.
