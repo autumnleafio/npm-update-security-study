@@ -22,6 +22,15 @@ on:
         description: "Local Ollama model name"
         required: true
         default: "qwen2.5-coder"
+      ai_input_mode:
+        description: "AI input strategy for research comparison"
+        required: true
+        default: "facts-and-metadata"
+        type: choice
+        options:
+          - "facts-and-metadata"
+          - "facts"
+          - "raw"
       scanner_ref:
         description: "ai-supply-chain-agent Git ref to build"
         required: true
@@ -97,6 +106,7 @@ jobs:
             --mode ai \
             --ollama-url "${{ inputs.ollama_url }}" \
             --ollama-model "${{ inputs.ollama_model }}" \
+            --ai-input-mode "${{ inputs.ai_input_mode }}" \
             --ollama-timeout "${{ inputs.ollama_timeout }}" \
             --collect-installed-npm \
             --npm-install-timeout "${{ inputs.npm_install_timeout }}" \

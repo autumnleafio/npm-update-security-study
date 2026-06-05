@@ -95,6 +95,7 @@ Inputs:
 - `target_path`: repository-relative directory to scan, selected from `.` or one of the predefined evaluation case paths
 - `ollama_url`: Ollama endpoint reachable from the scanner container
 - `ollama_model`: local model name, for example `qwen2.5-coder`
+- `ai_input_mode`: AI input strategy for A/B/C research comparison: `raw`, `facts`, or `facts-and-metadata`
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
 - `ollama_timeout`: Ollama request timeout in seconds
 - `npm_install_timeout`: timeout for `npm install --ignore-scripts` evidence collection
@@ -116,6 +117,14 @@ Recommended research workflow:
    - `cases/realistic/github-actions-pr-target-risk`
 
 Single-case scans reduce cross-case context mixing and make AI advisory output easier to compare with the expected case behavior.
+
+AI input comparison modes:
+
+- `raw`: raw collected artifact excerpts only.
+- `facts`: deterministic evidence facts only.
+- `facts-and-metadata`: default guarded mode with facts, source artifact metadata, and fallback.
+
+For the primary experiment, run each case with `facts-and-metadata`. For comparison, rerun the same case with `raw` and `facts` and compare unsupported citation rate, risk ranking, execution-distinction correctness, and human-review usefulness.
 
 ## Local AI Advisory Scanner
 
