@@ -3,6 +3,10 @@ name: AI advisory supply chain scan
 on:
   workflow_dispatch:
     inputs:
+      target_path:
+        description: "Repository-relative directory to scan; use . for the whole repository or cases/... for one case"
+        required: true
+        default: "."
       ollama_url:
         description: "Ollama base URL reachable from the self-hosted runner or container"
         required: true
@@ -55,13 +59,34 @@ jobs:
       - name: Build scanner image
         run: docker build -t ai-supply-chain-agent scanner-source
 
+      - name: Validate scan target
+        id: scan-target
+        shell: bash
+        env:
+          TARGET_PATH_INPUT: ${{ inputs.target_path }}
+        run: |
+          target_path="${TARGET_PATH_INPUT:-.}"
+          if [[ ! "$target_path" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "target_path contains unsupported characters: $target_path" >&2
+            exit 2
+          fi
+          if [[ "$target_path" = /* || "$target_path" == *".."* || "$target_path" == *"//"* ]]; then
+            echo "target_path must be a repository-relative path without .. segments: $target_path" >&2
+            exit 2
+          fi
+          if [[ ! -d "$target_path" ]]; then
+            echo "target_path does not exist or is not a directory: $target_path" >&2
+            exit 2
+          fi
+          echo "target_path=$target_path" >> "$GITHUB_OUTPUT"
+
       - name: Run AI advisory scan
         run: |
           docker run --rm \
             --add-host=host.docker.internal:host-gateway \
             -v "${{ github.workspace }}:/workspace" \
             ai-supply-chain-agent \
-            scan /workspace \
+            scan "/workspace/${{ steps.scan-target.outputs.target_path }}" \
             --mode ai \
             --ollama-url "${{ inputs.ollama_url }}" \
             --ollama-model "${{ inputs.ollama_model }}" \

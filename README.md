@@ -92,6 +92,7 @@ Run this manually from GitHub Actions on a self-hosted runner with Docker and Ol
 
 Inputs:
 
+- `target_path`: repository-relative directory to scan. Use `.` for the whole repository or a case path such as `cases/realistic/local-registry-npm-fixtures` for single-case evaluation
 - `ollama_url`: Ollama endpoint reachable from the scanner container
 - `ollama_model`: local model name, for example `qwen2.5-coder`
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
@@ -104,6 +105,17 @@ It uploads the timestamped AI scan results under `results/**`, including:
 
 - `results/ai-<timestamp>/report.md`
 - `results/ai-<timestamp>/evidence.json`
+
+Recommended research workflow:
+
+1. Run `target_path=.` only for a broad smoke test of the repository.
+2. Run one case at a time for primary evaluation, for example:
+   - `cases/control/benign-node-app`
+   - `cases/realistic/local-registry-npm-fixtures`
+   - `cases/realistic/pypi-registry-resolution`
+   - `cases/realistic/github-actions-pr-target-risk`
+
+Single-case scans reduce cross-case context mixing and make AI advisory output easier to compare with the expected case behavior.
 
 ## Local AI Advisory Scanner
 
