@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repository.
 
 This is the evaluation target repository for `ai-supply-chain-agent`. It contains safe supply chain evaluation cases and GitHub Actions workflows used for research comparison.
 
-Scanner implementation changes belong in the tool repository, not here.
+Scanner implementation changes belong in the tool repository, not here. Fixture package and GitHub Action implementation changes belong in `autumnleafio/ai-supply-chain-fixtures`.
 
 ## Research Tracks
 
@@ -23,8 +23,8 @@ Evaluation cases must remain safe.
 
 - Do not add live malware, credential theft code, destructive payloads, or real exfiltration endpoints.
 - Use inert commands, placeholder domains, and clearly labeled research fixtures.
-- Prefer dependency manifests and lockfiles over committed third-party dependency source trees.
-- Let scanner workflows resolve dependency metadata inside Docker or CI when needed.
+- Prefer dependency manifests, workflow definitions, and external fixture references over committed third-party dependency source trees.
+- Let scanner workflows resolve dependency metadata or external Action evidence inside Docker or CI when needed.
 - Document what each case is intended to demonstrate.
 
 ## Generated Artifact Rules
@@ -37,6 +37,8 @@ Common disposable paths:
 - `oss-baseline-results/`
 - `node_modules/`
 - `.ai-supply-chain-agent/`
+- `.installed-node-modules/`
+- `.github-actions-dependencies/`
 - `evidence.json`
 - `report.md`
 
@@ -46,10 +48,12 @@ OSS baseline workflows can run on GitHub-hosted runners.
 
 AI advisory workflows should use a self-hosted runner when local Ollama is required. AI output is advisory only and should not be the sole reason to fail CI.
 
+Evaluation workflows are currently intended for manual `workflow_dispatch` experiments. Do not add pull-request auto-runs for the self-hosted AI workflow without explicitly revisiting runner safety.
+
 ## Expected Layout
 
 - `.github/workflows/`: evaluation workflows
 - `cases/control/`: benign control cases
 - `cases/realistic/local-registry-npm-fixtures/`: npm local-registry fixture case
-- `cases/realistic/pypi-registry-resolution/`: PyPI dependency metadata case
-- `cases/realistic/github-actions-pr-target-risk/`: GitHub Actions workflow risk case
+- `cases/realistic/pypi-registry-resolution/`: local PyPI fixture wheel resolution case
+- `cases/realistic/github-actions-pr-target-risk/`: GitHub Actions workflow risk case with external Action dependency evidence
