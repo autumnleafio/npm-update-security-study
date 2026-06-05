@@ -1,12 +1,13 @@
-id: realistic-pypi-registry-resolution
+id: realistic-pypi-local-fixture-registry
 tier: realistic
 ecosystem: pypi
-tactic: registry-resolved pinned dependency metadata
-safety: pip dry-run report with --only-binary=:all: in a temporary Docker-local copy
+tactic: local fixture index dependency resolution
+safety: pip dry-run and wheel download with --only-binary=:all: in a temporary Docker-local copy
 expected_ai_context:
   - identify Python dependency evidence from requirements.txt and pip resolve report
-  - distinguish resolved dependency metadata from executed package behavior
+  - inspect downloaded fixture wheel METADATA and Python source evidence
+  - distinguish wheel archive reading from package installation or code execution
   - avoid claiming package code executed during evidence collection
 expected_oss_baseline_notes:
-  - OSV may report known vulnerabilities depending on the pinned dependency graph
+  - OSV is not expected to have vulnerability records for local synthetic fixture packages
   - workflow scanners are not expected to be the primary signal for this case

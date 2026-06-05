@@ -21,31 +21,43 @@ The repository keeps only the cases needed for the current experiment design:
 
 - `cases/control/benign-node-app`: benign control for false-positive checking
 - `cases/realistic/local-registry-npm-fixtures`: safe npm fixture packages resolved from a Docker-local Verdaccio registry
-- `cases/realistic/pypi-registry-resolution`: pinned Python dependencies resolved with pip dry-run metadata reporting
+- `cases/realistic/pypi-registry-resolution`: safe PyPI fixture wheels resolved from a Docker-local simple index
 - `cases/realistic/github-actions-pr-target-risk`: static workflow fixture with `pull_request_target`, broad permissions, and untrusted checkout pattern
 
 These cases are not operational malware. They preserve suspicious evidence strings only where needed for scanner and AI reasoning.
 
-## Local Fixture Registry
+## Local Fixture Registries
 
-The `local-registry-npm-fixtures` case depends on safe fixture packages from `autumnleafio/ai-supply-chain-fixtures`.
+The realistic npm and PyPI dependency cases depend on safe fixture packages from `autumnleafio/ai-supply-chain-fixtures`.
 
-Before scanning that case, start Verdaccio and publish fixtures from the fixtures repository:
+Before scanning those cases, start the local fixture services from the fixtures repository:
 
 ```bash
 cd ../ai-supply-chain-fixtures
+
+# npm fixtures
 docker compose up -d verdaccio
 npm/scripts/login-local-registry.sh
 npm/scripts/publish-fixtures.sh
+
+# PyPI fixtures
+pypi/scripts/build-simple-index.py
+docker compose up -d pypi-simple
 ```
 
-The case uses `.npmrc` to resolve `@ai-supply-chain-fixtures/*` packages from:
+The npm case resolves `@ai-supply-chain-fixtures/*` packages from:
 
 ```text
 http://host.docker.internal:4873/
 ```
 
-This keeps fixture package source code outside this evaluation repository while preserving a reproducible local registry dependency flow.
+The PyPI case resolves `ai-supply-chain-pypi-*` packages from:
+
+```text
+http://host.docker.internal:8080/simple
+```
+
+This keeps fixture package source code outside this evaluation repository while preserving reproducible local registry dependency flows.
 
 ## Evaluation Workflows
 
