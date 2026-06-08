@@ -32,9 +32,14 @@ on:
           - "facts"
           - "raw"
       baseline_evidence_path:
-        description: "Optional repository-relative baseline evidence.json for relative comparison"
+        description: "Optional override baseline evidence.json path; blank uses baselines/<target_path>/evidence.json"
         required: false
         default: ""
+      require_baseline:
+        description: "Fail the workflow if no baseline evidence is found"
+        required: true
+        default: false
+        type: boolean
       scanner_ref:
         description: "ai-supply-chain-agent Git ref to build"
         required: true
@@ -100,16 +105,23 @@ jobs:
           fi
           echo "target_path=$target_path" >> "$GITHUB_OUTPUT"
 
-      - name: Validate baseline evidence
+      - name: Resolve baseline evidence
         id: baseline-evidence
         shell: bash
         env:
           BASELINE_EVIDENCE_PATH_INPUT: ${{ inputs.baseline_evidence_path }}
+          REQUIRE_BASELINE: ${{ inputs.require_baseline }}
+          TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
         run: |
           baseline_path="${BASELINE_EVIDENCE_PATH_INPUT:-}"
+          baseline_source="override"
           if [[ -z "$baseline_path" ]]; then
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            exit 0
+            baseline_source="default"
+            if [[ "$TARGET_PATH" == "." ]]; then
+              baseline_path="baselines/repository/evidence.json"
+            else
+              baseline_path="baselines/$TARGET_PATH/evidence.json"
+            fi
           fi
           if [[ ! "$baseline_path" =~ ^[A-Za-z0-9._/-]+$ ]]; then
             echo "baseline_evidence_path contains unsupported characters: $baseline_path" >&2
@@ -119,12 +131,19 @@ jobs:
             echo "baseline_evidence_path must be repository-relative without .. segments: $baseline_path" >&2
             exit 2
           fi
-          if [[ ! -f "$baseline_path" ]]; then
-            echo "baseline_evidence_path does not exist or is not a file: $baseline_path" >&2
+          echo "baseline_path=$baseline_path" >> "$GITHUB_OUTPUT"
+          echo "baseline_source=$baseline_source" >> "$GITHUB_OUTPUT"
+          if [[ -f "$baseline_path" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Using $baseline_source baseline evidence: $baseline_path"
+            exit 0
+          fi
+          if [[ "$baseline_source" == "override" || "$REQUIRE_BASELINE" == "true" ]]; then
+            echo "Baseline evidence not found: $baseline_path" >&2
             exit 2
           fi
-          echo "enabled=true" >> "$GITHUB_OUTPUT"
-          echo "baseline_path=$baseline_path" >> "$GITHUB_OUTPUT"
+          echo "enabled=false" >> "$GITHUB_OUTPUT"
+          echo "No default baseline evidence found at $baseline_path; running absolute scan only."
 
       - name: Run AI advisory scan
         run: |
