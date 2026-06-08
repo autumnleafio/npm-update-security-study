@@ -146,13 +146,20 @@ jobs:
           echo "No default baseline evidence found at $baseline_path; running absolute scan only."
 
       - name: Run AI advisory scan
+        env:
+          TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
         run: |
+          report_group="$TARGET_PATH"
+          if [[ "$report_group" == "." ]]; then
+            report_group=""
+          fi
           docker run --rm \
             --add-host=host.docker.internal:host-gateway \
             -v "${{ github.workspace }}:/workspace" \
             ai-supply-chain-agent \
             scan "/workspace/${{ steps.scan-target.outputs.target_path }}" \
             --mode ai \
+            --report-group "$report_group" \
             --ollama-url "${{ inputs.ollama_url }}" \
             --ollama-model "${{ inputs.ollama_model }}" \
             --ai-input-mode "${{ inputs.ai_input_mode }}" \

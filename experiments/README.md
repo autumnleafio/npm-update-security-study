@@ -13,10 +13,10 @@ experiments/
     case-name/
       base/
         evidence.json
-        report.md
+        reports/<artifact-group>.md
       head/
         evidence.json
-        report.md
+        reports/<artifact-group>.md
       comparison/
         evidence-diff.json
         evidence-diff-report.md

@@ -47,7 +47,7 @@ Common disposable paths:
 - `.installed-node-modules/`
 - `.github-actions-dependencies/`
 - `evidence.json`
-- `report.md`
+- `reports/<artifact-group>.md`
 
 ## GitHub Actions Rules
 
