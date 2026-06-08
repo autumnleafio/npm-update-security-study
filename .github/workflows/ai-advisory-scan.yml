@@ -31,6 +31,10 @@ on:
           - "facts-and-metadata"
           - "facts"
           - "raw"
+      baseline_evidence_path:
+        description: "Optional repository-relative baseline evidence.json for relative comparison"
+        required: false
+        default: ""
       scanner_ref:
         description: "ai-supply-chain-agent Git ref to build"
         required: true
@@ -96,6 +100,32 @@ jobs:
           fi
           echo "target_path=$target_path" >> "$GITHUB_OUTPUT"
 
+      - name: Validate baseline evidence
+        id: baseline-evidence
+        shell: bash
+        env:
+          BASELINE_EVIDENCE_PATH_INPUT: ${{ inputs.baseline_evidence_path }}
+        run: |
+          baseline_path="${BASELINE_EVIDENCE_PATH_INPUT:-}"
+          if [[ -z "$baseline_path" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ ! "$baseline_path" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "baseline_evidence_path contains unsupported characters: $baseline_path" >&2
+            exit 2
+          fi
+          if [[ "$baseline_path" = /* || "$baseline_path" == *".."* || "$baseline_path" == *"//"* ]]; then
+            echo "baseline_evidence_path must be repository-relative without .. segments: $baseline_path" >&2
+            exit 2
+          fi
+          if [[ ! -f "$baseline_path" ]]; then
+            echo "baseline_evidence_path does not exist or is not a file: $baseline_path" >&2
+            exit 2
+          fi
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+          echo "baseline_path=$baseline_path" >> "$GITHUB_OUTPUT"
+
       - name: Run AI advisory scan
         run: |
           docker run --rm \
@@ -115,6 +145,24 @@ jobs:
             --collect-github-actions-dependencies \
             --github-actions-download-timeout "${{ inputs.github_actions_download_timeout }}" \
             --results-dir /workspace/results
+
+      - name: Run evidence comparison
+        if: steps.baseline-evidence.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          result_dir="$(find results -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
+          if [[ -z "$result_dir" || ! -f "$result_dir/evidence.json" ]]; then
+            echo "No scan evidence.json found under results/." >&2
+            exit 2
+          fi
+          docker run --rm \
+            -v "${{ github.workspace }}:/workspace" \
+            ai-supply-chain-agent \
+            compare \
+            --base "/workspace/${{ steps.baseline-evidence.outputs.baseline_path }}" \
+            --head "/workspace/$result_dir/evidence.json" \
+            --output "/workspace/$result_dir/evidence-diff-report.md" \
+            --json-output "/workspace/$result_dir/evidence-diff.json"
 
       - name: Upload AI advisory artifacts
         uses: actions/upload-artifact@v6
