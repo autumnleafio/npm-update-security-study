@@ -97,7 +97,6 @@ Inputs:
 - `ollama_model`: local model name, for example `qwen2.5-coder`
 - `ai_input_mode`: AI input strategy for A/B/C research comparison: `raw`, `facts`, or `facts-and-metadata`
 - `baseline_evidence_path`: optional override baseline evidence file for single-case targets. When blank, CI looks for `baselines/<target_path>/evidence.json`. For `target_path=.`, CI compares each emitted artifact group against `baselines/<artifact-group>/evidence.json` when present.
-- `require_baseline`: fail the workflow when no override or default baseline evidence exists. Keep this `false` for first-run baseline creation.
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
 - `ollama_timeout`: Ollama request timeout in seconds
 - `npm_install_timeout`: timeout for `npm install --ignore-scripts` evidence collection
@@ -135,7 +134,7 @@ For relative evaluation, compare a new scan against a reviewed baseline `evidenc
 
 First run for a case:
 
-1. Leave `baseline_evidence_path` empty and keep `require_baseline=false`.
+1. Leave `baseline_evidence_path` empty.
 2. Run the AI advisory workflow. CI automatically checks the default baseline path for the selected target.
 3. If no default baseline exists, the workflow runs absolute scan only and uploads artifact-group evidence files under `evidence/` plus artifact-group reports under `reports/`.
 4. Download the uploaded artifact and review the relevant `results/ai-<timestamp>/evidence/<artifact-group>/evidence.json` and `results/ai-<timestamp>/reports/<artifact-group>.md` manually.
@@ -154,10 +153,10 @@ target_path=cases/realistic/github-actions-pr-target-risk
 Subsequent runs:
 
 1. Leave `baseline_evidence_path` empty to use the default `baselines/<target_path>/evidence.json`, or set it to an override baseline file.
-2. Optionally set `require_baseline=true` once every evaluated case has a committed baseline.
-3. Run the AI advisory workflow.
-4. The workflow runs `ai-supply-chain-agent compare` after scanning when baselines are found. For `target_path=.`, comparison output is written under `diffs/<artifact-group>/` for each matched baseline.
-5. The uploaded artifact includes `evidence-diff.json` and `evidence-diff-report.md` alongside the new absolute scan outputs.
+2. Run the AI advisory workflow.
+3. The workflow runs `ai-supply-chain-agent compare` after scanning when baselines are found. For `target_path=.`, comparison output is written under `diffs/<artifact-group>/` for each matched baseline.
+4. Missing default baselines are logged and skipped.
+5. The uploaded artifact includes `evidence-diff.json` and `evidence-diff-report.md` alongside the new absolute scan outputs when comparisons run.
 
 Manual equivalent:
 

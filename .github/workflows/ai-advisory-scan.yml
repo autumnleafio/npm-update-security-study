@@ -35,11 +35,6 @@ on:
         description: "Optional override baseline evidence.json path; blank uses baselines/<target_path>/evidence.json for case target paths"
         required: false
         default: ""
-      require_baseline:
-        description: "Fail the workflow if no baseline evidence is found"
-        required: true
-        default: false
-        type: boolean
       scanner_ref:
         description: "ai-supply-chain-agent Git ref to build"
         required: true
@@ -110,7 +105,6 @@ jobs:
         shell: bash
         env:
           BASELINE_EVIDENCE_PATH_INPUT: ${{ inputs.baseline_evidence_path }}
-          REQUIRE_BASELINE: ${{ inputs.require_baseline }}
           TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
         run: |
           baseline_path="${BASELINE_EVIDENCE_PATH_INPUT:-}"
@@ -145,7 +139,7 @@ jobs:
             echo "Using $baseline_source baseline evidence: $baseline_path"
             exit 0
           fi
-          if [[ "$baseline_source" == "override" || "$REQUIRE_BASELINE" == "true" ]]; then
+          if [[ "$baseline_source" == "override" ]]; then
             echo "Baseline evidence not found: $baseline_path" >&2
             exit 2
           fi
@@ -184,7 +178,6 @@ jobs:
         shell: bash
         env:
           TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
-          REQUIRE_BASELINE: ${{ inputs.require_baseline }}
         run: |
           result_dir="$(find results -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
           if [[ -z "$result_dir" ]]; then
@@ -233,10 +226,6 @@ jobs:
             fi
           done < <(find "$result_dir/evidence" -type f -name evidence.json | sort)
 
-          if [[ "$REQUIRE_BASELINE" == "true" && "$missing" -gt 0 ]]; then
-            echo "Missing $missing baseline evidence file(s) for whole-repository comparison." >&2
-            exit 2
-          fi
           if [[ "$compared" -eq 0 ]]; then
             echo "No artifact groups had matching baselines; uploaded absolute scan outputs only."
           fi
