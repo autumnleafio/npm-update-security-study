@@ -96,6 +96,7 @@ Inputs:
 - `ollama_url`: Ollama endpoint reachable from the scanner container
 - `ollama_model`: local model name, for example `qwen2.5-coder`
 - `ai_input_mode`: AI input strategy for A/B/C research comparison: `raw`, `facts`, or `facts-and-metadata`
+- `baseline_evidence_path`: optional repository-relative baseline evidence file. When provided, CI runs `ai-supply-chain-agent compare` after the scan and uploads `evidence-diff.json` plus `evidence-diff-report.md` in the same result artifact.
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
 - `ollama_timeout`: Ollama request timeout in seconds
 - `npm_install_timeout`: timeout for `npm install --ignore-scripts` evidence collection
@@ -125,6 +126,35 @@ AI input comparison modes:
 - `facts-and-metadata`: default guarded mode with facts, source artifact metadata, and fallback.
 
 For the primary experiment, run each case with `facts-and-metadata`. For comparison, rerun the same case with `raw` and `facts` and compare unsupported citation rate, risk ranking, execution-distinction correctness, and human-review usefulness.
+
+
+## Relative Evidence Comparison
+
+For relative evaluation, run the same case twice and compare the two uploaded `evidence.json` files with the tool repository's `compare` command:
+
+```bash
+ai-supply-chain-agent compare \
+  --base base-evidence.json \
+  --head head-evidence.json \
+  --output evidence-diff-report.md \
+  --json-output evidence-diff.json
+```
+
+Use this when the research question is about what changed between two scans rather than whether one repository state looks risky in isolation. This is especially useful for dependency resolution changes, transitive dependency changes, and GitHub Action reference changes because the comparison runs on normalized scanner evidence rather than only raw Git diffs.
+
+Keep absolute and relative interpretation separate:
+
+- absolute scan: what risks exist in this case now
+- relative comparison: what supply chain evidence appeared, disappeared, or changed between scans
+
+
+## Experiment Result Storage
+
+Use `results/` as disposable scanner output produced by local runs or CI. Do not commit every timestamped run.
+
+Use `experiments/` for selected research outputs that should be version controlled. Copy the relevant `evidence.json`, `report.md`, `evidence-diff.json`, and `evidence-diff-report.md` into a named experiment directory with a short README explaining the case, scanner ref, AI input mode, model, and interpretation criteria.
+
+This keeps routine CI artifacts separate from curated MSc research evidence.
 
 ## Local AI Advisory Scanner
 

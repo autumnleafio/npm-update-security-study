@@ -1,0 +1,25 @@
+# Experiments
+
+This directory stores selected research outputs that are intentionally kept under version control.
+
+Use `results/` for disposable per-run scanner output. Copy only selected evidence, reports, and comparison outputs into `experiments/` when they are part of a documented research run.
+
+Recommended layout:
+
+```text
+experiments/
+  2026-06-evidence-comparison/
+    README.md
+    case-name/
+      base/
+        evidence.json
+        report.md
+      head/
+        evidence.json
+        report.md
+      comparison/
+        evidence-diff.json
+        evidence-diff-report.md
+```
+
+Each experiment directory should explain the target case, scanner ref, AI input mode, model, baseline evidence source, and the interpretation criteria.

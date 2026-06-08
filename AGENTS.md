@@ -16,6 +16,8 @@ Keep the two research tracks independent:
 - AI advisory scan: scanner image built from `autumnleafio/ai-supply-chain-agent`, using Ollama on a self-hosted runner.
 
 Do not feed OSS scanner findings into the AI scan unless the experiment explicitly requires that setup.
+- Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
+- Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
 
 ## Case Safety Rules
 
