@@ -21,6 +21,8 @@ Do not feed OSS scanner findings into the AI scan unless the experiment explicit
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
 
+- Local evidence comparison should be run through the tool repository Docker Compose compare service, not host Python, unless explicitly debugging the tool implementation.
+
 ## Case Safety Rules
 
 Evaluation cases must remain safe.
