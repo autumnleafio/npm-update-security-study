@@ -16,6 +16,7 @@ Keep the two research tracks independent:
 - AI advisory scan: scanner image built from `autumnleafio/ai-supply-chain-agent`, using Ollama on a self-hosted runner.
 
 Do not feed OSS scanner findings into the AI scan unless the experiment explicitly requires that setup.
+- Baseline evidence must be promoted by a human after reviewing workflow artifacts; do not add workflow logic that automatically commits AI scan results back to the repository.
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
 

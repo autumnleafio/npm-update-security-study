@@ -130,7 +130,26 @@ For the primary experiment, run each case with `facts-and-metadata`. For compari
 
 ## Relative Evidence Comparison
 
-For relative evaluation, run the same case twice and compare the two uploaded `evidence.json` files with the tool repository's `compare` command:
+For relative evaluation, compare a new scan against a reviewed baseline `evidence.json`.
+
+First run for a case:
+
+1. Leave `baseline_evidence_path` empty.
+2. Run the AI advisory workflow.
+3. Download the uploaded artifact.
+4. Review `results/ai-<timestamp>/evidence.json` and `report.md` manually.
+5. If the result is acceptable as a research baseline, copy it into a documented `experiments/` or future `baselines/` location and commit it manually.
+
+Do not let the self-hosted AI workflow automatically commit baseline files back to the repository. Baselines are research controls and must be reviewed before they are version controlled.
+
+Subsequent runs:
+
+1. Set `baseline_evidence_path` to the committed baseline `evidence.json`.
+2. Run the AI advisory workflow.
+3. The workflow runs `ai-supply-chain-agent compare` after scanning.
+4. The uploaded artifact includes `evidence-diff.json` and `evidence-diff-report.md` alongside the new absolute scan outputs.
+
+Manual equivalent:
 
 ```bash
 ai-supply-chain-agent compare \
