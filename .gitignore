@@ -1,6 +1,7 @@
 node_modules/
 report.md
 evidence.json
+!baselines/**/evidence.json
 sample-report.md
 oss-baseline-results/
 results/
