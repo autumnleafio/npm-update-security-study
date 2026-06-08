@@ -179,6 +179,8 @@ Keep absolute and relative interpretation separate:
 - absolute scan: what risks exist in this case now
 - relative comparison: what supply chain evidence appeared, disappeared, or changed between scans
 
+Relative comparison operates on deterministic evidence fields from the two absolute scans, primarily ai_input_artifacts and ai_input_facts. It intentionally does not compare ai_assessment text or AI risk conclusions, so absolute AI advisory overreach does not become relative-diff evidence.
+
 
 ## Experiment Result Storage
 

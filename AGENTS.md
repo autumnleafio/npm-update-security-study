@@ -20,6 +20,7 @@ Do not feed OSS scanner findings into the AI scan unless the experiment explicit
 - Default baseline evidence paths follow `baselines/<target_path>/evidence.json`, with `baselines/repository/evidence.json` reserved for whole-repository scans.
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
+- Relative comparison should interpret deterministic evidence deltas only; do not treat differences in AI assessment prose as supply chain evidence.
 
 - Local evidence comparison should be run through the tool repository Docker Compose compare service, not host Python, unless explicitly debugging the tool implementation.
 
