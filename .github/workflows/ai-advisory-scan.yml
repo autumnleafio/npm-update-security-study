@@ -152,7 +152,7 @@ jobs:
         run: |
           report_group="$TARGET_PATH"
           if [[ "$report_group" == "." ]]; then
-            report_group=""
+            report_group="cases"
           fi
           docker run --rm \
             --add-host=host.docker.internal:host-gateway \
@@ -189,20 +189,20 @@ jobs:
             local group_path="$1"
             local head_evidence="$2"
             local baseline_path="$3"
-            local diff_dir="$result_dir/diffs/$group_path"
-            mkdir -p "$diff_dir"
+            local output_dir="$result_dir/$group_path"
+            mkdir -p "$output_dir"
             docker run --rm \
               -v "${{ github.workspace }}:/workspace" \
               ai-supply-chain-agent \
               compare \
               --base "/workspace/$baseline_path" \
               --head "/workspace/$head_evidence" \
-              --output "/workspace/$diff_dir/evidence-diff-report.md" \
-              --json-output "/workspace/$diff_dir/evidence-diff.json"
+              --output "/workspace/$output_dir/evidence-diff-report.md" \
+              --json-output "/workspace/$output_dir/evidence-diff.json"
           }
 
           if [[ "$TARGET_PATH" != "." ]]; then
-            head_evidence="$result_dir/evidence/$TARGET_PATH/evidence.json"
+            head_evidence="$result_dir/$TARGET_PATH/evidence.json"
             if [[ ! -f "$head_evidence" ]]; then
               echo "No artifact-group evidence.json found at $head_evidence." >&2
               exit 2
@@ -214,7 +214,7 @@ jobs:
           compared=0
           missing=0
           while IFS= read -r head_evidence; do
-            group_path="${head_evidence#$result_dir/evidence/}"
+            group_path="${head_evidence#$result_dir/}"
             group_path="${group_path%/evidence.json}"
             baseline_path="baselines/$group_path/evidence.json"
             if [[ -f "$baseline_path" ]]; then
@@ -224,7 +224,7 @@ jobs:
               echo "No baseline for artifact group $group_path at $baseline_path; skipping comparison."
               missing=$((missing + 1))
             fi
-          done < <(find "$result_dir/evidence" -type f -name evidence.json | sort)
+          done < <(find "$result_dir/cases" -type f -name evidence.json | sort)
 
           if [[ "$compared" -eq 0 ]]; then
             echo "No artifact groups had matching baselines; uploaded absolute scan outputs only."

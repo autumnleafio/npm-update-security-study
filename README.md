@@ -105,8 +105,8 @@ Inputs:
 
 It uploads the timestamped AI scan results under `results/**`, including:
 
-- `results/ai-<timestamp>/evidence/<artifact-group>/evidence.json`
-- `results/ai-<timestamp>/reports/<artifact-group>.md`
+- `results/ai-<timestamp>/<artifact-group>/evidence.json`
+- `results/ai-<timestamp>/<artifact-group>/report.md`
 
 Recommended research workflow:
 
@@ -130,14 +130,14 @@ For the primary experiment, run each case with `facts-and-metadata`. For compari
 
 ## Relative Evidence Comparison
 
-For relative evaluation, compare a new scan against a reviewed baseline `evidence.json`.
+For relative evaluation, compare a new scan against a reviewed baseline `evidence.json`. Whole-repository runs are scoped to `cases/` outputs, so repository-level workflow files such as this repository's own CI workflow are not emitted as research case reports.
 
 First run for a case:
 
 1. Leave `baseline_evidence_path` empty.
 2. Run the AI advisory workflow. CI automatically checks the default baseline path for the selected target.
-3. If no default baseline exists, the workflow runs absolute scan only and uploads artifact-group evidence files under `evidence/` plus artifact-group reports under `reports/`.
-4. Download the uploaded artifact and review the relevant `results/ai-<timestamp>/evidence/<artifact-group>/evidence.json` and `results/ai-<timestamp>/reports/<artifact-group>.md` manually.
+3. If no default baseline exists, the workflow runs absolute scan only and uploads one directory per artifact group containing `evidence.json` and `report.md`.
+4. Download the uploaded artifact and review the relevant `results/ai-<timestamp>/<artifact-group>/evidence.json` and `results/ai-<timestamp>/<artifact-group>/report.md` manually.
 5. If the result is acceptable as a research baseline, copy it to the default baseline path and commit it manually.
 
 Do not let the self-hosted AI workflow automatically commit baseline files back to the repository. Baselines are research controls and must be reviewed before they are version controlled.
@@ -154,7 +154,7 @@ Subsequent runs:
 
 1. Leave `baseline_evidence_path` empty to use the default `baselines/<target_path>/evidence.json`, or set it to an override baseline file.
 2. Run the AI advisory workflow.
-3. The workflow runs `ai-supply-chain-agent compare` after scanning when baselines are found. For `target_path=.`, comparison output is written under `diffs/<artifact-group>/` for each matched baseline.
+3. The workflow runs `ai-supply-chain-agent compare` after scanning when baselines are found. For `target_path=.`, comparison output is written beside each case output as `<artifact-group>/evidence-diff.json` and `<artifact-group>/evidence-diff-report.md` for each matched baseline.
 4. Missing default baselines are logged and skipped.
 5. The uploaded artifact includes `evidence-diff.json` and `evidence-diff-report.md` alongside the new absolute scan outputs when comparisons run.
 
@@ -182,7 +182,7 @@ Relative comparison operates on deterministic evidence fields from the two absol
 
 Use `results/` as disposable scanner output produced by local runs or CI. Do not commit every timestamped run.
 
-Use `experiments/` for selected research outputs that should be version controlled. Copy the relevant `evidence/<artifact-group>/evidence.json`, `reports/<artifact-group>.md`, `evidence-diff.json`, and `evidence-diff-report.md` into a named experiment directory with a short README explaining the case, scanner ref, AI input mode, model, and interpretation criteria.
+Use `experiments/` for selected research outputs that should be version controlled. Copy the relevant `<artifact-group>/evidence.json`, `<artifact-group>/report.md`, `<artifact-group>/evidence-diff.json`, and `<artifact-group>/evidence-diff-report.md` into a named experiment directory with a short README explaining the case, scanner ref, AI input mode, model, and interpretation criteria.
 
 This keeps routine CI artifacts separate from curated MSc research evidence.
 
@@ -204,4 +204,4 @@ docker compose exec ollama ollama pull qwen2.5-coder
 docker compose run --rm scanner
 ```
 
-This writes artifact-group evidence files under `results/ai-<timestamp>/evidence/` and artifact-group reports under `results/ai-<timestamp>/reports/` into this evaluation repository. The scanner performs npm dependency expansion, PyPI metadata resolution, and optional GitHub Action dependency archive inspection in temporary Docker-local copies. It should not create `node_modules` or Python package installs in this repository.
+This writes artifact-group outputs under `results/ai-<timestamp>/<artifact-group>/` into this evaluation repository. The scanner performs npm dependency expansion, PyPI metadata resolution, and optional GitHub Action dependency archive inspection in temporary Docker-local copies. It should not create `node_modules` or Python package installs in this repository.
