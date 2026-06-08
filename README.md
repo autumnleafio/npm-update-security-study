@@ -96,7 +96,7 @@ Inputs:
 - `ollama_url`: Ollama endpoint reachable from the scanner container
 - `ollama_model`: local model name, for example `qwen2.5-coder`
 - `ai_input_mode`: AI input strategy for A/B/C research comparison: `raw`, `facts`, or `facts-and-metadata`
-- `baseline_evidence_path`: optional override baseline evidence file. When blank, CI looks for `baselines/<target_path>/evidence.json`, or `baselines/repository/evidence.json` when `target_path=.`.
+- `baseline_evidence_path`: optional override baseline evidence file for single-case targets. When blank, CI looks for `baselines/<target_path>/evidence.json`. For `target_path=.`, CI compares each emitted artifact group against `baselines/<artifact-group>/evidence.json` when present.
 - `require_baseline`: fail the workflow when no override or default baseline evidence exists. Keep this `false` for first-run baseline creation.
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
 - `ollama_timeout`: Ollama request timeout in seconds
@@ -106,19 +106,19 @@ Inputs:
 
 It uploads the timestamped AI scan results under `results/**`, including:
 
-- `results/ai-<timestamp>/evidence.json`
+- `results/ai-<timestamp>/evidence/<artifact-group>/evidence.json`
 - `results/ai-<timestamp>/reports/<artifact-group>.md`
 
 Recommended research workflow:
 
-1. Select `target_path=.` only for a broad smoke test of the repository.
-2. Select one case at a time for primary evaluation, for example:
+1. Select `target_path=.` to scan all cases and compare every emitted artifact group with its committed baseline when available.
+2. Select one case at a time for focused evaluation, for example:
    - `cases/control/benign-node-app`
    - `cases/realistic/local-registry-npm-fixtures`
    - `cases/realistic/pypi-registry-resolution`
    - `cases/realistic/github-actions-pr-target-risk`
 
-Single-case scans reduce cross-case context mixing and make AI advisory output easier to compare with the expected case behavior.
+The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request. Single-case scans are still useful for focused debugging.
 
 AI input comparison modes:
 
@@ -137,8 +137,8 @@ First run for a case:
 
 1. Leave `baseline_evidence_path` empty and keep `require_baseline=false`.
 2. Run the AI advisory workflow. CI automatically checks the default baseline path for the selected target.
-3. If no default baseline exists, the workflow runs absolute scan only and uploads `evidence.json` plus artifact-group reports under `reports/`.
-4. Download the uploaded artifact and review `results/ai-<timestamp>/evidence.json` and the relevant `results/ai-<timestamp>/reports/<artifact-group>.md` manually.
+3. If no default baseline exists, the workflow runs absolute scan only and uploads artifact-group evidence files under `evidence/` plus artifact-group reports under `reports/`.
+4. Download the uploaded artifact and review the relevant `results/ai-<timestamp>/evidence/<artifact-group>/evidence.json` and `results/ai-<timestamp>/reports/<artifact-group>.md` manually.
 5. If the result is acceptable as a research baseline, copy it to the default baseline path and commit it manually.
 
 Do not let the self-hosted AI workflow automatically commit baseline files back to the repository. Baselines are research controls and must be reviewed before they are version controlled.
@@ -147,9 +147,6 @@ Do not let the self-hosted AI workflow automatically commit baseline files back 
 Default baseline paths:
 
 ```text
-target_path=.
-  baselines/repository/evidence.json
-
 target_path=cases/realistic/github-actions-pr-target-risk
   baselines/cases/realistic/github-actions-pr-target-risk/evidence.json
 ```
@@ -159,7 +156,7 @@ Subsequent runs:
 1. Leave `baseline_evidence_path` empty to use the default `baselines/<target_path>/evidence.json`, or set it to an override baseline file.
 2. Optionally set `require_baseline=true` once every evaluated case has a committed baseline.
 3. Run the AI advisory workflow.
-4. The workflow runs `ai-supply-chain-agent compare` after scanning when a baseline is found.
+4. The workflow runs `ai-supply-chain-agent compare` after scanning when baselines are found. For `target_path=.`, comparison output is written under `diffs/<artifact-group>/` for each matched baseline.
 5. The uploaded artifact includes `evidence-diff.json` and `evidence-diff-report.md` alongside the new absolute scan outputs.
 
 Manual equivalent:
@@ -186,7 +183,7 @@ Relative comparison operates on deterministic evidence fields from the two absol
 
 Use `results/` as disposable scanner output produced by local runs or CI. Do not commit every timestamped run.
 
-Use `experiments/` for selected research outputs that should be version controlled. Copy the relevant `evidence.json`, `reports/<artifact-group>.md`, `evidence-diff.json`, and `evidence-diff-report.md` into a named experiment directory with a short README explaining the case, scanner ref, AI input mode, model, and interpretation criteria.
+Use `experiments/` for selected research outputs that should be version controlled. Copy the relevant `evidence/<artifact-group>/evidence.json`, `reports/<artifact-group>.md`, `evidence-diff.json`, and `evidence-diff-report.md` into a named experiment directory with a short README explaining the case, scanner ref, AI input mode, model, and interpretation criteria.
 
 This keeps routine CI artifacts separate from curated MSc research evidence.
 
@@ -208,4 +205,4 @@ docker compose exec ollama ollama pull qwen2.5-coder
 docker compose run --rm scanner
 ```
 
-This writes `results/ai-<timestamp>/evidence.json` and artifact-group reports under `results/ai-<timestamp>/reports/` into this evaluation repository. The scanner performs npm dependency expansion, PyPI metadata resolution, and optional GitHub Action dependency archive inspection in temporary Docker-local copies. It should not create `node_modules` or Python package installs in this repository.
+This writes artifact-group evidence files under `results/ai-<timestamp>/evidence/` and artifact-group reports under `results/ai-<timestamp>/reports/` into this evaluation repository. The scanner performs npm dependency expansion, PyPI metadata resolution, and optional GitHub Action dependency archive inspection in temporary Docker-local copies. It should not create `node_modules` or Python package installs in this repository.

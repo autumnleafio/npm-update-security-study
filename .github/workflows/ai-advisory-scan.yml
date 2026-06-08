@@ -32,7 +32,7 @@ on:
           - "facts"
           - "raw"
       baseline_evidence_path:
-        description: "Optional override baseline evidence.json path; blank uses baselines/<target_path>/evidence.json"
+        description: "Optional override baseline evidence.json path; blank uses baselines/<target_path>/evidence.json for case target paths"
         required: false
         default: ""
       require_baseline:
@@ -115,13 +115,20 @@ jobs:
         run: |
           baseline_path="${BASELINE_EVIDENCE_PATH_INPUT:-}"
           baseline_source="override"
+          if [[ "$TARGET_PATH" == "." ]]; then
+            if [[ -n "$baseline_path" ]]; then
+              echo "baseline_evidence_path overrides are not supported for target_path=. because each artifact group uses baselines/<group>/evidence.json." >&2
+              exit 2
+            fi
+            echo "baseline_path=" >> "$GITHUB_OUTPUT"
+            echo "baseline_source=default-multi" >> "$GITHUB_OUTPUT"
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Whole-repository scan selected; comparison will use baselines/<artifact-group>/evidence.json for each emitted evidence group."
+            exit 0
+          fi
           if [[ -z "$baseline_path" ]]; then
             baseline_source="default"
-            if [[ "$TARGET_PATH" == "." ]]; then
-              baseline_path="baselines/repository/evidence.json"
-            else
-              baseline_path="baselines/$TARGET_PATH/evidence.json"
-            fi
+            baseline_path="baselines/$TARGET_PATH/evidence.json"
           fi
           if [[ ! "$baseline_path" =~ ^[A-Za-z0-9._/-]+$ ]]; then
             echo "baseline_evidence_path contains unsupported characters: $baseline_path" >&2
@@ -175,20 +182,64 @@ jobs:
       - name: Run evidence comparison
         if: steps.baseline-evidence.outputs.enabled == 'true'
         shell: bash
+        env:
+          TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
+          REQUIRE_BASELINE: ${{ inputs.require_baseline }}
         run: |
           result_dir="$(find results -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
-          if [[ -z "$result_dir" || ! -f "$result_dir/evidence.json" ]]; then
-            echo "No scan evidence.json found under results/." >&2
+          if [[ -z "$result_dir" ]]; then
+            echo "No scan result directory found under results/." >&2
             exit 2
           fi
-          docker run --rm \
-            -v "${{ github.workspace }}:/workspace" \
-            ai-supply-chain-agent \
-            compare \
-            --base "/workspace/${{ steps.baseline-evidence.outputs.baseline_path }}" \
-            --head "/workspace/$result_dir/evidence.json" \
-            --output "/workspace/$result_dir/evidence-diff-report.md" \
-            --json-output "/workspace/$result_dir/evidence-diff.json"
+
+          compare_one() {
+            local group_path="$1"
+            local head_evidence="$2"
+            local baseline_path="$3"
+            local diff_dir="$result_dir/diffs/$group_path"
+            mkdir -p "$diff_dir"
+            docker run --rm \
+              -v "${{ github.workspace }}:/workspace" \
+              ai-supply-chain-agent \
+              compare \
+              --base "/workspace/$baseline_path" \
+              --head "/workspace/$head_evidence" \
+              --output "/workspace/$diff_dir/evidence-diff-report.md" \
+              --json-output "/workspace/$diff_dir/evidence-diff.json"
+          }
+
+          if [[ "$TARGET_PATH" != "." ]]; then
+            head_evidence="$result_dir/evidence/$TARGET_PATH/evidence.json"
+            if [[ ! -f "$head_evidence" ]]; then
+              echo "No artifact-group evidence.json found at $head_evidence." >&2
+              exit 2
+            fi
+            compare_one "$TARGET_PATH" "$head_evidence" "${{ steps.baseline-evidence.outputs.baseline_path }}"
+            exit 0
+          fi
+
+          compared=0
+          missing=0
+          while IFS= read -r head_evidence; do
+            group_path="${head_evidence#$result_dir/evidence/}"
+            group_path="${group_path%/evidence.json}"
+            baseline_path="baselines/$group_path/evidence.json"
+            if [[ -f "$baseline_path" ]]; then
+              compare_one "$group_path" "$head_evidence" "$baseline_path"
+              compared=$((compared + 1))
+            else
+              echo "No baseline for artifact group $group_path at $baseline_path; skipping comparison."
+              missing=$((missing + 1))
+            fi
+          done < <(find "$result_dir/evidence" -type f -name evidence.json | sort)
+
+          if [[ "$REQUIRE_BASELINE" == "true" && "$missing" -gt 0 ]]; then
+            echo "Missing $missing baseline evidence file(s) for whole-repository comparison." >&2
+            exit 2
+          fi
+          if [[ "$compared" -eq 0 ]]; then
+            echo "No artifact groups had matching baselines; uploaded absolute scan outputs only."
+          fi
 
       - name: Upload AI advisory artifacts
         uses: actions/upload-artifact@v6

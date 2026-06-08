@@ -12,10 +12,10 @@ experiments/
     README.md
     case-name/
       base/
-        evidence.json
+        evidence/<artifact-group>/evidence.json
         reports/<artifact-group>.md
       head/
-        evidence.json
+        evidence/<artifact-group>/evidence.json
         reports/<artifact-group>.md
       comparison/
         evidence-diff.json

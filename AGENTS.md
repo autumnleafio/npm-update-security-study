@@ -17,7 +17,7 @@ Keep the two research tracks independent:
 
 Do not feed OSS scanner findings into the AI scan unless the experiment explicitly requires that setup.
 - Baseline evidence must be promoted by a human after reviewing workflow artifacts; do not add workflow logic that automatically commits AI scan results back to the repository.
-- Default baseline evidence paths follow `baselines/<target_path>/evidence.json`, with `baselines/repository/evidence.json` reserved for whole-repository scans.
+- Default baseline evidence paths follow `baselines/<target_path>/evidence.json`. For `target_path=.`, compare each emitted `evidence/<artifact-group>/evidence.json` against `baselines/<artifact-group>/evidence.json` when that baseline exists.
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
 - Relative comparison should interpret deterministic evidence deltas only; do not treat differences in AI assessment prose as supply chain evidence.
@@ -46,7 +46,7 @@ Common disposable paths:
 - `.ai-supply-chain-agent/`
 - `.installed-node-modules/`
 - `.github-actions-dependencies/`
-- `evidence.json`
+- `evidence/<artifact-group>/evidence.json`
 - `reports/<artifact-group>.md`
 
 ## GitHub Actions Rules
