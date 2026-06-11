@@ -13,14 +13,15 @@ Scanner implementation changes belong in the tool repository, not here. Fixture 
 Keep the two research tracks independent:
 
 - OSS baseline scan: established OSS scanners such as zizmor, OSV-Scanner, and OpenSSF Scorecard.
-- AI advisory scan: scanner image built from `autumnleafio/ai-supply-chain-agent`, using Ollama on a self-hosted runner.
+- AI advisory scan: scanner image built from `autumnleafio/ai-supply-chain-agent`, using selected AI providers such as Ollama on a self-hosted runner or Gemini API.
 
 Do not feed OSS scanner findings into the AI scan unless the experiment explicitly requires that setup.
 - Baseline evidence must be promoted by a human after reviewing workflow artifacts; do not add workflow logic that automatically commits AI scan results back to the repository.
 - Default baseline evidence paths follow `baselines/<target_path>/evidence.json`. For `target_path=.`, compare each emitted case `<artifact-group>/evidence.json` against `baselines/<artifact-group>/evidence.json` when that baseline exists. Whole-repository AI runs are scoped to `cases/` outputs; do not treat repository-level workflow evidence as a research case unless explicitly adding that case.
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
-- Relative comparison should interpret deterministic evidence deltas only; do not treat differences in AI assessment prose as supply chain evidence.
+- Relative comparison should interpret deterministic evidence deltas only; do not treat differences in provider advisory prose as supply chain evidence.
+- Provider comparison experiments must keep fixture services, dependency resolution, target path, and evidence extraction identical; change only the AI provider/model.
 
 - Local evidence comparison should be run through the tool repository Docker Compose compare service, not host Python, unless explicitly debugging the tool implementation.
 

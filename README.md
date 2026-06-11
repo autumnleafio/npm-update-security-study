@@ -93,8 +93,12 @@ Run this manually from GitHub Actions on a self-hosted runner with Docker and Ol
 Inputs:
 
 - `target_path`: repository-relative directory to scan, selected from `.` or one of the predefined evaluation case paths
+- `ai_provider`: `ollama`, `gemini`, or `both`. This changes only advisory reasoning after evidence extraction.
 - `ollama_url`: Ollama endpoint reachable from the scanner container
 - `ollama_model`: local model name, for example `qwen2.5-coder`
+- `gemini_model`: Gemini API model name, for example `gemini-2.0-flash`
+- `gemini_url`: Gemini API base URL
+- `gemini_timeout`: Gemini request timeout in seconds
 - `ai_input_mode`: AI input strategy for A/B/C research comparison: `raw`, `facts`, or `facts-and-metadata`
 - `baseline_evidence_path`: optional override baseline evidence file for single-case targets. When blank, CI looks for `baselines/<target_path>/evidence.json`. For `target_path=.`, CI compares each emitted artifact group against `baselines/<artifact-group>/evidence.json` when present.
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
@@ -107,6 +111,7 @@ It uploads the timestamped AI scan results under `results/**`, including:
 
 - `results/ai-<timestamp>/<artifact-group>/evidence.json`
 - `results/ai-<timestamp>/<artifact-group>/report.md`
+- `results/ai-<timestamp>/<artifact-group>/advisory-ollama.md` and/or `advisory-gemini.md`
 
 Recommended research workflow:
 
@@ -117,7 +122,7 @@ Recommended research workflow:
    - `cases/realistic/pypi-registry-resolution`
    - `cases/realistic/github-actions-pr-target-risk`
 
-The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request. Single-case scans are still useful for focused debugging.
+The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request. Single-case scans are still useful for focused debugging. Gemini API mode requires the `GEMINI_API_KEY` repository secret. For strict provider comparison, keep fixture services, dependency resolution, target path, and `ai_input_mode` identical; change only `ai_provider` and model settings.
 
 AI input comparison modes:
 
@@ -175,7 +180,7 @@ Keep absolute and relative interpretation separate:
 - absolute scan: what risks exist in this case now
 - relative comparison: what supply chain evidence appeared, disappeared, or changed between scans
 
-Relative comparison operates on deterministic evidence fields from the two absolute scans, primarily ai_input_artifacts and ai_input_facts. It intentionally does not compare ai_assessment text or AI risk conclusions, so absolute AI advisory overreach does not become relative-diff evidence.
+Relative comparison operates on deterministic evidence fields from the two absolute scans, primarily ai_input_artifacts and ai_input_facts. It intentionally does not compare provider advisory text or AI risk conclusions, so absolute AI advisory overreach does not become relative-diff evidence.
 
 
 ## Experiment Result Storage

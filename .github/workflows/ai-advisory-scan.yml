@@ -14,6 +14,15 @@ on:
           - "cases/realistic/local-registry-npm-fixtures"
           - "cases/realistic/pypi-registry-resolution"
           - "cases/realistic/github-actions-pr-target-risk"
+      ai_provider:
+        description: "AI advisory provider to run after evidence extraction"
+        required: true
+        default: "ollama"
+        type: choice
+        options:
+          - "ollama"
+          - "gemini"
+          - "both"
       ollama_url:
         description: "Ollama base URL reachable from the self-hosted runner or container"
         required: true
@@ -22,6 +31,18 @@ on:
         description: "Local Ollama model name"
         required: true
         default: "qwen2.5-coder"
+      gemini_model:
+        description: "Gemini API model name"
+        required: true
+        default: "gemini-2.0-flash"
+      gemini_url:
+        description: "Gemini API base URL"
+        required: true
+        default: "https://generativelanguage.googleapis.com/v1beta"
+      gemini_timeout:
+        description: "Gemini request timeout in seconds"
+        required: true
+        default: "300"
       ai_input_mode:
         description: "AI input strategy for research comparison"
         required: true
@@ -149,6 +170,7 @@ jobs:
       - name: Run AI advisory scan
         env:
           TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           report_group="$TARGET_PATH"
           if [[ "$report_group" == "." ]]; then
@@ -157,12 +179,17 @@ jobs:
           docker run --rm \
             --add-host=host.docker.internal:host-gateway \
             -v "${{ github.workspace }}:/workspace" \
+            -e GEMINI_API_KEY="${GEMINI_API_KEY:-}" \
             ai-supply-chain-agent \
             scan "/workspace/${{ steps.scan-target.outputs.target_path }}" \
             --mode ai \
             --report-group "$report_group" \
+            --ai-provider "${{ inputs.ai_provider }}" \
             --ollama-url "${{ inputs.ollama_url }}" \
             --ollama-model "${{ inputs.ollama_model }}" \
+            --gemini-model "${{ inputs.gemini_model }}" \
+            --gemini-url "${{ inputs.gemini_url }}" \
+            --gemini-timeout "${{ inputs.gemini_timeout }}" \
             --ai-input-mode "${{ inputs.ai_input_mode }}" \
             --ollama-timeout "${{ inputs.ollama_timeout }}" \
             --collect-installed-npm \
