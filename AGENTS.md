@@ -20,8 +20,8 @@ Do not feed OSS scanner findings into the AI scan unless the experiment explicit
 - Default baseline evidence paths follow `baselines/<target_path>/evidence.json`. For `target_path=.`, compare each emitted case `<artifact-group>/evidence.json` against `baselines/<artifact-group>/evidence.json` when that baseline exists. Whole-repository AI runs are scoped to `cases/` outputs; do not treat repository-level workflow evidence as a research case unless explicitly adding that case.
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
-- Relative comparison should interpret deterministic evidence deltas only; do not treat differences in provider advisory prose as supply chain evidence.
-- Provider comparison experiments must keep fixture services, dependency resolution, target path, and evidence extraction identical; change only the AI provider/model.
+- Relative comparison should first create provider-independent `evidence-diff.json` and `evidence-diff-report.md` from deterministic evidence deltas only; do not treat differences in provider advisory prose as supply chain evidence.
+- Provider comparison experiments must keep fixture services, dependency resolution, target path, and evidence extraction identical; change only the AI provider/model. For `ai_provider=both`, expect two absolute provider reports (`report-ollama.md`, `report-gemini.md`) and two relative provider reports (`evidence-diff-report-ollama.md`, `evidence-diff-report-gemini.md`).
 
 - Local evidence comparison should be run through the tool repository Docker Compose compare service, not host Python, unless explicitly debugging the tool implementation.
 
@@ -47,7 +47,7 @@ Common disposable paths:
 - `.ai-supply-chain-agent/`
 - `.installed-node-modules/`
 - `.github-actions-dependencies/`
-- `results/` case output directories such as `cases/*/*/evidence.json` and `cases/*/*/report.md`
+- `results/` case output directories such as `cases/*/*/evidence.json`, `cases/*/*/report.md`, `cases/*/*/report-<provider>.md`, and `cases/*/*/evidence-diff-report-<provider>.md`
 
 ## GitHub Actions Rules
 

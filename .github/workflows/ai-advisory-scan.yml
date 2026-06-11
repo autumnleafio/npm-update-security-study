@@ -205,12 +205,39 @@ jobs:
         shell: bash
         env:
           TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
+          AI_PROVIDER: ${{ inputs.ai_provider }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           result_dir="$(find results -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
           if [[ -z "$result_dir" ]]; then
             echo "No scan result directory found under results/." >&2
             exit 2
           fi
+
+          review_diff_with_providers() {
+            local output_dir="$1"
+            local providers="$AI_PROVIDER"
+            if [[ "$providers" == "both" ]]; then
+              providers="ollama gemini"
+            fi
+            for provider in $providers; do
+              docker run --rm \
+                --add-host=host.docker.internal:host-gateway \
+                -v "${{ github.workspace }}:/workspace" \
+                -e GEMINI_API_KEY="${GEMINI_API_KEY:-}" \
+                ai-supply-chain-agent \
+                review-diff \
+                --diff "/workspace/$output_dir/evidence-diff.json" \
+                --output "/workspace/$output_dir/evidence-diff-report-$provider.md" \
+                --ai-provider "$provider" \
+                --ollama-url "${{ inputs.ollama_url }}" \
+                --ollama-model "${{ inputs.ollama_model }}" \
+                --ollama-timeout "${{ inputs.ollama_timeout }}" \
+                --gemini-model "${{ inputs.gemini_model }}" \
+                --gemini-url "${{ inputs.gemini_url }}" \
+                --gemini-timeout "${{ inputs.gemini_timeout }}"
+            done
+          }
 
           compare_one() {
             local group_path="$1"
@@ -226,6 +253,7 @@ jobs:
               --head "/workspace/$head_evidence" \
               --output "/workspace/$output_dir/evidence-diff-report.md" \
               --json-output "/workspace/$output_dir/evidence-diff.json"
+            review_diff_with_providers "$output_dir"
           }
 
           if [[ "$TARGET_PATH" != "." ]]; then

@@ -110,8 +110,9 @@ Inputs:
 It uploads the timestamped AI scan results under `results/**`, including:
 
 - `results/ai-<timestamp>/<artifact-group>/evidence.json`
-- `results/ai-<timestamp>/<artifact-group>/report.md`
-- `results/ai-<timestamp>/<artifact-group>/advisory-ollama.md` and/or `advisory-gemini.md`
+- `results/ai-<timestamp>/<artifact-group>/report.md` as the provider-independent absolute evidence report
+- `results/ai-<timestamp>/<artifact-group>/report-ollama.md` and/or `report-gemini.md` as provider-specific absolute evaluation reports
+- `results/ai-<timestamp>/<artifact-group>/advisory-ollama.md` and/or `advisory-gemini.md` as compatibility advisory-only extracts
 
 Recommended research workflow:
 
@@ -141,8 +142,8 @@ First run for a case:
 
 1. Leave `baseline_evidence_path` empty.
 2. Run the AI advisory workflow. CI automatically checks the default baseline path for the selected target.
-3. If no default baseline exists, the workflow runs absolute scan only and uploads one directory per artifact group containing `evidence.json` and `report.md`.
-4. Download the uploaded artifact and review the relevant `results/ai-<timestamp>/<artifact-group>/evidence.json` and `results/ai-<timestamp>/<artifact-group>/report.md` manually.
+3. If no default baseline exists, the workflow runs absolute scan only and uploads one directory per artifact group containing `evidence.json`, provider-independent `report.md`, and provider-specific `report-<provider>.md` files.
+4. Download the uploaded artifact and review the relevant `results/ai-<timestamp>/<artifact-group>/evidence.json`, `report.md`, and `report-<provider>.md` files manually.
 5. If the result is acceptable as a research baseline, copy it to the default baseline path and commit it manually.
 
 Do not let the self-hosted AI workflow automatically commit baseline files back to the repository. Baselines are research controls and must be reviewed before they are version controlled.
@@ -160,8 +161,9 @@ Subsequent runs:
 1. Leave `baseline_evidence_path` empty to use the default `baselines/<target_path>/evidence.json`, or set it to an override baseline file.
 2. Run the AI advisory workflow.
 3. The workflow runs `ai-supply-chain-agent compare` after scanning when baselines are found. For `target_path=.`, comparison output is written beside each case output as `<artifact-group>/evidence-diff.json` and `<artifact-group>/evidence-diff-report.md` for each matched baseline.
-4. Missing default baselines are logged and skipped.
-5. The uploaded artifact includes `evidence-diff.json` and `evidence-diff-report.md` alongside the new absolute scan outputs when comparisons run.
+4. The workflow then runs provider-specific relative AI reviews over the same `evidence-diff.json`, producing `evidence-diff-report-ollama.md` and/or `evidence-diff-report-gemini.md`.
+5. Missing default baselines are logged and skipped.
+6. The uploaded artifact includes deterministic diff files and provider-specific relative reports alongside the new absolute scan outputs when comparisons run.
 
 Manual equivalent:
 
@@ -171,6 +173,10 @@ ai-supply-chain-agent compare \
   --head head-evidence.json \
   --output evidence-diff-report.md \
   --json-output evidence-diff.json
+
+ai-supply-chain-agent review-diff \
+  --diff evidence-diff.json \
+  --ai-provider both
 ```
 
 Use this when the research question is about what changed between two scans rather than whether one repository state looks risky in isolation. This is especially useful for dependency resolution changes, transitive dependency changes, and GitHub Action reference changes because the comparison runs on normalized scanner evidence rather than only raw Git diffs.
@@ -180,14 +186,14 @@ Keep absolute and relative interpretation separate:
 - absolute scan: what risks exist in this case now
 - relative comparison: what supply chain evidence appeared, disappeared, or changed between scans
 
-Relative comparison operates on deterministic evidence fields from the two absolute scans, primarily ai_input_artifacts and ai_input_facts. It intentionally does not compare provider advisory text or AI risk conclusions, so absolute AI advisory overreach does not become relative-diff evidence.
+Relative comparison operates on deterministic evidence fields from the two absolute scans, primarily ai_input_artifacts and ai_input_facts. It intentionally does not compare provider advisory text or AI risk conclusions, so absolute AI advisory overreach does not become relative-diff evidence. Provider-specific relative reports are generated only after the shared deterministic diff exists, so Ollama and Gemini receive the same `evidence-diff.json` input.
 
 
 ## Experiment Result Storage
 
 Use `results/` as disposable scanner output produced by local runs or CI. Do not commit every timestamped run.
 
-Use `experiments/` for selected research outputs that should be version controlled. Copy the relevant `<artifact-group>/evidence.json`, `<artifact-group>/report.md`, `<artifact-group>/evidence-diff.json`, and `<artifact-group>/evidence-diff-report.md` into a named experiment directory with a short README explaining the case, scanner ref, AI input mode, model, and interpretation criteria.
+Use `experiments/` for selected research outputs that should be version controlled. Copy the relevant `<artifact-group>/evidence.json`, `<artifact-group>/report.md`, provider-specific absolute reports, `<artifact-group>/evidence-diff.json`, `<artifact-group>/evidence-diff-report.md`, and provider-specific relative reports into a named experiment directory with a short README explaining the case, scanner ref, AI input mode, model, and interpretation criteria.
 
 This keeps routine CI artifacts separate from curated MSc research evidence.
 

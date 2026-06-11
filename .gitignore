@@ -5,3 +5,9 @@ evidence.json
 sample-report.md
 oss-baseline-results/
 results/
+report-*.md
+advisory-*.md
+evidence-diff.json
+evidence-diff-report*.md
+!experiments/
+!experiments/**
