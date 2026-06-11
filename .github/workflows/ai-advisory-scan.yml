@@ -43,6 +43,18 @@ on:
         description: "Gemini request timeout in seconds"
         required: true
         default: "300"
+      gemini_max_retries:
+        description: "Maximum retry attempts for transient Gemini API failures"
+        required: true
+        default: "5"
+      gemini_retry_backoff:
+        description: "Initial Gemini retry backoff in seconds; doubles after each retry"
+        required: true
+        default: "10"
+      gemini_request_delay:
+        description: "Minimum delay in seconds before each Gemini API request"
+        required: true
+        default: "30"
       ai_input_mode:
         description: "AI input strategy for research comparison"
         required: true
@@ -190,6 +202,9 @@ jobs:
             --gemini-model "${{ inputs.gemini_model }}" \
             --gemini-url "${{ inputs.gemini_url }}" \
             --gemini-timeout "${{ inputs.gemini_timeout }}" \
+            --gemini-max-retries "${{ inputs.gemini_max_retries }}" \
+            --gemini-retry-backoff "${{ inputs.gemini_retry_backoff }}" \
+            --gemini-request-delay "${{ inputs.gemini_request_delay }}" \
             --ai-input-mode "${{ inputs.ai_input_mode }}" \
             --ollama-timeout "${{ inputs.ollama_timeout }}" \
             --collect-installed-npm \
@@ -235,7 +250,10 @@ jobs:
                 --ollama-timeout "${{ inputs.ollama_timeout }}" \
                 --gemini-model "${{ inputs.gemini_model }}" \
                 --gemini-url "${{ inputs.gemini_url }}" \
-                --gemini-timeout "${{ inputs.gemini_timeout }}"
+                --gemini-timeout "${{ inputs.gemini_timeout }}" \
+                --gemini-max-retries "${{ inputs.gemini_max_retries }}" \
+                --gemini-retry-backoff "${{ inputs.gemini_retry_backoff }}" \
+                --gemini-request-delay "${{ inputs.gemini_request_delay }}"
             done
           }
 

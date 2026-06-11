@@ -99,6 +99,9 @@ Inputs:
 - `gemini_model`: Gemini API model name, for example `gemini-3.5-flash`
 - `gemini_url`: Gemini API base URL
 - `gemini_timeout`: Gemini request timeout in seconds
+- `gemini_max_retries`: maximum retry attempts for transient Gemini API failures
+- `gemini_retry_backoff`: initial Gemini retry backoff in seconds; doubles after each retry
+- `gemini_request_delay`: minimum delay before each Gemini API request; increase this for slower but more reliable all-case scans
 - `ai_input_mode`: AI input strategy for A/B/C research comparison: `raw`, `facts`, or `facts-and-metadata`
 - `baseline_evidence_path`: optional override baseline evidence file for single-case targets. When blank, CI looks for `baselines/<target_path>/evidence.json`. For `target_path=.`, CI compares each emitted artifact group against `baselines/<artifact-group>/evidence.json` when present.
 - `scanner_ref`: `ai-supply-chain-agent` Git ref to build
@@ -123,7 +126,7 @@ Recommended research workflow:
    - `cases/realistic/pypi-registry-resolution`
    - `cases/realistic/github-actions-pr-target-risk`
 
-The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request. Single-case scans are still useful for focused debugging. Gemini API mode requires the `GEMINI_API_KEY` repository secret. For strict provider comparison, keep fixture services, dependency resolution, target path, and `ai_input_mode` identical; change only `ai_provider` and model settings.
+The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request. Single-case scans are still useful for focused debugging and for reducing Gemini API rate-limit pressure. Gemini API mode requires the `GEMINI_API_KEY` repository secret. If Gemini returns HTTP 429, rerun a single case or increase `gemini_request_delay` to `60`. For strict provider comparison, keep fixture services, dependency resolution, target path, and `ai_input_mode` identical; change only `ai_provider` and model settings.
 
 AI input comparison modes:
 
