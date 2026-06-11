@@ -34,7 +34,7 @@ on:
       gemini_model:
         description: "Gemini API model name"
         required: true
-        default: "gemini-2.0-flash"
+        default: "gemini-3.5-flash"
       gemini_url:
         description: "Gemini API base URL"
         required: true

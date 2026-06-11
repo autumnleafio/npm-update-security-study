@@ -96,7 +96,7 @@ Inputs:
 - `ai_provider`: `ollama`, `gemini`, or `both`. This changes only advisory reasoning after evidence extraction.
 - `ollama_url`: Ollama endpoint reachable from the scanner container
 - `ollama_model`: local model name, for example `qwen2.5-coder`
-- `gemini_model`: Gemini API model name, for example `gemini-2.0-flash`
+- `gemini_model`: Gemini API model name, for example `gemini-3.5-flash`
 - `gemini_url`: Gemini API base URL
 - `gemini_timeout`: Gemini request timeout in seconds
 - `ai_input_mode`: AI input strategy for A/B/C research comparison: `raw`, `facts`, or `facts-and-metadata`
