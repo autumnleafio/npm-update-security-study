@@ -55,68 +55,6 @@ jobs:
             oss-baseline-results/zizmor.txt
           if-no-files-found: warn
 
-  dependency-vulnerabilities:
-    name: OSV dependency vulnerability scan
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-
-      - name: Check whether dependency manifests exist
-        id: dependency-files
-        shell: bash
-        run: |
-          if find . -type f \( \
-            -name 'package-lock.json' -o \
-            -name 'npm-shrinkwrap.json' -o \
-            -name 'yarn.lock' -o \
-            -name 'pnpm-lock.yaml' -o \
-            -name 'requirements.txt' -o \
-            -name 'Pipfile.lock' -o \
-            -name 'poetry.lock' -o \
-            -name 'uv.lock' \
-          \) | grep -q .; then
-            echo "found=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "found=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Run OSV-Scanner
-        if: steps.dependency-files.outputs.found == 'true'
-        run: |
-          mkdir -p oss-baseline-results
-          set +e
-          docker run --rm \
-            -v "${{ github.workspace }}:/src" \
-            ghcr.io/google/osv-scanner:v2.3.8 \
-            scan source -r /src \
-            > oss-baseline-results/osv-scanner.txt 2>&1
-          status=$?
-          {
-            echo
-            echo "OSV-Scanner exit code: $status"
-          } >> oss-baseline-results/osv-scanner.txt
-          exit 0
-
-      - name: Skip OSV-Scanner
-        if: steps.dependency-files.outputs.found != 'true'
-        run: |
-          mkdir -p oss-baseline-results
-          echo "No dependency lockfiles or manifests found; skipping OSV-Scanner." \
-            > oss-baseline-results/osv-scanner.txt
-
-      - name: Upload OSV-Scanner artifact
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: oss-baseline-osv-scanner
-          path: oss-baseline-results/osv-scanner.txt
-          if-no-files-found: warn
-
   project-security-posture:
     name: OpenSSF Scorecard scan
     runs-on: ubuntu-latest
@@ -187,4 +125,3 @@ jobs:
             oss-baseline-results/scorecard-results.json
             oss-baseline-results/scorecard-stderr.txt
           if-no-files-found: warn
-

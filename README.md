@@ -30,7 +30,7 @@ These cases preserve suspicious evidence strings only where needed for scanner a
 
 The repository keeps two tracks independent:
 
-- **OSS baseline scan**: established tools such as `zizmor`, OSV-Scanner, and OpenSSF Scorecard.
+- **OSS baseline scan**: established tools such as `zizmor` and OpenSSF Scorecard.
 - **AI advisory scan**: deterministic evidence extraction by `ai-supply-chain-agent`, followed by advisory model reasoning.
 
 Do not feed OSS scanner findings into the AI advisory scan unless explicitly testing that condition.
@@ -72,7 +72,6 @@ Actions -> OSS supply chain baseline scan -> Run workflow
 It uploads artifacts for:
 
 - `zizmor` using the official `ghcr.io/zizmorcore/zizmor:latest` container
-- OSV-Scanner
 - OpenSSF Scorecard using the official `ghcr.io/ossf/scorecard:latest` CLI container
 
 For private repositories, add `SCORECARD_REPO_TOKEN` as a repository secret if the default `GITHUB_TOKEN` cannot produce Scorecard JSON. Use a token with repository read access only. The workflow does not publish Scorecard results; it uploads JSON and runtime logs as artifacts.

@@ -12,7 +12,7 @@ Scanner implementation changes belong in `autumnleafio/ai-supply-chain-agent`. F
 
 Keep the two research tracks independent:
 
-- OSS baseline scan: established OSS scanners such as `zizmor`, OSV-Scanner, and OpenSSF Scorecard.
+- OSS baseline scan: established OSS scanners such as `zizmor` and OpenSSF Scorecard.
 - AI advisory scan: scanner image built from `autumnleafio/ai-supply-chain-agent`, using deterministic evidence extraction followed by advisory model reasoning.
 
 Do not feed OSS scanner findings into the AI scan unless the experiment explicitly requires that setup.
