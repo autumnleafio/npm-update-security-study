@@ -243,7 +243,6 @@ jobs:
                 ai-supply-chain-agent \
                 review-diff \
                 --diff "/workspace/$output_dir/evidence-diff.json" \
-                --output "/workspace/$output_dir/evidence-diff-report-$provider.md" \
                 --ai-provider "$provider" \
                 --ollama-url "${{ inputs.ollama_url }}" \
                 --ollama-model "${{ inputs.ollama_model }}" \

@@ -21,7 +21,7 @@ Do not feed OSS scanner findings into the AI scan unless the experiment explicit
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
 - Relative comparison should first create provider-independent `evidence-diff.json` and `evidence-diff-report.md` from deterministic evidence deltas only; do not treat differences in provider advisory prose as supply chain evidence.
-- Provider/model comparison experiments must keep fixture services, dependency resolution, target path, and evidence extraction identical; change only the provider/runtime path, model, and provider reliability controls such as Gemini retry/backoff/request-delay. For Gemini API rate-limit errors, prefer single-case scans first; for all-case scans, keep `gemini_request_delay=60` and `gemini_retry_backoff=20` rather than changing evidence extraction. For `ai_provider=both`, expect two absolute provider reports (`report-ollama.md`, `report-gemini.md`) and two relative provider reports (`evidence-diff-report-ollama.md`, `evidence-diff-report-gemini.md`).
+- Provider/model comparison experiments must keep fixture services, dependency resolution, target path, and evidence extraction identical; change only the provider/runtime path, model, and provider reliability controls such as Gemini retry/backoff/request-delay. For Gemini API rate-limit errors, prefer single-case scans first; for all-case scans, keep `gemini_request_delay=60` and `gemini_retry_backoff=20` rather than changing evidence extraction. For `ai_provider=both`, expect two absolute model reports such as `report-qwen2.5-coder.md` and `report-gemini-3.5-flash.md`, plus two relative model reports such as `evidence-diff-report-qwen2.5-coder.md` and `evidence-diff-report-gemini-3.5-flash.md`.
 
 - Local evidence comparison should be run through the tool repository Docker Compose compare service, not host Python, unless explicitly debugging the tool implementation.
 
@@ -32,7 +32,7 @@ Research comparison terminology:
 | Local Qwen | `ollama` | Ollama | `qwen2.5-coder` |
 | Gemini API | `gemini` | Google Gemini API | configured `gemini_model` |
 
-Use `ollama` for workflow inputs and report suffixes, but describe model behavior as Qwen via Ollama in research notes.
+Use `ollama` for workflow inputs, use the configured model name for report suffixes, and describe model behavior as Qwen via Ollama in research notes.
 
 ## Case Safety Rules
 
@@ -56,7 +56,7 @@ Common disposable paths:
 - `.ai-supply-chain-agent/`
 - `.installed-node-modules/`
 - `.github-actions-dependencies/`
-- `results/` case output directories such as `cases/*/*/evidence.json`, `cases/*/*/report.md`, `cases/*/*/report-<provider>.md`, and `cases/*/*/evidence-diff-report-<provider>.md`
+- `results/` case output directories such as `cases/*/*/evidence.json`, `cases/*/*/report.md`, `cases/*/*/report-<model>.md`, and `cases/*/*/evidence-diff-report-<model>.md`
 
 ## GitHub Actions Rules
 
