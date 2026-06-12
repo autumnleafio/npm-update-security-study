@@ -46,6 +46,7 @@ Use provider IDs for routing only. Use configured model names for report suffixe
 - Provider/model comparison experiments must keep fixture services, dependency resolution, target path, collectors, and evidence extraction identical. Change only provider, model, and provider reliability controls.
 - For API rate-limit or transient service errors, prefer single-case reruns or conservative delay/backoff settings rather than changing evidence extraction.
 - Keep Groq and Cerebras retry/backoff/delay settings separate; do not use shared API reliability controls for new workflow logic.
+- Keep manual `workflow_dispatch` inputs below GitHub's 25-input limit. Prefer fixed workflow constants for API base URLs and evidence collection timeouts.
 
 Expected model-specific reports include examples such as:
 

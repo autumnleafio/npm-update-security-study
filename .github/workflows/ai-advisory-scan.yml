@@ -28,10 +28,6 @@ on:
         description: "Gemini API model name"
         required: true
         default: "gemini-3.5-flash"
-      gemini_url:
-        description: "Gemini API base URL"
-        required: true
-        default: "https://generativelanguage.googleapis.com/v1beta"
       gemini_timeout:
         description: "Gemini request timeout in seconds"
         required: true
@@ -52,10 +48,6 @@ on:
         description: "Groq model name"
         required: true
         default: "qwen/qwen3-32b"
-      groq_url:
-        description: "Groq OpenAI-compatible API base URL"
-        required: true
-        default: "https://api.groq.com/openai/v1"
       groq_timeout:
         description: "Groq request timeout in seconds"
         required: true
@@ -76,10 +68,6 @@ on:
         description: "Cerebras model name"
         required: true
         default: "gpt-oss-120b"
-      cerebras_url:
-        description: "Cerebras OpenAI-compatible API base URL"
-        required: true
-        default: "https://api.cerebras.ai/v1"
       cerebras_timeout:
         description: "Cerebras request timeout in seconds"
         required: true
@@ -117,18 +105,6 @@ on:
         description: "ai-supply-chain-fixtures Git ref to use for local fixture registries"
         required: true
         default: "main"
-      npm_install_timeout:
-        description: "Timeout in seconds for npm install --ignore-scripts evidence collection"
-        required: true
-        default: "180"
-      pip_resolve_timeout:
-        description: "Timeout in seconds for pip dry-run metadata collection"
-        required: true
-        default: "180"
-      github_actions_download_timeout:
-        description: "Timeout in seconds for each referenced GitHub Action archive download"
-        required: true
-        default: "60"
 
 permissions:
   contents: read
@@ -280,30 +256,30 @@ jobs:
             --report-group "$report_group" \
             --ai-provider "${{ inputs.ai_provider }}" \
             --gemini-model "${{ inputs.gemini_model }}" \
-            --gemini-url "${{ inputs.gemini_url }}" \
+            --gemini-url "https://generativelanguage.googleapis.com/v1beta" \
             --gemini-timeout "${{ inputs.gemini_timeout }}" \
             --gemini-max-retries "${{ inputs.gemini_max_retries }}" \
             --gemini-retry-backoff "${{ inputs.gemini_retry_backoff }}" \
             --gemini-request-delay "${{ inputs.gemini_request_delay }}" \
             --groq-model "${{ inputs.groq_model }}" \
-            --groq-url "${{ inputs.groq_url }}" \
+            --groq-url "https://api.groq.com/openai/v1" \
             --groq-timeout "${{ inputs.groq_timeout }}" \
             --groq-max-retries "${{ inputs.groq_max_retries }}" \
             --groq-retry-backoff "${{ inputs.groq_retry_backoff }}" \
             --groq-request-delay "${{ inputs.groq_request_delay }}" \
             --cerebras-model "${{ inputs.cerebras_model }}" \
-            --cerebras-url "${{ inputs.cerebras_url }}" \
+            --cerebras-url "https://api.cerebras.ai/v1" \
             --cerebras-timeout "${{ inputs.cerebras_timeout }}" \
             --cerebras-max-retries "${{ inputs.cerebras_max_retries }}" \
             --cerebras-retry-backoff "${{ inputs.cerebras_retry_backoff }}" \
             --cerebras-request-delay "${{ inputs.cerebras_request_delay }}" \
             --ai-input-mode "${{ inputs.ai_input_mode }}" \
             --collect-installed-npm \
-            --npm-install-timeout "${{ inputs.npm_install_timeout }}" \
+            --npm-install-timeout "180" \
             --collect-pypi-metadata \
-            --pip-resolve-timeout "${{ inputs.pip_resolve_timeout }}" \
+            --pip-resolve-timeout "180" \
             --collect-github-actions-dependencies \
-            --github-actions-download-timeout "${{ inputs.github_actions_download_timeout }}" \
+            --github-actions-download-timeout "60" \
             --results-dir /workspace/results
 
       - name: Run evidence comparison
@@ -335,19 +311,19 @@ jobs:
               --diff "/workspace/$output_dir/diff/evidence-diff.json" \
               --ai-provider "${{ inputs.ai_provider }}" \
               --gemini-model "${{ inputs.gemini_model }}" \
-              --gemini-url "${{ inputs.gemini_url }}" \
+              --gemini-url "https://generativelanguage.googleapis.com/v1beta" \
               --gemini-timeout "${{ inputs.gemini_timeout }}" \
               --gemini-max-retries "${{ inputs.gemini_max_retries }}" \
               --gemini-retry-backoff "${{ inputs.gemini_retry_backoff }}" \
               --gemini-request-delay "${{ inputs.gemini_request_delay }}" \
               --groq-model "${{ inputs.groq_model }}" \
-              --groq-url "${{ inputs.groq_url }}" \
+              --groq-url "https://api.groq.com/openai/v1" \
               --groq-timeout "${{ inputs.groq_timeout }}" \
               --groq-max-retries "${{ inputs.groq_max_retries }}" \
               --groq-retry-backoff "${{ inputs.groq_retry_backoff }}" \
               --groq-request-delay "${{ inputs.groq_request_delay }}" \
               --cerebras-model "${{ inputs.cerebras_model }}" \
-              --cerebras-url "${{ inputs.cerebras_url }}" \
+              --cerebras-url "https://api.cerebras.ai/v1" \
               --cerebras-timeout "${{ inputs.cerebras_timeout }}" \
               --cerebras-max-retries "${{ inputs.cerebras_max_retries }}" \
               --cerebras-retry-backoff "${{ inputs.cerebras_retry_backoff }}" \

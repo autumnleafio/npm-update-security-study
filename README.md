@@ -107,8 +107,9 @@ Main inputs:
 - `baseline_evidence_path`: optional single-case baseline override
 - `scanner_ref`: scanner Git ref to build
 - `fixtures_ref`: fixture Git ref used to start registries
-- evidence collection timeouts: `npm_install_timeout`, `pip_resolve_timeout`, `github_actions_download_timeout`
 - API reliability controls are provider-specific: `gemini_*`, `groq_*`, and `cerebras_*` retry/backoff/delay inputs
+
+The workflow intentionally keeps API base URLs and evidence collection timeouts fixed rather than exposing them as manual inputs. This keeps `workflow_dispatch` under GitHub's 25-input limit and avoids changing evidence collection conditions between research runs.
 
 The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request.
 
