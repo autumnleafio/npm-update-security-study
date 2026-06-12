@@ -327,7 +327,7 @@ jobs:
               --cerebras-timeout "${{ inputs.cerebras_timeout }}" \
               --cerebras-max-retries "${{ inputs.cerebras_max_retries }}" \
               --cerebras-retry-backoff "${{ inputs.cerebras_retry_backoff }}" \
-              --cerebras-request-delay "${{ inputs.cerebras_request_delay }}" \
+              --cerebras-request-delay "${{ inputs.cerebras_request_delay }}"
           }
 
           compare_one() {
