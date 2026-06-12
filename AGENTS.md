@@ -45,6 +45,7 @@ Use provider IDs for routing only. Use configured model names for report suffixe
 - Do not treat differences in provider advisory prose as supply chain evidence.
 - Provider/model comparison experiments must keep fixture services, dependency resolution, target path, collectors, and evidence extraction identical. Change only provider, model, and provider reliability controls.
 - For API rate-limit or transient service errors, prefer single-case reruns or conservative delay/backoff settings rather than changing evidence extraction.
+- Keep Groq and Cerebras retry/backoff/delay settings separate; do not use shared API reliability controls for new workflow logic.
 
 Expected model-specific reports include examples such as:
 

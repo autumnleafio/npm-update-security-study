@@ -60,6 +60,18 @@ on:
         description: "Groq request timeout in seconds"
         required: true
         default: "300"
+      groq_max_retries:
+        description: "Maximum retry attempts for transient Groq API failures"
+        required: true
+        default: "5"
+      groq_retry_backoff:
+        description: "Initial Groq retry backoff in seconds; doubles after each retry"
+        required: true
+        default: "20"
+      groq_request_delay:
+        description: "Minimum delay in seconds before each Groq API request"
+        required: true
+        default: "60"
       cerebras_model:
         description: "Cerebras model name"
         required: true
@@ -72,16 +84,16 @@ on:
         description: "Cerebras request timeout in seconds"
         required: true
         default: "300"
-      api_max_retries:
-        description: "Maximum retry attempts for transient Groq/Cerebras API failures"
+      cerebras_max_retries:
+        description: "Maximum retry attempts for transient Cerebras API failures"
         required: true
         default: "5"
-      api_retry_backoff:
-        description: "Initial Groq/Cerebras retry backoff in seconds; doubles after each retry"
+      cerebras_retry_backoff:
+        description: "Initial Cerebras retry backoff in seconds; doubles after each retry"
         required: true
         default: "20"
-      api_request_delay:
-        description: "Minimum delay in seconds before each Groq/Cerebras API request"
+      cerebras_request_delay:
+        description: "Minimum delay in seconds before each Cerebras API request"
         required: true
         default: "60"
       ai_input_mode:
@@ -253,8 +265,12 @@ jobs:
             report_group="cases"
           fi
           docker run --rm \
+            --user "$(id -u):$(id -g)" \
             --add-host=host.docker.internal:host-gateway \
             -v "${{ github.workspace }}:/workspace" \
+            -e HOME=/tmp \
+            -e npm_config_cache=/tmp/npm-cache \
+            -e PIP_CACHE_DIR=/tmp/pip-cache \
             -e GEMINI_API_KEY="${GEMINI_API_KEY:-}" \
             -e GROQ_API_KEY="${GROQ_API_KEY:-}" \
             -e CEREBRAS_API_KEY="${CEREBRAS_API_KEY:-}" \
@@ -272,12 +288,15 @@ jobs:
             --groq-model "${{ inputs.groq_model }}" \
             --groq-url "${{ inputs.groq_url }}" \
             --groq-timeout "${{ inputs.groq_timeout }}" \
+            --groq-max-retries "${{ inputs.groq_max_retries }}" \
+            --groq-retry-backoff "${{ inputs.groq_retry_backoff }}" \
+            --groq-request-delay "${{ inputs.groq_request_delay }}" \
             --cerebras-model "${{ inputs.cerebras_model }}" \
             --cerebras-url "${{ inputs.cerebras_url }}" \
             --cerebras-timeout "${{ inputs.cerebras_timeout }}" \
-            --api-max-retries "${{ inputs.api_max_retries }}" \
-            --api-retry-backoff "${{ inputs.api_retry_backoff }}" \
-            --api-request-delay "${{ inputs.api_request_delay }}" \
+            --cerebras-max-retries "${{ inputs.cerebras_max_retries }}" \
+            --cerebras-retry-backoff "${{ inputs.cerebras_retry_backoff }}" \
+            --cerebras-request-delay "${{ inputs.cerebras_request_delay }}" \
             --ai-input-mode "${{ inputs.ai_input_mode }}" \
             --collect-installed-npm \
             --npm-install-timeout "${{ inputs.npm_install_timeout }}" \
@@ -305,7 +324,9 @@ jobs:
           review_diff() {
             local output_dir="$1"
             docker run --rm \
+              --user "$(id -u):$(id -g)" \
               -v "${{ github.workspace }}:/workspace" \
+              -e HOME=/tmp \
               -e GEMINI_API_KEY="${GEMINI_API_KEY:-}" \
               -e GROQ_API_KEY="${GROQ_API_KEY:-}" \
               -e CEREBRAS_API_KEY="${CEREBRAS_API_KEY:-}" \
@@ -322,12 +343,15 @@ jobs:
               --groq-model "${{ inputs.groq_model }}" \
               --groq-url "${{ inputs.groq_url }}" \
               --groq-timeout "${{ inputs.groq_timeout }}" \
+              --groq-max-retries "${{ inputs.groq_max_retries }}" \
+              --groq-retry-backoff "${{ inputs.groq_retry_backoff }}" \
+              --groq-request-delay "${{ inputs.groq_request_delay }}" \
               --cerebras-model "${{ inputs.cerebras_model }}" \
               --cerebras-url "${{ inputs.cerebras_url }}" \
               --cerebras-timeout "${{ inputs.cerebras_timeout }}" \
-              --api-max-retries "${{ inputs.api_max_retries }}" \
-              --api-retry-backoff "${{ inputs.api_retry_backoff }}" \
-              --api-request-delay "${{ inputs.api_request_delay }}"
+              --cerebras-max-retries "${{ inputs.cerebras_max_retries }}" \
+              --cerebras-retry-backoff "${{ inputs.cerebras_retry_backoff }}" \
+              --cerebras-request-delay "${{ inputs.cerebras_request_delay }}" \
           }
 
           compare_one() {
@@ -337,7 +361,9 @@ jobs:
             local output_dir="$result_dir/$group_path"
             mkdir -p "$output_dir/diff"
             docker run --rm \
+              --user "$(id -u):$(id -g)" \
               -v "${{ github.workspace }}:/workspace" \
+              -e HOME=/tmp \
               ai-supply-chain-agent \
               compare \
               --base "/workspace/$baseline_path" \
@@ -383,4 +409,4 @@ jobs:
       - name: Clean local scan artifacts
         if: always()
         run: |
-          rm -rf results scanner-source fixtures-source
+          rm -rf results scanner-source fixtures-source || sudo rm -rf results scanner-source fixtures-source
