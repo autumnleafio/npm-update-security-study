@@ -88,12 +88,21 @@ It uploads these artifacts:
 
 ### AI Advisory Scan
 
-Run this manually from GitHub Actions on a self-hosted runner with Docker and Ollama available. If `ai-supply-chain-agent` is private, the runner host must have SSH access to `git@github.com:autumnleafio/ai-supply-chain-agent.git`.
+Run this manually from GitHub Actions on a self-hosted runner with Docker and the selected provider/runtime available. If `ai-supply-chain-agent` is private, the runner host must have SSH access to `git@github.com:autumnleafio/ai-supply-chain-agent.git`.
+
+Provider/runtime/model terminology for research comparison:
+
+| Comparison Label | `ai_provider` | Provider / Runtime | Model Input |
+| --- | --- | --- | --- |
+| Local Qwen | `ollama` | Ollama | `ollama_model`, usually `qwen2.5-coder` |
+| Gemini API | `gemini` | Google Gemini API | `gemini_model`, default `gemini-3.5-flash` |
+
+`ollama` is the workflow provider ID and report filename suffix. In experiment writeups, describe that path as Qwen running via Ollama.
 
 Inputs:
 
 - `target_path`: repository-relative directory to scan, selected from `.` or one of the predefined evaluation case paths
-- `ai_provider`: `ollama`, `gemini`, or `both`. This changes only advisory reasoning after evidence extraction.
+- `ai_provider`: `ollama`, `gemini`, or `both`. This changes only advisory reasoning after evidence extraction; `ollama` means the local Qwen-via-Ollama runtime path.
 - `ollama_url`: Ollama endpoint reachable from the scanner container
 - `ollama_model`: local model name, for example `qwen2.5-coder`
 - `gemini_model`: Gemini API model name, for example `gemini-3.5-flash`
@@ -126,7 +135,7 @@ Recommended research workflow:
    - `cases/realistic/pypi-registry-resolution`
    - `cases/realistic/github-actions-pr-target-risk`
 
-The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request. Single-case scans are still useful for focused debugging and for reducing Gemini API rate-limit pressure. Gemini API mode requires the `GEMINI_API_KEY` repository secret. If Gemini returns HTTP 429/503, rerun a single case or keep `gemini_request_delay=60` with `gemini_retry_backoff=20`. For strict provider comparison, keep fixture services, dependency resolution, target path, and `ai_input_mode` identical; change only `ai_provider` and model settings.
+The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request. Single-case scans are still useful for focused debugging and for reducing Gemini API rate-limit pressure. Gemini API mode requires the `GEMINI_API_KEY` repository secret. If Gemini returns HTTP 429/503, rerun a single case or keep `gemini_request_delay=60` with `gemini_retry_backoff=20`. For strict provider/model comparison, keep fixture services, dependency resolution, target path, and `ai_input_mode` identical; change only `ai_provider`, model settings, and provider reliability controls.
 
 AI input comparison modes:
 
@@ -210,7 +219,7 @@ From the `ai-supply-chain-agent` repository, copy `.env.example` to `.env` and p
 TARGET_PATH=../ai-supply-chain-eval-targets
 ```
 
-Then run Ollama and the scanner with Docker Compose:
+Then run Qwen via Ollama and the scanner with Docker Compose:
 
 ```bash
 docker compose up -d ollama

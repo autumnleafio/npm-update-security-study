@@ -13,7 +13,7 @@ Scanner implementation changes belong in the tool repository, not here. Fixture 
 Keep the two research tracks independent:
 
 - OSS baseline scan: established OSS scanners such as zizmor, OSV-Scanner, and OpenSSF Scorecard.
-- AI advisory scan: scanner image built from `autumnleafio/ai-supply-chain-agent`, using selected AI providers such as Ollama on a self-hosted runner or Gemini API.
+- AI advisory scan: scanner image built from `autumnleafio/ai-supply-chain-agent`, using selected provider/runtime paths such as Qwen via Ollama on a self-hosted runner or Gemini API.
 
 Do not feed OSS scanner findings into the AI scan unless the experiment explicitly requires that setup.
 - Baseline evidence must be promoted by a human after reviewing workflow artifacts; do not add workflow logic that automatically commits AI scan results back to the repository.
@@ -21,9 +21,18 @@ Do not feed OSS scanner findings into the AI scan unless the experiment explicit
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
 - Relative comparison should first create provider-independent `evidence-diff.json` and `evidence-diff-report.md` from deterministic evidence deltas only; do not treat differences in provider advisory prose as supply chain evidence.
-- Provider comparison experiments must keep fixture services, dependency resolution, target path, and evidence extraction identical; change only the AI provider/model and provider reliability controls such as Gemini retry/backoff/request-delay. For Gemini API rate-limit errors, prefer single-case scans first; for all-case scans, keep `gemini_request_delay=60` and `gemini_retry_backoff=20` rather than changing evidence extraction. For `ai_provider=both`, expect two absolute provider reports (`report-ollama.md`, `report-gemini.md`) and two relative provider reports (`evidence-diff-report-ollama.md`, `evidence-diff-report-gemini.md`).
+- Provider/model comparison experiments must keep fixture services, dependency resolution, target path, and evidence extraction identical; change only the provider/runtime path, model, and provider reliability controls such as Gemini retry/backoff/request-delay. For Gemini API rate-limit errors, prefer single-case scans first; for all-case scans, keep `gemini_request_delay=60` and `gemini_retry_backoff=20` rather than changing evidence extraction. For `ai_provider=both`, expect two absolute provider reports (`report-ollama.md`, `report-gemini.md`) and two relative provider reports (`evidence-diff-report-ollama.md`, `evidence-diff-report-gemini.md`).
 
 - Local evidence comparison should be run through the tool repository Docker Compose compare service, not host Python, unless explicitly debugging the tool implementation.
+
+Research comparison terminology:
+
+| Comparison Label | Workflow Provider ID | Provider / Runtime | Model |
+| --- | --- | --- | --- |
+| Local Qwen | `ollama` | Ollama | `qwen2.5-coder` |
+| Gemini API | `gemini` | Google Gemini API | configured `gemini_model` |
+
+Use `ollama` for workflow inputs and report suffixes, but describe model behavior as Qwen via Ollama in research notes.
 
 ## Case Safety Rules
 
@@ -53,7 +62,7 @@ Common disposable paths:
 
 OSS baseline workflows can run on GitHub-hosted runners.
 
-AI advisory workflows should use a self-hosted runner when local Ollama is required. AI output is advisory only and should not be the sole reason to fail CI.
+AI advisory workflows should use a self-hosted runner when local Qwen via Ollama is required. AI output is advisory only and should not be the sole reason to fail CI.
 
 Evaluation workflows are currently intended for manual `workflow_dispatch` experiments. Do not add pull-request auto-runs for the self-hosted AI workflow without explicitly revisiting runner safety.
 

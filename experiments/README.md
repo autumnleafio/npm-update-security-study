@@ -22,4 +22,4 @@ experiments/
         evidence-diff-report.md
 ```
 
-Each experiment directory should explain the target case, scanner ref, AI input mode, model, baseline evidence source, and the interpretation criteria.
+Each experiment directory should explain the target case, scanner ref, AI input mode, provider/runtime, model, baseline evidence source, and the interpretation criteria.
