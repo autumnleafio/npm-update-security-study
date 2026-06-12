@@ -2,223 +2,200 @@
 
 Evaluation target repository for `ai-supply-chain-agent`.
 
-This repository is intentionally separate from the scanner implementation repository. It contains a minimal set of controlled cases used to compare conventional OSS supply chain scanners with the AI advisory scanner.
+This repository is intentionally separate from the scanner implementation repository. It contains controlled cases used to compare conventional OSS supply chain scanners with AI advisory model reasoning.
 
 ## Purpose
 
-Use this repository to answer research questions such as:
+Use this repository to evaluate questions such as:
 
 ```text
 What can existing OSS supply chain scanners detect without AI?
-What additional contextual reasoning can AI provide from the same artifacts?
+What contextual review guidance can AI models provide from deterministic supply chain evidence?
 ```
 
 The cases are safe research fixtures. They must not contain operational malware, credential theft, destructive behavior, or real exfiltration.
 
 ## Evaluation Cases
 
-The repository keeps only the cases needed for the current experiment design:
+Current cases:
 
 - `cases/control/benign-node-app`: benign control for false-positive checking
-- `cases/realistic/local-registry-npm-fixtures`: safe npm fixture packages resolved from a Docker-local Verdaccio registry
-- `cases/realistic/pypi-registry-resolution`: safe PyPI fixture wheels resolved from a Docker-local simple index
-- `cases/realistic/github-actions-pr-target-risk`: static workflow fixture with `pull_request_target`, broad permissions, untrusted checkout, and an external GitHub Action dependency
+- `cases/realistic/local-registry-npm-fixtures`: npm fixture packages resolved from a Docker-local Verdaccio registry
+- `cases/realistic/pypi-registry-resolution`: PyPI fixture wheels resolved from a Docker-local simple index
+- `cases/realistic/github-actions-pr-target-risk`: workflow fixture with `pull_request_target`, broad permissions, untrusted checkout, and external GitHub Action dependency evidence
 
-These cases are not operational malware. They preserve suspicious evidence strings only where needed for scanner and AI reasoning.
+These cases preserve suspicious evidence strings only where needed for scanner and model reasoning.
 
-## Local Fixture Registries
+## Research Tracks
 
-The realistic npm and PyPI dependency cases depend on safe fixture packages from `autumnleafio/ai-supply-chain-fixtures`.
+The repository keeps two tracks independent:
 
-Before scanning those cases, start the local fixture services from the fixtures repository:
+- **OSS baseline scan**: established tools such as `zizmor`, OSV-Scanner, and OpenSSF Scorecard.
+- **AI advisory scan**: deterministic evidence extraction by `ai-supply-chain-agent`, followed by advisory model reasoning.
 
-```bash
-cd ../ai-supply-chain-fixtures
+Do not feed OSS scanner findings into the AI advisory scan unless explicitly testing that condition.
 
-# npm fixtures
-docker compose up -d verdaccio
-npm/scripts/login-local-registry.sh
-npm/scripts/publish-fixtures.sh
+## AI Provider Design
 
-# PyPI fixtures
-pypi/scripts/build-simple-index.py
-docker compose up -d pypi-simple
-```
+The primary AI workflow uses API-hosted models on GitHub-hosted runners. Local Qwen via Ollama is optional and belongs to local Docker Compose or explicitly separate self-hosted experiments.
 
-The npm case resolves `@ai-supply-chain-fixtures/*` packages from:
+| Comparison Label | `ai_provider` | Provider / Runtime | Default Model | Runtime |
+| --- | --- | --- | --- | --- |
+| Gemini API | `gemini` | Google Gemini API | `gemini-3.5-flash` | GitHub-hosted Actions |
+| Groq Qwen3 | `groq` | Groq API | `qwen/qwen3-32b` | GitHub-hosted Actions |
+| Cerebras GPT-OSS | `cerebras` | Cerebras API | `gpt-oss-120b` | GitHub-hosted Actions |
+| All API models | `all-api` | Gemini + Groq + Cerebras | configured API models | GitHub-hosted Actions |
+| Local Qwen | `ollama` | Ollama | `qwen2.5-coder` | Local Docker Compose / optional self-hosted runner |
 
-```text
-http://host.docker.internal:4873/
-```
+Report filenames use model names, for example:
 
-The PyPI case resolves `ai-supply-chain-pypi-*` packages from:
-
-```text
-http://host.docker.internal:8080/simple
-```
-
-This keeps fixture package source code outside this evaluation repository while preserving reproducible local registry dependency flows.
+- `reports/models/gemini-3.5-flash.md`
+- `reports/models/qwen-qwen3-32b.md`
+- `reports/models/gpt-oss-120b.md`
+- `diff/models/qwen-qwen3-32b.md`
 
 ## Evaluation Workflows
 
-The repository includes two evaluation workflows:
+The repository includes:
 
 - `.github/workflows/oss-baseline-scan.yml`
 - `.github/workflows/ai-advisory-scan.yml`
 
 ### OSS Baseline Scan
 
-Run this manually from GitHub Actions:
+Run manually:
 
 ```text
 Actions -> OSS supply chain baseline scan -> Run workflow
 ```
 
-It runs established OSS tools:
+It uploads artifacts for:
 
 - `zizmor`
-- `OSV-Scanner`
-- `OpenSSF Scorecard`
-
-It uploads these artifacts:
-
-- `oss-baseline-zizmor`
-- `oss-baseline-osv-scanner`
-- `oss-baseline-scorecard`
+- OSV-Scanner
+- OpenSSF Scorecard
 
 ### AI Advisory Scan
 
-Run this manually from GitHub Actions on a self-hosted runner with Docker and the selected provider/runtime available. If `ai-supply-chain-agent` is private, the runner host must have SSH access to `git@github.com:autumnleafio/ai-supply-chain-agent.git`.
+Run manually:
 
-Provider/runtime/model terminology for research comparison:
+```text
+Actions -> AI advisory supply chain scan -> Run workflow
+```
 
-| Comparison Label | `ai_provider` | Provider / Runtime | Model Input |
-| --- | --- | --- | --- |
-| Local Qwen | `ollama` | Ollama | `ollama_model`, usually `qwen2.5-coder` |
-| Gemini API | `gemini` | Google Gemini API | `gemini_model`, default `gemini-3.5-flash` |
+The workflow runs on `ubuntu-latest`, not a local self-hosted runner. It checks out the scanner and fixture repositories, starts safe fixture registries inside the hosted runner, builds the scanner Docker image, runs evidence extraction, calls selected API model providers, and uploads `results/**`.
 
-`ollama` is the workflow provider ID. Report filenames use the configured model name, for example `report-qwen2.5-coder.md`. In experiment writeups, describe that path as Qwen running via Ollama.
+Required repository secrets:
 
-Inputs:
+- `GEMINI_API_KEY` for `ai_provider=gemini` or `all-api`
+- `GROQ_API_KEY` for `ai_provider=groq` or `all-api`
+- `CEREBRAS_API_KEY` for `ai_provider=cerebras` or `all-api`
+- `SCANNER_REPO_TOKEN` while `autumnleafio/ai-supply-chain-agent` is private
+- `FIXTURES_REPO_TOKEN` while `autumnleafio/ai-supply-chain-fixtures` is private
 
-- `target_path`: repository-relative directory to scan, selected from `.` or one of the predefined evaluation case paths
-- `ai_provider`: `ollama`, `gemini`, or `both`. This changes only advisory reasoning after evidence extraction; `ollama` means the local Qwen-via-Ollama runtime path.
-- `ollama_url`: Ollama endpoint reachable from the scanner container
-- `ollama_model`: local model name, for example `qwen2.5-coder`
-- `gemini_model`: Gemini API model name, for example `gemini-3.5-flash`
-- `gemini_url`: Gemini API base URL
-- `gemini_timeout`: Gemini request timeout in seconds
-- `gemini_max_retries`: maximum retry attempts for transient Gemini API failures
-- `gemini_retry_backoff`: initial Gemini retry backoff in seconds; doubles after each retry
-- `gemini_request_delay`: minimum delay before each Gemini API request; increase this for slower but more reliable all-case scans
-- `ai_input_mode`: AI input strategy for A/B/C research comparison: `raw`, `facts`, or `facts-and-metadata`
-- `baseline_evidence_path`: optional override baseline evidence file for single-case targets. When blank, CI looks for `baselines/<target_path>/evidence.json`. For `target_path=.`, CI compares each emitted artifact group against `baselines/<artifact-group>/evidence.json` when present.
-- `scanner_ref`: `ai-supply-chain-agent` Git ref to build
-- `ollama_timeout`: Ollama request timeout in seconds
-- `npm_install_timeout`: timeout for `npm install --ignore-scripts` evidence collection
-- `pip_resolve_timeout`: timeout for pip dry-run metadata collection
-- `github_actions_download_timeout`: timeout for referenced GitHub Action archive downloads
+Main inputs:
 
-It uploads the timestamped AI scan results under `results/**`, including:
+- `target_path`: `.` for all cases or one selected case path
+- `ai_provider`: `gemini`, `groq`, `cerebras`, or `all-api`
+- `gemini_model`: default `gemini-3.5-flash`
+- `groq_model`: default `qwen/qwen3-32b`
+- `cerebras_model`: default `gpt-oss-120b`
+- `ai_input_mode`: `facts-and-metadata`, `facts`, or `raw`
+- `baseline_evidence_path`: optional single-case baseline override
+- `scanner_ref`: scanner Git ref to build
+- `fixtures_ref`: fixture Git ref used to start registries
+- timeout/retry inputs for evidence collection and API reliability
 
-- `results/ai-<timestamp>/<artifact-group>/evidence.json`
-- `results/ai-<timestamp>/<artifact-group>/report.md` as the provider-independent absolute evidence report
-- `results/ai-<timestamp>/<artifact-group>/report-qwen2.5-coder.md` and/or `report-gemini-3.5-flash.md` as model-specific absolute evaluation reports
+The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request.
 
-Recommended research workflow:
+## Fixture Registries
 
-1. Select `target_path=.` to scan all cases and compare every emitted artifact group with its committed baseline when available.
-2. Select one case at a time for focused evaluation, for example:
-   - `cases/control/benign-node-app`
-   - `cases/realistic/local-registry-npm-fixtures`
-   - `cases/realistic/pypi-registry-resolution`
-   - `cases/realistic/github-actions-pr-target-risk`
+For local manual runs, start fixture services from `autumnleafio/ai-supply-chain-fixtures`:
 
-The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request. Single-case scans are still useful for focused debugging and for reducing Gemini API rate-limit pressure. Gemini API mode requires the `GEMINI_API_KEY` repository secret. If Gemini returns HTTP 429/503, rerun a single case or keep `gemini_request_delay=60` with `gemini_retry_backoff=20`. For strict provider/model comparison, keep fixture services, dependency resolution, target path, and `ai_input_mode` identical; change only `ai_provider`, model settings, and provider reliability controls.
+```bash
+cd ../ai-supply-chain-fixtures
 
-AI input comparison modes:
+docker compose up -d verdaccio
+npm/scripts/login-local-registry.sh
+npm/scripts/publish-fixtures.sh
 
-- `raw`: raw collected artifact excerpts only.
-- `facts`: deterministic evidence facts only.
-- `facts-and-metadata`: default guarded mode with facts, source artifact metadata, and fallback.
+pypi/scripts/build-simple-index.py
+docker compose up -d pypi-simple
+```
 
-For the primary experiment, run each case with `facts-and-metadata`. For comparison, rerun the same case with `raw` and `facts` and compare unsupported citation rate, risk ranking, execution-distinction correctness, and human-review usefulness.
+The hosted AI workflow performs equivalent setup automatically before scanning.
 
+The npm case resolves fixture packages from:
 
-## Relative Evidence Comparison
+```text
+http://host.docker.internal:4873/
+```
 
-For relative evaluation, compare a new scan against a reviewed baseline `evidence.json`. Whole-repository runs are scoped to `cases/` outputs, so repository-level workflow files such as this repository's own CI workflow are not emitted as research case reports.
+The PyPI case resolves fixture packages from:
+
+```text
+http://host.docker.internal:8080/simple
+```
+
+## Output Layout
+
+Each artifact group writes evidence and reports together:
+
+```text
+results/ai-<timestamp>/<artifact-group>/evidence/evidence.json
+results/ai-<timestamp>/<artifact-group>/reports/report.md
+results/ai-<timestamp>/<artifact-group>/reports/models/<model>.md
+results/ai-<timestamp>/<artifact-group>/diff/evidence-diff.json
+results/ai-<timestamp>/<artifact-group>/diff/evidence-diff-report.md
+results/ai-<timestamp>/<artifact-group>/diff/models/<model>.md
+```
+
+There is no combined top-level `report.md` or `evidence.json` for research runs, because combined outputs can make independent cases look mixed.
+
+## Baseline Evidence
 
 First run for a case:
 
 1. Leave `baseline_evidence_path` empty.
-2. Run the AI advisory workflow. CI automatically checks the default baseline path for the selected target.
-3. If no default baseline exists, the workflow runs absolute scan only and uploads one directory per artifact group containing `evidence.json`, provider-independent `report.md`, and model-specific `report-<model>.md` files.
-4. Download the uploaded artifact and review the relevant `results/ai-<timestamp>/<artifact-group>/evidence.json`, `report.md`, and `report-<model>.md` files manually.
-5. If the result is acceptable as a research baseline, copy it to the default baseline path and commit it manually.
-
-Do not let the self-hosted AI workflow automatically commit baseline files back to the repository. Baselines are research controls and must be reviewed before they are version controlled.
-
-
-Default baseline paths:
-
-```text
-target_path=cases/realistic/github-actions-pr-target-risk
-  baselines/cases/realistic/github-actions-pr-target-risk/evidence.json
-```
+2. Run the AI advisory workflow.
+3. If no baseline exists, CI uploads absolute scan outputs only.
+4. Download and review the relevant `<artifact-group>/evidence/evidence.json`, `reports/report.md`, and `reports/models/<model>.md` files.
+5. If acceptable as a research control, copy only the selected `evidence.json` to `baselines/<target_path>/evidence.json` and commit it manually.
 
 Subsequent runs:
 
-1. Leave `baseline_evidence_path` empty to use the default `baselines/<target_path>/evidence.json`, or set it to an override baseline file.
-2. Run the AI advisory workflow.
-3. The workflow runs `ai-supply-chain-agent compare` after scanning when baselines are found. For `target_path=.`, comparison output is written beside each case output as `<artifact-group>/evidence-diff.json` and `<artifact-group>/evidence-diff-report.md` for each matched baseline.
-4. The workflow then runs model-specific relative AI reviews over the same `evidence-diff.json`, producing `evidence-diff-report-qwen2.5-coder.md` and/or `evidence-diff-report-gemini-3.5-flash.md`.
-5. Missing default baselines are logged and skipped.
-6. The uploaded artifact includes deterministic diff files and model-specific relative reports alongside the new absolute scan outputs when comparisons run.
+1. Leave `baseline_evidence_path` empty to use `baselines/<target_path>/evidence.json`.
+2. CI runs deterministic comparison after scanning.
+3. CI writes provider-independent `diff/evidence-diff.json` and `diff/evidence-diff-report.md`.
+4. CI then asks the selected model provider(s) to review that same diff and writes `diff/models/<model>.md`.
 
-Manual equivalent:
+For `target_path=.`, the workflow compares each emitted case evidence file against `baselines/<artifact-group>/evidence.json` when present.
 
-```bash
-ai-supply-chain-agent compare \
-  --base base-evidence.json \
-  --head head-evidence.json \
-  --output evidence-diff-report.md \
-  --json-output evidence-diff.json
-
-ai-supply-chain-agent review-diff \
-  --diff evidence-diff.json \
-  --ai-provider both
-```
-
-Use this when the research question is about what changed between two scans rather than whether one repository state looks risky in isolation. This is especially useful for dependency resolution changes, transitive dependency changes, and GitHub Action reference changes because the comparison runs on normalized scanner evidence rather than only raw Git diffs.
-
-Keep absolute and relative interpretation separate:
-
-- absolute scan: what risks exist in this case now
-- relative comparison: what supply chain evidence appeared, disappeared, or changed between scans
-
-Relative comparison operates on deterministic evidence fields from the two absolute scans, primarily ai_input_artifacts and ai_input_facts. It intentionally does not compare provider advisory text or AI risk conclusions, so absolute AI advisory overreach does not become relative-diff evidence. Provider-specific relative reports are generated only after the shared deterministic diff exists, so Ollama and Gemini receive the same `evidence-diff.json` input.
-
+Relative comparison intentionally uses deterministic evidence only. It does not compare absolute AI advisory prose, model risk labels, or provider conclusions.
 
 ## Experiment Result Storage
 
-Use `results/` as disposable scanner output produced by local runs or CI. Do not commit every timestamped run.
+Use `results/` as disposable scanner output produced by local runs or CI.
 
-Use `experiments/` for selected research outputs that should be version controlled. Copy the relevant `<artifact-group>/evidence.json`, `<artifact-group>/report.md`, model-specific absolute reports, `<artifact-group>/evidence-diff.json`, `<artifact-group>/evidence-diff-report.md`, and model-specific relative reports into a named experiment directory with a short README explaining the case, scanner ref, AI input mode, model, and interpretation criteria.
+Use `experiments/` only for selected research outputs that should be version controlled. Copy the relevant case directory outputs into a named experiment directory with a short README explaining target path, scanner ref, fixture ref, provider/model, input mode, and interpretation criteria.
 
-This keeps routine CI artifacts separate from curated MSc research evidence.
+## Local Scanner Runs
 
-## Local AI Advisory Scanner
+Local Docker Compose runs are optional and are driven from the tool repository:
 
-The main research baseline runs in GitHub Actions. Local Docker Compose runs are useful for checking the AI advisory scanner before triggering the self-hosted workflow.
+```bash
+cd ../ai-supply-chain-agent
+cp .env.example .env
+```
 
-From the `ai-supply-chain-agent` repository, copy `.env.example` to `.env` and point `TARGET_PATH` at this repository:
+Set:
 
 ```env
 TARGET_PATH=../ai-supply-chain-eval-targets
+AI_PROVIDER=ollama
 ```
 
-Then run Qwen via Ollama and the scanner with Docker Compose:
+For local Qwen via Ollama:
 
 ```bash
 docker compose up -d ollama
@@ -226,4 +203,8 @@ docker compose exec ollama ollama pull qwen2.5-coder
 docker compose run --rm scanner
 ```
 
-This writes artifact-group outputs under `results/ai-<timestamp>/<artifact-group>/` into this evaluation repository. The scanner performs npm dependency expansion, PyPI metadata resolution, and optional GitHub Action dependency archive inspection in temporary Docker-local copies. It should not create `node_modules` or Python package installs in this repository.
+For API-only local checks, set `AI_PROVIDER=gemini`, `groq`, `cerebras`, or `all-api` plus the relevant API key in `.env`, then run:
+
+```bash
+docker compose run --rm scanner
+```

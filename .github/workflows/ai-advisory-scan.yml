@@ -15,22 +15,15 @@ on:
           - "cases/realistic/pypi-registry-resolution"
           - "cases/realistic/github-actions-pr-target-risk"
       ai_provider:
-        description: "AI advisory provider to run after evidence extraction"
+        description: "API AI provider to run after evidence extraction"
         required: true
-        default: "ollama"
+        default: "gemini"
         type: choice
         options:
-          - "ollama"
           - "gemini"
-          - "both"
-      ollama_url:
-        description: "Ollama base URL reachable from the self-hosted runner or container"
-        required: true
-        default: "http://host.docker.internal:11434"
-      ollama_model:
-        description: "Local Ollama model name"
-        required: true
-        default: "qwen2.5-coder"
+          - "groq"
+          - "cerebras"
+          - "all-api"
       gemini_model:
         description: "Gemini API model name"
         required: true
@@ -55,6 +48,42 @@ on:
         description: "Minimum delay in seconds before each Gemini API request"
         required: true
         default: "60"
+      groq_model:
+        description: "Groq model name"
+        required: true
+        default: "qwen/qwen3-32b"
+      groq_url:
+        description: "Groq OpenAI-compatible API base URL"
+        required: true
+        default: "https://api.groq.com/openai/v1"
+      groq_timeout:
+        description: "Groq request timeout in seconds"
+        required: true
+        default: "300"
+      cerebras_model:
+        description: "Cerebras model name"
+        required: true
+        default: "gpt-oss-120b"
+      cerebras_url:
+        description: "Cerebras OpenAI-compatible API base URL"
+        required: true
+        default: "https://api.cerebras.ai/v1"
+      cerebras_timeout:
+        description: "Cerebras request timeout in seconds"
+        required: true
+        default: "300"
+      api_max_retries:
+        description: "Maximum retry attempts for transient Groq/Cerebras API failures"
+        required: true
+        default: "5"
+      api_retry_backoff:
+        description: "Initial Groq/Cerebras retry backoff in seconds; doubles after each retry"
+        required: true
+        default: "20"
+      api_request_delay:
+        description: "Minimum delay in seconds before each Groq/Cerebras API request"
+        required: true
+        default: "60"
       ai_input_mode:
         description: "AI input strategy for research comparison"
         required: true
@@ -72,10 +101,10 @@ on:
         description: "ai-supply-chain-agent Git ref to build"
         required: true
         default: "main"
-      ollama_timeout:
-        description: "Ollama request timeout in seconds"
+      fixtures_ref:
+        description: "ai-supply-chain-fixtures Git ref to use for local fixture registries"
         required: true
-        default: "300"
+        default: "main"
       npm_install_timeout:
         description: "Timeout in seconds for npm install --ignore-scripts evidence collection"
         required: true
@@ -95,7 +124,7 @@ permissions:
 jobs:
   ai-advisory:
     name: AI advisory scan
-    runs-on: [self-hosted, ai-supply-chain]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout target repository
         uses: actions/checkout@v5
@@ -103,11 +132,44 @@ jobs:
           persist-credentials: false
 
       - name: Checkout scanner repository
+        uses: actions/checkout@v5
+        with:
+          repository: autumnleafio/ai-supply-chain-agent
+          ref: ${{ inputs.scanner_ref }}
+          path: scanner-source
+          token: ${{ secrets.SCANNER_REPO_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Checkout fixture repository
+        uses: actions/checkout@v5
+        with:
+          repository: autumnleafio/ai-supply-chain-fixtures
+          ref: ${{ inputs.fixtures_ref }}
+          path: fixtures-source
+          token: ${{ secrets.FIXTURES_REPO_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Start fixture registries
         shell: bash
+        working-directory: fixtures-source
         run: |
-          rm -rf scanner-source
-          git clone git@github.com:autumnleafio/ai-supply-chain-agent.git scanner-source
-          git -C scanner-source checkout "${{ inputs.scanner_ref }}"
+          docker compose up -d verdaccio
+          for attempt in {1..30}; do
+            if curl -fsS http://localhost:4873/-/ping >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          npm/scripts/login-local-registry.sh
+          npm/scripts/publish-fixtures.sh
+          pypi/scripts/build-simple-index.py
+          docker compose up -d pypi-simple
+          for attempt in {1..30}; do
+            if curl -fsS http://localhost:8080/simple/ >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
 
       - name: Build scanner image
         run: docker build -t ai-supply-chain-agent scanner-source
@@ -183,6 +245,8 @@ jobs:
         env:
           TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
         run: |
           report_group="$TARGET_PATH"
           if [[ "$report_group" == "." ]]; then
@@ -192,21 +256,29 @@ jobs:
             --add-host=host.docker.internal:host-gateway \
             -v "${{ github.workspace }}:/workspace" \
             -e GEMINI_API_KEY="${GEMINI_API_KEY:-}" \
+            -e GROQ_API_KEY="${GROQ_API_KEY:-}" \
+            -e CEREBRAS_API_KEY="${CEREBRAS_API_KEY:-}" \
             ai-supply-chain-agent \
             scan "/workspace/${{ steps.scan-target.outputs.target_path }}" \
             --mode ai \
             --report-group "$report_group" \
             --ai-provider "${{ inputs.ai_provider }}" \
-            --ollama-url "${{ inputs.ollama_url }}" \
-            --ollama-model "${{ inputs.ollama_model }}" \
             --gemini-model "${{ inputs.gemini_model }}" \
             --gemini-url "${{ inputs.gemini_url }}" \
             --gemini-timeout "${{ inputs.gemini_timeout }}" \
             --gemini-max-retries "${{ inputs.gemini_max_retries }}" \
             --gemini-retry-backoff "${{ inputs.gemini_retry_backoff }}" \
             --gemini-request-delay "${{ inputs.gemini_request_delay }}" \
+            --groq-model "${{ inputs.groq_model }}" \
+            --groq-url "${{ inputs.groq_url }}" \
+            --groq-timeout "${{ inputs.groq_timeout }}" \
+            --cerebras-model "${{ inputs.cerebras_model }}" \
+            --cerebras-url "${{ inputs.cerebras_url }}" \
+            --cerebras-timeout "${{ inputs.cerebras_timeout }}" \
+            --api-max-retries "${{ inputs.api_max_retries }}" \
+            --api-retry-backoff "${{ inputs.api_retry_backoff }}" \
+            --api-request-delay "${{ inputs.api_request_delay }}" \
             --ai-input-mode "${{ inputs.ai_input_mode }}" \
-            --ollama-timeout "${{ inputs.ollama_timeout }}" \
             --collect-installed-npm \
             --npm-install-timeout "${{ inputs.npm_install_timeout }}" \
             --collect-pypi-metadata \
@@ -220,8 +292,9 @@ jobs:
         shell: bash
         env:
           TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
-          AI_PROVIDER: ${{ inputs.ai_provider }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
         run: |
           result_dir="$(find results -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
           if [[ -z "$result_dir" ]]; then
@@ -229,31 +302,32 @@ jobs:
             exit 2
           fi
 
-          review_diff_with_providers() {
+          review_diff() {
             local output_dir="$1"
-            local providers="$AI_PROVIDER"
-            if [[ "$providers" == "both" ]]; then
-              providers="ollama gemini"
-            fi
-            for provider in $providers; do
-              docker run --rm \
-                --add-host=host.docker.internal:host-gateway \
-                -v "${{ github.workspace }}:/workspace" \
-                -e GEMINI_API_KEY="${GEMINI_API_KEY:-}" \
-                ai-supply-chain-agent \
-                review-diff \
-                --diff "/workspace/$output_dir/evidence-diff.json" \
-                --ai-provider "$provider" \
-                --ollama-url "${{ inputs.ollama_url }}" \
-                --ollama-model "${{ inputs.ollama_model }}" \
-                --ollama-timeout "${{ inputs.ollama_timeout }}" \
-                --gemini-model "${{ inputs.gemini_model }}" \
-                --gemini-url "${{ inputs.gemini_url }}" \
-                --gemini-timeout "${{ inputs.gemini_timeout }}" \
-                --gemini-max-retries "${{ inputs.gemini_max_retries }}" \
-                --gemini-retry-backoff "${{ inputs.gemini_retry_backoff }}" \
-                --gemini-request-delay "${{ inputs.gemini_request_delay }}"
-            done
+            docker run --rm \
+              -v "${{ github.workspace }}:/workspace" \
+              -e GEMINI_API_KEY="${GEMINI_API_KEY:-}" \
+              -e GROQ_API_KEY="${GROQ_API_KEY:-}" \
+              -e CEREBRAS_API_KEY="${CEREBRAS_API_KEY:-}" \
+              ai-supply-chain-agent \
+              review-diff \
+              --diff "/workspace/$output_dir/diff/evidence-diff.json" \
+              --ai-provider "${{ inputs.ai_provider }}" \
+              --gemini-model "${{ inputs.gemini_model }}" \
+              --gemini-url "${{ inputs.gemini_url }}" \
+              --gemini-timeout "${{ inputs.gemini_timeout }}" \
+              --gemini-max-retries "${{ inputs.gemini_max_retries }}" \
+              --gemini-retry-backoff "${{ inputs.gemini_retry_backoff }}" \
+              --gemini-request-delay "${{ inputs.gemini_request_delay }}" \
+              --groq-model "${{ inputs.groq_model }}" \
+              --groq-url "${{ inputs.groq_url }}" \
+              --groq-timeout "${{ inputs.groq_timeout }}" \
+              --cerebras-model "${{ inputs.cerebras_model }}" \
+              --cerebras-url "${{ inputs.cerebras_url }}" \
+              --cerebras-timeout "${{ inputs.cerebras_timeout }}" \
+              --api-max-retries "${{ inputs.api_max_retries }}" \
+              --api-retry-backoff "${{ inputs.api_retry_backoff }}" \
+              --api-request-delay "${{ inputs.api_request_delay }}"
           }
 
           compare_one() {
@@ -261,20 +335,20 @@ jobs:
             local head_evidence="$2"
             local baseline_path="$3"
             local output_dir="$result_dir/$group_path"
-            mkdir -p "$output_dir"
+            mkdir -p "$output_dir/diff"
             docker run --rm \
               -v "${{ github.workspace }}:/workspace" \
               ai-supply-chain-agent \
               compare \
               --base "/workspace/$baseline_path" \
               --head "/workspace/$head_evidence" \
-              --output "/workspace/$output_dir/evidence-diff-report.md" \
-              --json-output "/workspace/$output_dir/evidence-diff.json"
-            review_diff_with_providers "$output_dir"
+              --output "/workspace/$output_dir/diff/evidence-diff-report.md" \
+              --json-output "/workspace/$output_dir/diff/evidence-diff.json"
+            review_diff "$output_dir"
           }
 
           if [[ "$TARGET_PATH" != "." ]]; then
-            head_evidence="$result_dir/$TARGET_PATH/evidence.json"
+            head_evidence="$result_dir/$TARGET_PATH/evidence/evidence.json"
             if [[ ! -f "$head_evidence" ]]; then
               echo "No artifact-group evidence.json found at $head_evidence." >&2
               exit 2
@@ -284,19 +358,17 @@ jobs:
           fi
 
           compared=0
-          missing=0
           while IFS= read -r head_evidence; do
             group_path="${head_evidence#$result_dir/}"
-            group_path="${group_path%/evidence.json}"
+            group_path="${group_path%/evidence/evidence.json}"
             baseline_path="baselines/$group_path/evidence.json"
             if [[ -f "$baseline_path" ]]; then
               compare_one "$group_path" "$head_evidence" "$baseline_path"
               compared=$((compared + 1))
             else
               echo "No baseline for artifact group $group_path at $baseline_path; skipping comparison."
-              missing=$((missing + 1))
             fi
-          done < <(find "$result_dir/cases" -type f -name evidence.json | sort)
+          done < <(find "$result_dir/cases" -type f -path '*/evidence/evidence.json' | sort)
 
           if [[ "$compared" -eq 0 ]]; then
             echo "No artifact groups had matching baselines; uploaded absolute scan outputs only."
@@ -311,4 +383,4 @@ jobs:
       - name: Clean local scan artifacts
         if: always()
         run: |
-          rm -rf results scanner-source
+          rm -rf results scanner-source fixtures-source
