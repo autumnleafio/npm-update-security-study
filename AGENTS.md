@@ -84,7 +84,7 @@ Committed baseline evidence under `baselines/` is allowed only after manual revi
 
 ## GitHub Actions Rules
 
-OSS baseline workflows can run on GitHub-hosted runners.
+OSS baseline workflows can run on GitHub-hosted runners. Use official container images for CLI-based OSS tools when the GitHub Action form is unsuitable for private repositories. For Scorecard on private repositories, prefer `SCORECARD_REPO_TOKEN` with repository read access and keep `publish_results` out of the baseline workflow.
 
 The main AI advisory workflow should also run on GitHub-hosted runners and use API models. It may require these secrets depending on provider selection and repository visibility:
 
@@ -93,6 +93,7 @@ The main AI advisory workflow should also run on GitHub-hosted runners and use A
 - `CEREBRAS_API_KEY`
 - `SCANNER_REPO_TOKEN`
 - `FIXTURES_REPO_TOKEN`
+- `SCORECARD_REPO_TOKEN`
 
 Evaluation workflows are intended for manual `workflow_dispatch` experiments. Do not add pull-request auto-runs without explicitly revisiting cost, rate limits, and runner safety.
 

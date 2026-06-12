@@ -26,7 +26,7 @@ jobs:
           set +e
           docker run --rm \
             -v "${{ github.workspace }}:/src" \
-            ghcr.io/zizmorcore/zizmor:v1.4.0 \
+            ghcr.io/zizmorcore/zizmor:latest \
             /src/.github/workflows \
             > oss-baseline-results/zizmor.txt 2>&1
           status=$?
@@ -122,35 +122,57 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
+      issues: read
+      pull-requests: read
+      checks: read
+      actions: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
           persist-credentials: false
 
-      - name: Prepare Scorecard output directory
-        run: mkdir -p oss-baseline-results
-
-      - name: Run OpenSSF Scorecard
+      - name: Run OpenSSF Scorecard CLI
         id: scorecard
-        continue-on-error: true
-        uses: ossf/scorecard-action@v2.4.3
-        with:
-          results_file: oss-baseline-results/scorecard-results.json
-          results_format: json
-          publish_results: false
+        shell: bash
+        env:
+          GITHUB_AUTH_TOKEN: ${{ secrets.SCORECARD_REPO_TOKEN || github.token }}
+        run: |
+          mkdir -p oss-baseline-results
+          set +e
+          docker run --rm \
+            -e GITHUB_AUTH_TOKEN="${GITHUB_AUTH_TOKEN}" \
+            ghcr.io/ossf/scorecard:latest \
+            --repo="github.com/${{ github.repository }}" \
+            --format=json \
+            --show-details \
+            > oss-baseline-results/scorecard-results.json \
+            2> oss-baseline-results/scorecard-stderr.txt
+          status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          {
+            echo
+            echo "Scorecard CLI exit code: $status"
+          } >> oss-baseline-results/scorecard-stderr.txt
+          exit 0
 
-      - name: Save Scorecard fallback result
+      - name: Save Scorecard summary
         if: always()
         run: |
           mkdir -p oss-baseline-results
-          if [ ! -f oss-baseline-results/scorecard-results.json ]; then
+          {
+            echo "# OpenSSF Scorecard scan"
+            echo
+            echo "Exit code: ${{ steps.scorecard.outputs.exit_code }}"
+            echo
+            echo "JSON results are saved in scorecard-results.json."
+            echo "Runtime logs are saved in scorecard-stderr.txt."
+          } > oss-baseline-results/scorecard-summary.md
+          if [ ! -s oss-baseline-results/scorecard-results.json ]; then
             {
               echo "{"
               echo "  \"status\": \"scorecard output not produced\","
-              echo "  \"outcome\": \"${{ steps.scorecard.outcome }}\","
-              echo "  \"conclusion\": \"${{ steps.scorecard.conclusion }}\""
+              echo "  \"exit_code\": \"${{ steps.scorecard.outputs.exit_code }}\""
               echo "}"
             } > oss-baseline-results/scorecard-results.json
           fi
@@ -160,6 +182,9 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: oss-baseline-scorecard
-          path: oss-baseline-results/scorecard-results.json
+          path: |
+            oss-baseline-results/scorecard-summary.md
+            oss-baseline-results/scorecard-results.json
+            oss-baseline-results/scorecard-stderr.txt
           if-no-files-found: warn
 

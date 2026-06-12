@@ -71,9 +71,11 @@ Actions -> OSS supply chain baseline scan -> Run workflow
 
 It uploads artifacts for:
 
-- `zizmor`
+- `zizmor` using the official `ghcr.io/zizmorcore/zizmor:latest` container
 - OSV-Scanner
-- OpenSSF Scorecard
+- OpenSSF Scorecard using the official `ghcr.io/ossf/scorecard:latest` CLI container
+
+For private repositories, add `SCORECARD_REPO_TOKEN` as a repository secret if the default `GITHUB_TOKEN` cannot produce Scorecard JSON. Use a token with repository read access only. The workflow does not publish Scorecard results; it uploads JSON and runtime logs as artifacts.
 
 ### AI Advisory Scan
 
@@ -92,6 +94,7 @@ Required repository secrets:
 - `CEREBRAS_API_KEY` for `ai_provider=cerebras` or `all-api`
 - `SCANNER_REPO_TOKEN` while `autumnleafio/ai-supply-chain-agent` is private
 - `FIXTURES_REPO_TOKEN` while `autumnleafio/ai-supply-chain-fixtures` is private
+- `SCORECARD_REPO_TOKEN` for OSS baseline Scorecard scans on private repositories when `GITHUB_TOKEN` is insufficient
 
 Main inputs:
 
