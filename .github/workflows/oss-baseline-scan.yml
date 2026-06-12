@@ -87,14 +87,20 @@ jobs:
 
       - name: Run OSV-Scanner
         if: steps.dependency-files.outputs.found == 'true'
-        continue-on-error: true
         run: |
           mkdir -p oss-baseline-results
+          set +e
           docker run --rm \
             -v "${{ github.workspace }}:/src" \
             ghcr.io/google/osv-scanner:v2.3.8 \
-            --recursive /src \
+            scan source -r /src \
             > oss-baseline-results/osv-scanner.txt 2>&1
+          status=$?
+          {
+            echo
+            echo "OSV-Scanner exit code: $status"
+          } >> oss-baseline-results/osv-scanner.txt
+          exit 0
 
       - name: Skip OSV-Scanner
         if: steps.dependency-files.outputs.found != 'true'
