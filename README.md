@@ -122,9 +122,9 @@ The scanner sends each artifact group to the model independently, so all-case sc
 
 Use the control case to establish reviewed baseline evidence, then scan the matching realistic update-trigger case and set `baseline_evidence_path` to the promoted baseline evidence from the control case. This models normal dependency usage followed by an update that introduces safe suspicious-looking evidence.
 
-The experiment intentionally does not require a live pull request. Instead, it keeps the base state and the update state as separate static case directories and compares the deterministic `evidence.json` files produced from each state. This is a simplified, reproducible analogue of PR base/head comparison: the research question is whether AI can reason from supply chain evidence changes, not whether GitHub PR event handling is implemented correctly.
+The experiment keeps the base state and the update state as separate static case directories and compares the deterministic `evidence.json` files produced from each state. This makes the research setup reproducible and keeps the focus on whether AI can reason from supply chain evidence changes.
 
-Future operational work can scan actual PR base/head revisions and compare the generated evidence. That is out of scope for the current controlled MSc evaluation because it would add checkout, permissions, fork, and runner-safety variables that are not central to the model reasoning question.
+This is not intended to evaluate GitHub pull request orchestration. Future operational work can scan two actual repository revisions, branches, or release states and compare the generated evidence, but that is out of scope for the current controlled MSc evaluation.
 
 | Ecosystem | Baseline case | Update-trigger case | Update signal |
 | --- | --- | --- | --- |

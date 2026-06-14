@@ -98,7 +98,7 @@ The main AI advisory workflow should also run on GitHub-hosted runners and use A
 
 Evaluation workflows are intended for manual `workflow_dispatch` experiments. Do not add pull-request auto-runs without explicitly revisiting cost, rate limits, and runner safety.
 
-For update-triggered scenarios, preserve the current controlled design: keep the base state and update state as separate static case directories, then compare generated `evidence.json` files. This intentionally approximates PR base/head comparison without depending on live PR events. The research focus is AI reasoning over deterministic supply chain evidence changes, not GitHub PR orchestration.
+For update-triggered scenarios, preserve the current controlled design: keep the base state and update state as separate static case directories, then compare generated `evidence.json` files. The research focus is AI reasoning over deterministic supply chain evidence changes, not GitHub pull request orchestration.
 
 ## Expected Layout
 
