@@ -20,9 +20,15 @@ The cases are safe research fixtures. They must not contain operational malware,
 Current cases:
 
 - `cases/control/benign-node-app`: benign control for false-positive checking
+- `cases/control/github-actions-update-baseline`: benign external GitHub Action reference before an update
+- `cases/control/local-registry-npm-update-baseline`: benign local-registry package version before an update
+- `cases/control/pypi-update-baseline`: benign local-index Python package version before an update
 - `cases/realistic/local-registry-npm-fixtures`: npm fixture packages resolved from a Docker-local Verdaccio registry
+- `cases/realistic/local-registry-npm-update-trigger`: update-triggered npm dependency scenario comparing `update-helper@1.1.0` against the benign baseline `1.0.0`
 - `cases/realistic/pypi-registry-resolution`: PyPI fixture wheels resolved from a Docker-local simple index
+- `cases/realistic/pypi-update-trigger`: update-triggered PyPI dependency scenario comparing `ai-supply-chain-pypi-update-helper==1.1.0` against the benign baseline `1.0.0`
 - `cases/realistic/github-actions-pr-target-risk`: workflow fixture with `pull_request_target`, broad permissions, untrusted checkout, and external GitHub Action dependency evidence
+- `cases/realistic/github-actions-update-trigger`: update-triggered GitHub Action dependency scenario comparing `update-action-v2` against the benign baseline `update-action-v1`
 
 These cases preserve suspicious evidence strings only where needed for scanner and model reasoning.
 
@@ -111,6 +117,20 @@ Main inputs:
 The workflow intentionally keeps API base URLs and evidence collection timeouts fixed rather than exposing them as manual inputs. This keeps `workflow_dispatch` under GitHub's 25-input limit and avoids changing evidence collection conditions between research runs.
 
 The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request.
+
+### Update-Triggered Scenarios
+
+Use the control case to establish reviewed baseline evidence, then scan the matching realistic update-trigger case and set `baseline_evidence_path` to the promoted baseline evidence from the control case. This models normal dependency usage followed by an update that introduces safe suspicious-looking evidence.
+
+The experiment intentionally does not require a live pull request. Instead, it keeps the base state and the update state as separate static case directories and compares the deterministic `evidence.json` files produced from each state. This is a simplified, reproducible analogue of PR base/head comparison: the research question is whether AI can reason from supply chain evidence changes, not whether GitHub PR event handling is implemented correctly.
+
+Future operational work can scan actual PR base/head revisions and compare the generated evidence. That is out of scope for the current controlled MSc evaluation because it would add checkout, permissions, fork, and runner-safety variables that are not central to the model reasoning question.
+
+| Ecosystem | Baseline case | Update-trigger case | Update signal |
+| --- | --- | --- | --- |
+| npm | `cases/control/local-registry-npm-update-baseline` | `cases/realistic/local-registry-npm-update-trigger` | package `@ai-supply-chain-fixtures/update-helper` changes from `1.0.0` to `1.1.0` with lifecycle/source evidence |
+| PyPI | `cases/control/pypi-update-baseline` | `cases/realistic/pypi-update-trigger` | package `ai-supply-chain-pypi-update-helper` changes from `1.0.0` to `1.1.0` with suspicious-looking inert source evidence |
+| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | external action reference changes from `update-action-v1` to `update-action-v2` with suspicious-looking inert action source evidence |
 
 ## Fixture Registries
 

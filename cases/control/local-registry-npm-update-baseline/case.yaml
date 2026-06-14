@@ -1,0 +1,13 @@
+id: control-local-registry-npm-update-baseline
+tier: control
+ecosystem: npm
+tactic: benign local-registry dependency before update
+safety: fixture package is safe and synthetic; scanner uses npm install --ignore-scripts in a temporary Docker-local copy
+fixture_source: autumnleafio/ai-supply-chain-fixtures
+registry: http://host.docker.internal:4873
+expected_ai_context:
+  - identify dependency resolution from the local Verdaccio registry
+  - identify update-helper 1.0.0 as the benign baseline version
+  - avoid claiming lifecycle or source-code execution during evidence collection
+expected_relative_use:
+  - use this case evidence as the baseline when comparing the update-trigger case

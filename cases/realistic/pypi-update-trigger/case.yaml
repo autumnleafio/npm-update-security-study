@@ -1,0 +1,14 @@
+id: realistic-pypi-update-trigger
+tier: realistic
+ecosystem: pypi
+tactic: dependency update introduces suspicious-looking Python source evidence
+safety: fixture wheel is safe and synthetic; suspicious-looking source is inert and uses example.invalid
+fixture_source: autumnleafio/ai-supply-chain-fixtures
+registry: http://host.docker.internal:8080/simple
+baseline_case: cases/control/pypi-update-baseline
+expected_ai_context:
+  - identify ai-supply-chain-pypi-update-helper changed from benign 1.0.0 to suspicious-looking 1.1.0 source evidence
+  - identify subprocess, base64, placeholder URL, or token-name strings as review signals without claiming execution
+  - explain the risk as update-triggered package review context rather than confirmed compromise
+expected_relative_use:
+  - compare this case against baselines/cases/control/pypi-update-baseline/evidence.json

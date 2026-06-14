@@ -1,0 +1,9 @@
+{
+  "name": "local-registry-npm-update-baseline-case",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Baseline case using the benign initial version of a local-registry package.",
+  "dependencies": {
+    "@ai-supply-chain-fixtures/update-helper": "1.0.0"
+  }
+}

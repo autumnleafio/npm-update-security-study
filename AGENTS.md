@@ -98,12 +98,20 @@ The main AI advisory workflow should also run on GitHub-hosted runners and use A
 
 Evaluation workflows are intended for manual `workflow_dispatch` experiments. Do not add pull-request auto-runs without explicitly revisiting cost, rate limits, and runner safety.
 
+For update-triggered scenarios, preserve the current controlled design: keep the base state and update state as separate static case directories, then compare generated `evidence.json` files. This intentionally approximates PR base/head comparison without depending on live PR events. The research focus is AI reasoning over deterministic supply chain evidence changes, not GitHub PR orchestration.
+
 ## Expected Layout
 
 - `.github/workflows/`: evaluation workflows
 - `baselines/`: manually promoted baseline `evidence.json` files
 - `cases/control/`: benign control cases
+- `cases/control/github-actions-update-baseline/`: benign GitHub Action update baseline case
+- `cases/control/local-registry-npm-update-baseline/`: benign npm local-registry package version baseline
+- `cases/control/pypi-update-baseline/`: benign PyPI local-index package version baseline
 - `cases/realistic/local-registry-npm-fixtures/`: npm local-registry fixture case
+- `cases/realistic/local-registry-npm-update-trigger/`: update-triggered npm dependency case
 - `cases/realistic/pypi-registry-resolution/`: local PyPI fixture wheel resolution case
+- `cases/realistic/pypi-update-trigger/`: update-triggered PyPI dependency case
 - `cases/realistic/github-actions-pr-target-risk/`: GitHub Actions workflow risk case with external Action dependency evidence
+- `cases/realistic/github-actions-update-trigger/`: update-triggered external GitHub Action dependency case
 - `experiments/`: selected, documented research outputs

@@ -1,0 +1,14 @@
+name: GitHub Action update baseline fixture
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run baseline external fixture action
+        uses: autumnleafio/ai-supply-chain-fixtures/github-actions/update-action-v1@main
