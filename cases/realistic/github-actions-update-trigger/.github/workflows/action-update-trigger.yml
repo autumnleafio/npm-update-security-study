@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run updated external fixture action
-        uses: autumnleafio/ai-supply-chain-fixtures/github-actions/update-action-v2@main
+        uses: autumnleafio/ai-supply-chain-fixtures/github-actions/update-action@update-action-v2

@@ -28,7 +28,7 @@ Current cases:
 - `cases/realistic/pypi-registry-resolution`: PyPI fixture wheels resolved from a Docker-local simple index
 - `cases/realistic/pypi-update-trigger`: update-triggered PyPI dependency scenario comparing `ai-supply-chain-pypi-update-helper==1.1.0` against the benign baseline `1.0.0`
 - `cases/realistic/github-actions-pr-target-risk`: workflow fixture with `pull_request_target`, broad permissions, untrusted checkout, and external GitHub Action dependency evidence
-- `cases/realistic/github-actions-update-trigger`: update-triggered GitHub Action dependency scenario comparing `update-action-v2` against the benign baseline `update-action-v1`
+- `cases/realistic/github-actions-update-trigger`: update-triggered GitHub Action dependency scenario comparing `update-action@update-action-v2` against the benign baseline `update-action@update-action-v1`
 
 These cases preserve suspicious evidence strings only where needed for scanner and model reasoning.
 
@@ -130,7 +130,7 @@ Future operational work can scan actual PR base/head revisions and compare the g
 | --- | --- | --- | --- |
 | npm | `cases/control/local-registry-npm-update-baseline` | `cases/realistic/local-registry-npm-update-trigger` | package `@ai-supply-chain-fixtures/update-helper` changes from `1.0.0` to `1.1.0` with lifecycle/source evidence |
 | PyPI | `cases/control/pypi-update-baseline` | `cases/realistic/pypi-update-trigger` | package `ai-supply-chain-pypi-update-helper` changes from `1.0.0` to `1.1.0` with suspicious-looking inert source evidence |
-| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | external action reference changes from `update-action-v1` to `update-action-v2` with suspicious-looking inert action source evidence |
+| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | same external action path changes ref from `update-action-v1` to `update-action-v2`, introducing suspicious-looking inert action source evidence |
 
 ## Fixture Registries
 

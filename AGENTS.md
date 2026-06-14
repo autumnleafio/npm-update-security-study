@@ -113,5 +113,5 @@ For update-triggered scenarios, preserve the current controlled design: keep the
 - `cases/realistic/pypi-registry-resolution/`: local PyPI fixture wheel resolution case
 - `cases/realistic/pypi-update-trigger/`: update-triggered PyPI dependency case
 - `cases/realistic/github-actions-pr-target-risk/`: GitHub Actions workflow risk case with external Action dependency evidence
-- `cases/realistic/github-actions-update-trigger/`: update-triggered external GitHub Action dependency case
+- `cases/realistic/github-actions-update-trigger/`: update-triggered external GitHub Action ref case using the same action path with a different ref
 - `experiments/`: selected, documented research outputs

@@ -1,12 +1,12 @@
 id: realistic-github-actions-update-trigger
 tier: realistic
 ecosystem: github-actions
-tactic: external GitHub Action update introduces suspicious-looking source evidence
+tactic: external GitHub Action ref update introduces suspicious-looking source evidence
 safety: static workflow fixture; referenced action fixture is inert and uses example.invalid
 fixture_source: autumnleafio/ai-supply-chain-fixtures
 baseline_case: cases/control/github-actions-update-baseline
 expected_ai_context:
-  - identify the external action reference changed from update-action-v1 to update-action-v2
+  - identify the external action reference kept the same path and changed from update-action@update-action-v1 to update-action@update-action-v2
   - identify placeholder endpoint, token-name, or encoded-marker strings as review signals without claiming execution
   - distinguish archive source collection from GitHub Action runtime execution
   - explain the risk as update-triggered GitHub Action dependency review context rather than confirmed compromise
