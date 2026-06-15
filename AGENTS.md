@@ -102,15 +102,15 @@ For update-triggered scenarios, preserve the current controlled design: keep the
 
 ## Expected Layout
 
+The maintained case set is six primary update-diff cases plus two supplementary absolute-assessment cases.
+
 - `.github/workflows/`: evaluation workflows
 - `baselines/`: manually promoted baseline `evidence.json` files
 - `cases/control/`: benign control cases
 - `cases/control/github-actions-update-baseline/`: benign GitHub Action update baseline case
 - `cases/control/local-registry-npm-update-baseline/`: benign npm local-registry package version baseline
 - `cases/control/pypi-update-baseline/`: benign PyPI local-index package version baseline
-- `cases/realistic/local-registry-npm-fixtures/`: npm local-registry fixture case
 - `cases/realistic/local-registry-npm-update-trigger/`: update-triggered npm dependency case
-- `cases/realistic/pypi-registry-resolution/`: local PyPI fixture wheel resolution case
 - `cases/realistic/pypi-update-trigger/`: update-triggered PyPI dependency case
 - `cases/realistic/github-actions-pr-target-risk/`: GitHub Actions workflow risk case with external Action dependency evidence
 - `cases/realistic/github-actions-update-trigger/`: update-triggered external GitHub Action ref case using the same action path with a different ref

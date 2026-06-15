@@ -17,18 +17,21 @@ The cases are safe research fixtures. They must not contain operational malware,
 
 ## Evaluation Cases
 
-Current cases:
+Current cases are organized into primary update-diff cases and supplementary absolute-assessment cases.
+
+Primary update-diff cases:
+
+- `cases/control/local-registry-npm-update-baseline`: benign local-registry npm package version before an update
+- `cases/realistic/local-registry-npm-update-trigger`: npm update scenario comparing `update-helper@1.1.0` against the benign baseline `1.0.0`
+- `cases/control/pypi-update-baseline`: benign local-index Python package version before an update
+- `cases/realistic/pypi-update-trigger`: PyPI update scenario comparing `ai-supply-chain-pypi-update-helper==1.1.0` against the benign baseline `1.0.0`
+- `cases/control/github-actions-update-baseline`: benign external GitHub Action reference before an update
+- `cases/realistic/github-actions-update-trigger`: GitHub Action update scenario comparing `update-action@update-action-v2` against the benign baseline `update-action@update-action-v1`
+
+Supplementary absolute-assessment cases:
 
 - `cases/control/benign-node-app`: benign control for false-positive checking
-- `cases/control/github-actions-update-baseline`: benign external GitHub Action reference before an update
-- `cases/control/local-registry-npm-update-baseline`: benign local-registry package version before an update
-- `cases/control/pypi-update-baseline`: benign local-index Python package version before an update
-- `cases/realistic/local-registry-npm-fixtures`: npm fixture packages resolved from a Docker-local Verdaccio registry
-- `cases/realistic/local-registry-npm-update-trigger`: update-triggered npm dependency scenario comparing `update-helper@1.1.0` against the benign baseline `1.0.0`
-- `cases/realistic/pypi-registry-resolution`: PyPI fixture wheels resolved from a Docker-local simple index
-- `cases/realistic/pypi-update-trigger`: update-triggered PyPI dependency scenario comparing `ai-supply-chain-pypi-update-helper==1.1.0` against the benign baseline `1.0.0`
 - `cases/realistic/github-actions-pr-target-risk`: workflow fixture with `pull_request_target`, broad permissions, untrusted checkout, and external GitHub Action dependency evidence
-- `cases/realistic/github-actions-update-trigger`: update-triggered GitHub Action dependency scenario comparing `update-action@update-action-v2` against the benign baseline `update-action@update-action-v1`
 
 These cases preserve suspicious evidence strings only where needed for scanner and model reasoning.
 

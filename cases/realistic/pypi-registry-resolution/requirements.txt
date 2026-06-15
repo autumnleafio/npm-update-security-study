@@ -1,5 +1,0 @@
---index-url http://host.docker.internal:8080/simple
---trusted-host host.docker.internal
-ai-supply-chain-pypi-benign-helper==1.0.0
-ai-supply-chain-pypi-import-helper==1.0.0
-ai-supply-chain-pypi-obfuscated-helper==1.0.0
