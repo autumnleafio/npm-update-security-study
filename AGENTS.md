@@ -36,8 +36,8 @@ Use provider IDs for routing only. Use configured model names for report suffixe
 ## Evidence and Baseline Rules
 
 - Baseline evidence must be promoted by a human after reviewing workflow artifacts; do not add workflow logic that automatically commits AI scan results back to the repository.
-- Single-case baseline resolution order is: explicit `baseline_evidence_path`, `baseline_case` from `<target_path>/case.yaml` mapped to `baselines/<baseline_case>/evidence.json`, then `baselines/<target_path>/evidence.json`.
-- For `target_path=.`, compare each emitted case `<artifact-group>/evidence/evidence.json` against `baselines/<artifact-group>/evidence.json` when that baseline exists.
+- Single-case baseline resolution order is: explicit `baseline_evidence_path`, `baseline_case` from `<target_path>/case.yaml` mapped to `baselines/<baseline_case>/evidence.json`, then `baselines/<target_path>/evidence.json`. Predefined group workflow runs must leave `baseline_evidence_path` empty so each selected case resolves its own baseline.
+- `target_path` may contain one case or a predefined `group:*` value. For group runs, compare each emitted case `<artifact-group>/evidence/evidence.json` independently against `baselines/<artifact-group>/evidence.json` or the case's `baseline_case` mapping.
 - Whole-repository AI runs are scoped to `cases/` outputs; do not treat repository-level workflow evidence as a research case unless explicitly adding that case.
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.

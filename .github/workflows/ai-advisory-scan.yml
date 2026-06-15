@@ -4,12 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       target_path:
-        description: "Repository-relative directory to scan"
+        description: "Case or predefined research group to scan"
         required: true
-        default: "."
+        default: "group:update-triggers"
         type: choice
         options:
-          - "."
+          - "group:update-triggers"
+          - "group:baseline-cases"
+          - "group:primary-cases"
+          - "group:supplementary-cases"
+          - "group:all-research-cases"
           - "cases/control/benign-node-app"
           - "cases/control/github-actions-update-baseline"
           - "cases/control/local-registry-npm-update-baseline"
@@ -166,33 +170,12 @@ jobs:
       - name: Build scanner image
         run: docker build -t ai-supply-chain-agent scanner-source
 
-      - name: Validate scan target
-        id: scan-target
+      - name: Validate scan targets
+        id: scan-targets
         shell: bash
         env:
           TARGET_PATH_INPUT: ${{ inputs.target_path }}
-        run: |
-          target_path="${TARGET_PATH_INPUT:-.}"
-          if [[ ! "$target_path" =~ ^[A-Za-z0-9._/-]+$ ]]; then
-            echo "target_path contains unsupported characters: $target_path" >&2
-            exit 2
-          fi
-          if [[ "$target_path" = /* || "$target_path" == *".."* || "$target_path" == *"//"* ]]; then
-            echo "target_path must be a repository-relative path without .. segments: $target_path" >&2
-            exit 2
-          fi
-          if [[ ! -d "$target_path" ]]; then
-            echo "target_path does not exist or is not a directory: $target_path" >&2
-            exit 2
-          fi
-          echo "target_path=$target_path" >> "$GITHUB_OUTPUT"
-
-      - name: Resolve baseline evidence
-        id: baseline-evidence
-        shell: bash
-        env:
           BASELINE_EVIDENCE_PATH_INPUT: ${{ inputs.baseline_evidence_path }}
-          TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
         run: |
           validate_repo_path() {
             local label="$1"
@@ -207,117 +190,188 @@ jobs:
             fi
           }
 
-          baseline_path="${BASELINE_EVIDENCE_PATH_INPUT:-}"
-          baseline_source="override"
-          if [[ "$TARGET_PATH" == "." ]]; then
-            if [[ -n "$baseline_path" ]]; then
-              echo "baseline_evidence_path overrides are not supported for target_path=. because each artifact group uses baselines/<group>/evidence.json." >&2
-              exit 2
-            fi
-            echo "baseline_path=" >> "$GITHUB_OUTPUT"
-            echo "baseline_source=default-multi" >> "$GITHUB_OUTPUT"
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-            echo "Whole-repository scan selected; comparison will use baselines/<artifact-group>/evidence.json for each emitted evidence group."
-            exit 0
-          fi
+          write_group_targets() {
+            local selected="$1"
+            case "$selected" in
+              group:update-triggers)
+                {
+                  echo 'cases/realistic/local-registry-npm-update-trigger'
+                  echo 'cases/realistic/pypi-update-trigger'
+                  echo 'cases/realistic/github-actions-update-trigger'
+                } >> scan-targets.txt
+                ;;
+              group:baseline-cases)
+                {
+                  echo 'cases/control/local-registry-npm-update-baseline'
+                  echo 'cases/control/pypi-update-baseline'
+                  echo 'cases/control/github-actions-update-baseline'
+                } >> scan-targets.txt
+                ;;
+              group:primary-cases)
+                {
+                  echo 'cases/control/local-registry-npm-update-baseline'
+                  echo 'cases/realistic/local-registry-npm-update-trigger'
+                  echo 'cases/control/pypi-update-baseline'
+                  echo 'cases/realistic/pypi-update-trigger'
+                  echo 'cases/control/github-actions-update-baseline'
+                  echo 'cases/realistic/github-actions-update-trigger'
+                } >> scan-targets.txt
+                ;;
+              group:supplementary-cases)
+                {
+                  echo 'cases/control/benign-node-app'
+                  echo 'cases/realistic/github-actions-pr-target-risk'
+                } >> scan-targets.txt
+                ;;
+              group:all-research-cases)
+                {
+                  echo 'cases/control/local-registry-npm-update-baseline'
+                  echo 'cases/realistic/local-registry-npm-update-trigger'
+                  echo 'cases/control/pypi-update-baseline'
+                  echo 'cases/realistic/pypi-update-trigger'
+                  echo 'cases/control/github-actions-update-baseline'
+                  echo 'cases/realistic/github-actions-update-trigger'
+                  echo 'cases/control/benign-node-app'
+                  echo 'cases/realistic/github-actions-pr-target-risk'
+                } >> scan-targets.txt
+                ;;
+              *)
+                echo "$selected" >> scan-targets.txt
+                ;;
+            esac
+          }
 
-          if [[ -z "$baseline_path" && -f "$TARGET_PATH/case.yaml" ]]; then
-            baseline_case="$({ grep -E '^baseline_case:[[:space:]]*[A-Za-z0-9._/-]+[[:space:]]*$' "$TARGET_PATH/case.yaml" || true; } | head -n 1 | sed -E 's/^baseline_case:[[:space:]]*//; s/[[:space:]]*$//')"
-            if [[ -n "$baseline_case" ]]; then
-              validate_repo_path "baseline_case" "$baseline_case"
-              baseline_source="case-yaml"
-              baseline_path="baselines/$baseline_case/evidence.json"
-            fi
-          fi
+          selected_target="${TARGET_PATH_INPUT:-group:update-triggers}"
+          : > scan-targets.txt
+          write_group_targets "$selected_target"
 
-          if [[ -z "$baseline_path" ]]; then
-            baseline_source="default"
-            baseline_path="baselines/$TARGET_PATH/evidence.json"
-          fi
-
-          validate_repo_path "baseline_evidence_path" "$baseline_path"
-
-          echo "baseline_path=$baseline_path" >> "$GITHUB_OUTPUT"
-          echo "baseline_source=$baseline_source" >> "$GITHUB_OUTPUT"
-          if [[ -f "$baseline_path" ]]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-            echo "Using $baseline_source baseline evidence: $baseline_path"
-            exit 0
-          fi
-          if [[ "$baseline_source" == "override" ]]; then
-            echo "Baseline evidence not found: $baseline_path" >&2
+          if [[ ! -s scan-targets.txt ]]; then
+            echo "No target_path entries were provided." >&2
             exit 2
           fi
-          echo "enabled=false" >> "$GITHUB_OUTPUT"
-          echo "No $baseline_source baseline evidence found at $baseline_path; running absolute scan only."
+
+          while IFS= read -r target_path; do
+            validate_repo_path "target_path" "$target_path"
+            if [[ ! -d "$target_path" ]]; then
+              echo "target_path does not exist or is not a directory: $target_path" >&2
+              exit 2
+            fi
+          done < scan-targets.txt
+
+          target_count="$(wc -l < scan-targets.txt | tr -d ' ')"
+          if [[ -n "${BASELINE_EVIDENCE_PATH_INPUT:-}" ]]; then
+            if [[ "$target_count" != "1" ]]; then
+              echo "baseline_evidence_path override is supported only for a single case target_path." >&2
+              exit 2
+            fi
+          fi
+
+          echo "Validated scan targets:"
+          cat scan-targets.txt
 
       - name: Run AI advisory scan
         env:
-          TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
         run: |
-          report_group="$TARGET_PATH"
-          if [[ "$report_group" == "." ]]; then
-            report_group="cases"
-          fi
-          docker run --rm \
-            --user "$(id -u):$(id -g)" \
-            --add-host=host.docker.internal:host-gateway \
-            -v "${{ github.workspace }}:/workspace" \
-            -e HOME=/tmp \
-            -e npm_config_cache=/tmp/npm-cache \
-            -e PIP_CACHE_DIR=/tmp/pip-cache \
-            -e GEMINI_API_KEY="${GEMINI_API_KEY:-}" \
-            -e GROQ_API_KEY="${GROQ_API_KEY:-}" \
-            -e CEREBRAS_API_KEY="${CEREBRAS_API_KEY:-}" \
-            ai-supply-chain-agent \
-            scan "/workspace/${{ steps.scan-target.outputs.target_path }}" \
-            --mode ai \
-            --report-group "$report_group" \
-            --ai-provider "${{ inputs.ai_provider }}" \
-            --gemini-model "${{ inputs.gemini_model }}" \
-            --gemini-url "https://generativelanguage.googleapis.com/v1beta" \
-            --gemini-timeout "${{ inputs.gemini_timeout }}" \
-            --gemini-max-retries "${{ inputs.gemini_max_retries }}" \
-            --gemini-retry-backoff "${{ inputs.gemini_retry_backoff }}" \
-            --gemini-request-delay "${{ inputs.gemini_request_delay }}" \
-            --groq-model "${{ inputs.groq_model }}" \
-            --groq-url "https://api.groq.com/openai/v1" \
-            --groq-timeout "${{ inputs.groq_timeout }}" \
-            --groq-max-retries "${{ inputs.groq_max_retries }}" \
-            --groq-retry-backoff "${{ inputs.groq_retry_backoff }}" \
-            --groq-request-delay "${{ inputs.groq_request_delay }}" \
-            --cerebras-model "${{ inputs.cerebras_model }}" \
-            --cerebras-url "https://api.cerebras.ai/v1" \
-            --cerebras-timeout "${{ inputs.cerebras_timeout }}" \
-            --cerebras-max-retries "${{ inputs.cerebras_max_retries }}" \
-            --cerebras-retry-backoff "${{ inputs.cerebras_retry_backoff }}" \
-            --cerebras-request-delay "${{ inputs.cerebras_request_delay }}" \
-            --ai-input-mode "${{ inputs.ai_input_mode }}" \
-            --collect-installed-npm \
-            --npm-install-timeout "180" \
-            --collect-pypi-metadata \
-            --pip-resolve-timeout "180" \
-            --collect-github-actions-dependencies \
-            --github-actions-download-timeout "60" \
-            --results-dir /workspace/results
+          result_dir="results/ai-$(date -u +%Y%m%dT%H%M%SZ)"
+          mkdir -p "$result_dir"
+          echo "$result_dir" > scan-result-dir.txt
+
+          while IFS= read -r target_path; do
+            report_group="$target_path"
+            echo "Scanning $target_path into $result_dir"
+            docker run --rm \
+              --user "$(id -u):$(id -g)" \
+              --add-host=host.docker.internal:host-gateway \
+              -v "${{ github.workspace }}:/workspace" \
+              -e HOME=/tmp \
+              -e npm_config_cache=/tmp/npm-cache \
+              -e PIP_CACHE_DIR=/tmp/pip-cache \
+              -e GEMINI_API_KEY="${GEMINI_API_KEY:-}" \
+              -e GROQ_API_KEY="${GROQ_API_KEY:-}" \
+              -e CEREBRAS_API_KEY="${CEREBRAS_API_KEY:-}" \
+              ai-supply-chain-agent \
+              scan "/workspace/$target_path" \
+              --mode ai \
+              --output "/workspace/$result_dir/report.md" \
+              --evidence-output "/workspace/$result_dir/evidence.json" \
+              --report-group "$report_group" \
+              --ai-provider "${{ inputs.ai_provider }}" \
+              --gemini-model "${{ inputs.gemini_model }}" \
+              --gemini-url "https://generativelanguage.googleapis.com/v1beta" \
+              --gemini-timeout "${{ inputs.gemini_timeout }}" \
+              --gemini-max-retries "${{ inputs.gemini_max_retries }}" \
+              --gemini-retry-backoff "${{ inputs.gemini_retry_backoff }}" \
+              --gemini-request-delay "${{ inputs.gemini_request_delay }}" \
+              --groq-model "${{ inputs.groq_model }}" \
+              --groq-url "https://api.groq.com/openai/v1" \
+              --groq-timeout "${{ inputs.groq_timeout }}" \
+              --groq-max-retries "${{ inputs.groq_max_retries }}" \
+              --groq-retry-backoff "${{ inputs.groq_retry_backoff }}" \
+              --groq-request-delay "${{ inputs.groq_request_delay }}" \
+              --cerebras-model "${{ inputs.cerebras_model }}" \
+              --cerebras-url "https://api.cerebras.ai/v1" \
+              --cerebras-timeout "${{ inputs.cerebras_timeout }}" \
+              --cerebras-max-retries "${{ inputs.cerebras_max_retries }}" \
+              --cerebras-retry-backoff "${{ inputs.cerebras_retry_backoff }}" \
+              --cerebras-request-delay "${{ inputs.cerebras_request_delay }}" \
+              --ai-input-mode "${{ inputs.ai_input_mode }}" \
+              --collect-installed-npm \
+              --npm-install-timeout "180" \
+              --collect-pypi-metadata \
+              --pip-resolve-timeout "180" \
+              --collect-github-actions-dependencies \
+              --github-actions-download-timeout "60"
+          done < scan-targets.txt
 
       - name: Run evidence comparison
-        if: steps.baseline-evidence.outputs.enabled == 'true'
         shell: bash
         env:
-          TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
+          BASELINE_EVIDENCE_PATH_INPUT: ${{ inputs.baseline_evidence_path }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
         run: |
-          result_dir="$(find results -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)"
-          if [[ -z "$result_dir" ]]; then
-            echo "No scan result directory found under results/." >&2
+          result_dir="$(cat scan-result-dir.txt)"
+          if [[ -z "$result_dir" || ! -d "$result_dir" ]]; then
+            echo "No scan result directory found." >&2
             exit 2
           fi
+
+          validate_repo_path() {
+            local label="$1"
+            local value="$2"
+            if [[ ! "$value" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+              echo "$label contains unsupported characters: $value" >&2
+              exit 2
+            fi
+            if [[ "$value" = /* || "$value" == *".."* || "$value" == *"//"* ]]; then
+              echo "$label must be repository-relative without .. segments: $value" >&2
+              exit 2
+            fi
+          }
+
+          resolve_baseline_path() {
+            local target_path="$1"
+            local baseline_path="${BASELINE_EVIDENCE_PATH_INPUT:-}"
+            local baseline_case=""
+            if [[ -n "$baseline_path" ]]; then
+              validate_repo_path "baseline_evidence_path" "$baseline_path"
+              printf '%s\n' "$baseline_path"
+              return 0
+            fi
+            if [[ -f "$target_path/case.yaml" ]]; then
+              baseline_case="$({ grep -E '^baseline_case:[[:space:]]*[A-Za-z0-9._/-]+[[:space:]]*$' "$target_path/case.yaml" || true; } | head -n 1 | sed -E 's/^baseline_case:[[:space:]]*//; s/[[:space:]]*$//')"
+              if [[ -n "$baseline_case" ]]; then
+                validate_repo_path "baseline_case" "$baseline_case"
+                printf 'baselines/%s/evidence.json\n' "$baseline_case"
+                return 0
+              fi
+            fi
+            printf 'baselines/%s/evidence.json\n' "$target_path"
+          }
 
           review_diff() {
             local output_dir="$1"
@@ -357,6 +411,10 @@ jobs:
             local head_evidence="$2"
             local baseline_path="$3"
             local output_dir="$result_dir/$group_path"
+            if [[ ! -f "$baseline_path" ]]; then
+              echo "No baseline for artifact group $group_path at $baseline_path; skipping comparison."
+              return 0
+            fi
             mkdir -p "$output_dir/diff"
             docker run --rm \
               --user "$(id -u):$(id -g)" \
@@ -371,28 +429,21 @@ jobs:
             review_diff "$output_dir"
           }
 
-          if [[ "$TARGET_PATH" != "." ]]; then
-            head_evidence="$result_dir/$TARGET_PATH/evidence/evidence.json"
-            if [[ ! -f "$head_evidence" ]]; then
-              echo "No artifact-group evidence.json found at $head_evidence." >&2
-              exit 2
-            fi
-            compare_one "$TARGET_PATH" "$head_evidence" "${{ steps.baseline-evidence.outputs.baseline_path }}"
-            exit 0
-          fi
-
           compared=0
-          while IFS= read -r head_evidence; do
-            group_path="${head_evidence#$result_dir/}"
-            group_path="${group_path%/evidence/evidence.json}"
-            baseline_path="baselines/$group_path/evidence.json"
-            if [[ -f "$baseline_path" ]]; then
-              compare_one "$group_path" "$head_evidence" "$baseline_path"
-              compared=$((compared + 1))
-            else
-              echo "No baseline for artifact group $group_path at $baseline_path; skipping comparison."
-            fi
-          done < <(find "$result_dir/cases" -type f -path '*/evidence/evidence.json' | sort)
+          while IFS= read -r target_path; do
+              head_evidence="$result_dir/$target_path/evidence/evidence.json"
+              if [[ ! -f "$head_evidence" ]]; then
+                echo "No artifact-group evidence.json found at $head_evidence." >&2
+                exit 2
+              fi
+              baseline_path="$(resolve_baseline_path "$target_path")"
+              if [[ -f "$baseline_path" ]]; then
+                compare_one "$target_path" "$head_evidence" "$baseline_path"
+                compared=$((compared + 1))
+              else
+                echo "No baseline for target $target_path at $baseline_path; uploaded absolute scan output only."
+              fi
+          done < scan-targets.txt
 
           if [[ "$compared" -eq 0 ]]; then
             echo "No artifact groups had matching baselines; uploaded absolute scan outputs only."
