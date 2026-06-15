@@ -196,6 +196,19 @@ jobs:
           BASELINE_EVIDENCE_PATH_INPUT: ${{ inputs.baseline_evidence_path }}
           TARGET_PATH: ${{ steps.scan-target.outputs.target_path }}
         run: |
+          validate_repo_path() {
+            local label="$1"
+            local value="$2"
+            if [[ ! "$value" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+              echo "$label contains unsupported characters: $value" >&2
+              exit 2
+            fi
+            if [[ "$value" = /* || "$value" == *".."* || "$value" == *"//"* ]]; then
+              echo "$label must be repository-relative without .. segments: $value" >&2
+              exit 2
+            fi
+          }
+
           baseline_path="${BASELINE_EVIDENCE_PATH_INPUT:-}"
           baseline_source="override"
           if [[ "$TARGET_PATH" == "." ]]; then
@@ -209,18 +222,23 @@ jobs:
             echo "Whole-repository scan selected; comparison will use baselines/<artifact-group>/evidence.json for each emitted evidence group."
             exit 0
           fi
+
+          if [[ -z "$baseline_path" && -f "$TARGET_PATH/case.yaml" ]]; then
+            baseline_case="$({ grep -E '^baseline_case:[[:space:]]*[A-Za-z0-9._/-]+[[:space:]]*$' "$TARGET_PATH/case.yaml" || true; } | head -n 1 | sed -E 's/^baseline_case:[[:space:]]*//; s/[[:space:]]*$//')"
+            if [[ -n "$baseline_case" ]]; then
+              validate_repo_path "baseline_case" "$baseline_case"
+              baseline_source="case-yaml"
+              baseline_path="baselines/$baseline_case/evidence.json"
+            fi
+          fi
+
           if [[ -z "$baseline_path" ]]; then
             baseline_source="default"
             baseline_path="baselines/$TARGET_PATH/evidence.json"
           fi
-          if [[ ! "$baseline_path" =~ ^[A-Za-z0-9._/-]+$ ]]; then
-            echo "baseline_evidence_path contains unsupported characters: $baseline_path" >&2
-            exit 2
-          fi
-          if [[ "$baseline_path" = /* || "$baseline_path" == *".."* || "$baseline_path" == *"//"* ]]; then
-            echo "baseline_evidence_path must be repository-relative without .. segments: $baseline_path" >&2
-            exit 2
-          fi
+
+          validate_repo_path "baseline_evidence_path" "$baseline_path"
+
           echo "baseline_path=$baseline_path" >> "$GITHUB_OUTPUT"
           echo "baseline_source=$baseline_source" >> "$GITHUB_OUTPUT"
           if [[ -f "$baseline_path" ]]; then
@@ -233,7 +251,7 @@ jobs:
             exit 2
           fi
           echo "enabled=false" >> "$GITHUB_OUTPUT"
-          echo "No default baseline evidence found at $baseline_path; running absolute scan only."
+          echo "No $baseline_source baseline evidence found at $baseline_path; running absolute scan only."
 
       - name: Run AI advisory scan
         env:

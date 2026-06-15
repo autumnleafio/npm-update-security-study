@@ -109,7 +109,7 @@ Main inputs:
 - `groq_model`: default `qwen/qwen3-32b`
 - `cerebras_model`: default `gpt-oss-120b`
 - `ai_input_mode`: `facts-and-metadata`, `facts`, or `raw`
-- `baseline_evidence_path`: optional single-case baseline override
+- `baseline_evidence_path`: optional single-case baseline override; leave blank for update-trigger cases with `baseline_case` in `case.yaml`
 - `scanner_ref`: scanner Git ref to build
 - `fixtures_ref`: fixture Git ref used to start registries
 - API reliability controls are provider-specific: `gemini_*`, `groq_*`, and `cerebras_*` retry/backoff/delay inputs
@@ -120,7 +120,7 @@ The scanner sends each artifact group to the model independently, so all-case sc
 
 ### Update-Triggered Scenarios
 
-Use the control case to establish reviewed baseline evidence, then scan the matching realistic update-trigger case and set `baseline_evidence_path` to the promoted baseline evidence from the control case. This models normal dependency usage followed by an update that introduces safe suspicious-looking evidence.
+Use the control case to establish reviewed baseline evidence, then scan the matching realistic update-trigger case. For update-trigger cases, leave `baseline_evidence_path` blank; the workflow reads `baseline_case` from `case.yaml` and resolves `baselines/<baseline_case>/evidence.json` automatically. This models normal dependency usage followed by an update that introduces safe suspicious-looking evidence.
 
 The experiment keeps the base state and the update state as separate static case directories and compares the deterministic `evidence.json` files produced from each state. This makes the research setup reproducible and keeps the focus on whether AI can reason from supply chain evidence changes.
 
@@ -188,7 +188,7 @@ First run for a case:
 
 Subsequent runs:
 
-1. Leave `baseline_evidence_path` empty to use `baselines/<target_path>/evidence.json`.
+1. Leave `baseline_evidence_path` empty. For update-trigger cases, CI uses `baseline_case` from `case.yaml`; otherwise it uses `baselines/<target_path>/evidence.json`.
 2. CI runs deterministic comparison after scanning.
 3. CI writes provider-independent `diff/evidence-diff.json` and `diff/evidence-diff-report.md`.
 4. CI then asks the selected model provider(s) to review that same diff and writes `diff/models/<model>.md`.

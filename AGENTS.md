@@ -36,7 +36,7 @@ Use provider IDs for routing only. Use configured model names for report suffixe
 ## Evidence and Baseline Rules
 
 - Baseline evidence must be promoted by a human after reviewing workflow artifacts; do not add workflow logic that automatically commits AI scan results back to the repository.
-- Default baseline evidence paths follow `baselines/<target_path>/evidence.json`.
+- Single-case baseline resolution order is: explicit `baseline_evidence_path`, `baseline_case` from `<target_path>/case.yaml` mapped to `baselines/<baseline_case>/evidence.json`, then `baselines/<target_path>/evidence.json`.
 - For `target_path=.`, compare each emitted case `<artifact-group>/evidence/evidence.json` against `baselines/<artifact-group>/evidence.json` when that baseline exists.
 - Whole-repository AI runs are scoped to `cases/` outputs; do not treat repository-level workflow evidence as a research case unless explicitly adding that case.
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
