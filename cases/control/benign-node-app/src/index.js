@@ -1,2 +1,1 @@
-console.log("benign sample application");
-
+console.log("sample application");

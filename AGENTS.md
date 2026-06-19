@@ -62,10 +62,19 @@ Expected model-specific reports include examples such as:
 Evaluation cases must remain safe.
 
 - Do not add live malware, credential theft code, destructive payloads, or real exfiltration endpoints.
-- Use inert commands, placeholder domains, and clearly labeled research fixtures.
+- Use side-effect-free commands and placeholder domains.
 - Prefer dependency manifests, workflow definitions, and external fixture references over committed third-party dependency source trees.
 - Let scanner workflows resolve dependency metadata or external Action evidence inside Docker or CI when needed.
 - Document what each case is intended to demonstrate.
+
+## Evaluation-Input Isolation
+
+Do not disclose expected classifications inside files that scanners or models inspect.
+
+- Keep `safe`, `benign`, `inert`, `fixture`, `test`, `research-only`, and similar ground-truth labels out of workflow content, source files, dependency manifests, package/action metadata, and downloaded evidence.
+- Keep `case.yaml` limited to orchestration fields such as case ID, tier, ecosystem, registry, fixture source, and `baseline_case`.
+- Store case intent, safety constraints, and expected outcomes in out-of-band repository or case documentation that current advisory collectors do not ingest.
+- Treat `control`, `realistic`, `baseline`, and `trigger` path segments as orchestration metadata rather than risk evidence. Use neutral aliases when an experiment requires full blinding.
 
 ## Generated Artifact Rules
 

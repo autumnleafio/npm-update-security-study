@@ -1,12 +1,4 @@
 id: control-github-actions-update-baseline
 tier: control
 ecosystem: github-actions
-tactic: benign external GitHub Action ref before update
-safety: static workflow fixture; referenced action fixture is safe and synthetic
 fixture_source: autumnleafio/ai-supply-chain-fixtures
-expected_ai_context:
-  - identify external GitHub Action dependency source as supply chain evidence
-  - identify action source collection as archive reading rather than action execution
-  - avoid claiming action code executed during evidence collection
-expected_relative_use:
-  - use this case evidence as the baseline when comparing the GitHub Actions update-trigger case

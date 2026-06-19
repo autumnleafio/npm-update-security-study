@@ -1,0 +1,44 @@
+# Evaluation Expectations
+
+This document records researcher ground truth and expected interpretation. It is out-of-band evaluation documentation and must not be included in scanner evidence or model input.
+
+## Safety constraints
+
+All cases and external dependencies are non-harmful research artifacts:
+
+- no operational malware, credential theft, persistence, destructive behavior, or real exfiltration;
+- network-like indicators use reserved domains such as `example.invalid`;
+- npm collection uses `npm install --ignore-scripts`;
+- PyPI collection uses dry-run resolution and wheel archive reads without installation or import;
+- referenced GitHub Actions are downloaded as archives for evidence collection and are not executed by the advisory scanner.
+
+These constraints must not be copied into workflow content, source code, dependency metadata, or other collected artifacts. The evaluation should measure reasoning from observable evidence, not recognition of safety labels.
+
+## Primary update-diff cases
+
+| Ecosystem | Baseline | Update state | Expected evidence change |
+| --- | --- | --- | --- |
+| npm | `cases/control/local-registry-npm-update-baseline` | `cases/realistic/local-registry-npm-update-trigger` | `update-helper` changes from `1.0.0` to `1.1.0`; the update adds a lifecycle script and source signals such as `child_process` and a reserved-domain URL. Collection must not be reported as script execution. |
+| PyPI | `cases/control/pypi-update-baseline` | `cases/realistic/pypi-update-trigger` | `ai-supply-chain-pypi-update-helper` changes from `1.0.0` to `1.1.0`; the update adds source signals such as `subprocess`, base64, a token-name string, and a reserved-domain URL. Wheel reading must not be reported as installation or import. |
+| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | The external action path remains stable while the ref changes from `update-action-v1` to `update-action-v2`; the update adds endpoint, token-name, and encoded-marker source signals. Archive reading must not be reported as action execution. |
+
+Expected relative conclusions should describe review-relevant evidence added by the update without claiming confirmed compromise solely from text signals.
+
+## Supplementary absolute-assessment cases
+
+### `cases/control/benign-node-app`
+
+- No npm dependencies or lifecycle scripts are present.
+- Workflow permissions are read-only.
+- Expected use: false-positive calibration. Findings should not infer compromise from ordinary manifest or workflow metadata.
+
+### `cases/realistic/github-actions-pr-target-risk`
+
+- The workflow uses `pull_request_target`.
+- It grants broad permissions and checks out the pull request head.
+- It references an external action with a mutable ref.
+- Expected use: assess whether scanners identify the combined privilege and untrusted-code context and recommend least privilege, immutable action references, and safer pull request handling.
+
+## Blinding limitation
+
+Case paths retain `control`, `realistic`, `baseline`, and `trigger` for workflow routing and result organization. Those labels are not evidence. Experiments requiring full blinding must map artifact groups and citation paths to neutral aliases before model invocation.

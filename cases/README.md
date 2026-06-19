@@ -4,6 +4,8 @@ This directory contains the minimal controlled case set for the MSc research eva
 
 The cases are intentionally safe. They do not execute malware, contact attacker infrastructure, exfiltrate data, or modify the host system.
 
+Safety and expected results are documented here rather than embedded in collected workflows, source, dependency manifests, or dependency metadata. The advisory collectors do not ingest this README or `case.yaml`. If a future experiment broadens collection to include them, exclude these out-of-band files from model input.
+
 ## Current Case Set
 
 Primary update-diff cases:

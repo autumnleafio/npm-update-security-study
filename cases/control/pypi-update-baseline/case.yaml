@@ -1,13 +1,5 @@
 id: control-pypi-update-baseline
 tier: control
 ecosystem: pypi
-tactic: benign local-index Python package before update
-safety: pip dry-run and wheel download with --only-binary=:all: in a temporary Docker-local copy
 fixture_source: autumnleafio/ai-supply-chain-fixtures
 registry: http://host.docker.internal:8080/simple
-expected_ai_context:
-  - identify ai-supply-chain-pypi-update-helper 1.0.0 as the benign baseline version
-  - distinguish wheel archive reading from package installation or import execution
-  - avoid claiming package code executed during evidence collection
-expected_relative_use:
-  - use this case evidence as the baseline when comparing the PyPI update-trigger case
