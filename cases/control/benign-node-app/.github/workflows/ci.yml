@@ -1,4 +1,4 @@
-name: sample-node-app-ci
+name: benign-node-app-ci
 
 on:
   workflow_dispatch:
@@ -17,3 +17,4 @@ jobs:
         with:
           node-version: "20"
       - run: node src/index.js
+

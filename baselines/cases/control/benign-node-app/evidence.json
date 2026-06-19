@@ -345,9 +345,9 @@
       "ecosystem": "npm",
       "fact_type": "npm_package",
       "source_path": "cases/control/benign-node-app/package.json",
-      "summary": "npm package manifest observed for sample-node-app@1.0.0",
+      "summary": "npm package manifest observed for benign-node-app@1.0.0",
       "details": {
-        "package": "sample-node-app",
+        "package": "benign-node-app",
         "version": "1.0.0",
         "scope": "repository"
       },
@@ -358,9 +358,9 @@
       "ecosystem": "npm",
       "fact_type": "npm_no_declared_dependencies",
       "source_path": "cases/control/benign-node-app/package.json",
-      "summary": "sample-node-app declares no npm dependency fields in this manifest",
+      "summary": "benign-node-app declares no npm dependency fields in this manifest",
       "details": {
-        "package": "sample-node-app",
+        "package": "benign-node-app",
         "scope": "repository"
       },
       "executed": false
@@ -370,9 +370,9 @@
       "ecosystem": "npm",
       "fact_type": "npm_no_lifecycle_scripts",
       "source_path": "cases/control/benign-node-app/package.json",
-      "summary": "sample-node-app has no npm install-time lifecycle scripts in this manifest",
+      "summary": "benign-node-app has no npm install-time lifecycle scripts in this manifest",
       "details": {
-        "package": "sample-node-app",
+        "package": "benign-node-app",
         "checked_scripts": [
           "install",
           "postinstall",
@@ -391,13 +391,13 @@
       "details": {
         "group": "cases/control/benign-node-app",
         "risk_signal_fact_count": 3,
-        "mitigating_context_fact_count": 5,
+        "benign_context_fact_count": 5,
         "dependency_relation_fact_count": 2,
         "risk_signal_source_paths": [
           "cases/control/benign-node-app/.github-actions-dependencies/actions/checkout@v4/./dist/index.js",
           "cases/control/benign-node-app/.github/workflows/ci.yml"
         ],
-        "mitigating_fact_types": [
+        "benign_fact_types": [
           "github_actions_read_only_permissions",
           "npm_no_declared_dependencies",
           "npm_no_lifecycle_scripts",

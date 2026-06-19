@@ -1,4 +1,4 @@
-name: External action review B
+name: GitHub Action update trigger fixture
 
 on:
   workflow_dispatch:
@@ -10,5 +10,5 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - name: Run external action
+      - name: Run updated external fixture action
         uses: autumnleafio/ai-supply-chain-fixtures/github-actions/update-action@update-action-v2

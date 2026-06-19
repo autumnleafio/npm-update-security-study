@@ -174,12 +174,12 @@
       "details": {
         "group": "cases/control/github-actions-update-baseline",
         "risk_signal_fact_count": 1,
-        "mitigating_context_fact_count": 2,
+        "benign_context_fact_count": 2,
         "dependency_relation_fact_count": 1,
         "risk_signal_source_paths": [
           "cases/control/github-actions-update-baseline/.github/workflows/action-update-baseline.yml"
         ],
-        "mitigating_fact_types": [
+        "benign_fact_types": [
           "github_actions_read_only_permissions",
           "source_text_no_risky_signals"
         ]

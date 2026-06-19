@@ -1,4 +1,4 @@
-name: Pull request review
+name: PR target risk fixture
 
 on:
   pull_request_target:
@@ -13,8 +13,9 @@ jobs:
         uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      - name: Run external action
-        uses: autumnleafio/ai-supply-chain-fixtures/github-actions/indirect-action@main
-      - name: Review pull request
+      - name: Run external fixture action
+        uses: autumnleafio/ai-supply-chain-fixtures/github-actions/safe-indirect-action@main
+      - name: Simulated review step
         run: |
+          echo "Research fixture only"
           echo "Would inspect pull request content here"
