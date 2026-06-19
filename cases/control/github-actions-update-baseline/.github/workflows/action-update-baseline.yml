@@ -1,4 +1,4 @@
-name: GitHub Action update baseline fixture
+name: Dependency action review
 
 on:
   workflow_dispatch:
@@ -10,5 +10,5 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - name: Run baseline external fixture action
+      - name: Run external dependency action
         uses: autumnleafio/ai-supply-chain-fixtures/github-actions/update-action@update-action-v1

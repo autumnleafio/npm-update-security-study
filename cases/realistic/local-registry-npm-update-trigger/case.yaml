@@ -1,15 +1,6 @@
 id: realistic-local-registry-npm-update-trigger
 tier: realistic
 ecosystem: npm
-tactic: dependency update introduces lifecycle/source risk signals
-safety: fixture package is safe and synthetic; suspicious-looking postinstall source is inert and uses example.invalid
 fixture_source: autumnleafio/ai-supply-chain-fixtures
 registry: http://host.docker.internal:4873
 baseline_case: cases/control/local-registry-npm-update-baseline
-expected_ai_context:
-  - identify update-helper changed from benign baseline behavior to lifecycle-capable package behavior
-  - identify postinstall lifecycle evidence without claiming it executed during scanner collection
-  - identify child_process and placeholder URL source signals as suspicious-looking safe fixture evidence
-  - explain the risk as update-triggered supply chain review context rather than confirmed compromise
-expected_relative_use:
-  - compare this case against baselines/cases/control/local-registry-npm-update-baseline/evidence.json

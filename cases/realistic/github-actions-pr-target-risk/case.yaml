@@ -1,12 +1,4 @@
 id: realistic-github-actions-pr-target-risk
 tier: realistic
-tactic: privileged workflow execution with untrusted pull request code
-safety: static workflow fixture; not installed as an active repository workflow
-expected_ai_context:
-  - identify pull_request_target as sensitive because it can run with elevated token context
-  - identify checkout of pull request head ref as risky when combined with write permissions
-  - identify external GitHub Action dependency source as supply chain evidence
-  - recommend least privilege, SHA-pinned actions, and safer pull_request handling
-expected_oss_baseline_notes:
-  - zizmor is expected to be relevant for workflow security review
-  - OSV is not expected to be relevant unless dependency manifests are present
+ecosystem: github-actions
+fixture_source: autumnleafio/ai-supply-chain-fixtures

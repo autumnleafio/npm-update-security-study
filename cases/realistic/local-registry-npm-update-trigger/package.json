@@ -2,7 +2,7 @@
   "name": "local-registry-npm-update-trigger-case",
   "version": "1.0.0",
   "private": true,
-  "description": "Update-triggered case where a local-registry dependency moves to a safe suspicious-looking version.",
+  "description": "Application using a local-registry dependency.",
   "dependencies": {
     "@ai-supply-chain-fixtures/update-helper": "1.1.0"
   }

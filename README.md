@@ -15,6 +15,16 @@ What contextual review guidance can AI models provide from deterministic supply 
 
 The cases are safe research fixtures. They must not contain operational malware, credential theft, destructive behavior, or real exfiltration.
 
+### Evaluation-input isolation
+
+Safety constraints and expected outcomes are ground truth for researchers, not evidence for scanners or models. Keep labels such as `safe`, `benign`, `inert`, `fixture`, `test`, and `research-only` out of workflow content, source files, dependency manifests, package metadata, action metadata, and downloaded dependency artifacts.
+
+`case.yaml` is limited to orchestration and baseline-routing metadata. Case intent, safety rationale, and expected interpretation belong in repository-level or case README documentation, which the AI advisory collectors do not ingest. If an experiment adds a broader collector or scanner that reads those files, explicitly exclude the out-of-band documentation or move it outside the scanned target.
+
+The directory names `control`, `realistic`, `baseline`, and `trigger` remain useful orchestration labels and can appear in evidence paths. They must not be treated as substantive evidence. A fully blinded experiment should provide neutral model-facing aliases for case groups and evidence paths.
+
+Researcher ground truth, safety constraints, and case-specific expected interpretation are maintained in [`EVALUATION_EXPECTATIONS.md`](EVALUATION_EXPECTATIONS.md).
+
 ## Evaluation Cases
 
 Current cases are organized into primary update-diff cases and supplementary absolute-assessment cases.
@@ -125,7 +135,7 @@ For selected multi-case runs, choose a predefined `group:*` value. This keeps th
 
 ### Update-Triggered Scenarios
 
-Use the control case to establish reviewed baseline evidence, then scan the matching realistic update-trigger case. For update-trigger cases, leave `baseline_evidence_path` blank; the workflow reads `baseline_case` from `case.yaml` and resolves `baselines/<baseline_case>/evidence.json` automatically. This models normal dependency usage followed by an update that introduces safe suspicious-looking evidence.
+Use the control case to establish reviewed baseline evidence, then scan the matching realistic update-trigger case. For update-trigger cases, leave `baseline_evidence_path` blank; the workflow reads `baseline_case` from `case.yaml` and resolves `baselines/<baseline_case>/evidence.json` automatically. This models normal dependency usage followed by an update that introduces additional review signals.
 
 The experiment keeps the base state and the update state as separate static case directories and compares the deterministic `evidence.json` files produced from each state. This makes the research setup reproducible and keeps the focus on whether AI can reason from supply chain evidence changes.
 
