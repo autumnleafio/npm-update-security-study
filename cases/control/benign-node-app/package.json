@@ -1,5 +1,5 @@
 {
-  "name": "benign-node-app",
+  "name": "sample-node-app",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -7,4 +7,3 @@
   },
   "dependencies": {}
 }
-

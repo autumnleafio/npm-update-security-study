@@ -81,7 +81,7 @@
       "details": {
         "package": "ai-supply-chain-pypi-update-helper",
         "version": "1.0.0",
-        "summary": "Benign PyPI baseline package for update-triggered supply chain scenario evaluation.",
+        "summary": "PyPI update-helper package.",
         "collection_method": "wheel archive read"
       },
       "executed": false
@@ -179,10 +179,10 @@
       "details": {
         "group": "cases/control/pypi-update-baseline",
         "risk_signal_fact_count": 0,
-        "benign_context_fact_count": 1,
+        "mitigating_context_fact_count": 1,
         "dependency_relation_fact_count": 2,
         "risk_signal_source_paths": [],
-        "benign_fact_types": [
+        "mitigating_fact_types": [
           "source_text_no_risky_signals"
         ]
       },
