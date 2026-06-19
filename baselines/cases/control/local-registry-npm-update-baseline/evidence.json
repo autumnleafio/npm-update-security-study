@@ -46,9 +46,9 @@
         "package": "@ai-supply-chain-fixtures/update-helper",
         "version": "1.0.0",
         "dependency_depth": 1,
-        "dependency_path": "local-registry-npm-update-baseline-case > @ai-supply-chain-fixtures/update-helper",
+        "dependency_path": "registry-consumer-a > @ai-supply-chain-fixtures/update-helper",
         "dependency_path_packages": [
-          "local-registry-npm-update-baseline-case",
+          "registry-consumer-a",
           "@ai-supply-chain-fixtures/update-helper"
         ],
         "dependency_scope": "direct",
@@ -133,9 +133,9 @@
       "ecosystem": "npm",
       "fact_type": "npm_package",
       "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
-      "summary": "npm package manifest observed for local-registry-npm-update-baseline-case@1.0.0",
+      "summary": "npm package manifest observed for registry-consumer-a@1.0.0",
       "details": {
-        "package": "local-registry-npm-update-baseline-case",
+        "package": "registry-consumer-a",
         "version": "1.0.0",
         "scope": "repository"
       },
@@ -146,9 +146,9 @@
       "ecosystem": "npm",
       "fact_type": "npm_dependency_relation",
       "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
-      "summary": "local-registry-npm-update-baseline-case declares npm dependencies dependency @ai-supply-chain-fixtures/update-helper",
+      "summary": "registry-consumer-a declares npm dependencies dependency @ai-supply-chain-fixtures/update-helper",
       "details": {
-        "package": "local-registry-npm-update-baseline-case",
+        "package": "registry-consumer-a",
         "dependency": "@ai-supply-chain-fixtures/update-helper",
         "specifier": "1.0.0",
         "dependency_field": "dependencies",
@@ -161,9 +161,9 @@
       "ecosystem": "npm",
       "fact_type": "npm_no_lifecycle_scripts",
       "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
-      "summary": "local-registry-npm-update-baseline-case has no npm install-time lifecycle scripts in this manifest",
+      "summary": "registry-consumer-a has no npm install-time lifecycle scripts in this manifest",
       "details": {
-        "package": "local-registry-npm-update-baseline-case",
+        "package": "registry-consumer-a",
         "checked_scripts": [
           "install",
           "postinstall",
@@ -182,10 +182,10 @@
       "details": {
         "group": "cases/control/local-registry-npm-update-baseline",
         "risk_signal_fact_count": 0,
-        "benign_context_fact_count": 3,
+        "mitigating_context_fact_count": 3,
         "dependency_relation_fact_count": 1,
         "risk_signal_source_paths": [],
-        "benign_fact_types": [
+        "mitigating_fact_types": [
           "npm_no_declared_dependencies",
           "npm_no_lifecycle_scripts"
         ]
