@@ -1,7 +1,7 @@
 {
   "target": "/workspace/cases/control/pypi-update-baseline (cases/control/pypi-update-baseline)",
   "mode": "ai",
-  "generated_at": "2026-06-19T12:36:35.172656+00:00",
+  "generated_at": "2026-06-20T12:37:09.627151+00:00",
   "findings": [],
   "ai_assessment": null,
   "ai_input_mode": "facts-and-metadata",
@@ -50,9 +50,9 @@
         "version": "1.0.0",
         "url": "http://host.docker.internal:8080/packages/ai_supply_chain_pypi_update_helper-1.0.0-py3-none-any.whl",
         "archive_info": {
-          "hash": "sha256=ec1b39ca4e890bbfacdbf2b34c3b59d346e1586e826b05dc157f47feb0334621",
+          "hash": "sha256=cab7bdc3c8e041e43a13d8253394b4d41adb3823ac8e62b6021895151d29fb73",
           "hashes": {
-            "sha256": "ec1b39ca4e890bbfacdbf2b34c3b59d346e1586e826b05dc157f47feb0334621"
+            "sha256": "cab7bdc3c8e041e43a13d8253394b4d41adb3823ac8e62b6021895151d29fb73"
           }
         }
       },
@@ -116,7 +116,7 @@
       "ecosystem": "pypi",
       "fact_type": "source_text_no_risky_signals",
       "source_path": "cases/control/pypi-update-baseline/.ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-1.0.0-py3-none-any.whl/ai_supply_chain_pypi_update_helper.py",
-      "summary": "source text was reviewed by the evidence compiler and no configured risky text signals were extracted",
+      "summary": "source text was reviewed by the evidence compiler and no configured review signals were extracted",
       "details": {
         "artifact_type": "pypi-wheel-python-source",
         "checked_signals": [
@@ -125,10 +125,23 @@
           "curl_pipe_shell",
           "eval",
           "netcat",
-          "network_placeholder",
           "subprocess",
+          "url_literal",
           "wget_pipe_shell"
-        ]
+        ],
+        "has_review_signal": false,
+        "url_literal_observed": false,
+        "url_literals": [],
+        "reserved_domain_literal_observed": false,
+        "reserved_domain_literals": [],
+        "network_client_reference_observed": false,
+        "network_request_call_observed": false,
+        "environment_access_observed": false,
+        "command_execution_api_reference_observed": false,
+        "command_execution_call_observed": false,
+        "dynamic_execution_call_observed": false,
+        "shell_download_pipe_observed": false,
+        "encoding_api_reference_observed": false
       },
       "executed": false
     },
@@ -205,7 +218,17 @@
         "has_wheel_metadata": true,
         "has_source_signal": false,
         "signals": [],
-        "has_risky_text_signal": false,
+        "has_review_signal": false,
+        "url_literal_observed": false,
+        "reserved_domain_literal_observed": false,
+        "network_client_reference_observed": false,
+        "network_request_call_observed": false,
+        "environment_access_observed": false,
+        "command_execution_api_reference_observed": false,
+        "command_execution_call_observed": false,
+        "dynamic_execution_call_observed": false,
+        "shell_download_pipe_observed": false,
+        "encoding_api_reference_observed": false,
         "source_fact_ids": [
           "fact-0003",
           "fact-0005"
