@@ -1,7 +1,7 @@
 {
   "target": "/workspace/cases/control/github-actions-update-baseline (cases/control/github-actions-update-baseline)",
   "mode": "ai",
-  "generated_at": "2026-06-19T12:37:47.738781+00:00",
+  "generated_at": "2026-06-20T12:38:21.861954+00:00",
   "findings": [],
   "ai_assessment": null,
   "ai_input_mode": "facts-and-metadata",
@@ -68,7 +68,7 @@
       "ecosystem": "github-actions",
       "fact_type": "source_text_no_risky_signals",
       "source_path": "cases/control/github-actions-update-baseline/.github-actions-dependencies/autumnleafio/ai-supply-chain-fixtures@update-action-v1/github-actions/update-action/dist/index.js",
-      "summary": "source text was reviewed by the evidence compiler and no configured risky text signals were extracted",
+      "summary": "source text was reviewed by the evidence compiler and no configured review signals were extracted",
       "details": {
         "artifact_type": "github-action-javascript-source",
         "checked_signals": [
@@ -77,10 +77,23 @@
           "curl_pipe_shell",
           "eval",
           "netcat",
-          "network_placeholder",
           "subprocess",
+          "url_literal",
           "wget_pipe_shell"
-        ]
+        ],
+        "has_review_signal": false,
+        "url_literal_observed": false,
+        "url_literals": [],
+        "reserved_domain_literal_observed": false,
+        "reserved_domain_literals": [],
+        "network_client_reference_observed": false,
+        "network_request_call_observed": false,
+        "environment_access_observed": false,
+        "command_execution_api_reference_observed": false,
+        "command_execution_call_observed": false,
+        "dynamic_execution_call_observed": false,
+        "shell_download_pipe_observed": false,
+        "encoding_api_reference_observed": false
       },
       "executed": false
     },
