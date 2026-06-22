@@ -425,6 +425,31 @@ The primary research claim must be phrased accordingly:
 It does not measure unrestricted end-to-end malware discovery from arbitrary
 repository content, nor does it prove runtime attack execution.
 
+### 13. Stable npm root application identity
+
+The first commit-pinned update run exposed a case-construction confounder. The
+npm baseline and update directories used different root `package.json` names:
+one included `baseline` and the other included `trigger`. Although the dependency
+under evaluation correctly changed from `1.0.0` to `1.1.0`, the deterministic
+diff and model review also reported a root application identity change.
+
+Both states now use the same root package name,
+`local-registry-npm-update-case`. The intended experimental delta is therefore
+limited to the dependency version and the lifecycle/source evidence introduced
+by that dependency update.
+
+Improvement:
+
+- removes a non-causal application rename from the npm comparison;
+- better models a real application receiving a dependency update;
+- prevents model attention from being spent on an orchestration-only name
+  change.
+
+Cost:
+
+- the reviewed npm baseline evidence must be regenerated once because root
+  package facts and the dependency path include the application name.
+
 ## Valid conclusions
 
 The current experiment supports the following claims:

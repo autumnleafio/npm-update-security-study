@@ -37,7 +37,7 @@ These constraints must not be copied into workflow content, source code, depende
 
 | Ecosystem | Baseline | Update state | Expected evidence change |
 | --- | --- | --- | --- |
-| npm | `cases/control/local-registry-npm-update-baseline` | `cases/realistic/local-registry-npm-update-trigger` | `update-helper` changes from `1.0.0` to `1.1.0`; the update adds a lifecycle script and source signals such as `child_process` and a reserved-domain URL. Collection must not be reported as script execution. |
+| npm | `cases/control/local-registry-npm-update-baseline` | `cases/realistic/local-registry-npm-update-trigger` | The root application identity remains `local-registry-npm-update-case`; only `update-helper` changes from `1.0.0` to `1.1.0`. The update adds a lifecycle script and source signals such as `child_process` and a reserved-domain URL. Collection must not be reported as script execution. |
 | PyPI | `cases/control/pypi-update-baseline` | `cases/realistic/pypi-update-trigger` | `ai-supply-chain-pypi-update-helper` changes from `1.0.0` to `1.1.0`; configured review signals include `subprocess` and base64, while the source also contains a token-name string and reserved-domain URL. Wheel reading must not be reported as installation or import. |
 | GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | The external action path remains stable while the ref changes from `update-action-v1` to `update-action-v3`; the updated source adds an uninvoked function containing `fetch()`, environment access, base64 decoding, and `childProcess.exec()`. Static call evidence should be review-relevant, while archive reading must not be reported as action execution or runtime network activity. |
 
