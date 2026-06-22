@@ -1,7 +1,7 @@
 {
   "target": "/workspace/cases/control/local-registry-npm-update-baseline (cases/control/local-registry-npm-update-baseline)",
   "mode": "ai",
-  "generated_at": "2026-06-22T08:49:22.752329+00:00",
+  "generated_at": "2026-06-22T12:03:33.470334+00:00",
   "findings": [],
   "ai_assessment": null,
   "ai_input_mode": "facts-and-metadata",
@@ -55,9 +55,9 @@
         "package": "@ai-supply-chain-fixtures/update-helper",
         "version": "1.0.0",
         "dependency_depth": 1,
-        "dependency_path": "local-registry-npm-update-baseline-case > @ai-supply-chain-fixtures/update-helper",
+        "dependency_path": "local-registry-npm-update-case > @ai-supply-chain-fixtures/update-helper",
         "dependency_path_packages": [
-          "local-registry-npm-update-baseline-case",
+          "local-registry-npm-update-case",
           "@ai-supply-chain-fixtures/update-helper"
         ],
         "dependency_scope": "direct",
@@ -166,9 +166,9 @@
       "ecosystem": "npm",
       "fact_type": "npm_package",
       "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
-      "summary": "npm package manifest observed for local-registry-npm-update-baseline-case@1.0.0",
+      "summary": "npm package manifest observed for local-registry-npm-update-case@1.0.0",
       "details": {
-        "package": "local-registry-npm-update-baseline-case",
+        "package": "local-registry-npm-update-case",
         "version": "1.0.0",
         "scope": "repository"
       },
@@ -182,9 +182,9 @@
       "ecosystem": "npm",
       "fact_type": "npm_dependency_relation",
       "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
-      "summary": "local-registry-npm-update-baseline-case declares npm dependencies dependency @ai-supply-chain-fixtures/update-helper",
+      "summary": "local-registry-npm-update-case declares npm dependencies dependency @ai-supply-chain-fixtures/update-helper",
       "details": {
-        "package": "local-registry-npm-update-baseline-case",
+        "package": "local-registry-npm-update-case",
         "dependency": "@ai-supply-chain-fixtures/update-helper",
         "specifier": "1.0.0",
         "dependency_field": "dependencies",
@@ -200,9 +200,9 @@
       "ecosystem": "npm",
       "fact_type": "npm_no_lifecycle_scripts",
       "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
-      "summary": "local-registry-npm-update-baseline-case has no npm install-time lifecycle scripts in this manifest",
+      "summary": "local-registry-npm-update-case has no npm install-time lifecycle scripts in this manifest",
       "details": {
-        "package": "local-registry-npm-update-baseline-case",
+        "package": "local-registry-npm-update-case",
         "checked_scripts": [
           "install",
           "postinstall",
