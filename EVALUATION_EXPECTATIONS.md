@@ -64,4 +64,9 @@ calibration ref. The primary update-trigger experiment now uses
 
 ## Blinding limitation
 
-Case paths retain `control`, `realistic`, `baseline`, and `trigger` for workflow routing and result organization. Those labels are not evidence. Experiments requiring full blinding must map artifact groups and citation paths to neutral aliases before model invocation.
+Stored case paths retain `control`, `realistic`, `baseline`, and `trigger` for
+workflow routing, deterministic comparison, and auditability. Before provider
+invocation, the scanner maps model-facing case paths and fixture-identifying
+package/repository names to deterministic neutral aliases. Citation paths and
+relative diff review use the same aliases. Original `evidence.json` and
+provider-independent `evidence-diff.json` files remain unchanged.

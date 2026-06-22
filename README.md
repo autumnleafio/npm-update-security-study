@@ -143,13 +143,18 @@ Main inputs:
 - `cerebras_model`: default `gpt-oss-120b`
 - `ai_input_mode`: `facts-and-metadata`, `facts`, or `raw`
 - `baseline_evidence_path`: optional baseline override for one single case only; leave blank for predefined group runs and update-trigger cases with `baseline_case` in `case.yaml`
-- `scanner_ref`: scanner Git ref to build
-- `fixtures_ref`: fixture Git ref used to start registries
+- `scanner_ref`: scanner Git ref to build; the final research default is pinned to scanner commit `5c0c452149bb83cf337553b4bb379de9ec34eb6f`
+- `fixtures_ref`: fixture Git ref used to start registries; the final research default is pinned to fixture commit `874dd00e9d21172a85496d44b7907b1d0001707a`
 - API reliability controls are provider-specific: `gemini_*`, `groq_*`, and `cerebras_*` retry/backoff/delay inputs
 
 The workflow intentionally keeps API base URLs and evidence collection timeouts fixed rather than exposing them as manual inputs. This keeps `workflow_dispatch` under GitHub's 25-input limit and avoids changing evidence collection conditions between research runs.
 
 The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request.
+
+Each run also uploads `experiment-config.json` at the result root. It records
+the resolved evaluation, scanner, and fixture commit SHAs together with the
+selected provider, model names, input mode, target group, run ID, and runner
+platform. This is the authoritative configuration record for a reported run.
 
 For selected multi-case runs, choose a predefined `group:*` value. This keeps the GitHub Actions UI deterministic and avoids free-form path entry errors. Leave `baseline_evidence_path` empty for group runs so each case resolves its own baseline.
 

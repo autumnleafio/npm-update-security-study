@@ -355,6 +355,47 @@ fixture inputs, repeated builds must now produce identical wheel bytes and
 SHA256 values. A same-version hash change can therefore be treated as a
 meaningful fixture or build-tool change rather than routine timestamp noise.
 
+### 11. Model-facing blinding and commit-pinned experiment inputs
+
+Even after removing explicit safety claims from collected artifacts, model
+inputs still exposed orchestration paths such as `control`, `realistic`,
+`baseline`, and `trigger`, plus fixture-identifying package and repository
+names. A model could potentially use those names as shortcuts instead of
+reasoning from deterministic evidence.
+
+The scanner now creates a provider-only copy of each input and replaces those
+identifiers with deterministic neutral aliases such as `case-a` and
+`package-a`. The same aliasing is applied to:
+
+- raw, facts-only, and facts-and-metadata input modes;
+- valid citation paths and deterministic fallback output;
+- provider review of deterministic evidence diffs.
+
+The original `evidence.json` and provider-independent `evidence-diff.json`
+remain unchanged. This preserves auditability while reducing label leakage in
+model assessment.
+
+The evaluation workflow also uses commit-pinned defaults for the scanner and
+fixture repositories and writes `experiment-config.json` into each uploaded
+result. That file records resolved repository SHAs and provider/model/input-mode
+settings. This separates reproducible experiment identity from mutable branch
+names.
+
+Improvement:
+
+- model conclusions depend less on researcher-facing names;
+- citation validation remains aligned with exactly what the model sees;
+- final runs can be tied to exact scanner, fixture, and evaluation revisions.
+
+Remaining limitation:
+
+- the experiment is blinded against known orchestration and fixture identifiers,
+  not against every semantic clue in synthetic code;
+- hosted runner images, base container tags, provider implementations, and model
+  service behavior are not fully content-addressed;
+- temperature zero reduces sampling variation but does not guarantee identical
+  provider prose across repeated requests.
+
 ## Valid conclusions
 
 The current experiment supports the following claims:

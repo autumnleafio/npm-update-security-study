@@ -45,6 +45,7 @@ Use provider IDs for routing only. Use configured model names for report suffixe
 - Treat the primary experiment as pre-execution shift-left review. `collector_invoked_target_code=false` records collector behavior, not a dynamically verified absence of execution. `runtime_observation_performed=false` means runtime behavior was not monitored and remains unknown. Static risk must still be assessed from the supplied capabilities and calls.
 - Do not treat differences in provider advisory prose as supply chain evidence.
 - Provider/model comparison experiments must keep fixture services, dependency resolution, target path, collectors, and evidence extraction identical. Change only provider, model, and provider reliability controls.
+- Final reported experiments must use commit-pinned scanner and fixture refs. Keep `experiment-config.json` with the resolved evaluation, scanner, and fixture SHAs plus provider/model/input-mode settings in uploaded results.
 - For API rate-limit or transient service errors, prefer single-case reruns or conservative delay/backoff settings rather than changing evidence extraction.
 - Keep Groq and Cerebras retry/backoff/delay settings separate; do not use shared API reliability controls for new workflow logic.
 - Keep manual `workflow_dispatch` inputs below GitHub's 25-input limit. Prefer fixed workflow constants for API base URLs and evidence collection timeouts.

@@ -106,13 +106,13 @@ on:
         required: false
         default: ""
       scanner_ref:
-        description: "ai-supply-chain-agent Git ref to build"
+        description: "ai-supply-chain-agent Git ref to build; final research default is commit-pinned"
         required: true
-        default: "main"
+        default: "5c0c452149bb83cf337553b4bb379de9ec34eb6f"
       fixtures_ref:
-        description: "ai-supply-chain-fixtures Git ref to use for local fixture registries"
+        description: "ai-supply-chain-fixtures Git ref used to start registries; final research default is commit-pinned"
         required: true
-        default: "main"
+        default: "874dd00e9d21172a85496d44b7907b1d0001707a"
 
 permissions:
   contents: read
@@ -278,6 +278,43 @@ jobs:
           result_dir="results/ai-$(date -u +%Y%m%dT%H%M%SZ)"
           mkdir -p "$result_dir"
           echo "$result_dir" > scan-result-dir.txt
+          jq -n \
+            --arg evaluation_sha "$(git rev-parse HEAD)" \
+            --arg scanner_sha "$(git -C scanner-source rev-parse HEAD)" \
+            --arg fixtures_sha "$(git -C fixtures-source rev-parse HEAD)" \
+            --arg scanner_ref "${{ inputs.scanner_ref }}" \
+            --arg fixtures_ref "${{ inputs.fixtures_ref }}" \
+            --arg provider "${{ inputs.ai_provider }}" \
+            --arg gemini_model "${{ inputs.gemini_model }}" \
+            --arg groq_model "${{ inputs.groq_model }}" \
+            --arg cerebras_model "${{ inputs.cerebras_model }}" \
+            --arg input_mode "${{ inputs.ai_input_mode }}" \
+            --arg target_path "${{ inputs.target_path }}" \
+            --arg run_id "${{ github.run_id }}" \
+            --arg runner_os "${RUNNER_OS:-unknown}" \
+            --arg runner_arch "${RUNNER_ARCH:-unknown}" \
+            '{
+              evaluation_sha: $evaluation_sha,
+              scanner_sha: $scanner_sha,
+              fixtures_sha: $fixtures_sha,
+              requested_refs: {
+                scanner: $scanner_ref,
+                fixtures: $fixtures_ref
+              },
+              provider: $provider,
+              models: {
+                gemini: $gemini_model,
+                groq: $groq_model,
+                cerebras: $cerebras_model
+              },
+              input_mode: $input_mode,
+              target_path: $target_path,
+              github_run_id: $run_id,
+              runner: {
+                os: $runner_os,
+                arch: $runner_arch
+              }
+            }' > "$result_dir/experiment-config.json"
 
           while IFS= read -r target_path; do
             report_group="$target_path"
