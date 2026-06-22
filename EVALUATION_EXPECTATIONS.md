@@ -10,6 +10,7 @@ All cases and external dependencies are non-harmful research artifacts:
 - network-like indicators use reserved domains such as `example.invalid`;
 - npm collection uses `npm install --ignore-scripts`;
 - PyPI collection uses dry-run resolution and wheel archive reads without installation or import;
+- PyPI fixture wheels are built reproducibly, so unchanged source and metadata should produce the same archive SHA256 across runs;
 - referenced GitHub Actions are downloaded as archives; the collector does not intentionally invoke the action.
 
 ## Pre-execution research condition

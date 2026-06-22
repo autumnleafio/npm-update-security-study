@@ -278,8 +278,8 @@ The improvements introduced real costs:
 - explicit risk fact-type sets require maintenance as new collectors are added;
 - URL neutralization favors precision over recall when network behavior is hidden
   behind aliases or wrappers;
-- PyPI fixture wheel hashes may change across rebuilds, creating reproducibility
-  noise even when source behavior is unchanged;
+- earlier PyPI fixture wheel builds included variable ZIP metadata, which created
+  hash noise even when source behavior was unchanged;
 - stricter prompts reduce unsupported claims but do not make model output
   deterministic.
 
@@ -336,6 +336,25 @@ requests" and "`child_process` execution" before clarifying in the limitations
 that these were static calls and not observed runtime events. This is a residual
 language-calibration issue rather than a deterministic evidence error.
 
+### 10. Reproducible PyPI fixture wheels
+
+Repeated baseline runs produced different SHA256 values for the same PyPI
+fixture version even though the source and wheel contents used by the scanner
+were unchanged. This introduced a non-behavioral delta that the model could
+reasonably interpret as package replacement or dependency substitution.
+
+The wheel builder was made deterministic by fixing:
+
+- ZIP entry timestamps;
+- archive entry ordering;
+- file permissions and creator platform metadata;
+- uncompressed ZIP storage, avoiding compressor-version differences.
+
+This removes build-time archive metadata as a confounding variable. For unchanged
+fixture inputs, repeated builds must now produce identical wheel bytes and
+SHA256 values. A same-version hash change can therefore be treated as a
+meaningful fixture or build-tool change rather than routine timestamp noise.
+
 ## Valid conclusions
 
 The current experiment supports the following claims:
@@ -355,7 +374,7 @@ It does not yet support these stronger claims:
 - proof of runtime network, DNS, process, or filesystem behavior;
 - generalization across providers, models, temperatures, or repeated samples;
 - superiority over AST, data-flow, sandbox, or specialized malware analysis;
-- stable wheel-byte reproducibility across fixture rebuilds.
+- generalization of byte reproducibility beyond the controlled fixture builder.
 
 ## Recommended next research steps
 
@@ -365,8 +384,8 @@ It does not yet support these stronger claims:
    keeping deterministic evidence fixed.
 3. Define scoring criteria for unsupported runtime claims, correct execution
    distinctions, risk calibration, evidence citations, and actionable follow-up.
-4. Make fixture wheel builds reproducible or explicitly normalize expected
-   archive-hash churn.
+4. Preserve the deterministic fixture-wheel build and verify its hash stability
+   when build tooling changes.
 5. Validate the new GitHub Actions positive case while retaining the earlier
    URL-only result as a historical calibration condition.
 6. Treat AST, data-flow, and isolated dynamic analysis as separate experimental
