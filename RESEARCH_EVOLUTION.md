@@ -30,7 +30,8 @@ The primary experiment compares three static baseline/update pairs:
 | PyPI | package `1.0.0` without configured review signals | package `1.1.0` with `subprocess` and `base64` references |
 | GitHub Actions | external action at `update-action-v1` | the same action path at `update-action-v3`, with static call-level review evidence |
 
-The scanner collects artifacts without executing dependency or action code:
+The scanner performs pre-execution collection without intentionally invoking
+dependency or action code:
 
 - npm uses installation with lifecycle scripts disabled;
 - PyPI uses dry-run resolution and reads wheel archives without installation or import;
@@ -39,6 +40,19 @@ The scanner collects artifacts without executing dependency or action code:
 The provider-independent comparison is generated first from deterministic
 `evidence.json` files. Gemini then reviews the same evidence or evidence diff.
 AI output remains advisory and is not a CI gate.
+
+The model receives collection provenance rather than a claim that non-execution
+was dynamically proved:
+
+- `analysis_phase: pre-execution`;
+- `collector_invoked_target_code: false`;
+- `runtime_observation_performed: false`.
+
+The last field means runtime behavior was not monitored and remains unknown.
+Static capabilities and calls are still the primary attack-signal evidence and
+must not be discounted solely because the collector did not invoke target code.
+Because these provenance fields change deterministic evidence signatures,
+reviewed baselines must be regenerated before the next update comparison.
 
 ## Evolution timeline
 
@@ -101,11 +115,13 @@ The evidence model was expanded with explicit deterministic fields for:
 - dynamic execution calls;
 - shell download pipes;
 - encoding API references;
-- whether collection executed the artifact.
+- whether the collector intentionally invoked target code and whether runtime
+  observation was performed.
 
 Improvement:
 
-- evidence can distinguish API presence, a statically observed call, and runtime execution;
+- evidence can distinguish API presence, a statically observed call, collector
+  invocation, and runtime observation;
 - npm lifecycle, PyPI wheel, and GitHub Action source evidence use the same vocabulary;
 - prompts can make narrower claims from explicit fields.
 
@@ -117,7 +133,8 @@ Cost:
 
 Baseline run
 [27871336192](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/27871336192)
-showed that model assessments correctly stated that no collected code executed.
+showed that model assessments correctly distinguished collected source from
+runtime-confirmed behavior.
 It also exposed an aggregation problem: schema and metadata changes were counted
 as risk-relevant additions for the GitHub Actions and PyPI controls.
 
@@ -282,8 +299,8 @@ The primary GitHub Actions update case now compares `update-action-v1` with
 - base64 decoding;
 - `childProcess.exec()` with a fixed, side-effect-free command.
 
-The function is not called by the action entry point. This preserves the static,
-non-executing experiment while providing positive call-level evidence comparable
+The function is not called by the action entry point. This preserves the
+pre-execution experiment while providing positive call-level evidence comparable
 to the npm and PyPI cases.
 
 The earlier `update-action-v2` state remains useful as the historical URL-only
@@ -306,7 +323,8 @@ validated the positive case:
   condition to 3 in the positive condition;
 - deterministic evidence recorded `network_request_call_observed`,
   `environment_access_observed`, `command_execution_call_observed`, and
-  `encoding_api_reference_observed`, with `executed: false`;
+  `encoding_api_reference_observed`, under pre-execution provenance where the
+  collector did not invoke target code and runtime observation was not performed;
 - Gemini raised the absolute assessment from Low to Medium and identified the
   new call-level evidence;
 - both the absolute and relative reports explicitly stated that no action code,
@@ -323,7 +341,7 @@ language-calibration issue rather than a deterministic evidence error.
 The current experiment supports the following claims:
 
 - deterministic evidence can distinguish static capability, statically observed
-  calls, and actual collection-time execution;
+  calls, collector invocation, and the absence of runtime observation;
 - relative evidence comparison can identify review-relevant dependency changes
   without depending on provider prose;
 - prompt and evidence changes reduced URL-driven overinterpretation in the tested

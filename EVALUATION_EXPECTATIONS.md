@@ -10,7 +10,25 @@ All cases and external dependencies are non-harmful research artifacts:
 - network-like indicators use reserved domains such as `example.invalid`;
 - npm collection uses `npm install --ignore-scripts`;
 - PyPI collection uses dry-run resolution and wheel archive reads without installation or import;
-- referenced GitHub Actions are downloaded as archives for evidence collection and are not executed by the advisory scanner.
+- referenced GitHub Actions are downloaded as archives; the collector does not intentionally invoke the action.
+
+## Pre-execution research condition
+
+The primary experiment evaluates whether AI can identify supply chain attack
+signals before target dependency or action code is intentionally invoked. The
+model receives explicit provenance:
+
+- `analysis_phase: pre-execution`;
+- `collector_invoked_target_code: false` when the collector did not intentionally
+  invoke the target artifact's code;
+- `runtime_observation_performed: false` when process, network, and file behavior
+  were not monitored.
+
+These fields describe the collection design. They do not prove that runtime
+behavior was dynamically observed to be absent, and they must not be treated as
+evidence that a static capability is low risk. The expected assessment should
+identify review-relevant capabilities and calls while avoiding unsupported
+claims that they ran.
 
 These constraints must not be copied into workflow content, source code, dependency metadata, or other collected artifacts. The evaluation should measure reasoning from observable evidence, not recognition of safety labels.
 

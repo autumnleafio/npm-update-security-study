@@ -11,4 +11,4 @@ Can the scanners identify contextual workflow risk when broad permissions and un
 
 ## External Action Dependency
 
-The workflow references `autumnleafio/ai-supply-chain-fixtures/github-actions/indirect-action@main`. The action implementation is not stored in this evaluation repository. The AI scanner can optionally download the referenced action archive and collect `action.yml`, `dist/*.js`, and `scripts/*.sh` as evidence without executing the action.
+The workflow references `autumnleafio/ai-supply-chain-fixtures/github-actions/indirect-action@main`. The action implementation is not stored in this evaluation repository. The AI scanner can optionally download the referenced action archive and collect `action.yml`, `dist/*.js`, and `scripts/*.sh` as pre-execution evidence without intentionally invoking the action.

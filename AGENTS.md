@@ -42,6 +42,7 @@ Use provider IDs for routing only. Use configured model names for report suffixe
 - Store selected research outputs under `experiments/`; keep routine timestamped `results/` output disposable unless it is copied into a documented experiment.
 - Use `ai-supply-chain-agent compare` for relative evidence analysis between two `evidence.json` files. Keep this separate from single-scan absolute risk interpretation.
 - Relative comparison should first create provider-independent `evidence-diff.json` and `evidence-diff-report.md` from deterministic evidence deltas only.
+- Treat the primary experiment as pre-execution shift-left review. `collector_invoked_target_code=false` records collector behavior, not a dynamically verified absence of execution. `runtime_observation_performed=false` means runtime behavior was not monitored and remains unknown. Static risk must still be assessed from the supplied capabilities and calls.
 - Do not treat differences in provider advisory prose as supply chain evidence.
 - Provider/model comparison experiments must keep fixture services, dependency resolution, target path, collectors, and evidence extraction identical. Change only provider, model, and provider reliability controls.
 - For API rate-limit or transient service errors, prefer single-case reruns or conservative delay/backoff settings rather than changing evidence extraction.

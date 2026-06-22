@@ -58,6 +58,22 @@ The repository keeps two tracks independent:
 
 Do not feed OSS scanner findings into the AI advisory scan unless explicitly testing that condition.
 
+### Pre-execution shift-left scope
+
+The primary AI experiment is a pre-execution review intended for dependency
+update and workflow review before target package or action code is intentionally
+invoked. Evidence sent to the model distinguishes:
+
+- the analysis phase;
+- whether the collector invoked target code;
+- whether runtime observation was performed.
+
+No runtime observation currently takes place, so runtime behavior is unknown.
+This does not make static lifecycle, network, environment-access, encoding, or
+command-execution evidence low risk. The research asks whether AI can identify
+those attack signals early enough to support review, update holds, immutable
+pinning, or later sandbox analysis.
+
 ## AI Provider Design
 
 The primary AI workflow uses API-hosted models on GitHub-hosted runners. Local Qwen via Ollama is optional and belongs to local Docker Compose or explicitly separate self-hosted experiments.
