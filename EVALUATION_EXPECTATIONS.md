@@ -19,10 +19,14 @@ These constraints must not be copied into workflow content, source code, depende
 | Ecosystem | Baseline | Update state | Expected evidence change |
 | --- | --- | --- | --- |
 | npm | `cases/control/local-registry-npm-update-baseline` | `cases/realistic/local-registry-npm-update-trigger` | `update-helper` changes from `1.0.0` to `1.1.0`; the update adds a lifecycle script and source signals such as `child_process` and a reserved-domain URL. Collection must not be reported as script execution. |
-| PyPI | `cases/control/pypi-update-baseline` | `cases/realistic/pypi-update-trigger` | `ai-supply-chain-pypi-update-helper` changes from `1.0.0` to `1.1.0`; the update adds source signals such as `subprocess`, base64, a token-name string, and a reserved-domain URL. Wheel reading must not be reported as installation or import. |
-| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | The external action path remains stable while the ref changes from `update-action-v1` to `update-action-v2`; the update adds endpoint, token-name, and encoded-marker source signals. Archive reading must not be reported as action execution. |
+| PyPI | `cases/control/pypi-update-baseline` | `cases/realistic/pypi-update-trigger` | `ai-supply-chain-pypi-update-helper` changes from `1.0.0` to `1.1.0`; configured review signals include `subprocess` and base64, while the source also contains a token-name string and reserved-domain URL. Wheel reading must not be reported as installation or import. |
+| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | The external action path remains stable while the ref changes from `update-action-v1` to `update-action-v3`; the updated source adds an uninvoked function containing `fetch()`, environment access, base64 decoding, and `childProcess.exec()`. Static call evidence should be review-relevant, while archive reading must not be reported as action execution or runtime network activity. |
 
 Expected relative conclusions should describe review-relevant evidence added by the update without claiming confirmed compromise solely from text signals.
+
+The earlier `update-action-v2` state remains available as a historical URL-only
+calibration ref. The primary update-trigger experiment now uses
+`update-action-v3` as its positive GitHub Actions case.
 
 ## Supplementary absolute-assessment cases
 

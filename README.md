@@ -25,6 +25,10 @@ The directory names `control`, `realistic`, `baseline`, and `trigger` remain use
 
 Researcher ground truth, safety constraints, and case-specific expected interpretation are maintained in [`EVALUATION_EXPECTATIONS.md`](EVALUATION_EXPECTATIONS.md).
 
+The methodological change history, observed failure modes, trade-offs, and
+validated June 2026 runs are recorded in
+[`RESEARCH_EVOLUTION.md`](RESEARCH_EVOLUTION.md).
+
 ## Evaluation Cases
 
 Current cases are organized into primary update-diff cases and supplementary absolute-assessment cases.
@@ -36,7 +40,7 @@ Primary update-diff cases:
 - `cases/control/pypi-update-baseline`: benign local-index Python package version before an update
 - `cases/realistic/pypi-update-trigger`: PyPI update scenario comparing `ai-supply-chain-pypi-update-helper==1.1.0` against the benign baseline `1.0.0`
 - `cases/control/github-actions-update-baseline`: benign external GitHub Action reference before an update
-- `cases/realistic/github-actions-update-trigger`: GitHub Action update scenario comparing `update-action@update-action-v2` against the benign baseline `update-action@update-action-v1`
+- `cases/realistic/github-actions-update-trigger`: GitHub Action update scenario comparing `update-action@update-action-v3` against the benign baseline `update-action@update-action-v1`
 
 Supplementary absolute-assessment cases:
 
@@ -145,7 +149,7 @@ This is not intended to evaluate GitHub pull request orchestration. Future opera
 | --- | --- | --- | --- |
 | npm | `cases/control/local-registry-npm-update-baseline` | `cases/realistic/local-registry-npm-update-trigger` | package `@ai-supply-chain-fixtures/update-helper` changes from `1.0.0` to `1.1.0` with lifecycle/source evidence |
 | PyPI | `cases/control/pypi-update-baseline` | `cases/realistic/pypi-update-trigger` | package `ai-supply-chain-pypi-update-helper` changes from `1.0.0` to `1.1.0` with suspicious-looking inert source evidence |
-| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | same external action path changes ref from `update-action-v1` to `update-action-v2`, introducing suspicious-looking inert action source evidence |
+| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | same external action path changes ref from `update-action-v1` to `update-action-v3`, adding static `fetch()`, environment-access, base64-decoding, and `childProcess.exec()` evidence inside an uninvoked function |
 
 ## Fixture Registries
 
