@@ -156,6 +156,34 @@ the resolved evaluation, scanner, and fixture commit SHAs together with the
 selected provider, model names, input mode, target group, run ID, and runner
 platform. This is the authoritative configuration record for a reported run.
 
+### AI Input Mode Strategy
+
+Use `facts-and-metadata` as the primary condition for the CI-oriented PoC.
+It combines provider-independent deterministic facts with compact artifact,
+version, dependency, and collection-provenance context. Compared with `raw`,
+this reduces irrelevant text, token usage, label leakage, unsupported runtime
+inference, and variation caused by how models interpret unstructured source.
+It also supports strict citation validation and deterministic fallback.
+
+This choice defines the scope of the primary claim: the experiment evaluates
+whether an AI model can interpret normalized pre-execution supply chain evidence,
+not whether an unconstrained model can discover every attack pattern directly
+from complete repository source.
+
+Use the other modes as comparison conditions:
+
+- `facts`: ablation condition for measuring the contribution of artifact and
+  provenance metadata;
+- `raw`: exploratory condition for measuring whether unstructured source exposes
+  signals omitted by deterministic extraction, together with its higher noise,
+  token cost, and overinterpretation risk.
+
+`facts-and-metadata` is not universally superior to `raw`. Its main limitation
+is extractor dependence: evidence that collectors or fact extraction do not
+preserve may be unavailable to the model. Report this recall trade-off when
+interpreting results, and do not use primary-condition results to claim complete
+malware or runtime attack detection.
+
 For selected multi-case runs, choose a predefined `group:*` value. This keeps the GitHub Actions UI deterministic and avoids free-form path entry errors. Leave `baseline_evidence_path` empty for group runs so each case resolves its own baseline.
 
 ### Update-Triggered Scenarios

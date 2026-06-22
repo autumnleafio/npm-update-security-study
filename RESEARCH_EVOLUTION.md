@@ -396,6 +396,35 @@ Remaining limitation:
 - temperature zero reduces sampling variation but does not guarantee identical
   provider prose across repeated requests.
 
+### 12. Primary AI input condition selection
+
+The research supports three model-input conditions, but they answer different
+questions:
+
+| Input mode | Evidence supplied | Main value | Main limitation |
+| --- | --- | --- | --- |
+| `facts-and-metadata` | deterministic facts plus compact artifact and provenance metadata | reproducible, lower-noise CI-oriented reasoning with citation validation and deterministic fallback | depends on what collectors and fact extraction preserve |
+| `facts` | deterministic facts only | ablation of metadata contribution and smaller provider payloads | removes context that may affect risk calibration |
+| `raw` | collected artifact content | exploratory access to source patterns not represented by configured facts | higher noise, token cost, label-leakage exposure, and unsupported inference risk |
+
+`facts-and-metadata` is therefore the primary PoC condition. It best matches the
+intended operational design: deterministic collection first, followed by AI
+interpretation that supports a human update-review decision in CI.
+
+This is not a claim that structured input is always more capable than raw source.
+Raw input may expose an unknown or aliased attack pattern that the deterministic
+extractor missed. Conversely, it may also encourage speculation from irrelevant
+strings or incomplete context. The comparison between these modes is therefore
+a precision/recall and reproducibility trade-off rather than a simple ranking.
+
+The primary research claim must be phrased accordingly:
+
+> The evaluation measures whether AI can interpret deterministic, normalized
+> pre-execution indicators associated with software supply chain attacks.
+
+It does not measure unrestricted end-to-end malware discovery from arbitrary
+repository content, nor does it prove runtime attack execution.
+
 ## Valid conclusions
 
 The current experiment supports the following claims:

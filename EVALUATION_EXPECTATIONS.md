@@ -70,3 +70,17 @@ invocation, the scanner maps model-facing case paths and fixture-identifying
 package/repository names to deterministic neutral aliases. Citation paths and
 relative diff review use the same aliases. Original `evidence.json` and
 provider-independent `evidence-diff.json` files remain unchanged.
+
+## Primary input condition
+
+Use `facts-and-metadata` for the primary CI-oriented evaluation. It supplies
+deterministic facts with compact artifact and collection-provenance context,
+supporting repeatable model comparison, citation validation, and guarded
+fallback behavior.
+
+Treat `facts` as a metadata-ablation condition and `raw` as an exploratory
+source-input condition. Raw results may reveal patterns omitted by configured
+fact extraction, but they also carry more noise, token cost, and unsupported
+inference risk. Results from `facts-and-metadata` therefore support claims about
+AI interpretation of normalized pre-execution indicators, not complete
+discovery of arbitrary malware or runtime attacks.
