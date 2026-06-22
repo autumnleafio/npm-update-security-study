@@ -48,6 +48,28 @@ Use provider IDs for routing only. Use configured model names for report suffixe
 - Keep Groq and Cerebras retry/backoff/delay settings separate; do not use shared API reliability controls for new workflow logic.
 - Keep manual `workflow_dispatch` inputs below GitHub's 25-input limit. Prefer fixed workflow constants for API base URLs and evidence collection timeouts.
 
+## Research Evolution Record
+
+Maintain `RESEARCH_EVOLUTION.md` as the methodological history of the
+evaluation. Update it whenever a change materially affects research validity,
+evidence semantics, comparison behavior, case balance, model-visible input,
+interpretation criteria, observed precision or recall, or the limits of the
+claims supported by the experiment.
+
+For each material change, record:
+
+- the observed problem or research question;
+- the hypothesis behind the change;
+- what changed in the evaluation, evidence, or interpretation;
+- what improved;
+- regressions, trade-offs, and remaining limitations;
+- the validation result needed to support the conclusion.
+
+Do not include routine implementation or operational events unless they affect
+the research result. Examples normally excluded are typing mistakes, API
+authentication problems, ordinary CI failures, branch management, commits,
+pushes, tags, and release procedures.
+
 Expected model-specific reports include examples such as:
 
 - `reports/models/gemini-3.5-flash.md`

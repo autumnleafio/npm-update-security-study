@@ -12,10 +12,9 @@ valid. The research also needs to show:
 
 - which failure modes were observed;
 - which hypotheses motivated each change;
-- whether the change improved precision, recall, reliability, or reproducibility;
+- whether the change improved precision, recall, or reproducibility;
 - which trade-offs and limitations remain;
-- which repository, scanner, fixture, provider, and model versions produced the
-  reported result.
+- which experimental configuration produced the reported result.
 
 This record separates evidence-engineering improvements from changes in model
 behavior. Deterministic evidence and risk-relevance classification are evaluated
@@ -61,11 +60,6 @@ Cost:
 - the setup models two static states rather than observing a live update event;
 - generated baseline evidence must be invalidated when collectors or schemas change.
 
-Relevant implementation history:
-
-- eval-targets commits `6a79b53`, `2cd80d9`, and `7e5ef0d`;
-- scanner commits `990916e` and `0a4301b`.
-
 ### 2. Removal of evaluation-ground-truth leakage
 
 Early cases and fixtures contained words such as `safe`, `benign`, `fixture`,
@@ -92,19 +86,13 @@ Remaining limitation:
 - structural path labels are still visible for orchestration. A fully blinded
   experiment still requires neutral model-facing aliases.
 
-Relevant commits:
-
-- eval-targets `2bb95f4`;
-- scanner `6e0c657`;
-- fixtures `015fe84`.
-
 ### 3. Separation of static capability evidence from observed execution
 
 The original source scanner grouped suspicious-looking strings under broad
 "risky text" semantics. This made it too easy for advisory output to imply that
 an import, URL, or function name represented executed behavior.
 
-Scanner commit `ccc1072` added explicit deterministic fields for:
+The evidence model was expanded with explicit deterministic fields for:
 
 - URL literals and reserved-domain literals;
 - network-client references and network-request calls;
@@ -155,7 +143,7 @@ precision problem, not merely a wording preference.
 
 ### 5. URL neutralization and `exec` disambiguation
 
-Scanner commit `c24bcd6` changed the evidence model so that:
+The evidence model was then changed so that:
 
 - a URL without another review signal becomes `source_text_observation`;
 - URL details remain available as neutral evidence;
@@ -177,29 +165,22 @@ Trade-off:
 - AST and data-flow analysis would be needed to resolve that limitation without
   reintroducing URL-based false positives.
 
-### 6. Invalid model input and overly broad risk aggregation
+### 6. Risk-relevance aggregation was too broad
 
-Run
-[27903756923](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/27903756923)
-used `gemini-２.5-flash`, where `２` was a full-width Unicode character. GitHub
-Actions completed because unavailable advisory reports are valid artifacts, but
-all Gemini requests returned HTTP 400 and report filenames were normalized to
-`gemini--.5-flash.md`.
-
-The same run showed that deterministic baseline differences were still counted
+A baseline comparison showed that deterministic differences were still counted
 as risk-relevant when their fact types were not explicitly benign. GitHub
 Actions reported 1 and PyPI reported 2 risk-relevant additions even though the
-differences were schema or package-resolution metadata.
+differences represented evidence-schema or package-resolution metadata rather
+than newly observed risky behavior.
 
-Scanner commit `4e6f8f2` therefore:
+Risk-relevance classification was changed to:
 
-- validates selected model IDs as ASCII before collection or API requests;
-- replaces catch-all risk classification with explicit benign and risk fact-type sets;
-- keeps explicit behavioral fields and source signals risk-relevant.
+- use explicit benign and risk fact-type sets;
+- keep explicit behavioral fields and source signals risk-relevant;
+- exclude unclassified metadata from the risk-relevant subset.
 
 Improvement:
 
-- malformed model IDs now fail immediately with exit code 2 and a clear message;
 - metadata and schema churn no longer inflate risk counts;
 - deterministic risk summaries align more closely with their stated meaning.
 
@@ -213,7 +194,7 @@ Trade-off:
 
 Baseline run
 [27922681963](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/27922681963)
-used scanner commit `4e6f8f2` and `gemini-2.5-flash`.
+tested the revised evidence semantics and risk classification.
 
 Results:
 
@@ -268,7 +249,6 @@ as proof of external communication.
 | URL handling | URL literals contributed directly to risk | URL-only facts are neutral observations | Fewer false positives |
 | Command semantics | `exec` patterns could conflate command APIs and dynamic evaluation | `childProcess.exec()` and language `exec()` are separated | Better classification |
 | Difference aggregation | Unknown non-benign fact types defaulted to risk-relevant | Explicit benign/risk sets and behavioral fields are used | Lower metadata noise |
-| Model configuration | Unicode lookalikes reached the provider and failed late | Model IDs are validated before scanning | Better CI reliability |
 | Baselines | Schema changes produced misleading deltas | Baselines are regenerated after reviewed schema changes | Cleaner relative evaluation |
 
 ## What became worse or more expensive
@@ -306,8 +286,8 @@ The function is not called by the action entry point. This preserves the static,
 non-executing experiment while providing positive call-level evidence comparable
 to the npm and PyPI cases.
 
-The existing `update-action-v2` tag is not moved. It remains a reproducible
-historical URL-only calibration state for run `27923185398` and related results.
+The earlier `update-action-v2` state remains useful as the historical URL-only
+calibration condition represented by run `27923185398`.
 
 Expected improvement:
 
@@ -318,12 +298,8 @@ Expected improvement:
 - all three primary ecosystems now contain newly introduced review-relevant
   capability or call evidence.
 
-New validation requirement:
-
-- use the immutable `update-action-v3` tag at fixture commit `0618d95`;
-- rerun the baseline group only if scanner evidence semantics changed;
-- rerun `group:update-triggers` and confirm that GitHub Actions gains
-  call-level risk facts without unsupported runtime claims.
+The next update-trigger experiment must confirm that GitHub Actions gains
+call-level risk facts without unsupported runtime claims.
 
 ## Valid conclusions
 
@@ -348,15 +324,15 @@ It does not yet support these stronger claims:
 
 ## Recommended next research steps
 
-1. Preserve selected final artifacts under `experiments/` with scanner, fixture,
-   target, provider, model, input mode, run URL, and artifact digest.
+1. Preserve selected final artifacts with the experimental configuration needed
+   to reproduce and interpret the result.
 2. Repeat the same evidence with multiple models and repeated samples while
    keeping deterministic evidence fixed.
 3. Define scoring criteria for unsupported runtime claims, correct execution
    distinctions, risk calibration, evidence citations, and actionable follow-up.
 4. Make fixture wheel builds reproducible or explicitly normalize expected
    archive-hash churn.
-5. Validate the new `update-action-v3` positive case and retain `v2` only as a
-   historical calibration ref.
+5. Validate the new GitHub Actions positive case while retaining the earlier
+   URL-only result as a historical calibration condition.
 6. Treat AST, data-flow, and isolated dynamic analysis as separate experimental
    conditions rather than silently changing the current static condition.
