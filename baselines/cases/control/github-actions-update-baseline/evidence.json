@@ -1,7 +1,7 @@
 {
   "target": "/workspace/cases/control/github-actions-update-baseline (cases/control/github-actions-update-baseline)",
   "mode": "ai",
-  "generated_at": "2026-06-22T00:39:23.701220+00:00",
+  "generated_at": "2026-06-22T08:52:57.794687+00:00",
   "findings": [],
   "ai_assessment": null,
   "ai_input_mode": "facts-and-metadata",
@@ -16,13 +16,19 @@
       "ecosystem": "github-actions",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/github-actions-update-baseline/.github-actions-dependencies/autumnleafio/ai-supply-chain-fixtures@update-action-v1/github-actions/update-action/action.yml",
-      "summary": "artifact was collected by github-archive-read; collection executed artifact code: False",
+      "summary": "artifact was collected by github-archive-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "github-action-metadata",
         "collection_method": "github-archive-read",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -30,12 +36,15 @@
       "ecosystem": "github-actions",
       "fact_type": "github_action_metadata",
       "source_path": "cases/control/github-actions-update-baseline/.github-actions-dependencies/autumnleafio/ai-supply-chain-fixtures@update-action-v1/github-actions/update-action/action.yml",
-      "summary": "referenced GitHub Action metadata was read from archive, not executed",
+      "summary": "referenced GitHub Action metadata was read from an archive; collector invocation is recorded separately",
       "details": {
         "runtime": "node20",
         "main": "dist/index.js",
         "collection_method": "github archive read"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -43,13 +52,19 @@
       "ecosystem": "github-actions",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/github-actions-update-baseline/.github-actions-dependencies/autumnleafio/ai-supply-chain-fixtures@update-action-v1/github-actions/update-action/dist/index.js",
-      "summary": "artifact was collected by github-archive-read; collection executed artifact code: False",
+      "summary": "artifact was collected by github-archive-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "github-action-javascript-source",
         "collection_method": "github-archive-read",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -61,6 +76,9 @@
       "details": {
         "artifact_type": "github-action-javascript-source"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -94,6 +112,9 @@
         "shell_download_pipe_observed": false,
         "encoding_api_reference_observed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -101,13 +122,19 @@
       "ecosystem": "github-actions",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/github-actions-update-baseline/.github/workflows/action-update-baseline.yml",
-      "summary": "artifact was collected by file-read; collection executed artifact code: False",
+      "summary": "artifact was collected by file-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "github-actions-workflow",
         "collection_method": "file-read",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -119,6 +146,9 @@
       "details": {
         "artifact_type": "github-actions-workflow"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -132,6 +162,9 @@
           "workflow_dispatch"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -143,6 +176,9 @@
       "details": {
         "broad": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -159,6 +195,9 @@
         "ref": "update-action-v1",
         "sha_pinned": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -175,6 +214,9 @@
         "ref": "update-action-v1",
         "sha_pinned": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -196,6 +238,9 @@
           "source_text_no_risky_signals"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -215,6 +260,9 @@
         "is_official_github_action": false,
         "context_source": "derived_from_collected_evidence"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -234,6 +282,9 @@
         "is_official_github_action": false,
         "context_source": "derived_from_collected_evidence"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -241,10 +292,15 @@
       "ecosystem": "github-actions",
       "fact_type": "evidence_collection_context",
       "source_path": "cases/control/github-actions-update-baseline",
-      "summary": "evidence collection context for cases/control/github-actions-update-baseline: 3 artifact(s) collected; executed artifacts: 0",
+      "summary": "evidence collection context for cases/control/github-actions-update-baseline: 3 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0",
       "details": {
         "group": "cases/control/github-actions-update-baseline",
         "artifact_count": 3,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "collector_invoked_target_artifact_count": 0,
+        "runtime_observation_performed": false,
+        "runtime_observed_artifact_count": 0,
         "executed_artifact_count": 0,
         "collection_executed_code": false,
         "artifact_types": [
@@ -256,6 +312,9 @@
           "github-actions"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     }
   ]

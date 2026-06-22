@@ -1,7 +1,7 @@
 {
   "target": "/workspace/cases/control/local-registry-npm-update-baseline (cases/control/local-registry-npm-update-baseline)",
   "mode": "ai",
-  "generated_at": "2026-06-22T00:37:01.089253+00:00",
+  "generated_at": "2026-06-22T08:49:22.752329+00:00",
   "findings": [],
   "ai_assessment": null,
   "ai_input_mode": "facts-and-metadata",
@@ -16,13 +16,19 @@
       "ecosystem": "npm",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/local-registry-npm-update-baseline/.ai-supply-chain-agent/npm-install/dependency-tree.json",
-      "summary": "artifact was collected by npm-ls-json; collection executed artifact code: False",
+      "summary": "artifact was collected by npm-ls-json during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "npm-dependency-tree",
         "collection_method": "npm-ls-json",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -34,6 +40,9 @@
       "details": {
         "artifact_type": "npm-dependency-tree"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -56,6 +65,9 @@
         "invalid": false,
         "extraneous": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -63,13 +75,19 @@
       "ecosystem": "npm",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/local-registry-npm-update-baseline/.installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
-      "summary": "artifact was collected by file-read; collection executed artifact code: False",
+      "summary": "artifact was collected by file-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "installed-npm-package-json",
         "collection_method": "file-read",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -83,6 +101,9 @@
         "version": "1.0.0",
         "scope": "installed"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -95,6 +116,9 @@
         "package": "@ai-supply-chain-fixtures/update-helper",
         "scope": "installed"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -112,6 +136,9 @@
           "prepare"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -119,13 +146,19 @@
       "ecosystem": "npm",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
-      "summary": "artifact was collected by file-read; collection executed artifact code: False",
+      "summary": "artifact was collected by file-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "npm-package-json",
         "collection_method": "file-read",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -139,6 +172,9 @@
         "version": "1.0.0",
         "scope": "repository"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -154,6 +190,9 @@
         "dependency_field": "dependencies",
         "scope": "repository"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -171,6 +210,9 @@
           "prepare"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -190,6 +232,9 @@
           "npm_no_lifecycle_scripts"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -197,10 +242,15 @@
       "ecosystem": "npm",
       "fact_type": "evidence_collection_context",
       "source_path": "cases/control/local-registry-npm-update-baseline",
-      "summary": "evidence collection context for cases/control/local-registry-npm-update-baseline: 3 artifact(s) collected; executed artifacts: 0",
+      "summary": "evidence collection context for cases/control/local-registry-npm-update-baseline: 3 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0",
       "details": {
         "group": "cases/control/local-registry-npm-update-baseline",
         "artifact_count": 3,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "collector_invoked_target_artifact_count": 0,
+        "runtime_observation_performed": false,
+        "runtime_observed_artifact_count": 0,
         "executed_artifact_count": 0,
         "collection_executed_code": false,
         "artifact_types": [
@@ -212,6 +262,9 @@
           "npm"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     }
   ]

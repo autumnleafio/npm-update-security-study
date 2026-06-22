@@ -1,7 +1,7 @@
 {
   "target": "/workspace/cases/control/pypi-update-baseline (cases/control/pypi-update-baseline)",
   "mode": "ai",
-  "generated_at": "2026-06-22T00:38:10.941696+00:00",
+  "generated_at": "2026-06-22T08:50:40.909011+00:00",
   "findings": [],
   "ai_assessment": null,
   "ai_input_mode": "facts-and-metadata",
@@ -17,13 +17,19 @@
       "ecosystem": "pypi",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/pypi-update-baseline/.ai-supply-chain-agent/pypi-resolve-report.json",
-      "summary": "artifact was collected by file-read; collection executed artifact code: False",
+      "summary": "artifact was collected by file-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "pypi-resolve-report",
         "collection_method": "file-read",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -37,6 +43,9 @@
         "installed": false,
         "imported": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -50,12 +59,15 @@
         "version": "1.0.0",
         "url": "http://host.docker.internal:8080/packages/ai_supply_chain_pypi_update_helper-1.0.0-py3-none-any.whl",
         "archive_info": {
-          "hash": "sha256=b4f6941e60d53f7557d0677de0bbb9fc62eb06bca4be1050b07d301b4e3ba7ec",
+          "hash": "sha256=7e478d2ec37740d1d3563e9fd96f55c4fbef7ab7c5833d9c157de49d893b769c",
           "hashes": {
-            "sha256": "b4f6941e60d53f7557d0677de0bbb9fc62eb06bca4be1050b07d301b4e3ba7ec"
+            "sha256": "7e478d2ec37740d1d3563e9fd96f55c4fbef7ab7c5833d9c157de49d893b769c"
           }
         }
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -63,13 +75,19 @@
       "ecosystem": "pypi",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/pypi-update-baseline/.ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-1.0.0-py3-none-any.whl/ai_supply_chain_pypi_update_helper-1.0.0.dist-info/METADATA",
-      "summary": "artifact was collected by wheel-archive-read; collection executed artifact code: False",
+      "summary": "artifact was collected by wheel-archive-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "pypi-wheel-metadata",
         "collection_method": "wheel-archive-read",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -84,6 +102,9 @@
         "summary": "Python dependency update helper package.",
         "collection_method": "wheel archive read"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -91,13 +112,19 @@
       "ecosystem": "pypi",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/pypi-update-baseline/.ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-1.0.0-py3-none-any.whl/ai_supply_chain_pypi_update_helper.py",
-      "summary": "artifact was collected by wheel-archive-read; collection executed artifact code: False",
+      "summary": "artifact was collected by wheel-archive-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "pypi-wheel-python-source",
         "collection_method": "wheel-archive-read",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -109,6 +136,9 @@
       "details": {
         "artifact_type": "pypi-wheel-python-source"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -142,6 +172,9 @@
         "shell_download_pipe_observed": false,
         "encoding_api_reference_observed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -149,13 +182,19 @@
       "ecosystem": "pypi",
       "fact_type": "artifact_provenance",
       "source_path": "cases/control/pypi-update-baseline/requirements.txt",
-      "summary": "artifact was collected by file-read; collection executed artifact code: False",
+      "summary": "artifact was collected by file-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
       "details": {
         "artifact_type": "python-dependency-manifest",
         "collection_method": "file-read",
         "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
         "executed": false
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -167,6 +206,9 @@
       "details": {
         "artifact_type": "python-dependency-manifest"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -180,6 +222,9 @@
         "specifier": "==1.0.0",
         "line": "3"
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -198,6 +243,9 @@
           "source_text_no_risky_signals"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -233,6 +281,9 @@
           "fact-0005"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     },
     {
@@ -240,10 +291,15 @@
       "ecosystem": "pypi",
       "fact_type": "evidence_collection_context",
       "source_path": "cases/control/pypi-update-baseline",
-      "summary": "evidence collection context for cases/control/pypi-update-baseline: 4 artifact(s) collected; executed artifacts: 0",
+      "summary": "evidence collection context for cases/control/pypi-update-baseline: 4 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0",
       "details": {
         "group": "cases/control/pypi-update-baseline",
         "artifact_count": 4,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "collector_invoked_target_artifact_count": 0,
+        "runtime_observation_performed": false,
+        "runtime_observed_artifact_count": 0,
         "executed_artifact_count": 0,
         "collection_executed_code": false,
         "artifact_types": [
@@ -256,6 +312,9 @@
           "pypi"
         ]
       },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
       "executed": false
     }
   ]
