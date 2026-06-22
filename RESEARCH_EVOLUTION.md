@@ -298,8 +298,25 @@ Expected improvement:
 - all three primary ecosystems now contain newly introduced review-relevant
   capability or call evidence.
 
-The next update-trigger experiment must confirm that GitHub Actions gains
-call-level risk facts without unsupported runtime claims.
+Update-trigger run
+[27925314171](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/27925314171)
+validated the positive case:
+
+- GitHub Actions risk-relevant additions increased from 1 in the URL-only
+  condition to 3 in the positive condition;
+- deterministic evidence recorded `network_request_call_observed`,
+  `environment_access_observed`, `command_execution_call_observed`, and
+  `encoding_api_reference_observed`, with `executed: false`;
+- Gemini raised the absolute assessment from Low to Medium and identified the
+  new call-level evidence;
+- both the absolute and relative reports explicitly stated that no action code,
+  command, or network request was proven to have executed.
+
+The result supports the intended positive-case behavior. Wording precision is
+not perfect: parts of the relative interpretation referred to "network
+requests" and "`child_process` execution" before clarifying in the limitations
+that these were static calls and not observed runtime events. This is a residual
+language-calibration issue rather than a deterministic evidence error.
 
 ## Valid conclusions
 
