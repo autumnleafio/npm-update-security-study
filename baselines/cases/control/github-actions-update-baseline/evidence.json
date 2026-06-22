@@ -1,7 +1,7 @@
 {
   "target": "/workspace/cases/control/github-actions-update-baseline (cases/control/github-actions-update-baseline)",
   "mode": "ai",
-  "generated_at": "2026-06-20T12:38:21.861954+00:00",
+  "generated_at": "2026-06-22T00:39:23.701220+00:00",
   "findings": [],
   "ai_assessment": null,
   "ai_input_mode": "facts-and-metadata",
@@ -78,7 +78,6 @@
           "eval",
           "netcat",
           "subprocess",
-          "url_literal",
           "wget_pipe_shell"
         ],
         "has_review_signal": false,

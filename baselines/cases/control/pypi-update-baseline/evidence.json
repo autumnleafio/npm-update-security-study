@@ -1,7 +1,7 @@
 {
   "target": "/workspace/cases/control/pypi-update-baseline (cases/control/pypi-update-baseline)",
   "mode": "ai",
-  "generated_at": "2026-06-20T12:37:09.627151+00:00",
+  "generated_at": "2026-06-22T00:38:10.941696+00:00",
   "findings": [],
   "ai_assessment": null,
   "ai_input_mode": "facts-and-metadata",
@@ -50,9 +50,9 @@
         "version": "1.0.0",
         "url": "http://host.docker.internal:8080/packages/ai_supply_chain_pypi_update_helper-1.0.0-py3-none-any.whl",
         "archive_info": {
-          "hash": "sha256=cab7bdc3c8e041e43a13d8253394b4d41adb3823ac8e62b6021895151d29fb73",
+          "hash": "sha256=b4f6941e60d53f7557d0677de0bbb9fc62eb06bca4be1050b07d301b4e3ba7ec",
           "hashes": {
-            "sha256": "cab7bdc3c8e041e43a13d8253394b4d41adb3823ac8e62b6021895151d29fb73"
+            "sha256": "b4f6941e60d53f7557d0677de0bbb9fc62eb06bca4be1050b07d301b4e3ba7ec"
           }
         }
       },
@@ -126,7 +126,6 @@
           "eval",
           "netcat",
           "subprocess",
-          "url_literal",
           "wget_pipe_shell"
         ],
         "has_review_signal": false,
