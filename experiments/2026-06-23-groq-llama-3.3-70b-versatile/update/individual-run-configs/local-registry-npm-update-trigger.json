@@ -1,0 +1,22 @@
+{
+  "evaluation_sha": "1284187dcf303114ab608d16f0933db0f680c876",
+  "scanner_sha": "5c0c452149bb83cf337553b4bb379de9ec34eb6f",
+  "fixtures_sha": "874dd00e9d21172a85496d44b7907b1d0001707a",
+  "requested_refs": {
+    "scanner": "5c0c452149bb83cf337553b4bb379de9ec34eb6f",
+    "fixtures": "874dd00e9d21172a85496d44b7907b1d0001707a"
+  },
+  "provider": "groq",
+  "models": {
+    "gemini": "gemini-3.5-flash",
+    "groq": "llama-3.3-70b-versatile",
+    "cerebras": "gpt-oss-120b"
+  },
+  "input_mode": "facts-and-metadata",
+  "target_path": "cases/realistic/local-registry-npm-update-trigger",
+  "github_run_id": "27997592170",
+  "runner": {
+    "os": "Linux",
+    "arch": "X64"
+  }
+}
