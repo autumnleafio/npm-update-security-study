@@ -23,3 +23,9 @@ experiments/
 ```
 
 Each experiment directory should explain the target case, scanner ref, AI input mode, provider/runtime, model, baseline evidence source, and the interpretation criteria.
+
+Selected experiments:
+
+- [`2026-06-23-cerebras-gpt-oss-120b`](2026-06-23-cerebras-gpt-oss-120b/README.md):
+  commit-pinned `facts-and-metadata` baseline/update comparison using Cerebras
+  `gpt-oss-120b`.
