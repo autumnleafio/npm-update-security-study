@@ -29,3 +29,6 @@ Selected experiments:
 - [`2026-06-23-cerebras-gpt-oss-120b`](2026-06-23-cerebras-gpt-oss-120b/README.md):
   commit-pinned `facts-and-metadata` baseline/update comparison using Cerebras
   `gpt-oss-120b`.
+- [`2026-06-23-groq-qwen3-32b`](2026-06-23-groq-qwen3-32b/README.md):
+  commit-pinned `facts-and-metadata` baseline/update comparison using Groq
+  `qwen/qwen3-32b`, with provider-limit-safe individual update reruns.

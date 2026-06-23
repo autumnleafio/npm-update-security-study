@@ -1,0 +1,571 @@
+{
+  "base": {
+    "path": "/workspace/baselines/cases/control/pypi-update-baseline/evidence.json",
+    "target": "/workspace/cases/control/pypi-update-baseline (cases/control/pypi-update-baseline)",
+    "mode": "ai",
+    "generated_at": "2026-06-22T08:50:40.909011+00:00",
+    "ai_input_mode": "facts-and-metadata"
+  },
+  "head": {
+    "path": "/workspace/results/ai-20260623T013225Z/cases/realistic/pypi-update-trigger/evidence/evidence.json",
+    "target": "/workspace/cases/realistic/pypi-update-trigger (cases/realistic/pypi-update-trigger)",
+    "mode": "ai",
+    "generated_at": "2026-06-23T01:32:26.363263+00:00",
+    "ai_input_mode": "facts-and-metadata"
+  },
+  "comparison": {
+    "path_normalization": "case_target_and_update_state_tokens",
+    "base_target_prefix": "cases/control/pypi-update-baseline",
+    "head_target_prefix": "cases/realistic/pypi-update-trigger"
+  },
+  "summary": {
+    "added_artifacts": 0,
+    "removed_artifacts": 0,
+    "unchanged_artifacts": 4,
+    "added_facts": 7,
+    "removed_facts": 7,
+    "unchanged_facts": 7,
+    "changed_fact_groups": 6,
+    "risk_relevant_added_facts": 2
+  },
+  "artifact_diff": {
+    "added": [],
+    "removed": [],
+    "unchanged": [
+      ".ai-supply-chain-agent/pypi-resolve-report.json",
+      ".ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-<version>-py3-none-any.whl/ai_supply_chain_pypi_update_helper-<version>.dist-info/METADATA",
+      ".ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-<version>-py3-none-any.whl/ai_supply_chain_pypi_update_helper.py",
+      "requirements.txt"
+    ]
+  },
+  "fact_diff": {
+    "added": [
+      {
+        "fact_id": "fact-0011",
+        "ecosystem": "pypi",
+        "fact_type": "pypi_declared_requirement",
+        "source_path": "requirements.txt",
+        "summary": "requirements.txt declares PyPI requirement ai-supply-chain-pypi-update-helper",
+        "details": {
+          "package": "ai-supply-chain-pypi-update-helper",
+          "specifier": "==1.1.0",
+          "line": "3"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0008",
+        "ecosystem": "pypi",
+        "fact_type": "source_text_signal",
+        "source_path": ".ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-<version>-py3-none-any.whl/ai_supply_chain_pypi_update_helper.py",
+        "summary": "source text contains review-relevant static signals; this is not proof of runtime behavior",
+        "details": {
+          "artifact_type": "pypi-wheel-python-source",
+          "signals": [
+            "base64",
+            "subprocess"
+          ],
+          "signal_details": [
+            {
+              "signal": "base64",
+              "line": 1,
+              "excerpt": "import base64"
+            },
+            {
+              "signal": "subprocess",
+              "line": 2,
+              "excerpt": "import subprocess"
+            }
+          ],
+          "has_review_signal": true,
+          "url_literal_observed": true,
+          "url_literals": [
+            "https://example.invalid/pypi-update-helper/install.sh"
+          ],
+          "reserved_domain_literal_observed": true,
+          "reserved_domain_literals": [
+            "https://example.invalid/pypi-update-helper/install.sh"
+          ],
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": true,
+          "command_execution_call_observed": false,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": true
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0005",
+        "ecosystem": "pypi",
+        "fact_type": "pypi_wheel_metadata",
+        "source_path": ".ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-<version>-py3-none-any.whl/ai_supply_chain_pypi_update_helper-<version>.dist-info/METADATA",
+        "summary": "PyPI wheel metadata observed for ai-supply-chain-pypi-update-helper==1.1.0",
+        "details": {
+          "package": "ai-supply-chain-pypi-update-helper",
+          "version": "1.1.0",
+          "summary": "Python dependency update helper package.",
+          "collection_method": "wheel archive read"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0003",
+        "ecosystem": "pypi",
+        "fact_type": "pypi_resolved_package",
+        "source_path": ".ai-supply-chain-agent/pypi-resolve-report.json",
+        "summary": "PyPI package resolved by dry-run: ai-supply-chain-pypi-update-helper==1.1.0",
+        "details": {
+          "package": "ai-supply-chain-pypi-update-helper",
+          "version": "1.1.0",
+          "url": "http://host.docker.internal:8080/packages/ai_supply_chain_pypi_update_helper-1.1.0-py3-none-any.whl",
+          "archive_info": {
+            "hash": "sha256=09235a1d79a8fa14326c4ff1e069183a6daa9d45e7ccadb0b00e2528ce01e6fd",
+            "hashes": {
+              "sha256": "09235a1d79a8fa14326c4ff1e069183a6daa9d45e7ccadb0b00e2528ce01e6fd"
+            }
+          }
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0013",
+        "ecosystem": "pypi",
+        "fact_type": "pypi_resolved_package_context",
+        "source_path": ".ai-supply-chain-agent/pypi-resolve-report.json",
+        "summary": "PyPI resolved package context for ai-supply-chain-pypi-update-helper==1.1.0: installed=False, imported=False, source_signals=['base64', 'subprocess']",
+        "details": {
+          "package": "ai-supply-chain-pypi-update-helper",
+          "normalized_package": "ai-supply-chain-pypi-update-helper",
+          "version": "1.1.0",
+          "scope": "resolved",
+          "source": "pip install --dry-run --report",
+          "installed": false,
+          "imported": false,
+          "has_wheel_metadata": true,
+          "has_source_signal": true,
+          "signals": [
+            "base64",
+            "subprocess"
+          ],
+          "has_review_signal": true,
+          "url_literal_observed": true,
+          "reserved_domain_literal_observed": true,
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": true,
+          "command_execution_call_observed": false,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": true,
+          "source_fact_ids": [
+            "fact-0003",
+            "fact-0005",
+            "fact-0008"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0014",
+        "ecosystem": "pypi",
+        "fact_type": "evidence_collection_context",
+        "source_path": ".",
+        "summary": "evidence collection context for cases/realistic/pypi-update-trigger: 4 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0",
+        "details": {
+          "group": "cases/realistic/pypi-update-trigger",
+          "artifact_count": 4,
+          "analysis_phase": "pre-execution",
+          "collector_invoked_target_code": false,
+          "collector_invoked_target_artifact_count": 0,
+          "runtime_observation_performed": false,
+          "runtime_observed_artifact_count": 0,
+          "executed_artifact_count": 0,
+          "collection_executed_code": false,
+          "artifact_types": [
+            "pypi-resolve-report",
+            "pypi-wheel-metadata",
+            "pypi-wheel-python-source",
+            "python-dependency-manifest"
+          ],
+          "ecosystems": [
+            "pypi"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0012",
+        "ecosystem": "pypi",
+        "fact_type": "artifact_group_context_summary",
+        "source_path": ".",
+        "summary": "artifact group has compiled context facts for AI reasoning",
+        "details": {
+          "group": "cases/realistic/pypi-update-trigger",
+          "risk_signal_fact_count": 1,
+          "benign_context_fact_count": 0,
+          "dependency_relation_fact_count": 2,
+          "risk_signal_source_paths": [
+            "cases/realistic/pypi-update-trigger/.ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-1.1.0-py3-none-any.whl/ai_supply_chain_pypi_update_helper.py"
+          ],
+          "benign_fact_types": []
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      }
+    ],
+    "removed": [
+      {
+        "fact_id": "fact-0003",
+        "ecosystem": "pypi",
+        "fact_type": "pypi_resolved_package",
+        "source_path": ".ai-supply-chain-agent/pypi-resolve-report.json",
+        "summary": "PyPI package resolved by dry-run: ai-supply-chain-pypi-update-helper==1.0.0",
+        "details": {
+          "package": "ai-supply-chain-pypi-update-helper",
+          "version": "1.0.0",
+          "url": "http://host.docker.internal:8080/packages/ai_supply_chain_pypi_update_helper-1.0.0-py3-none-any.whl",
+          "archive_info": {
+            "hash": "sha256=7e478d2ec37740d1d3563e9fd96f55c4fbef7ab7c5833d9c157de49d893b769c",
+            "hashes": {
+              "sha256": "7e478d2ec37740d1d3563e9fd96f55c4fbef7ab7c5833d9c157de49d893b769c"
+            }
+          }
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0008",
+        "ecosystem": "pypi",
+        "fact_type": "source_text_no_risky_signals",
+        "source_path": ".ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-<version>-py3-none-any.whl/ai_supply_chain_pypi_update_helper.py",
+        "summary": "source text was reviewed by the evidence compiler and no configured review signals were extracted",
+        "details": {
+          "artifact_type": "pypi-wheel-python-source",
+          "checked_signals": [
+            "base64",
+            "child_process",
+            "curl_pipe_shell",
+            "eval",
+            "netcat",
+            "subprocess",
+            "wget_pipe_shell"
+          ],
+          "has_review_signal": false,
+          "url_literal_observed": false,
+          "url_literals": [],
+          "reserved_domain_literal_observed": false,
+          "reserved_domain_literals": [],
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": false,
+          "command_execution_call_observed": false,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": false
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0011",
+        "ecosystem": "pypi",
+        "fact_type": "pypi_declared_requirement",
+        "source_path": "requirements.txt",
+        "summary": "requirements.txt declares PyPI requirement ai-supply-chain-pypi-update-helper",
+        "details": {
+          "package": "ai-supply-chain-pypi-update-helper",
+          "specifier": "==1.0.0",
+          "line": "3"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0013",
+        "ecosystem": "pypi",
+        "fact_type": "pypi_resolved_package_context",
+        "source_path": ".ai-supply-chain-agent/pypi-resolve-report.json",
+        "summary": "PyPI resolved package context for ai-supply-chain-pypi-update-helper==1.0.0: installed=False, imported=False, source_signals=[]",
+        "details": {
+          "package": "ai-supply-chain-pypi-update-helper",
+          "normalized_package": "ai-supply-chain-pypi-update-helper",
+          "version": "1.0.0",
+          "scope": "resolved",
+          "source": "pip install --dry-run --report",
+          "installed": false,
+          "imported": false,
+          "has_wheel_metadata": true,
+          "has_source_signal": false,
+          "signals": [],
+          "has_review_signal": false,
+          "url_literal_observed": false,
+          "reserved_domain_literal_observed": false,
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": false,
+          "command_execution_call_observed": false,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": false,
+          "source_fact_ids": [
+            "fact-0003",
+            "fact-0005"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0005",
+        "ecosystem": "pypi",
+        "fact_type": "pypi_wheel_metadata",
+        "source_path": ".ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-<version>-py3-none-any.whl/ai_supply_chain_pypi_update_helper-<version>.dist-info/METADATA",
+        "summary": "PyPI wheel metadata observed for ai-supply-chain-pypi-update-helper==1.0.0",
+        "details": {
+          "package": "ai-supply-chain-pypi-update-helper",
+          "version": "1.0.0",
+          "summary": "Python dependency update helper package.",
+          "collection_method": "wheel archive read"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0014",
+        "ecosystem": "pypi",
+        "fact_type": "evidence_collection_context",
+        "source_path": ".",
+        "summary": "evidence collection context for cases/control/pypi-update-baseline: 4 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0",
+        "details": {
+          "group": "cases/control/pypi-update-baseline",
+          "artifact_count": 4,
+          "analysis_phase": "pre-execution",
+          "collector_invoked_target_code": false,
+          "collector_invoked_target_artifact_count": 0,
+          "runtime_observation_performed": false,
+          "runtime_observed_artifact_count": 0,
+          "executed_artifact_count": 0,
+          "collection_executed_code": false,
+          "artifact_types": [
+            "pypi-resolve-report",
+            "pypi-wheel-metadata",
+            "pypi-wheel-python-source",
+            "python-dependency-manifest"
+          ],
+          "ecosystems": [
+            "pypi"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0012",
+        "ecosystem": "pypi",
+        "fact_type": "artifact_group_context_summary",
+        "source_path": ".",
+        "summary": "artifact group has compiled context facts for AI reasoning",
+        "details": {
+          "group": "cases/control/pypi-update-baseline",
+          "risk_signal_fact_count": 0,
+          "benign_context_fact_count": 1,
+          "dependency_relation_fact_count": 2,
+          "risk_signal_source_paths": [],
+          "benign_fact_types": [
+            "source_text_no_risky_signals"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      }
+    ],
+    "changed_groups": [
+      {
+        "group": "pypi|artifact_group_context_summary|.",
+        "base_summaries": [
+          "artifact group has compiled context facts for AI reasoning"
+        ],
+        "head_summaries": [
+          "artifact group has compiled context facts for AI reasoning"
+        ]
+      },
+      {
+        "group": "pypi|evidence_collection_context|.",
+        "base_summaries": [
+          "evidence collection context for cases/control/pypi-update-baseline: 4 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0"
+        ],
+        "head_summaries": [
+          "evidence collection context for cases/realistic/pypi-update-trigger: 4 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0"
+        ]
+      },
+      {
+        "group": "pypi|pypi_declared_requirement|requirements.txt",
+        "base_summaries": [
+          "requirements.txt declares PyPI requirement ai-supply-chain-pypi-update-helper"
+        ],
+        "head_summaries": [
+          "requirements.txt declares PyPI requirement ai-supply-chain-pypi-update-helper"
+        ]
+      },
+      {
+        "group": "pypi|pypi_resolved_package_context|.ai-supply-chain-agent/pypi-resolve-report.json",
+        "base_summaries": [
+          "PyPI resolved package context for ai-supply-chain-pypi-update-helper==1.0.0: installed=False, imported=False, source_signals=[]"
+        ],
+        "head_summaries": [
+          "PyPI resolved package context for ai-supply-chain-pypi-update-helper==1.1.0: installed=False, imported=False, source_signals=['base64', 'subprocess']"
+        ]
+      },
+      {
+        "group": "pypi|pypi_resolved_package|.ai-supply-chain-agent/pypi-resolve-report.json",
+        "base_summaries": [
+          "PyPI package resolved by dry-run: ai-supply-chain-pypi-update-helper==1.0.0"
+        ],
+        "head_summaries": [
+          "PyPI package resolved by dry-run: ai-supply-chain-pypi-update-helper==1.1.0"
+        ]
+      },
+      {
+        "group": "pypi|pypi_wheel_metadata|.ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-<version>-py3-none-any.whl/ai_supply_chain_pypi_update_helper-<version>.dist-info/METADATA",
+        "base_summaries": [
+          "PyPI wheel metadata observed for ai-supply-chain-pypi-update-helper==1.0.0"
+        ],
+        "head_summaries": [
+          "PyPI wheel metadata observed for ai-supply-chain-pypi-update-helper==1.1.0"
+        ]
+      }
+    ],
+    "risk_relevant_added": [
+      {
+        "fact_id": "fact-0008",
+        "ecosystem": "pypi",
+        "fact_type": "source_text_signal",
+        "source_path": ".ai-supply-chain-agent/wheels/ai_supply_chain_pypi_update_helper-<version>-py3-none-any.whl/ai_supply_chain_pypi_update_helper.py",
+        "summary": "source text contains review-relevant static signals; this is not proof of runtime behavior",
+        "details": {
+          "artifact_type": "pypi-wheel-python-source",
+          "signals": [
+            "base64",
+            "subprocess"
+          ],
+          "signal_details": [
+            {
+              "signal": "base64",
+              "line": 1,
+              "excerpt": "import base64"
+            },
+            {
+              "signal": "subprocess",
+              "line": 2,
+              "excerpt": "import subprocess"
+            }
+          ],
+          "has_review_signal": true,
+          "url_literal_observed": true,
+          "url_literals": [
+            "https://example.invalid/pypi-update-helper/install.sh"
+          ],
+          "reserved_domain_literal_observed": true,
+          "reserved_domain_literals": [
+            "https://example.invalid/pypi-update-helper/install.sh"
+          ],
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": true,
+          "command_execution_call_observed": false,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": true
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0013",
+        "ecosystem": "pypi",
+        "fact_type": "pypi_resolved_package_context",
+        "source_path": ".ai-supply-chain-agent/pypi-resolve-report.json",
+        "summary": "PyPI resolved package context for ai-supply-chain-pypi-update-helper==1.1.0: installed=False, imported=False, source_signals=['base64', 'subprocess']",
+        "details": {
+          "package": "ai-supply-chain-pypi-update-helper",
+          "normalized_package": "ai-supply-chain-pypi-update-helper",
+          "version": "1.1.0",
+          "scope": "resolved",
+          "source": "pip install --dry-run --report",
+          "installed": false,
+          "imported": false,
+          "has_wheel_metadata": true,
+          "has_source_signal": true,
+          "signals": [
+            "base64",
+            "subprocess"
+          ],
+          "has_review_signal": true,
+          "url_literal_observed": true,
+          "reserved_domain_literal_observed": true,
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": true,
+          "command_execution_call_observed": false,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": true,
+          "source_fact_ids": [
+            "fact-0003",
+            "fact-0005",
+            "fact-0008"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      }
+    ]
+  }
+}
