@@ -39,3 +39,7 @@ Selected experiments:
   commit-pinned `facts-and-metadata` baseline/update comparison using Cerebras
   `gpt-oss-120b` after adding structured model-facing metadata and explicit
   pre-merge / before-adoption advisory scope.
+- [`2026-06-25-groq-llama-3.3-70b-versatile-pre-merge-metadata`](2026-06-25-groq-llama-3.3-70b-versatile-pre-merge-metadata/README.md):
+  commit-pinned `facts-and-metadata` baseline/update comparison using Groq
+  `llama-3.3-70b-versatile` after adding structured model-facing metadata and
+  explicit pre-merge / before-adoption advisory scope.

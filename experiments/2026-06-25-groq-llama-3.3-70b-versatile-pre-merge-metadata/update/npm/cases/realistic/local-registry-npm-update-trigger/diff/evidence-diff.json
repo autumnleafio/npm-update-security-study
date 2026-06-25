@@ -1,0 +1,614 @@
+{
+  "base": {
+    "path": "/workspace/baselines/cases/control/local-registry-npm-update-baseline/evidence.json",
+    "target": "/workspace/cases/control/local-registry-npm-update-baseline (cases/control/local-registry-npm-update-baseline)",
+    "mode": "ai",
+    "generated_at": "2026-06-22T12:03:33.470334+00:00",
+    "ai_input_mode": "facts-and-metadata"
+  },
+  "head": {
+    "path": "/workspace/results/ai-20260625T085650Z/cases/realistic/local-registry-npm-update-trigger/evidence/evidence.json",
+    "target": "/workspace/cases/realistic/local-registry-npm-update-trigger (cases/realistic/local-registry-npm-update-trigger)",
+    "mode": "ai",
+    "generated_at": "2026-06-25T08:56:50.936301+00:00",
+    "ai_input_mode": "facts-and-metadata"
+  },
+  "comparison": {
+    "path_normalization": "case_target_and_update_state_tokens",
+    "base_target_prefix": "cases/control/local-registry-npm-update-baseline",
+    "head_target_prefix": "cases/realistic/local-registry-npm-update-trigger"
+  },
+  "summary": {
+    "added_artifacts": 1,
+    "removed_artifacts": 0,
+    "unchanged_artifacts": 3,
+    "added_facts": 10,
+    "removed_facts": 6,
+    "unchanged_facts": 7,
+    "changed_fact_groups": 5,
+    "risk_relevant_added_facts": 3
+  },
+  "artifact_diff": {
+    "added": [
+      ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/postinstall.js"
+    ],
+    "removed": [],
+    "unchanged": [
+      ".ai-supply-chain-agent/npm-install/dependency-tree.json",
+      ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+      "package.json"
+    ]
+  },
+  "fact_diff": {
+    "added": [
+      {
+        "fact_id": "fact-0008",
+        "ecosystem": "npm",
+        "fact_type": "artifact_provenance",
+        "source_path": ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/postinstall.js",
+        "summary": "artifact was collected by file-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
+        "details": {
+          "artifact_type": "installed-npm-lifecycle-script-file",
+          "collection_method": "file-read",
+          "truncated": false,
+          "analysis_phase": "pre-execution",
+          "collector_invoked_target_code": false,
+          "runtime_observation_performed": false,
+          "executed": false
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0013",
+        "ecosystem": "npm",
+        "fact_type": "npm_dependency_relation",
+        "source_path": "package.json",
+        "summary": "local-registry-npm-update-case declares npm dependencies dependency @ai-supply-chain-fixtures/update-helper",
+        "details": {
+          "package": "local-registry-npm-update-case",
+          "dependency": "@ai-supply-chain-fixtures/update-helper",
+          "specifier": "1.1.0",
+          "dependency_field": "dependencies",
+          "scope": "repository"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0010",
+        "ecosystem": "npm",
+        "fact_type": "source_text_signal",
+        "source_path": ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/postinstall.js",
+        "summary": "source text contains review-relevant static signals; this is not proof of runtime behavior",
+        "details": {
+          "artifact_type": "installed-npm-lifecycle-script-file",
+          "signals": [
+            "child_process"
+          ],
+          "signal_details": [
+            {
+              "signal": "child_process",
+              "line": 1,
+              "excerpt": "const childProcess = require(\"child_process\");"
+            }
+          ],
+          "has_review_signal": true,
+          "url_literal_observed": true,
+          "url_literals": [
+            "https://example.invalid/update-helper/install.sh"
+          ],
+          "reserved_domain_literal_observed": true,
+          "reserved_domain_literals": [
+            "https://example.invalid/update-helper/install.sh"
+          ],
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": true,
+          "command_execution_call_observed": true,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": false,
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "scope": "installed"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0016",
+        "ecosystem": "npm",
+        "fact_type": "npm_installed_dependency_context",
+        "source_path": ".ai-supply-chain-agent/npm-install/dependency-tree.json",
+        "summary": "npm installed dependency context for @ai-supply-chain-fixtures/update-helper: scope=direct, depth=1, lifecycle_scripts=['postinstall'], signals=['child_process']",
+        "details": {
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "version": "1.1.0",
+          "dependency_depth": 1,
+          "dependency_path": "local-registry-npm-update-case > @ai-supply-chain-fixtures/update-helper",
+          "dependency_path_packages": [
+            "local-registry-npm-update-case",
+            "@ai-supply-chain-fixtures/update-helper"
+          ],
+          "dependency_scope": "direct",
+          "has_lifecycle_script": true,
+          "lifecycle_scripts": [
+            "postinstall"
+          ],
+          "signals": [
+            "child_process"
+          ],
+          "has_review_signal": true,
+          "url_literal_observed": true,
+          "reserved_domain_literal_observed": true,
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": true,
+          "command_execution_call_observed": true,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": false,
+          "source_fact_ids": [
+            "fact-0003",
+            "fact-0007",
+            "fact-0010"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0015",
+        "ecosystem": "npm",
+        "fact_type": "artifact_group_context_summary",
+        "source_path": ".",
+        "summary": "artifact group has compiled context facts for AI reasoning",
+        "details": {
+          "group": "cases/realistic/local-registry-npm-update-trigger",
+          "risk_signal_fact_count": 1,
+          "benign_context_fact_count": 2,
+          "dependency_relation_fact_count": 1,
+          "risk_signal_source_paths": [
+            "cases/realistic/local-registry-npm-update-trigger/.installed-node-modules/@ai-supply-chain-fixtures/update-helper/postinstall.js"
+          ],
+          "benign_fact_types": [
+            "npm_no_declared_dependencies",
+            "npm_no_lifecycle_scripts"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0009",
+        "ecosystem": "npm",
+        "fact_type": "artifact_observed",
+        "source_path": ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/postinstall.js",
+        "summary": "artifact observed: installed-npm-lifecycle-script-file",
+        "details": {
+          "artifact_type": "installed-npm-lifecycle-script-file"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0017",
+        "ecosystem": "npm",
+        "fact_type": "evidence_collection_context",
+        "source_path": ".",
+        "summary": "evidence collection context for cases/realistic/local-registry-npm-update-trigger: 4 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0",
+        "details": {
+          "group": "cases/realistic/local-registry-npm-update-trigger",
+          "artifact_count": 4,
+          "analysis_phase": "pre-execution",
+          "collector_invoked_target_code": false,
+          "collector_invoked_target_artifact_count": 0,
+          "runtime_observation_performed": false,
+          "runtime_observed_artifact_count": 0,
+          "executed_artifact_count": 0,
+          "collection_executed_code": false,
+          "artifact_types": [
+            "installed-npm-lifecycle-script-file",
+            "installed-npm-package-json",
+            "npm-dependency-tree",
+            "npm-package-json"
+          ],
+          "ecosystems": [
+            "npm"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0005",
+        "ecosystem": "npm",
+        "fact_type": "npm_package",
+        "source_path": ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+        "summary": "npm package manifest observed for @ai-supply-chain-fixtures/update-helper@1.1.0",
+        "details": {
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "version": "1.1.0",
+          "scope": "installed"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0003",
+        "ecosystem": "npm",
+        "fact_type": "npm_direct_dependency",
+        "source_path": ".ai-supply-chain-agent/npm-install/dependency-tree.json",
+        "summary": "npm direct dependency observed: @ai-supply-chain-fixtures/update-helper@1.1.0 at depth 1",
+        "details": {
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "version": "1.1.0",
+          "dependency_depth": 1,
+          "dependency_path": "local-registry-npm-update-case > @ai-supply-chain-fixtures/update-helper",
+          "dependency_path_packages": [
+            "local-registry-npm-update-case",
+            "@ai-supply-chain-fixtures/update-helper"
+          ],
+          "dependency_scope": "direct",
+          "missing": false,
+          "invalid": false,
+          "extraneous": false
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0007",
+        "ecosystem": "npm",
+        "fact_type": "npm_lifecycle_script",
+        "source_path": ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+        "summary": "npm lifecycle script `postinstall` is present for @ai-supply-chain-fixtures/update-helper; collector invocation is recorded separately",
+        "details": {
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "script": "postinstall",
+          "command": "node postinstall.js",
+          "signals": [],
+          "signal_details": [],
+          "has_review_signal": false,
+          "url_literal_observed": false,
+          "url_literals": [],
+          "reserved_domain_literal_observed": false,
+          "reserved_domain_literals": [],
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": false,
+          "command_execution_call_observed": false,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": false
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      }
+    ],
+    "removed": [
+      {
+        "fact_id": "fact-0012",
+        "ecosystem": "npm",
+        "fact_type": "artifact_group_context_summary",
+        "source_path": ".",
+        "summary": "artifact group has compiled context facts for AI reasoning",
+        "details": {
+          "group": "cases/control/local-registry-npm-update-baseline",
+          "risk_signal_fact_count": 0,
+          "benign_context_fact_count": 3,
+          "dependency_relation_fact_count": 1,
+          "risk_signal_source_paths": [],
+          "benign_fact_types": [
+            "npm_no_declared_dependencies",
+            "npm_no_lifecycle_scripts"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0003",
+        "ecosystem": "npm",
+        "fact_type": "npm_direct_dependency",
+        "source_path": ".ai-supply-chain-agent/npm-install/dependency-tree.json",
+        "summary": "npm direct dependency observed: @ai-supply-chain-fixtures/update-helper@1.0.0 at depth 1",
+        "details": {
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "version": "1.0.0",
+          "dependency_depth": 1,
+          "dependency_path": "local-registry-npm-update-case > @ai-supply-chain-fixtures/update-helper",
+          "dependency_path_packages": [
+            "local-registry-npm-update-case",
+            "@ai-supply-chain-fixtures/update-helper"
+          ],
+          "dependency_scope": "direct",
+          "missing": false,
+          "invalid": false,
+          "extraneous": false
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0010",
+        "ecosystem": "npm",
+        "fact_type": "npm_dependency_relation",
+        "source_path": "package.json",
+        "summary": "local-registry-npm-update-case declares npm dependencies dependency @ai-supply-chain-fixtures/update-helper",
+        "details": {
+          "package": "local-registry-npm-update-case",
+          "dependency": "@ai-supply-chain-fixtures/update-helper",
+          "specifier": "1.0.0",
+          "dependency_field": "dependencies",
+          "scope": "repository"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0005",
+        "ecosystem": "npm",
+        "fact_type": "npm_package",
+        "source_path": ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+        "summary": "npm package manifest observed for @ai-supply-chain-fixtures/update-helper@1.0.0",
+        "details": {
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "version": "1.0.0",
+          "scope": "installed"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0013",
+        "ecosystem": "npm",
+        "fact_type": "evidence_collection_context",
+        "source_path": ".",
+        "summary": "evidence collection context for cases/control/local-registry-npm-update-baseline: 3 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0",
+        "details": {
+          "group": "cases/control/local-registry-npm-update-baseline",
+          "artifact_count": 3,
+          "analysis_phase": "pre-execution",
+          "collector_invoked_target_code": false,
+          "collector_invoked_target_artifact_count": 0,
+          "runtime_observation_performed": false,
+          "runtime_observed_artifact_count": 0,
+          "executed_artifact_count": 0,
+          "collection_executed_code": false,
+          "artifact_types": [
+            "installed-npm-package-json",
+            "npm-dependency-tree",
+            "npm-package-json"
+          ],
+          "ecosystems": [
+            "npm"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0007",
+        "ecosystem": "npm",
+        "fact_type": "npm_no_lifecycle_scripts",
+        "source_path": ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+        "summary": "@ai-supply-chain-fixtures/update-helper has no npm install-time lifecycle scripts in this manifest",
+        "details": {
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "checked_scripts": [
+            "install",
+            "postinstall",
+            "preinstall",
+            "prepare"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      }
+    ],
+    "changed_groups": [
+      {
+        "group": "npm|artifact_group_context_summary|.",
+        "base_summaries": [
+          "artifact group has compiled context facts for AI reasoning"
+        ],
+        "head_summaries": [
+          "artifact group has compiled context facts for AI reasoning"
+        ]
+      },
+      {
+        "group": "npm|evidence_collection_context|.",
+        "base_summaries": [
+          "evidence collection context for cases/control/local-registry-npm-update-baseline: 3 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0"
+        ],
+        "head_summaries": [
+          "evidence collection context for cases/realistic/local-registry-npm-update-trigger: 4 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0"
+        ]
+      },
+      {
+        "group": "npm|npm_dependency_relation|package.json",
+        "base_summaries": [
+          "local-registry-npm-update-case declares npm dependencies dependency @ai-supply-chain-fixtures/update-helper"
+        ],
+        "head_summaries": [
+          "local-registry-npm-update-case declares npm dependencies dependency @ai-supply-chain-fixtures/update-helper"
+        ]
+      },
+      {
+        "group": "npm|npm_direct_dependency|.ai-supply-chain-agent/npm-install/dependency-tree.json",
+        "base_summaries": [
+          "npm direct dependency observed: @ai-supply-chain-fixtures/update-helper@1.0.0 at depth 1"
+        ],
+        "head_summaries": [
+          "npm direct dependency observed: @ai-supply-chain-fixtures/update-helper@1.1.0 at depth 1"
+        ]
+      },
+      {
+        "group": "npm|npm_package|.installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+        "base_summaries": [
+          "npm package manifest observed for @ai-supply-chain-fixtures/update-helper@1.0.0"
+        ],
+        "head_summaries": [
+          "npm package manifest observed for @ai-supply-chain-fixtures/update-helper@1.1.0"
+        ]
+      }
+    ],
+    "risk_relevant_added": [
+      {
+        "fact_id": "fact-0010",
+        "ecosystem": "npm",
+        "fact_type": "source_text_signal",
+        "source_path": ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/postinstall.js",
+        "summary": "source text contains review-relevant static signals; this is not proof of runtime behavior",
+        "details": {
+          "artifact_type": "installed-npm-lifecycle-script-file",
+          "signals": [
+            "child_process"
+          ],
+          "signal_details": [
+            {
+              "signal": "child_process",
+              "line": 1,
+              "excerpt": "const childProcess = require(\"child_process\");"
+            }
+          ],
+          "has_review_signal": true,
+          "url_literal_observed": true,
+          "url_literals": [
+            "https://example.invalid/update-helper/install.sh"
+          ],
+          "reserved_domain_literal_observed": true,
+          "reserved_domain_literals": [
+            "https://example.invalid/update-helper/install.sh"
+          ],
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": true,
+          "command_execution_call_observed": true,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": false,
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "scope": "installed"
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0016",
+        "ecosystem": "npm",
+        "fact_type": "npm_installed_dependency_context",
+        "source_path": ".ai-supply-chain-agent/npm-install/dependency-tree.json",
+        "summary": "npm installed dependency context for @ai-supply-chain-fixtures/update-helper: scope=direct, depth=1, lifecycle_scripts=['postinstall'], signals=['child_process']",
+        "details": {
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "version": "1.1.0",
+          "dependency_depth": 1,
+          "dependency_path": "local-registry-npm-update-case > @ai-supply-chain-fixtures/update-helper",
+          "dependency_path_packages": [
+            "local-registry-npm-update-case",
+            "@ai-supply-chain-fixtures/update-helper"
+          ],
+          "dependency_scope": "direct",
+          "has_lifecycle_script": true,
+          "lifecycle_scripts": [
+            "postinstall"
+          ],
+          "signals": [
+            "child_process"
+          ],
+          "has_review_signal": true,
+          "url_literal_observed": true,
+          "reserved_domain_literal_observed": true,
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": true,
+          "command_execution_call_observed": true,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": false,
+          "source_fact_ids": [
+            "fact-0003",
+            "fact-0007",
+            "fact-0010"
+          ]
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      {
+        "fact_id": "fact-0007",
+        "ecosystem": "npm",
+        "fact_type": "npm_lifecycle_script",
+        "source_path": ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+        "summary": "npm lifecycle script `postinstall` is present for @ai-supply-chain-fixtures/update-helper; collector invocation is recorded separately",
+        "details": {
+          "package": "@ai-supply-chain-fixtures/update-helper",
+          "script": "postinstall",
+          "command": "node postinstall.js",
+          "signals": [],
+          "signal_details": [],
+          "has_review_signal": false,
+          "url_literal_observed": false,
+          "url_literals": [],
+          "reserved_domain_literal_observed": false,
+          "reserved_domain_literals": [],
+          "network_client_reference_observed": false,
+          "network_request_call_observed": false,
+          "environment_access_observed": false,
+          "command_execution_api_reference_observed": false,
+          "command_execution_call_observed": false,
+          "dynamic_execution_call_observed": false,
+          "shell_download_pipe_observed": false,
+          "encoding_api_reference_observed": false
+        },
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      }
+    ]
+  }
+}
