@@ -1,0 +1,22 @@
+{
+  "evaluation_sha": "e59174ed781de62a6c26523b0e16a7fd17405e65",
+  "scanner_sha": "c4f6fb28e578c61bfd548e3cdf49d62400a768d4",
+  "fixtures_sha": "874dd00e9d21172a85496d44b7907b1d0001707a",
+  "requested_refs": {
+    "scanner": "c4f6fb28e578c61bfd548e3cdf49d62400a768d4",
+    "fixtures": "874dd00e9d21172a85496d44b7907b1d0001707a"
+  },
+  "provider": "cerebras",
+  "models": {
+    "gemini": "gemini-3.5-flash",
+    "groq": "qwen/qwen3-32b",
+    "cerebras": "gpt-oss-120b"
+  },
+  "input_mode": "facts-and-metadata",
+  "target_path": "group:update-triggers",
+  "github_run_id": "28148570121",
+  "runner": {
+    "os": "Linux",
+    "arch": "X64"
+  }
+}
