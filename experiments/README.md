@@ -24,6 +24,25 @@ experiments/
 
 Each experiment directory should explain the target case, scanner ref, AI input mode, provider/runtime, model, baseline evidence source, and the interpretation criteria.
 
+## Primary model comparison scope
+
+The primary comparison is not an exhaustive benchmark of all available LLMs.
+It uses a small set of representative API-hosted model paths that completed the
+fixed `facts-and-metadata` condition with reproducible baseline/update evidence
+and model-specific advisory reports.
+
+The current primary comparison set is:
+
+- Gemini API: `gemini-3.5-flash`
+- Groq Llama: `llama-3.3-70b-versatile`
+- Cerebras GPT-OSS: `gpt-oss-120b`
+
+Additional provider/model runs may be retained as supplementary checks when
+useful, but they are not part of the primary comparison unless the same fixed
+condition is complete. The purpose of the primary set is to compare advisory
+reasoning under identical evidence conditions, not to rank every available
+model.
+
 Selected experiments:
 
 - [`2026-06-23-cerebras-gpt-oss-120b`](2026-06-23-cerebras-gpt-oss-120b/README.md):

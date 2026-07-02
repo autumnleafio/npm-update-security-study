@@ -38,8 +38,23 @@ dependency or action code:
 - GitHub Action source is read from an archive and is not run.
 
 The provider-independent comparison is generated first from deterministic
-`evidence.json` files. Gemini then reviews the same evidence or evidence diff.
-AI output remains advisory and is not a CI gate.
+`evidence.json` files. Selected providers then review the same evidence or
+evidence diff. AI output remains advisory and is not a CI gate.
+
+The primary provider/model comparison is intentionally small and controlled
+rather than exhaustive. It uses representative API-hosted model paths that have
+complete outputs under the same fixed `facts-and-metadata` condition:
+
+- Gemini API with `gemini-3.5-flash`;
+- Groq with `llama-3.3-70b-versatile`;
+- Cerebras with `gpt-oss-120b`.
+
+Additional provider/model runs can be used as supplementary checks, but they are
+not part of the primary comparison unless the same baseline/update evidence and
+model-specific advisory outputs are available under the same input-mode and
+comparison conditions. This keeps the claim focused on advisory reasoning under
+identical evidence, not an exhaustive performance ranking across all available
+LLMs.
 
 The model receives collection provenance rather than a claim that non-execution
 was dynamically proved:
