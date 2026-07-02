@@ -43,6 +43,9 @@ condition is complete. The purpose of the primary set is to compare advisory
 reasoning under identical evidence conditions, not to rank every available
 model.
 
+See [`PRIMARY_COMPARISON.md`](PRIMARY_COMPARISON.md) for the current
+cross-model summary.
+
 Selected experiments:
 
 - [`2026-06-23-cerebras-gpt-oss-120b`](2026-06-23-cerebras-gpt-oss-120b/README.md):
