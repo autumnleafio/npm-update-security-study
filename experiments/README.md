@@ -43,3 +43,7 @@ Selected experiments:
   commit-pinned `facts-and-metadata` baseline/update comparison using Groq
   `llama-3.3-70b-versatile` after adding structured model-facing metadata and
   explicit pre-merge / before-adoption advisory scope.
+- [`2026-07-02-gemini-3.5-flash-pre-merge-metadata`](2026-07-02-gemini-3.5-flash-pre-merge-metadata/README.md):
+  commit-pinned `facts-and-metadata` baseline/update comparison using Gemini
+  `gemini-3.5-flash` after adding structured model-facing metadata and explicit
+  pre-merge / before-adoption advisory scope.

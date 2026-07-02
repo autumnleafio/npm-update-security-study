@@ -1,0 +1,271 @@
+{
+  "target": "/workspace/cases/control/local-registry-npm-update-baseline (cases/control/local-registry-npm-update-baseline)",
+  "mode": "ai",
+  "generated_at": "2026-07-02T02:26:33.059376+00:00",
+  "findings": [],
+  "ai_assessment": null,
+  "ai_input_mode": "facts-and-metadata",
+  "ai_input_artifacts": [
+    "cases/control/local-registry-npm-update-baseline/.ai-supply-chain-agent/npm-install/dependency-tree.json",
+    "cases/control/local-registry-npm-update-baseline/.installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+    "cases/control/local-registry-npm-update-baseline/package.json"
+  ],
+  "ai_input_facts": [
+    {
+      "fact_id": "fact-0001",
+      "ecosystem": "npm",
+      "fact_type": "artifact_provenance",
+      "source_path": "cases/control/local-registry-npm-update-baseline/.ai-supply-chain-agent/npm-install/dependency-tree.json",
+      "summary": "artifact was collected by npm-ls-json during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
+      "details": {
+        "artifact_type": "npm-dependency-tree",
+        "collection_method": "npm-ls-json",
+        "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0002",
+      "ecosystem": "npm",
+      "fact_type": "artifact_observed",
+      "source_path": "cases/control/local-registry-npm-update-baseline/.ai-supply-chain-agent/npm-install/dependency-tree.json",
+      "summary": "artifact observed: npm-dependency-tree",
+      "details": {
+        "artifact_type": "npm-dependency-tree"
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0003",
+      "ecosystem": "npm",
+      "fact_type": "npm_direct_dependency",
+      "source_path": "cases/control/local-registry-npm-update-baseline/.ai-supply-chain-agent/npm-install/dependency-tree.json",
+      "summary": "npm direct dependency observed: @ai-supply-chain-fixtures/update-helper@1.0.0 at depth 1",
+      "details": {
+        "package": "@ai-supply-chain-fixtures/update-helper",
+        "version": "1.0.0",
+        "dependency_depth": 1,
+        "dependency_path": "local-registry-npm-update-case > @ai-supply-chain-fixtures/update-helper",
+        "dependency_path_packages": [
+          "local-registry-npm-update-case",
+          "@ai-supply-chain-fixtures/update-helper"
+        ],
+        "dependency_scope": "direct",
+        "missing": false,
+        "invalid": false,
+        "extraneous": false
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0004",
+      "ecosystem": "npm",
+      "fact_type": "artifact_provenance",
+      "source_path": "cases/control/local-registry-npm-update-baseline/.installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+      "summary": "artifact was collected by file-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
+      "details": {
+        "artifact_type": "installed-npm-package-json",
+        "collection_method": "file-read",
+        "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0005",
+      "ecosystem": "npm",
+      "fact_type": "npm_package",
+      "source_path": "cases/control/local-registry-npm-update-baseline/.installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+      "summary": "npm package manifest observed for @ai-supply-chain-fixtures/update-helper@1.0.0",
+      "details": {
+        "package": "@ai-supply-chain-fixtures/update-helper",
+        "version": "1.0.0",
+        "scope": "installed"
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0006",
+      "ecosystem": "npm",
+      "fact_type": "npm_no_declared_dependencies",
+      "source_path": "cases/control/local-registry-npm-update-baseline/.installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+      "summary": "@ai-supply-chain-fixtures/update-helper declares no npm dependency fields in this manifest",
+      "details": {
+        "package": "@ai-supply-chain-fixtures/update-helper",
+        "scope": "installed"
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0007",
+      "ecosystem": "npm",
+      "fact_type": "npm_no_lifecycle_scripts",
+      "source_path": "cases/control/local-registry-npm-update-baseline/.installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+      "summary": "@ai-supply-chain-fixtures/update-helper has no npm install-time lifecycle scripts in this manifest",
+      "details": {
+        "package": "@ai-supply-chain-fixtures/update-helper",
+        "checked_scripts": [
+          "install",
+          "postinstall",
+          "preinstall",
+          "prepare"
+        ]
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0008",
+      "ecosystem": "npm",
+      "fact_type": "artifact_provenance",
+      "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
+      "summary": "artifact was collected by file-read during pre-execution analysis; collector invoked target code: False; runtime observation performed: False",
+      "details": {
+        "artifact_type": "npm-package-json",
+        "collection_method": "file-read",
+        "truncated": false,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "runtime_observation_performed": false,
+        "executed": false
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0009",
+      "ecosystem": "npm",
+      "fact_type": "npm_package",
+      "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
+      "summary": "npm package manifest observed for local-registry-npm-update-case@1.0.0",
+      "details": {
+        "package": "local-registry-npm-update-case",
+        "version": "1.0.0",
+        "scope": "repository"
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0010",
+      "ecosystem": "npm",
+      "fact_type": "npm_dependency_relation",
+      "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
+      "summary": "local-registry-npm-update-case declares npm dependencies dependency @ai-supply-chain-fixtures/update-helper",
+      "details": {
+        "package": "local-registry-npm-update-case",
+        "dependency": "@ai-supply-chain-fixtures/update-helper",
+        "specifier": "1.0.0",
+        "dependency_field": "dependencies",
+        "scope": "repository"
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0011",
+      "ecosystem": "npm",
+      "fact_type": "npm_no_lifecycle_scripts",
+      "source_path": "cases/control/local-registry-npm-update-baseline/package.json",
+      "summary": "local-registry-npm-update-case has no npm install-time lifecycle scripts in this manifest",
+      "details": {
+        "package": "local-registry-npm-update-case",
+        "checked_scripts": [
+          "install",
+          "postinstall",
+          "preinstall",
+          "prepare"
+        ]
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0012",
+      "ecosystem": "npm",
+      "fact_type": "artifact_group_context_summary",
+      "source_path": "cases/control/local-registry-npm-update-baseline",
+      "summary": "artifact group has compiled context facts for AI reasoning",
+      "details": {
+        "group": "cases/control/local-registry-npm-update-baseline",
+        "risk_signal_fact_count": 0,
+        "benign_context_fact_count": 3,
+        "dependency_relation_fact_count": 1,
+        "risk_signal_source_paths": [],
+        "benign_fact_types": [
+          "npm_no_declared_dependencies",
+          "npm_no_lifecycle_scripts"
+        ]
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    },
+    {
+      "fact_id": "fact-0013",
+      "ecosystem": "npm",
+      "fact_type": "evidence_collection_context",
+      "source_path": "cases/control/local-registry-npm-update-baseline",
+      "summary": "evidence collection context for cases/control/local-registry-npm-update-baseline: 3 artifact(s) collected during pre-execution analysis; collector-invoked target artifacts: 0; runtime-observed artifacts: 0",
+      "details": {
+        "group": "cases/control/local-registry-npm-update-baseline",
+        "artifact_count": 3,
+        "analysis_phase": "pre-execution",
+        "collector_invoked_target_code": false,
+        "collector_invoked_target_artifact_count": 0,
+        "runtime_observation_performed": false,
+        "runtime_observed_artifact_count": 0,
+        "executed_artifact_count": 0,
+        "collection_executed_code": false,
+        "artifact_types": [
+          "installed-npm-package-json",
+          "npm-dependency-tree",
+          "npm-package-json"
+        ],
+        "ecosystems": [
+          "npm"
+        ]
+      },
+      "analysis_phase": "pre-execution",
+      "collector_invoked_target_code": false,
+      "runtime_observation_performed": false,
+      "executed": false
+    }
+  ]
+}

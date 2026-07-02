@@ -1,0 +1,46 @@
+{
+  "base": {
+    "path": "/workspace/baselines/cases/control/local-registry-npm-update-baseline/evidence.json",
+    "target": "/workspace/cases/control/local-registry-npm-update-baseline (cases/control/local-registry-npm-update-baseline)",
+    "mode": "ai",
+    "generated_at": "2026-06-22T12:03:33.470334+00:00",
+    "ai_input_mode": "facts-and-metadata"
+  },
+  "head": {
+    "path": "/workspace/results/ai-20260702T022632Z/cases/control/local-registry-npm-update-baseline/evidence/evidence.json",
+    "target": "/workspace/cases/control/local-registry-npm-update-baseline (cases/control/local-registry-npm-update-baseline)",
+    "mode": "ai",
+    "generated_at": "2026-07-02T02:26:33.059376+00:00",
+    "ai_input_mode": "facts-and-metadata"
+  },
+  "comparison": {
+    "path_normalization": "case_target_and_update_state_tokens",
+    "base_target_prefix": "cases/control/local-registry-npm-update-baseline",
+    "head_target_prefix": "cases/control/local-registry-npm-update-baseline"
+  },
+  "summary": {
+    "added_artifacts": 0,
+    "removed_artifacts": 0,
+    "unchanged_artifacts": 3,
+    "added_facts": 0,
+    "removed_facts": 0,
+    "unchanged_facts": 13,
+    "changed_fact_groups": 0,
+    "risk_relevant_added_facts": 0
+  },
+  "artifact_diff": {
+    "added": [],
+    "removed": [],
+    "unchanged": [
+      ".ai-supply-chain-agent/npm-install/dependency-tree.json",
+      ".installed-node-modules/@ai-supply-chain-fixtures/update-helper/package.json",
+      "package.json"
+    ]
+  },
+  "fact_diff": {
+    "added": [],
+    "removed": [],
+    "changed_groups": [],
+    "risk_relevant_added": []
+  }
+}
