@@ -29,6 +29,10 @@ The methodological change history, observed failure modes, trade-offs, and
 validated June 2026 runs are recorded in
 [`RESEARCH_EVOLUTION.md`](RESEARCH_EVOLUTION.md).
 
+The current research conclusions are summarized in
+[`FINDINGS.md`](FINDINGS.md), with the primary cross-model comparison in
+[`experiments/PRIMARY_COMPARISON.md`](experiments/PRIMARY_COMPARISON.md).
+
 ## Evaluation Cases
 
 Current cases are organized into primary update-diff cases and supplementary absolute-assessment cases.
