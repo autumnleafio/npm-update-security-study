@@ -106,11 +106,11 @@ on:
         required: false
         default: ""
       scanner_ref:
-        description: "SCANNER ref: ai-supply-chain-agent Git ref to build; keep separate from fixtures_ref"
+        description: "ai-supply-chain-agent Git ref to build; final research default is commit-pinned"
         required: true
-        default: "d2ea40adbe160facbba37756f9e69ca25916aa01"
+        default: "c4f6fb28e578c61bfd548e3cdf49d62400a768d4"
       fixtures_ref:
-        description: "FIXTURES ref: ai-supply-chain-fixtures Git ref used to start registries; keep separate from scanner_ref"
+        description: "ai-supply-chain-fixtures Git ref used to start registries; final research default is commit-pinned"
         required: true
         default: "874dd00e9d21172a85496d44b7907b1d0001707a"
 
