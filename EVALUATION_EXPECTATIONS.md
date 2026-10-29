@@ -21,11 +21,12 @@ offline preparation without account credentials; execution still requires a
 Free-project attestation. v1/v2/v3 saved protocols remain unchanged and require their
 saved implementation snapshot for reproduction.
 
-The dedicated manual Actions workflow passed its pinned
-[prepare-only run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40845511019) on 2026-10-29. Downloaded artifacts were checked for five
-states, ten frozen inputs, R0/R1 observations input identity, blank human grading,
-and zero model requests. Evaluation tests (23) and tool CI tests (106) passed.
-This validates CI preparation, not model performance or human adjudication.
+The v4 dedicated manual Actions workflow passed its pinned
+[two-model prepare-only run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40862027517) on 2026-10-29. Downloaded artifacts were checked
+for five states, twenty jobs with matching Gemini/Groq input hashes, shared R0
+observations input, blank human grading and zero model requests. All 36 study
+tests passed in CI. This validates preparation, not API availability, model
+performance or human adjudication.
 The earlier use-limit notification did not establish which service reached a limit.
 
 ## 修士論文としての研究設計（2026-10-29改訂）

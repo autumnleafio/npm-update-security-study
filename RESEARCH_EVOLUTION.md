@@ -860,8 +860,13 @@ Network-disabled Docker validation passed 36 tests and fresh preparation of
 adapters with synthetic responses and check matching inputs, separate usage and retry controls, terminal
 size failures, missing-account guards, secret redaction and exclusion of returned
 reasoning. Frozen v1/v2/v3 runs are unchanged; new preparation uses v4. This
-validates software behavior only. Groq Free-account limits, actual API success,
-human scoring and the held-out main study remain unverified.
+validates software behavior only. The pinned [v4 Actions prepare run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40862027517) also
+passed all 36 tests. It used evaluation `1d188bc2cd67c248218e25333e322ef5d57508d7`,
+scanner `d1f23ce5b581b87c82621d87a4ae26391602b2db`, and unchanged fixtures
+`48ba33e37211239b30d6d0bacd27301f36ed3584`. Downloaded artifacts verified twenty
+jobs with paired input hashes, five shared R0 reports, blank grading and zero
+model requests. Groq Free-account limits, actual API success, human scoring and
+the held-out main study remain unverified.
 
 ## Scope of conclusions and incomplete validation
 

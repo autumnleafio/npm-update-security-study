@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | 保存済み実験 | npm・PyPI・GitHub Actionsの更新前後を、固定した `facts-and-metadata` で複数モデルが評価 | 6〜7月の結果を保存済み。現在の新モデルの結果として読み替えない |
 | 追加の入力方法検証 | 間接依存を持つnpmの5状態 × `source` / `observations` | ローカルDockerで10件予定のうち8件完了、9件目の初回回答保存、10件目未実行 |
-| Actionsへの組込み | 上記の5状態を同じDockerスクリプトで収集・準備・評価する手動ワークフロー | `prepare` の[Actions実走](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40845511019)が成功。5状態・10入力とR0・採点表を生成、モデル呼出し0件 |
+| Actionsへの組込み | 上記の5状態を同じDockerスクリプトで収集・準備・評価する手動ワークフロー | v4の[Actions準備検証](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40862027517)が成功。2モデル・20条件の入力一致とR0・採点表を確認、モデル呼出し0件 |
 | 採点・反復 | 根拠のある指摘、見落とし、過剰な指摘、不確実性を点検 | アシスタントの点検は予備的。人による採点・各条件3回の反復評価は未完了 |
 | 修士論文の主評価 | 独立したルールbaselineと、未使用4家族を用いる限定的な比較 | 設計段階。開発用R0・期待項目表は実装済み。開発用2モデルrunnerは実装済み。主評価用ケース・反復runner・人による確認は未完了 |
 
@@ -78,7 +78,9 @@ AIには危険度ラベルだけでなく、根拠・依存経路・確認事項
 
 追加検証はコミット・push済みのscanner/fixture/evaluationを使います。`scanner_ref` と `fixtures_ref` はレビュー済みの40桁SHAを指定します。従来ワークフローにも暗黙の古いSHAや `main` の既定値を置きません。保存済みの旧実験のSHAは、その実験内の設定を参照してください。
 
-2026-10-29の[準備検証](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40845511019)は、evaluation `777c0239f22cbaf834aec144b4761b56c14996a4`、scanner `afeae66b3ec086d832b84ad9e7884bbf9b3ac785`、fixtures `48ba33e37211239b30d6d0bacd27301f36ed3584` で成功しました。artifactを取得し、protocol・10入力・R0出力のハッシュ、5状態の採点表、モデル要求0件を照合済みです。評価側23件・[ツール側106件](https://github.com/autumnleafio/ai-supply-chain-agent/actions/runs/40844660723)のテストもCIで成功しています。これは準備経路の検証で、人手採点やモデル性能の結果ではありません。
+2026-10-29のv3[準備検証](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40845511019)は、evaluation `777c0239f22cbaf834aec144b4761b56c14996a4`、scanner `afeae66b3ec086d832b84ad9e7884bbf9b3ac785`、fixtures `48ba33e37211239b30d6d0bacd27301f36ed3584` で成功しました。artifactを取得し、protocol・10入力・R0出力のハッシュ、5状態の採点表、モデル要求0件を照合済みです。評価側23件・[ツール側106件](https://github.com/autumnleafio/ai-supply-chain-agent/actions/runs/40844660723)のテストもCIで成功しています。これは準備経路の検証で、人手採点やモデル性能の結果ではありません。
+
+v4の[2モデル準備検証](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40862027517)も成功しました。evaluation `1d188bc2cd67c248218e25333e322ef5d57508d7`、scanner `d1f23ce5b581b87c82621d87a4ae26391602b2db`、同じfixtures SHAを使用しています。36テストがCIで通り、取得したartifactの20条件・両モデルの共通入力ハッシュ・R0・人の判定欄が空欄であること・モデル要求0件を確認しました。実APIによる2モデル評価はまだ実施していません。
 
 追加検証の入力は次のとおりです。
 
