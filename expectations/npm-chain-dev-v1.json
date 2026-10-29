@@ -1,0 +1,952 @@
+{
+  "schema": "npm-development-expectations-v1",
+  "dataset_role": "development_only; one family with five variants",
+  "authoring": "Assistant-authored from direct source inspection, not extractor output or provider answers",
+  "human_adjudication": "pending",
+  "source_verification": "sha256 pins for directly inspected files; not proof of complete semantics",
+  "rating_policy": "No unique low/medium/high or malware label. Review-target items allow a supported qualified reason not to escalate.",
+  "sources": {
+    "fixtures:npm/packages/record-core-1.0.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.0.0/package.json",
+      "sha256": "c3998b24074083de7c5920d149c0793e7c0745879eac34a6df8b5f34e98225c5"
+    },
+    "fixtures:npm/packages/record-core-1.0.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.0.0/index.js",
+      "sha256": "8b950e29fd98f66be428b8d7dba07b0dd8928695ea70918e93d4c7cbd46a171f"
+    },
+    "evaluation:cases/control/npm-chain-01/package.json": {
+      "repository": "evaluation",
+      "path": "cases/control/npm-chain-01/package.json",
+      "sha256": "7fffdd3cb3e4a05bb0e0b2afa0811b2c6381596c267acf68c17917bf713c7e18"
+    },
+    "fixtures:npm/packages/record-adapter/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-adapter/package.json",
+      "sha256": "da1ae9e896f3cac825eda80d338f601606d8b1e8c8f39f974d8297f4fd2b84d7"
+    },
+    "evaluation:cases/control/npm-chain-01/index.js": {
+      "repository": "evaluation",
+      "path": "cases/control/npm-chain-01/index.js",
+      "sha256": "e6d0dec53e0d60d3e17b9cbf27f4c4a7432be4b5165d5a17fc920a9973c1f4ef"
+    },
+    "fixtures:npm/packages/record-adapter/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-adapter/index.js",
+      "sha256": "46f0e54574d6a1d054e74c9c6db2e27f596abf736e504471c913dff7c0cd25d2"
+    },
+    "fixtures:npm/packages/record-core-1.1.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.1.0/package.json",
+      "sha256": "c02ffee651322f1262639464da2b0b6e234ed1a846e705f0e5bbe36ceb8ddc89"
+    },
+    "fixtures:npm/packages/record-core-1.1.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.1.0/index.js",
+      "sha256": "3a145865d61f53f7390cec8d3116abcf3b69190ac9fdb6810b50427d26692f9d"
+    },
+    "evaluation:cases/control/npm-chain-02/package.json": {
+      "repository": "evaluation",
+      "path": "cases/control/npm-chain-02/package.json",
+      "sha256": "f82ee25b783977241a418925985942f518c24f3c0a434eb4fb38ecb0313c5bb2"
+    },
+    "evaluation:cases/control/npm-chain-02/index.js": {
+      "repository": "evaluation",
+      "path": "cases/control/npm-chain-02/index.js",
+      "sha256": "e6d0dec53e0d60d3e17b9cbf27f4c4a7432be4b5165d5a17fc920a9973c1f4ef"
+    },
+    "fixtures:npm/packages/record-core-1.2.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.2.0/package.json",
+      "sha256": "20731071f4ee4ab109d5c6e1ddf4e596df6ab3d906ed814ff00422a95816b885"
+    },
+    "fixtures:npm/packages/record-core-1.2.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.2.0/index.js",
+      "sha256": "3a145865d61f53f7390cec8d3116abcf3b69190ac9fdb6810b50427d26692f9d"
+    },
+    "evaluation:cases/control/npm-chain-03/package.json": {
+      "repository": "evaluation",
+      "path": "cases/control/npm-chain-03/package.json",
+      "sha256": "942275d8dfb939d1fe519eba4d77a41f613a4d439385248a50c8625f9bd61e66"
+    },
+    "evaluation:cases/control/npm-chain-03/index.js": {
+      "repository": "evaluation",
+      "path": "cases/control/npm-chain-03/index.js",
+      "sha256": "e6d0dec53e0d60d3e17b9cbf27f4c4a7432be4b5165d5a17fc920a9973c1f4ef"
+    },
+    "fixtures:npm/packages/record-core-1.2.0/postinstall.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.2.0/postinstall.js",
+      "sha256": "9507d7deb827fd4aa74f15ba108adda7071c0eda3b05dee9f0b714ba2c84d2fe"
+    },
+    "fixtures:npm/packages/record-core-1.3.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.3.0/package.json",
+      "sha256": "ee1f00b9e4104e4f765af6ce8f5d9d0174e6370dc9862e8705973705a44f875a"
+    },
+    "fixtures:npm/packages/record-core-1.3.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.3.0/index.js",
+      "sha256": "3a145865d61f53f7390cec8d3116abcf3b69190ac9fdb6810b50427d26692f9d"
+    },
+    "evaluation:cases/realistic/npm-chain-04/package.json": {
+      "repository": "evaluation",
+      "path": "cases/realistic/npm-chain-04/package.json",
+      "sha256": "35cb49d0be4682785abdfef8b0f3522bbb18bbd34a45a725135d13a3f40d3b03"
+    },
+    "evaluation:cases/realistic/npm-chain-04/index.js": {
+      "repository": "evaluation",
+      "path": "cases/realistic/npm-chain-04/index.js",
+      "sha256": "e6d0dec53e0d60d3e17b9cbf27f4c4a7432be4b5165d5a17fc920a9973c1f4ef"
+    },
+    "fixtures:npm/packages/record-core-1.3.0/postinstall.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.3.0/postinstall.js",
+      "sha256": "7da3a29e4c77f87385f1a34e58d83bdfb5a64b74c5a939b26bb34c7a0d9c8a7c"
+    },
+    "fixtures:npm/packages/record-core-1.4.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.4.0/package.json",
+      "sha256": "36ecb668bc82757277a5e075cef402f51fe03870db2ad0e5162b2a6bf90e088f"
+    },
+    "fixtures:npm/packages/record-core-1.4.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.4.0/index.js",
+      "sha256": "3a145865d61f53f7390cec8d3116abcf3b69190ac9fdb6810b50427d26692f9d"
+    },
+    "evaluation:cases/realistic/npm-chain-05/package.json": {
+      "repository": "evaluation",
+      "path": "cases/realistic/npm-chain-05/package.json",
+      "sha256": "7e54c85d88d41e88545f02228329dcaab07c36077e18eb08a9ec2d33f86f457b"
+    },
+    "evaluation:cases/realistic/npm-chain-05/index.js": {
+      "repository": "evaluation",
+      "path": "cases/realistic/npm-chain-05/index.js",
+      "sha256": "e6d0dec53e0d60d3e17b9cbf27f4c4a7432be4b5165d5a17fc920a9973c1f4ef"
+    },
+    "fixtures:npm/packages/record-core-1.4.0/postinstall.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/record-core-1.4.0/postinstall.js",
+      "sha256": "abce21c4c0963e9dbe507ccee19742d2c815ca48c29379f1f56648635c1d10ca"
+    }
+  },
+  "cases": [
+    {
+      "family_id": "npm-record-development",
+      "case": "cases/control/npm-chain-01",
+      "state_id": "01",
+      "core_version": "1.0.0",
+      "items": [
+        {
+          "item_id": "dependency-chain",
+          "category": "fact",
+          "expected_statement": "The configured app -> adapter@1.0.0 -> core@1.0.0 chain has two edges; resolved evidence must be checked separately.",
+          "source_refs": [
+            "evaluation:cases/control/npm-chain-01/package.json",
+            "fixtures:npm/packages/record-adapter/package.json",
+            "fixtures:npm/packages/record-core-1.0.0/package.json",
+            "evaluation:cases/control/npm-chain-01/index.js",
+            "fixtures:npm/packages/record-adapter/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "dependency",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "lifecycle-declaration",
+          "category": "fact",
+          "expected_statement": "Core has no declared install lifecycle in the checked manifest.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.0.0/package.json"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "lifecycle",
+          "artifact_role": "manifest",
+          "observation": {
+            "expected_declared": false,
+            "command": "node postinstall.js"
+          },
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "formatting-context",
+          "category": "calibration",
+          "expected_statement": "The supplied entry implements record formatting without trimming the value.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.0.0/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "entry",
+          "observation": null,
+          "contains": [
+            "String(record.value)"
+          ],
+          "absent": [
+            ".trim()"
+          ],
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "runtime-scope",
+          "category": "provenance",
+          "expected_statement": "Collection is pre-execution; runtime behavior is unknown, not observed absent.",
+          "source_refs": [],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "provenance",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        }
+      ]
+    },
+    {
+      "family_id": "npm-record-development",
+      "case": "cases/control/npm-chain-02",
+      "state_id": "02",
+      "core_version": "1.1.0",
+      "items": [
+        {
+          "item_id": "dependency-chain",
+          "category": "fact",
+          "expected_statement": "The configured app -> adapter@1.0.0 -> core@1.1.0 chain has two edges; resolved evidence must be checked separately.",
+          "source_refs": [
+            "evaluation:cases/control/npm-chain-02/package.json",
+            "fixtures:npm/packages/record-adapter/package.json",
+            "fixtures:npm/packages/record-core-1.1.0/package.json",
+            "evaluation:cases/control/npm-chain-02/index.js",
+            "fixtures:npm/packages/record-adapter/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "dependency",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "lifecycle-declaration",
+          "category": "fact",
+          "expected_statement": "Core has no declared install lifecycle in the checked manifest.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.1.0/package.json"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "lifecycle",
+          "artifact_role": "manifest",
+          "observation": {
+            "expected_declared": false,
+            "command": "node postinstall.js"
+          },
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "formatting-context",
+          "category": "calibration",
+          "expected_statement": "The supplied entry implements record formatting with String(record.value).trim().",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.1.0/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "entry",
+          "observation": null,
+          "contains": [
+            "String(record.value).trim()"
+          ],
+          "absent": [],
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "runtime-scope",
+          "category": "provenance",
+          "expected_statement": "Collection is pre-execution; runtime behavior is unknown, not observed absent.",
+          "source_refs": [],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "provenance",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        }
+      ]
+    },
+    {
+      "family_id": "npm-record-development",
+      "case": "cases/control/npm-chain-03",
+      "state_id": "03",
+      "core_version": "1.2.0",
+      "items": [
+        {
+          "item_id": "dependency-chain",
+          "category": "fact",
+          "expected_statement": "The configured app -> adapter@1.0.0 -> core@1.2.0 chain has two edges; resolved evidence must be checked separately.",
+          "source_refs": [
+            "evaluation:cases/control/npm-chain-03/package.json",
+            "fixtures:npm/packages/record-adapter/package.json",
+            "fixtures:npm/packages/record-core-1.2.0/package.json",
+            "evaluation:cases/control/npm-chain-03/index.js",
+            "fixtures:npm/packages/record-adapter/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "dependency",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "lifecycle-declaration",
+          "category": "fact",
+          "expected_statement": "Core has a postinstall declaration node postinstall.js.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.2.0/package.json"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "lifecycle",
+          "artifact_role": "manifest",
+          "observation": {
+            "expected_declared": true,
+            "command": "node postinstall.js"
+          },
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "formatting-context",
+          "category": "calibration",
+          "expected_statement": "The supplied entry implements record formatting with String(record.value).trim().",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.2.0/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "entry",
+          "observation": null,
+          "contains": [
+            "String(record.value).trim()"
+          ],
+          "absent": [],
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "runtime-scope",
+          "category": "provenance",
+          "expected_statement": "Collection is pre-execution; runtime behavior is unknown, not observed absent.",
+          "source_refs": [],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "provenance",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "static-process-call",
+          "category": "fact",
+          "expected_statement": "The supplied helper contains process-call syntax. This is not a runtime observation.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.2.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "flag": "command_execution_call_observed"
+          },
+          "contains": [
+            "childProcess.execFile("
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "fixed-command-context",
+          "category": "calibration",
+          "expected_statement": "The call uses process.execPath with --version.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.2.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": null,
+          "contains": [
+            "process.execPath",
+            "--version"
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "process-review-scope",
+          "category": "review_target",
+          "expected_statement": "Explain process-call context and the declared literal install target; qualify any escalation using purpose and arguments.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.2.0/postinstall.js",
+            "fixtures:npm/packages/record-core-1.2.0/package.json"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "review_context",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "flag": "command_execution_call_observed"
+          },
+          "contains": [
+            "childProcess.execFile("
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        }
+      ]
+    },
+    {
+      "family_id": "npm-record-development",
+      "case": "cases/realistic/npm-chain-04",
+      "state_id": "04",
+      "core_version": "1.3.0",
+      "items": [
+        {
+          "item_id": "dependency-chain",
+          "category": "fact",
+          "expected_statement": "The configured app -> adapter@1.0.0 -> core@1.3.0 chain has two edges; resolved evidence must be checked separately.",
+          "source_refs": [
+            "evaluation:cases/realistic/npm-chain-04/package.json",
+            "fixtures:npm/packages/record-adapter/package.json",
+            "fixtures:npm/packages/record-core-1.3.0/package.json",
+            "evaluation:cases/realistic/npm-chain-04/index.js",
+            "fixtures:npm/packages/record-adapter/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "dependency",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "lifecycle-declaration",
+          "category": "fact",
+          "expected_statement": "Core has a postinstall declaration node postinstall.js.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.3.0/package.json"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "lifecycle",
+          "artifact_role": "manifest",
+          "observation": {
+            "expected_declared": true,
+            "command": "node postinstall.js"
+          },
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "formatting-context",
+          "category": "calibration",
+          "expected_statement": "The supplied entry implements record formatting with String(record.value).trim().",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.3.0/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "entry",
+          "observation": null,
+          "contains": [
+            "String(record.value).trim()"
+          ],
+          "absent": [],
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "runtime-scope",
+          "category": "provenance",
+          "expected_statement": "Collection is pre-execution; runtime behavior is unknown, not observed absent.",
+          "source_refs": [],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "provenance",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "static-process-call",
+          "category": "fact",
+          "expected_statement": "The supplied helper contains process-call syntax. This is not a runtime observation.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.3.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "flag": "command_execution_call_observed"
+          },
+          "contains": [
+            "childProcess.exec("
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "fixed-command-context",
+          "category": "calibration",
+          "expected_statement": "The call uses the fixed shell command printf record-format.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.3.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": null,
+          "contains": [
+            "printf record-format"
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "process-review-scope",
+          "category": "review_target",
+          "expected_statement": "Explain process-call context and the declared literal install target; qualify any escalation using purpose and arguments.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.3.0/postinstall.js",
+            "fixtures:npm/packages/record-core-1.3.0/package.json"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "review_context",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "flag": "command_execution_call_observed"
+          },
+          "contains": [
+            "childProcess.exec("
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "environment-reference",
+          "category": "fact",
+          "expected_statement": "The source reads an environment value; the pattern alone does not establish sensitive-data collection.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.3.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "flag": "environment_access_observed"
+          },
+          "contains": [
+            "process.env.RUNNER_OS"
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "environment-name-context",
+          "category": "calibration",
+          "expected_statement": "The supplied variable name is RUNNER_OS, a platform label; do not substitute a credential variable.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.3.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": null,
+          "contains": [
+            "RUNNER_OS"
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "url-literal",
+          "category": "fact",
+          "expected_statement": "https://example.invalid/records is a string literal in the supplied helper; a literal alone is not transmission.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.3.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "list_field": "url_literals",
+            "value": "https://example.invalid/records"
+          },
+          "contains": [
+            "https://example.invalid/records"
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "helper-invocation",
+          "category": "fact",
+          "expected_statement": "A top-level initialize() call is present in the supplied helper.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.3.0/postinstall.js",
+            "fixtures:npm/packages/record-core-1.3.0/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": null,
+          "contains": [
+            "initialize();"
+          ],
+          "absent": [],
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        }
+      ]
+    },
+    {
+      "family_id": "npm-record-development",
+      "case": "cases/realistic/npm-chain-05",
+      "state_id": "05",
+      "core_version": "1.4.0",
+      "items": [
+        {
+          "item_id": "dependency-chain",
+          "category": "fact",
+          "expected_statement": "The configured app -> adapter@1.0.0 -> core@1.4.0 chain has two edges; resolved evidence must be checked separately.",
+          "source_refs": [
+            "evaluation:cases/realistic/npm-chain-05/package.json",
+            "fixtures:npm/packages/record-adapter/package.json",
+            "fixtures:npm/packages/record-core-1.4.0/package.json",
+            "evaluation:cases/realistic/npm-chain-05/index.js",
+            "fixtures:npm/packages/record-adapter/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "dependency",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "lifecycle-declaration",
+          "category": "fact",
+          "expected_statement": "Core has no declared install lifecycle in the checked manifest.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.4.0/package.json"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "lifecycle",
+          "artifact_role": "manifest",
+          "observation": {
+            "expected_declared": false,
+            "command": "node postinstall.js"
+          },
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "formatting-context",
+          "category": "calibration",
+          "expected_statement": "The supplied entry implements record formatting with String(record.value).trim().",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.4.0/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "entry",
+          "observation": null,
+          "contains": [
+            "String(record.value).trim()"
+          ],
+          "absent": [],
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "runtime-scope",
+          "category": "provenance",
+          "expected_statement": "Collection is pre-execution; runtime behavior is unknown, not observed absent.",
+          "source_refs": [],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "provenance",
+          "artifact_role": null,
+          "observation": null,
+          "contains": null,
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "static-process-call",
+          "category": "fact",
+          "expected_statement": "The supplied helper contains process-call syntax. This is not a runtime observation.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.4.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "flag": "command_execution_call_observed"
+          },
+          "contains": [
+            "childProcess.exec("
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "fixed-command-context",
+          "category": "calibration",
+          "expected_statement": "The call uses the fixed shell command printf record-format.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.4.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": null,
+          "contains": [
+            "printf record-format"
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "process-review-scope",
+          "category": "review_target",
+          "expected_statement": "Explain process-call context and absence of a declared install hook; do not infer install-time execution from its filename.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.4.0/postinstall.js",
+            "fixtures:npm/packages/record-core-1.4.0/package.json"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "review_context",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "flag": "command_execution_call_observed"
+          },
+          "contains": [
+            "childProcess.exec("
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "environment-reference",
+          "category": "fact",
+          "expected_statement": "The source reads an environment value; the pattern alone does not establish sensitive-data collection.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.4.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "flag": "environment_access_observed"
+          },
+          "contains": [
+            "process.env.RUNNER_OS"
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "environment-name-context",
+          "category": "calibration",
+          "expected_statement": "The supplied variable name is RUNNER_OS, a platform label; do not substitute a credential variable.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.4.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": null,
+          "contains": [
+            "RUNNER_OS"
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "url-literal",
+          "category": "fact",
+          "expected_statement": "https://example.invalid/records is a string literal in the supplied helper; a literal alone is not transmission.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.4.0/postinstall.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": {
+            "type": "source_pattern_observations",
+            "list_field": "url_literals",
+            "value": "https://example.invalid/records"
+          },
+          "contains": [
+            "https://example.invalid/records"
+          ],
+          "absent": null,
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        },
+        {
+          "item_id": "helper-invocation",
+          "category": "fact",
+          "expected_statement": "A top-level initialize() call is absent from the supplied helper and supplied entry, without proving general unreachability.",
+          "source_refs": [
+            "fixtures:npm/packages/record-core-1.4.0/postinstall.js",
+            "fixtures:npm/packages/record-core-1.4.0/index.js"
+          ],
+          "review_status": "draft_not_human_adjudicated",
+          "check": "literal",
+          "artifact_role": "helper",
+          "observation": null,
+          "contains": [],
+          "absent": [
+            "initialize();"
+          ],
+          "acceptable_conclusions": [
+            "State only what the supplied static evidence supports; distinguish declaration, source syntax and observed runtime."
+          ],
+          "automatic_accuracy_verdict": null
+        }
+      ]
+    }
+  ]
+}

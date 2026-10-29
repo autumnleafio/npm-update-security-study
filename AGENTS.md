@@ -19,15 +19,18 @@ Do not feed OSS scanner findings into the AI scan unless the experiment explicit
 
 ## AI Runtime Policy
 
-The primary AI workflow is API-first and should run on GitHub-hosted runners. It uses hosted model APIs and starts safe fixture registries inside the workflow.
+The primary execution platform is manual API-first GitHub Actions with Docker. Local Docker runs are preliminary checks, not evidence of a successful CI run. Use `npm-input-study.yml` for the separate five-state source/observations study, and the legacy advisory workflow for the archived case family. Do not mix absolute state review with baseline/update diff review.
 
 | Comparison Label | Workflow Provider ID | Provider / Runtime | Default Model |
 | --- | --- | --- | --- |
-| Gemini API | `gemini` | Google Gemini API | `gemini-3.5-flash` |
+| Gemini API | `gemini` | Google Gemini API | `gemini-3.8-flash` |
 | Groq Qwen3 | `groq` | Groq API | `qwen/qwen3-32b` |
-| Cerebras GPT-OSS | `cerebras` | Cerebras API | `gpt-oss-120b` |
-| All API models | `all-api` | Gemini + Groq + Cerebras | configured API models |
+| All API models | `all-api` | Gemini + Groq | configured API models |
 | Local Qwen | `ollama` | Ollama | `qwen2.5-coder` |
+
+The current additional study uses Gemini only; Groq/Qwen, all-api and local Ollama are optional tool paths rather than active study conditions.
+
+Cerebras is retired from new runs at the user’s request because it is paid. `all-api` includes only Gemini and Groq. Keep historical results unchanged.
 
 Use self-hosted runners only for explicit local Qwen/Ollama experiments. Do not make the default AI advisory workflow depend on a local runner.
 
@@ -47,7 +50,7 @@ Use provider IDs for routing only. Use configured model names for report suffixe
 - Provider/model comparison experiments must keep fixture services, dependency resolution, target path, collectors, and evidence extraction identical. Change only provider, model, and provider reliability controls.
 - Final reported experiments must use commit-pinned scanner and fixture refs. Keep `experiment-config.json` with the resolved evaluation, scanner, and fixture SHAs plus provider/model/input-mode settings in uploaded results.
 - For API rate-limit or transient service errors, prefer single-case reruns or conservative delay/backoff settings rather than changing evidence extraction.
-- Keep Groq and Cerebras retry/backoff/delay settings separate; do not use shared API reliability controls for new workflow logic.
+- Keep each active provider’s retry/backoff/delay settings separate; do not use shared API reliability controls for new workflow logic.
 - Keep manual `workflow_dispatch` inputs below GitHub's 25-input limit. Prefer fixed workflow constants for API base URLs and evidence collection timeouts.
 
 ## Research Evolution Record
@@ -74,12 +77,10 @@ pushes, tags, and release procedures.
 
 Expected model-specific reports include examples such as:
 
-- `reports/models/gemini-3.5-flash.md`
+- `reports/models/gemini-3.8-flash.md`
 - `reports/models/qwen-qwen3-32b.md`
-- `reports/models/gpt-oss-120b.md`
-- `diff/models/gemini-3.5-flash.md`
+- `diff/models/gemini-3.8-flash.md`
 - `diff/models/qwen-qwen3-32b.md`
-- `diff/models/gpt-oss-120b.md`
 
 ## Case Safety Rules
 
@@ -124,7 +125,6 @@ The main AI advisory workflow should also run on GitHub-hosted runners and use A
 
 - `GEMINI_API_KEY`
 - `GROQ_API_KEY`
-- `CEREBRAS_API_KEY`
 - `SCANNER_REPO_TOKEN`
 - `FIXTURES_REPO_TOKEN`
 - `SCORECARD_REPO_TOKEN`
@@ -135,7 +135,7 @@ For update-triggered scenarios, preserve the current controlled design: keep the
 
 ## Expected Layout
 
-The maintained case set is six primary update-diff cases plus two supplementary absolute-assessment cases.
+The archived case family is six update-diff cases plus two supplementary absolute-assessment cases. Five additional npm-chain states belong to the separate input-method study, not the legacy primary groups.
 
 - `.github/workflows/`: evaluation workflows
 - `baselines/`: manually promoted baseline `evidence.json` files
@@ -148,3 +148,25 @@ The maintained case set is six primary update-diff cases plus two supplementary 
 - `cases/realistic/github-actions-pr-target-risk/`: GitHub Actions workflow risk case with external Action dependency evidence
 - `cases/realistic/github-actions-update-trigger/`: update-triggered external GitHub Action ref case using the same action path with a different ref
 - `experiments/`: selected, documented research outputs
+
+## Consistency requirements
+
+- Use README for current milestones and EVALUATION_EXPECTATIONS.md for scoring.
+- Historical FINDINGS and PRIMARY_COMPARISON describe June/July saved runs.
+- Keep the stopped v1 local cohort unchanged; new preparation uses v3 and cannot silently resume changed implementation hashes.
+- The implemented input-study runner plans ten initial answers (one per condition). Thirty initial answers require a separately implemented/frozen repeated study.
+- Workflow scanner/fixture refs must be explicit full commit SHAs. Never invent hashes for uncommitted features.
+- `prepare` must work without model credentials, ignored prior-run files, or provider requests. `evaluate` requires the relevant Free-project attestation; Actions runner usage is separate.
+- Account confirmation for a local key is not confirmation for a different GitHub secret. No automatic dispatch or model retry after a user-reported usage stop.
+
+## Thesis scope and unit of analysis
+
+- Primary questions concern evidence-grounded npm review, LLM value over a same-input rule baseline, extraction losses, and auditable outputs. Autonomous agents, live attack defense and cross-ecosystem superiority are not established.
+- The five npm states are one development family. Do not relabel them as independent held-out cases.
+- The planned main study (four held-out families, three states, two inputs, three repetitions; 72 initial responses) is not implemented by the ten-job pilot runner. The development R0 comparator and source-pinned draft expectation table are implemented; human adjudication, held-out freezing and the main runner remain pending.
+- Keep model-conditional scoring and whole-pipeline scoring separate. Unexposed details are not model misses, but extraction loss must remain measurable at pipeline level.
+- Scope-match OSS comparisons. Out-of-scope tool findings cannot be counted as false negatives to manufacture an AI advantage.
+- Human ground truth must be checked from source, not copied from compiler flags or AI answers. Keep unresolved judgements and independent family counts visible.
+
+- R0 must consume exactly the R1 observations payload and record its messages/payload hashes. Do not feed original source, the expectation table, OSS output, provider output, case labels or version-specific verdicts into the rules function.
+- Keep `expectations/` and `policies/` out of collected model inputs. Draft expectation rows are not human-approved ground truth; never prefill their grading verdicts.

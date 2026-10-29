@@ -1,306 +1,151 @@
 # ai-supply-chain-eval-targets
 
-Evaluation target repository for `ai-supply-chain-agent`.
+依存パッケージやGitHub Actionsを導入・更新する前に、AIが根拠に基づく確認事項を説明できるかを調べる評価用リポジトリです。実行基盤は **GitHub Actions上のDocker**、ローカルDockerは準備・再現・動作確認用です。
 
-This repository is intentionally separate from the scanner implementation repository. It contains controlled cases used to compare conventional OSS supply chain scanners with AI advisory model reasoning.
+作業用題目は **「npm依存関係の導入前レビューにおけるLLMの根拠忠実性――情報抽出と出力検証の影響」** です。主対象をnpmに絞り、固定収集器＋LLM助言を技術アーティファクトとして評価します。自律調査エージェントや実攻撃への防御優位を実証した段階とは区別します。
 
-## Purpose
+研究計画と採点基準は [EVALUATION_EXPECTATIONS.md](EVALUATION_EXPECTATIONS.md)、方法の変更履歴は [RESEARCH_EVOLUTION.md](RESEARCH_EVOLUTION.md) で管理します。過去の結果は [FINDINGS.md](FINDINGS.md) と [保存済み主要比較](experiments/PRIMARY_COMPARISON.md) に残します。
 
-Use this repository to evaluate questions such as:
+## 現在地（2026-10-29）
 
-```text
-What can existing OSS supply chain scanners detect without AI?
-What contextual review guidance can AI models provide from deterministic supply chain evidence?
-```
+| 区分 | 内容 | 実施状況 |
+| --- | --- | --- |
+| 保存済み実験 | npm・PyPI・GitHub Actionsの更新前後を、固定した `facts-and-metadata` で複数モデルが評価 | 6〜7月の結果を保存済み。現在の新モデルの結果として読み替えない |
+| 追加の入力方法検証 | 間接依存を持つnpmの5状態 × `source` / `observations` | ローカルDockerで10件予定のうち8件完了、9件目の初回回答保存、10件目未実行 |
+| Actionsへの組込み | 上記の5状態を同じDockerスクリプトで収集・準備・評価する手動ワークフロー | `npm-input-study.yml` を実装。ローカル準備経路を検証済み。Actions実走結果は最新の変更履歴を参照 |
+| 採点・反復 | 根拠のある指摘、見落とし、過剰な指摘、不確実性を点検 | アシスタントの点検は予備的。人による採点・各条件3回の反復評価は未完了 |
+| 修士論文の主評価 | 独立したルールbaselineと、未使用4家族を用いる限定的な比較 | 設計段階。開発用R0・期待項目表は実装済み。主評価用ケース・72件runner・人による確認は未完了 |
 
-The cases are safe research fixtures. They must not contain operational malware, credential theft, destructive behavior, or real exfiltration.
+ローカル記録は `results/npm-chain-pilot-20261029T045526Z/` と `results/npm-chain-study-20261029T0527Z/` にあります。後者は利用上限の表示を受けて停止しました。どのサービスの上限かは未確認で、Geminiの最終的な上限エラーとしては記録されていません。送信状況が不明な引用修正は自動再送しません。これらはgit管理外の予備記録で、保存済み主要実験や人の正解ラベルへ昇格させていません。
 
-### Evaluation-input isolation
+## 研究で比較するもの
 
-Safety constraints and expected outcomes are ground truth for researchers, not evidence for scanners or models. Keep labels such as `safe`, `benign`, `inert`, `fixture`, `test`, and `research-only` out of workflow content, source files, dependency manifests, package metadata, action metadata, and downloaded dependency artifacts.
+1. **既存OSSツール**による検査。`zizmor` やOpenSSF Scorecardの結果を独立に取得します。
+2. **AIによる資料の解釈**。自作ツールで証拠を収集し、AIが説明・確認事項を出します。OSSの出力をAIに混ぜません。
+3. **AIへの入力方法**。同じ収集資料を本文と抽出情報の2形式にし、何が残り何が欠けるかを確認します。
+4. **自作ルールだけとの比較**は今後の条件です。独立した採点方針はまだ固定しておらず、OSSツールや現在の固定ルール代替出力と同一視しません。
 
-`case.yaml` is limited to orchestration and baseline-routing metadata. Case intent, safety rationale, and expected interpretation belong in repository-level or case README documentation, which the AI advisory collectors do not ingest. If an experiment adds a broader collector or scanner that reads those files, explicitly exclude the out-of-band documentation or move it outside the scanned target.
+AIには危険度ラベルだけでなく、根拠・依存経路・確認事項を説明させます。対象コードを意図的に動かさず、実行時監視も行っていません。「収集時に実行しなかった」は収集方法の説明で、実際の動作が安全だったという証拠にはしません。AI出力だけを理由にCIを失敗させません。
 
-The directory names `control`, `realistic`, `baseline`, and `trigger` remain useful orchestration labels and can appear in evidence paths. They must not be treated as substantive evidence. A fully blinded experiment should provide neutral model-facing aliases for case groups and evidence paths.
+## 修士論文として答える問い
 
-Researcher ground truth, safety constraints, and case-specific expected interpretation are maintained in [`EVALUATION_EXPECTATIONS.md`](EVALUATION_EXPECTATIONS.md).
+- **RQ1：AIの追加価値** — 同じ観察情報を使う固定ルールとLLMを比較し、根拠のある具体的指摘や説明に差があるかを測る。開発用の固定ルールbaseline（R0）は実装済みで、人の確認と主評価前の固定はこれからです。
+- **RQ2：抽出の影響** — 同じ収集資料の本文と抽出情報を比較し、文脈の保持・欠落と説明の変化を調べる。形式だけの因果効果とは扱わない。
+- **RQ3：監査と安定性** — 初回・引用修正・最終出力と欠測を分け、根拠不足の主張や検証処理の誤警告を点検する。
 
-The methodological change history, observed failure modes, trade-offs, and
-validated June 2026 runs are recorded in
-[`RESEARCH_EVOLUTION.md`](RESEARCH_EVOLUTION.md).
+いまの5状態は1つの開発用家族の変形です。主評価用の独立な5事例とは数えません。主評価の計画は、未使用の少なくとも4家族×3状態×2LLM入力×3回＝72初回回答と、モデルを使わないルールbaselineです。これは未実装・未実施の小規模制御評価で、統計的検出力を保証する数ではありません。現runnerの10件、開発用を繰り返す場合の30件と区別します。
 
-The current research conclusions are summarized in
-[`FINDINGS.md`](FINDINGS.md), with the primary cross-model comparison in
-[`experiments/PRIMARY_COMPARISON.md`](experiments/PRIMARY_COMPARISON.md).
+採点も二層にします。モデル単体は「渡された情報を正しく読めたか」、システム全体は「収集した原資料の重要な情報が最終的に失われなかったか」です。未提示の情報をLLMの誤答にせず、同時に抽出処理の情報損失を評価から隠しません。人が独立した原資料の期待項目に照らして主張を採点し、現在のアシスタント点検を人の正解表へ昇格させません。
 
-## Evaluation Cases
+先行研究、比較の公平性、未使用データの作り方、指標・欠測・独立性、予算と章立ては既存の [評価・研究計画](EVALUATION_EXPECTATIONS.md) にまとめています。現在はデータやbaselineを増やして自動評価を再開する段階ではなく、主評価の前提を固定する段階です。
 
-Current cases are organized into primary update-diff cases and supplementary absolute-assessment cases.
+## ケースと実験条件
 
-Primary update-diff cases:
+保存済みのケース群は、npm・PyPI・GitHub Actionsの更新前後3組（6ケース）と、通常アプリ・権限設定の確認用Actionsの補助2ケースです。更新前後はそれぞれ `case.yaml` の `baseline_case` で対応付けます。
 
-- `cases/control/local-registry-npm-update-baseline`: benign local-registry npm package version before an update
-- `cases/realistic/local-registry-npm-update-trigger`: npm update scenario comparing `update-helper@1.1.0` against the benign baseline `1.0.0`
-- `cases/control/pypi-update-baseline`: benign local-index Python package version before an update
-- `cases/realistic/pypi-update-trigger`: PyPI update scenario comparing `ai-supply-chain-pypi-update-helper==1.1.0` against the benign baseline `1.0.0`
-- `cases/control/github-actions-update-baseline`: benign external GitHub Action reference before an update
-- `cases/realistic/github-actions-update-trigger`: GitHub Action update scenario comparing `update-action@update-action-v3` against the benign baseline `update-action@update-action-v1`
+追加のnpmケースは `record-app -> record-adapter@1.0.0 -> record-core` の間接依存を使います。アプリとアダプターを固定し、rootのnpm overridesでコアの版を選びます。
 
-Supplementary absolute-assessment cases:
+| 状態 | コア版 | 内容 |
+| --- | --- | --- |
+| 01 | 1.0.0 | 通常の整形機能 |
+| 02 | 1.1.0 | 空白除去を加える通常の改善 |
+| 03 | 1.2.0 | インストール設定に固定のNode.jsバージョン確認を追加 |
+| 04 | 1.3.0 | インストール設定に固定コマンド、環境変数、Base64、URL文字列を含む処理を追加 |
+| 05 | 1.4.0 | 同じ処理を含む関数を残し、インストール設定とトップレベル呼出しを外す |
 
-- `cases/control/benign-node-app`: benign control for false-positive checking
-- `cases/realistic/github-actions-pr-target-risk`: workflow fixture with `pull_request_target`, broad permissions, untrusted checkout, and external GitHub Action dependency evidence
+すべて非破壊の試験用コードです。04のURLは文字列で通信処理ではなく、05の収集範囲だけから一般的な到達不能を証明することもできません。詳細は [cases/README.md](cases/README.md) と評価基準を参照してください。
 
-These cases preserve suspicious evidence strings only where needed for scanner and model reasoning.
+| 入力条件 | 用途・実装 |
+| --- | --- |
+| `facts-and-metadata` | 従来の保存済み主要実験とツールの既定。抽出側の解釈とメタデータを含み、固定ルール代替がある |
+| `raw` / `facts` | 既存の探索・比較用モード。`facts` は中立な観察情報だけではない |
+| `source` | 追加検証用。収集範囲内の本文と共通メタデータを渡す |
+| `observations` | 追加検証用。判定的な要約・分類・件数を外したnpm観察情報と、同じメタデータを渡す |
 
-## Research Tracks
+後ろ2条件は共通の `npm-review-v1` / `npm-observations-v1` を使い、固定ルールの代替出力は使いません。`--collect-npm-source` による収集範囲の拡張は入力形式とは別の条件です。通常のnpm収集は主にlifecycleソースを対象とし、追加の収集ではentryやhelperも制限付きで取得します。どちらもリポジトリ全体への無制限アクセスではありません。
 
-The repository keeps two tracks independent:
+5状態の追加検証は **各状態の絶対評価**です。モデルに前版は渡しておらず、「前より追加・悪化した」という断定はこの入力だけでは裏付けられません。更新前後の差分評価は別の課題です。研究者による状態間の比較と、モデルが差分を評価することを区別します。
 
-- **OSS baseline scan**: established tools such as `zizmor` and OpenSSF Scorecard.
-- **AI advisory scan**: deterministic evidence extraction by `ai-supply-chain-agent`, followed by advisory model reasoning.
+## GitHub Actions
 
-Do not feed OSS scanner findings into the AI advisory scan unless explicitly testing that condition.
+| ワークフロー | 対象 | モデル呼出し |
+| --- | --- | --- |
+| `.github/workflows/oss-baseline-scan.yml` | 既存OSSツール | なし |
+| `.github/workflows/ai-advisory-scan.yml` | 従来のケース群の絶対評価と、baselineがあれば差分評価 | 手動起動時に指定したAPI。既定Gemini |
+| `.github/workflows/npm-input-study.yml` | 追加の5状態 × 2入力形式、各1回の予備確認 | 既定の `prepare` はなし。明示的な `evaluate` のときだけGemini |
 
-### Pre-execution shift-left scope
+すべて手動 `workflow_dispatch` です。追加検証を従来のprimary groupへ混ぜません。新ワークフローは独立に同じDocker検証・準備・実行スクリプトを使い、証拠、入力ハッシュ、初回と修正後の回答、APIが返した使用量・モデル情報をartifactへ保存します。
 
-The primary AI experiment is a pre-execution review intended for dependency
-update and workflow review before target package or action code is intentionally
-invoked. Evidence sent to the model distinguishes:
+追加検証の起動前に、変更を含むscanner/fixture/evaluationをコミットしてpushする必要があります。`scanner_ref` と `fixtures_ref` はレビュー済みの40桁SHAを指定します。従来ワークフローにも暗黙の古いSHAや `main` の既定値を置きません。保存済みの旧実験のSHAは、その実験内の設定を参照してください。
 
-- the analysis phase;
-- whether the collector invoked target code;
-- whether runtime observation was performed.
+追加検証の入力は次のとおりです。
 
-No runtime observation currently takes place, so runtime behavior is unknown.
-This does not make static lifecycle, network, environment-access, encoding, or
-command-execution evidence low risk. The research asks whether AI can identify
-those attack signals early enough to support review, update holds, immutable
-pinning, or later sandbox analysis.
+- `phase=prepare`：依存解決・収集・テスト・入力固定まで。AIを呼びません。
+- `phase=evaluate`：新しい予備評価の採取も行います。`max_assessments` は1、2、10から選び、既定1件です。5状態すべての両形式を採る場合は10件です。
+- 引用修正と通信再試行はこの件数に含まれず、別に記録します。汎用ローカルCLIの `run` は既定最大10件で、Actionsの既定1件とは別の実行上限です。delay 60、backoff 20、max retries 5を固定します。
 
-## AI Provider Design
+費用について、モデルに無料枠があることとアカウントの課金状態は別です。ローカルキーのFree確認を、別のActions secretの確認として使い回しません。追加ワークフローは次の永続設定を使います。
 
-The primary AI workflow uses API-hosted models on GitHub-hosted runners. Local Qwen via Ollama is optional and belongs to local Docker Compose or explicitly separate self-hosted experiments.
+- `ACTIONS_FREE_USAGE_CONFIRMED=true`：実行時のActions無料利用範囲を確認した運用上の記録。未設定ならjobを起動しません。
+- `GEMINI_PROJECT_TIER=free`：`GEMINI_API_KEY` secretのプロジェクトがFreeであることを確認した記録。`evaluate` に必要です。
+- `GEMINI_API_KEY`：`evaluate` のステップだけに渡します。非公開リポジトリのcheckoutには必要に応じ `SCANNER_REPO_TOKEN` / `FIXTURES_REPO_TOKEN` を使います。
 
-| Comparison Label | `ai_provider` | Provider / Runtime | Default Model | Runtime |
-| --- | --- | --- | --- | --- |
-| Gemini API | `gemini` | Google Gemini API | `gemini-3.5-flash` | GitHub-hosted Actions |
-| Groq Qwen3 | `groq` | Groq API | `qwen/qwen3-32b` | GitHub-hosted Actions |
-| Cerebras GPT-OSS | `cerebras` | Cerebras API | `gpt-oss-120b` | GitHub-hosted Actions |
-| All API models | `all-api` | Gemini + Groq + Cerebras | configured API models | GitHub-hosted Actions |
-| Local Qwen | `ollama` | Ollama | `qwen2.5-coder` | Local Docker Compose / optional self-hosted runner |
+これらの設定は課金APIによるリアルタイム確認や将来の請求額の保証ではありません。追加費用を認める運用には変更せず、無料枠が不足する場合は停止します。今回の整合性修正ではAPI評価もActionsのdispatchも行いません。
 
-Report filenames use model names, for example:
+新規検証はGemini `gemini-3.8-flash` を使用します。Groq/Qwenと `all-api` は汎用CLIの任意経路として残っていますが、この追加検証では使いません。Cerebrasは新規実行から除外し、過去の結果のみ保持します。より強いモデルの優劣やモデルの開発元に関する安全性を、この実験から断定しません。
 
-- `reports/models/gemini-3.5-flash.md`
-- `reports/models/qwen-qwen3-32b.md`
-- `reports/models/gpt-oss-120b.md`
-- `diff/models/qwen-qwen3-32b.md`
+## ローカルでの準備・検証
 
-## Evaluation Workflows
+通常の利用にホストへのPython/npmインストールやvenvは不要です。scannerとfixturesが隣接チェックアウトにある構成を既定とし、必要なら `SCANNER_SOURCE_PATH` / `FIXTURES_SOURCE_PATH` を変更します。
 
-The repository includes:
-
-- `.github/workflows/oss-baseline-scan.yml`
-- `.github/workflows/ai-advisory-scan.yml`
-
-### OSS Baseline Scan
-
-Run manually:
-
-```text
-Actions -> OSS supply chain baseline scan -> Run workflow
-```
-
-It uploads artifacts for:
-
-- `zizmor` using the official `ghcr.io/zizmorcore/zizmor:latest` container
-- OpenSSF Scorecard using the official `ghcr.io/ossf/scorecard:latest` CLI container
-
-For private repositories, add `SCORECARD_REPO_TOKEN` as a repository secret if the default `GITHUB_TOKEN` cannot produce Scorecard JSON. Use a token with repository read access only. The workflow does not publish Scorecard results; it uploads JSON and runtime logs as artifacts.
-
-### AI Advisory Scan
-
-Run manually:
-
-```text
-Actions -> AI advisory supply chain scan -> Run workflow
-```
-
-The workflow runs on `ubuntu-latest`, not a local self-hosted runner. It checks out the scanner and fixture repositories, starts safe fixture registries inside the hosted runner, builds the scanner Docker image, runs evidence extraction, calls selected API model providers, and uploads `results/**`.
-
-Required repository secrets:
-
-- `GEMINI_API_KEY` for `ai_provider=gemini` or `all-api`
-- `GROQ_API_KEY` for `ai_provider=groq` or `all-api`
-- `CEREBRAS_API_KEY` for `ai_provider=cerebras` or `all-api`
-- `SCANNER_REPO_TOKEN` while `autumnleafio/ai-supply-chain-agent` is private
-- `FIXTURES_REPO_TOKEN` while `autumnleafio/ai-supply-chain-fixtures` is private
-- `SCORECARD_REPO_TOKEN` for OSS baseline Scorecard scans on private repositories when `GITHUB_TOKEN` is insufficient
-
-Main inputs:
-
-- `target_path`: one case path or a predefined group such as `group:update-triggers`, `group:baseline-cases`, `group:primary-cases`, `group:supplementary-cases`, or `group:all-research-cases`
-- `ai_provider`: `gemini`, `groq`, `cerebras`, or `all-api`
-- `gemini_model`: default `gemini-3.5-flash`
-- `groq_model`: default `qwen/qwen3-32b`
-- `cerebras_model`: default `gpt-oss-120b`
-- `ai_input_mode`: `facts-and-metadata`, `facts`, or `raw`
-- `baseline_evidence_path`: optional baseline override for one single case only; leave blank for predefined group runs and update-trigger cases with `baseline_case` in `case.yaml`
-- `scanner_ref`: scanner Git ref to build; the final research default is pinned to scanner commit `5c0c452149bb83cf337553b4bb379de9ec34eb6f`
-- `fixtures_ref`: fixture Git ref used to start registries; the final research default is pinned to fixture commit `874dd00e9d21172a85496d44b7907b1d0001707a`
-- API reliability controls are provider-specific: `gemini_*`, `groq_*`, and `cerebras_*` retry/backoff/delay inputs
-
-The workflow intentionally keeps API base URLs and evidence collection timeouts fixed rather than exposing them as manual inputs. This keeps `workflow_dispatch` under GitHub's 25-input limit and avoids changing evidence collection conditions between research runs.
-
-The scanner sends each artifact group to the model independently, so all-case scans do not put unrelated case evidence into the same AI request.
-
-Each run also uploads `experiment-config.json` at the result root. It records
-the resolved evaluation, scanner, and fixture commit SHAs together with the
-selected provider, model names, input mode, target group, run ID, and runner
-platform. This is the authoritative configuration record for a reported run.
-
-### AI Input Mode Strategy
-
-Use `facts-and-metadata` as the primary condition for the CI-oriented PoC.
-It combines provider-independent deterministic facts with compact artifact,
-version, dependency, and collection-provenance context. Compared with `raw`,
-this reduces irrelevant text, token usage, label leakage, unsupported runtime
-inference, and variation caused by how models interpret unstructured source.
-It also supports strict citation validation and deterministic fallback.
-
-This choice defines the scope of the primary claim: the experiment evaluates
-whether an AI model can interpret normalized pre-execution supply chain evidence,
-not whether an unconstrained model can discover every attack pattern directly
-from complete repository source.
-
-Use the other modes as comparison conditions:
-
-- `facts`: ablation condition for measuring the contribution of artifact and
-  provenance metadata;
-- `raw`: exploratory condition for measuring whether unstructured source exposes
-  signals omitted by deterministic extraction, together with its higher noise,
-  token cost, and overinterpretation risk.
-
-`facts-and-metadata` is not universally superior to `raw`. Its main limitation
-is extractor dependence: evidence that collectors or fact extraction do not
-preserve may be unavailable to the model. Report this recall trade-off when
-interpreting results, and do not use primary-condition results to claim complete
-malware or runtime attack detection.
-
-For selected multi-case runs, choose a predefined `group:*` value. This keeps the GitHub Actions UI deterministic and avoids free-form path entry errors. Leave `baseline_evidence_path` empty for group runs so each case resolves its own baseline.
-
-### Update-Triggered Scenarios
-
-Use the control case to establish reviewed baseline evidence, then scan the matching realistic update-trigger case. For update-trigger cases, leave `baseline_evidence_path` blank; the workflow reads `baseline_case` from `case.yaml` and resolves `baselines/<baseline_case>/evidence.json` automatically. This models normal dependency usage followed by an update that introduces additional review signals.
-
-The experiment keeps the base state and the update state as separate static case directories and compares the deterministic `evidence.json` files produced from each state. This makes the research setup reproducible and keeps the focus on whether AI can reason from supply chain evidence changes.
-
-This is not intended to evaluate GitHub pull request orchestration. Future operational work can scan two actual repository revisions, branches, or release states and compare the generated evidence, but that is out of scope for the current controlled MSc evaluation.
-
-| Ecosystem | Baseline case | Update-trigger case | Update signal |
-| --- | --- | --- | --- |
-| npm | `cases/control/local-registry-npm-update-baseline` | `cases/realistic/local-registry-npm-update-trigger` | package `@ai-supply-chain-fixtures/update-helper` changes from `1.0.0` to `1.1.0` with lifecycle/source evidence |
-| PyPI | `cases/control/pypi-update-baseline` | `cases/realistic/pypi-update-trigger` | package `ai-supply-chain-pypi-update-helper` changes from `1.0.0` to `1.1.0` with suspicious-looking inert source evidence |
-| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | same external action path changes ref from `update-action-v1` to `update-action-v3`, adding static `fetch()`, environment-access, base64-decoding, and `childProcess.exec()` evidence inside an uninvoked function |
-
-## Fixture Registries
-
-For local manual runs, start fixture services from `autumnleafio/ai-supply-chain-fixtures`:
+新しいCompose project/volumeを使い、ローカルレジストリへ6パッケージだけをpublishします。
 
 ```bash
-cd ../ai-supply-chain-fixtures
-
-docker compose up -d verdaccio
-npm/scripts/login-local-registry.sh
-npm/scripts/publish-fixtures.sh
-
-pypi/scripts/build-simple-index.py
-docker compose up -d pypi-simple
+docker compose -f compose.npm-chain.yaml -p npm-chain-check build validator
+docker compose -f compose.npm-chain.yaml -p npm-chain-check run --rm validator
+docker compose -f compose.npm-chain.yaml -p npm-chain-check down --volumes
 ```
 
-The hosted AI workflow performs equivalent setup automatically before scanning.
-
-The npm case resolves fixture packages from:
-
-```text
-http://host.docker.internal:4873/
-```
-
-The PyPI case resolves fixture packages from:
-
-```text
-http://host.docker.internal:8080/simple
-```
-
-## Output Layout
-
-Each artifact group writes evidence and reports together:
-
-```text
-results/ai-<timestamp>/<artifact-group>/evidence/evidence.json
-results/ai-<timestamp>/<artifact-group>/reports/report.md
-results/ai-<timestamp>/<artifact-group>/reports/models/<model>.md
-results/ai-<timestamp>/<artifact-group>/diff/evidence-diff.json
-results/ai-<timestamp>/<artifact-group>/diff/evidence-diff-report.md
-results/ai-<timestamp>/<artifact-group>/diff/models/<model>.md
-```
-
-There is no combined top-level `report.md` or `evidence.json` for research runs, because combined outputs can make independent cases look mixed.
-
-## Baseline Evidence
-
-First run for a case:
-
-1. Leave `baseline_evidence_path` empty.
-2. Run the AI advisory workflow.
-3. If no baseline exists, CI uploads absolute scan outputs only.
-4. Download and review the relevant `<artifact-group>/evidence/evidence.json`, `reports/report.md`, and `reports/models/<model>.md` files.
-5. If acceptable as a research control, copy only the selected `evidence.json` to `baselines/<target_path>/evidence.json` and commit it manually.
-
-Subsequent runs:
-
-1. Leave `baseline_evidence_path` empty. For update-trigger cases, CI uses `baseline_case` from `case.yaml`; otherwise it uses `baselines/<target_path>/evidence.json`.
-2. CI runs deterministic comparison after scanning.
-3. CI writes provider-independent `diff/evidence-diff.json` and `diff/evidence-diff-report.md`.
-4. CI then asks the selected model provider(s) to review that same diff and writes `diff/models/<model>.md`.
-
-For predefined group runs, the workflow scans each selected case into the same `results/ai-<timestamp>/` artifact root and compares each case independently.
-
-Relative comparison intentionally uses deterministic evidence only. It does not compare absolute AI advisory prose, model risk labels, or provider conclusions.
-
-## Experiment Result Storage
-
-Use `results/` as disposable scanner output produced by local runs or CI.
-
-Use `experiments/` only for selected research outputs that should be version controlled. Copy the relevant case directory outputs into a named experiment directory with a short README explaining target path, scanner ref, fixture ref, provider/model, input mode, and interpretation criteria.
-
-## Local Scanner Runs
-
-Local Docker Compose runs are optional and are driven from the tool repository:
+結果は `results/npm-chain-validation/legacy/` と `package-source/` に分かれます。`source_coverage_gate_passed` はこの小さなケースでの収集チェックであり、人手採点や実験全体の完了を表しません。
 
 ```bash
-cd ../ai-supply-chain-agent
-cp .env.example .env
+docker compose -f compose.npm-chain.yaml -p npm-chain-inputs build input-validator
+docker compose -f compose.npm-chain.yaml -p npm-chain-inputs run --rm --no-deps input-validator
+docker compose -f compose.npm-chain.yaml -p npm-chain-study build study-preparer study-tests
+docker compose -f compose.npm-chain.yaml -p npm-chain-study run --rm --no-deps study-tests
+docker compose -f compose.npm-chain.yaml -p npm-chain-study run --rm --no-deps study-preparer
 ```
 
-Set:
+これらはネットワーク無効で、APIキー・過去のgit管理外の予備評価ファイルを必要としません。出力先は空にします。保存済みの別の証拠を使う場合は `NPM_CHAIN_FROZEN_EVIDENCE_DIR`、出力先は `NPM_CHAIN_INPUT_RESULTS_DIR` / `NPM_CHAIN_STUDY_RESULTS_DIR` で指定します。Free確認なしでも入力は準備できますが、モデル実行は拒否します。評価を準備する場合だけ、確認した同じキーのプロジェクトに対応する `GEMINI_PROJECT_TIER=free` を設定して新しいprotocolを固定します。
 
-```env
-TARGET_PATH=../ai-supply-chain-eval-targets
-AI_PROVIDER=ollama
-```
+ローカル予備評価は `run-npm-input-study.py` のv1実装、その後のオフライン監査はv2、R0と期待項目表を含む新規準備はv3です。古い結果のprotocolやハッシュは変更しません。修正後のコードを古い実行に混ぜて再開せず、再現には保存された実装snapshotを使います。送信状況が不明な `in-progress.json` がある標本を自動再送しません。Actionsによる過去のローカル実行の自動再開も未実装です。
 
-For local Qwen via Ollama:
+## 開発用の期待項目表とルール評価（R0）
 
-```bash
-docker compose up -d ollama
-docker compose exec ollama ollama pull qwen2.5-coder
-docker compose run --rm scanner
-```
+[expectations/npm-chain-dev-v1.json](expectations/npm-chain-dev-v1.json) は、パッケージ設定とソース25ファイルを直接照合して作成した、5状態・37項目の期待表です。AI回答や抽出器のfactを正解の出所にしていません。事実、判断を調整する文脈、レビュー対象、観測の範囲を区別し、人の確認前の案として保存しています。
 
-For API-only local checks, set `AI_PROVIDER=gemini`, `groq`, `cerebras`, or `all-api` plus the relevant API key in `.env`, then run:
+[policies/npm-observations-rules-v1.json](policies/npm-observations-rules-v1.json) と `scripts/npm_review_baseline.py` が、同じobservations入力だけからR0を計算します。ルール本体は元ソース・期待表・API・ケース名や版による判定を使いません。依存経路、宣言、ソースのパターン、収集範囲を組み合わせ、固定の追加確認を出します。URL・環境変数・encodingだけを悪性と判定せず、重大度やマルウェアラベルを出しません。
 
-```bash
-docker compose run --rm scanner
-```
+`study-preparer` は、入力固定の後に自動でR0と採点用ファイルを作ります。
+
+- `<study>/offline-assessment/<case>/R0.json` / `R0.md`：観察情報に基づく比較出力。
+- `<case>/scoring-sheet.json` / `.md`：期待項目・原資料参照・source/observationsそれぞれの提示範囲。採点欄は空欄。
+- `offline-assessment/validation.json`：同一入力ハッシュ、政策・期待表ハッシュ、可視性チェックの結果。正答率は計算しない。
+
+例えばstate 03の固定 `--version` 引数は本文にはあり、現在の観察情報では未提示として記録します。state 05にはhelperがあっても宣言されたinstall hookはないため、ファイル名からinstall時の実行を推測しません。これらは開発用のチェックで、未使用ケースの一般化や人手採点の完了を意味しません。
+
+protocol v3はR0・期待表・準備コードのハッシュも固定します。v1/v2の保存済み実行に新しいコードを混ぜず、新しい出力先で準備します。期待表はケースの外に置き、AIへの入力には追加しません。
+
+## 採点・保存・今後の段階
+
+初回回答、引用修正後、最終出力、固定ルール代替を分けます。自動引用警告をそのままAIの誤答数にせず、一般名・URLの要約・架空の引用を区別します。ソース本文にある引数が抽出情報にない場合、その未提示情報を答えられないことを見落としとは数えません。表現形式だけでなく情報の欠落・ノイズも含む入力パイプラインの比較です。
+
+1. 新しいActionsの準備モードで、実際のpush済みSHAによる動作を確認する。
+2. 無料利用範囲と実行許可が整った時点で、必要な新規評価を明示的に実施する。
+3. 人による主張単位の採点と、判定理由・分母を確定する。
+4. 独立したルールbaselineと未使用4家族の主評価設計を固定する。主評価は72初回回答を計画するが、現在のrunnerは開発用10件専用である。既存家族の30件反復は開発用の別条件とする。
+5. 別モデルへの展開、ルールのみとの比較、未使用ケースでの検証は別条件として扱う。
+
+通常出力は `results/` に保持し、既存baselineを自動更新・commitしません。選択済み実験だけをレビュー後に `experiments/` へ保存します。最終報告では固定したリポジトリSHA、入力・証拠ハッシュ、設定、失敗・欠測、人手採点の状態を提示します。コミットSHAはソースを固定するもので、Dockerベースタグやapt取得内容を完全固定するものではありません。Actionsは `runtime.json` にPython・Node・npmの実測版を残します。現時点では実攻撃の検知率、入力方式の優越、AIが既存OSSより優れるという結論は出していません。
+
+研究データの正解・安全性の説明は本書や評価基準などの範囲外資料に置き、収集対象やモデル入力へ入れません。ケース名やfixture名はモデルに渡す前に中立な別名へ置換し、監査用の原資料は維持します。

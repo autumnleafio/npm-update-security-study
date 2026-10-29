@@ -5,6 +5,16 @@ problems were observed, what changed, and what improved or regressed. It is a
 research audit trail rather than model input. Scanner collectors must not ingest
 this document.
 
+## Reading the timeline
+
+Sections 1–13 describe the archived June/July baseline/update comparison.
+Sections 14–19 describe the October npm extension and local preliminary runs.
+Statements about “current” models or pending work inside a dated step refer to
+that step's date. The README is the current status index, and
+EVALUATION_EXPECTATIONS.md owns present scoring criteria. Current preparation,
+local execution, Actions integration, human scoring, and repeated evaluation
+are separate milestones.
+
 ## Why this record matters
 
 A final successful run does not by itself demonstrate that the evaluation is
@@ -20,7 +30,7 @@ This record separates evidence-engineering improvements from changes in model
 behavior. Deterministic evidence and risk-relevance classification are evaluated
 before interpreting advisory prose.
 
-## Controlled evaluation design
+## Archived primary evaluation design (June–July 2026)
 
 The primary experiment compares three static baseline/update pairs:
 
@@ -465,9 +475,328 @@ Cost:
 - the reviewed npm baseline evidence must be regenerated once because root
   package facts and the dependency path include the application name.
 
-## Valid conclusions
+### 14. Planned case and evaluation-method extension (2026-10-29)
 
-The current experiment supports the following claims:
+The current input includes risk-oriented interpretations, and the guarded output
+can replace citation-invalid model prose with deterministic text. Small update
+cases also provide limited dependency-chain and false-positive controls. These
+issues motivate extending the existing research design in the
+[README](README.md#research-design-and-next-validation) and its
+[evaluation criteria](EVALUATION_EXPECTATIONS.md#planned-evaluation-extension).
+
+The hypothesis is that matched npm chain states, neutral/source input comparison,
+and separate model/repair/replacement scoring will make information loss and
+model-added value measurable. Model refresh retains the original free-access
+constraint while preserving historical results.
+
+Implementation and validation are pending. No improvement is yet demonstrated.
+Trade-offs include synthetic-case generalizability, single-reviewer limitations,
+and variation across quota-limited execution dates. Required validation covers
+Docker dependency resolution, source coverage, neutral-payload isolation, and
+repeated scoring with frozen inputs. No new model calls or cases accompany this
+planning update.
+
+### 15. npm chain implementation exposes source-coverage limits (2026-10-29)
+
+The npm pilot now holds application identity and direct adapter version fixed
+while root overrides select five versions of an indirect core. It adds a normal
+functional update, justified install-time process use, a review-signal hook, and
+a matched uninvoked helper. Expectations remain in the existing
+`EVALUATION_EXPECTATIONS.md`; no new research-plan file is introduced.
+
+An isolated Docker validator publishes six packages into a no-uplink Verdaccio
+registry, parses JavaScript without executing it, and invokes the existing npm
+collector with lifecycle scripts disabled. It confirmed the exact depth-two
+path and version in all five cases (Node v20.19.2, npm 9.2.0), with artifact/fact
+counts 4/18, 4/18, 5/22, 5/22, and 4/18. It generated deterministic comparisons
+without invoking a model or promoting any baseline.
+
+Observed limitation: ordinary package entry sources are not collected, and the
+state-05 helper is packaged but omitted because no lifecycle hook references it.
+Thus a normal source change and an uninvoked-helper comparison currently lack
+necessary source evidence. Both process-hook states add three risk-relevant
+facts despite different context. The experiment must measure context rather
+than equate a signal count with maliciousness. Input-comparison readiness stays
+false until broader source coverage is explicitly designed and validated.
+
+The same validation exposed fixture basenames repeated in registry tarball
+URLs after full package names were aliased. The tool now aliases the complete
+matching tarball route without rewriting unrelated scopes or stored evidence;
+regression tests and the five-state Docker validation pass. Collection and fact
+semantics were not expanded to make the cases fit. This preserves the gap as a
+research finding. Model reasoning, reachability accuracy, and detection quality
+remain unmeasured; zero model requests were made.
+
+### 16. Explicit bounded npm source condition (2026-10-29)
+
+The preceding coverage gap meant the AI could not assess ordinary entry-source
+changes or a helper without a lifecycle declaration. The tool now offers
+`--collect-npm-source` as an opt-in collection condition. It inventories literal
+entry candidates, heuristic relative references, and additional package-local
+JavaScript with fixed provider-independent budgets. It records selection,
+omissions, unresolved references, and collection limits as audit artifacts and
+compact facts. Installed manifests and legacy lifecycle evidence retain their
+existing bounds; omitted manifest selection is also reported in this condition.
+Source-context metadata separates declarations and syntax from reachability and
+runtime behavior. Collection does not invoke package code.
+
+Docker checked both collection conditions on all five npm states. Legacy
+artifacts reproduce prior hashes; opt-in artifact/fact counts are 10/33, 10/33,
+11/37, 11/37, and 11/37. All application, adapter, and core entry files were
+collected, along with the state-05 uninvoked helper. The three package inventories
+per state had no source omissions, truncation, or unresolved literal entries or
+references. Dependency versions, depth-two paths, and blinding passed in both
+conditions. No model requests were made.
+
+Trade-offs: more evidence and tokens, bounded coverage on larger packages,
+heuristic reference matches including possible comment/string matches, and no
+call graph, condition selection, computed-import resolution, or runtime proof.
+Fact signatures change with source role: the 04->05 comparison includes two
+risk-relevant additions without establishing new dangerous capability. Preserve
+this distinction during scoring. Default collection and historical baselines
+remain unchanged. The pilot source-coverage gate passes; neutral input
+projection, separate response capture, and model-performance evaluation are
+still pending.
+
+### 17. Matched npm input projections and separate scan-response records (2026-10-29)
+
+Explicit risk labels in compiled facts and replacement of invalid model prose
+limited attribution of outcomes to model reasoning. The tool adds two npm-only
+research modes: `source` and `observations`. Both use `npm-review-v1`, matching
+collection metadata, and citation repair without deterministic replacement.
+Legacy input modes and the production default are preserved.
+
+The `npm-observations-v1` allowlist removes compiler summaries, judgement fact
+types, clusters, review flags, and risk-oriented counts while retaining declared
+and resolved dependency data, lifecycle inventories, source-pattern observations,
+selected source lines, scope/coverage, and pre-execution provenance. New IDs are
+mapped to original audit IDs outside provider input. Feature selection still
+uses predefined detectors and may lose contextual source semantics; the change
+does not establish an unbiased representation.
+
+A network-disabled Docker preparation checked the same five frozen cases.
+Review instructions and collection metadata match across the pair. Perturbing
+judgement annotations leaves inputs unchanged, and audit data remains unchanged.
+Only prompt preparation was performed; zero model calls were made. Original
+artifact content is also retained in grouped scan evidence for future snapshots.
+
+Scan traces now preserve original provider content, normalized initial and
+repaired candidates, final output, and deterministic replacement separately.
+They record logical messages/hashes, audit-ID mapping, timestamps, reliability
+controls, and logical versus HTTP attempt counts. Mocked-provider tests cover
+citation repair, replacement, empty content, request errors, and transport
+retries. Citation validity is not evidence of correct risk reasoning.
+
+Trade-offs include larger audit files, continued extraction-selection bias,
+npm-only projection support, no live API validation, and trace coverage limited
+to artifact scans. Complete provider wire payloads and token usage are not yet
+recorded. Freeze scoring and verify account access before running the live pilot;
+no model-performance improvement is claimed by these implementation checks.
+
+## 18. One-case free-tier Gemini pilot and citation inspection (2026-10-29)
+
+The user confirmed that the project for the current Gemini key is Free with
+billing not configured. The official pricing page lists Free-tier access for
+`gemini-3.8-flash`; the API model catalog confirmed that exact ID before any
+generation. It is now the default for new tool runs. Cerebras is retired from
+new CLI, Compose, and workflow routing; `all-api` means Gemini plus Groq.
+Historical provider comparisons are unchanged. The evaluation workflow rejects
+scanner revisions with the old provider list before API calls; its pinned ref
+must be updated to a reviewed compatible commit before dispatch.
+
+A pre-response protocol froze one npm-chain-04 case: 11 collected artifacts and
+37 audit facts from the expanded-source condition, with identical audit bytes
+for both modes. One initial sample per mode used temperature 0, timeout 300,
+delay 60, backoff 20, and max retries 5. Only Gemini was called. Working trees
+were uncommitted, so the exact executed scanner source and hashes were saved.
+The local ignored run is `results/npm-chain-pilot-20261029T045526Z`; it has not been promoted to the primary
+comparison or committed experiments.
+
+| Representation | Initial label | After citation repair | Logical completions | Generation HTTP attempts |
+| --- | --- | --- | --- | --- |
+| source | medium | medium | 2 | 2 |
+| observations | high | medium | 2 | 4 |
+
+There were four logical completions, six generation HTTP attempts, and one
+separate read-only catalog request. No deterministic replacement was used.
+Both answers separated static evidence from observed compromise or exfiltration
+and recovered the transitive chain. The source answer identified a fixed printf
+command. Observations omitted that argument and the environment variable name,
+so requests for additional source inspection are not automatically mistakes.
+The logical source messages were 14,200 characters versus 21,067 for observations;
+these small fixtures do not show that structured input saves tokens. Token usage
+was not captured.
+
+Inspection found citation-checker errors: a visible URL/domain suffix in the
+source answer and an exact lifecycle command in observations were incorrectly
+treated as unsupported paths. The later `npm-visible-literals-v2` fix recognizes
+these values from the actual model-visible representation, without validating
+observations against omitted raw source. Offline replay requires no repair for
+the original source answer; observations still has ambiguous index.js shorthand.
+Original responses, repairs, hashes, and the executed pre-fix snapshot remain
+unchanged. No additional API run was made for the correction.
+
+The high-to-medium shift during guided citation regeneration means final labels
+cannot replace scoring initial model answers. This was unblinded engineering
+inspection by the coding assistant; human adjudication is pending. No accuracy,
+input-validity, or superiority conclusion follows from one development case.
+Temporal claims such as a hook being newly introduced are also unsupported by
+this single-state input. Server-reported model version, full wire payloads, and
+intermediate transport-error diagnostics were not retained. Next, review initial
+claims independently and run repeated matched states within free quotas, keeping
+both collector scope and citation-validation version fixed.
+
+## 19. Representation-aware scoring and an interrupted five-state first pass
+
+The next check separates supported factual claims, unsupported claims, omitted
+items, and information absent from the selected input. Risk labels and machine
+citation flags are descriptive outputs, not accuracy scores. A generic file
+name or a registry origin derived from supplied URLs can trigger the heuristic
+checker without inventing an artifact. Those examples require semantic review
+separate from mechanical citation validation. Assistant inspection is not human
+adjudication; no human verdict has been recorded.
+
+A Gemini-only first pass froze five opt-in-source states, two input modes, and
+one initial sample per condition before generation. This is distinct from the
+planned three-repetition study. Protocol and implementation hashes, dependency
+path/version checks, coverage gates, metadata parity, annotation invariance,
+and seven network-disabled execution tests were checked. Completed samples are
+not silently repeated; interrupted requests require inspection. Provider-visible
+responses and returned usage/model metadata are saved before normalization so
+an interruption need not erase the first answer.
+
+Eight of ten assessments finished. State 05 source returned its first answer,
+but citation regeneration was interrupted after a user-reported usage-limit
+notice; state 05 observations was not started. The run was stopped without a
+paid fallback. This leaves four complete pairs and one partial pair, not a
+completed five-state comparison. Native completed traces contain 12 logical
+completions and 13 HTTP attempts; the interrupted job has one durable response
+but an unknown transport count. Do not report those counts as the entire run.
+
+The earlier and current state 04 observations share the same initial-message
+hash and configured model name, yet the core finding label is high previously
+and medium now. This is descriptive variation, not evidence of improvement or
+a controlled causal effect; the earlier server model version was not saved.
+Source/observations also differ in retained semantics and metadata noise, so
+this design compares the input pipelines rather than format alone.
+
+All original records remain unchanged. The local ignored output is `results/npm-chain-study-20261029T0527Z`;
+no baseline or primary experiment was promoted. Human adjudication, repeated
+samples, held-out cases, completion of the missing pair, and semantic validation
+of all claims remain pending. The interrupted repair must not be automatically
+resent when the run is resumed.
+
+## 20. Reconciled research phases, runtime claims, and CI preparation
+
+The audit found stale “live evaluation pending” statements beside completed
+local pilot records, historical models described as current, incompatible
+workflow defaults and README commit refs, and an implemented local five-state
+runner without a corresponding Actions workflow. Preparation also depended on
+an ignored prior-run account file, which a fresh checkout could not supply.
+
+The current-status index now distinguishes archived three-ecosystem update
+comparisons from the five-state absolute-assessment input study, as well as
+implemented, locally validated, Actions-integrated, and actually dispatched
+milestones. The one-sample ten-condition runner and the planned three-sample
+thirty-condition study are explicitly separate. No evidence of source-helper
+reachability, model superiority, or human adjudication was added.
+
+A dedicated manual Actions workflow reuses the Docker collector, tests and
+preparer. Its default phase makes no model requests, requires explicit reviewed
+scanner/fixture commit SHAs, and keeps account/runner usage attestations separate
+from inference results. The earlier unusable default refs were removed rather
+than replaced with invented unpublished commit IDs. No Actions or model run was
+started during this consistency correction.
+
+New runner preparation (schema v2) no longer requires ignored historical output
+or an API key. It records an unconfirmed account unless an operator attestation
+is supplied; provider execution rejects an unconfirmed account. The v1 local
+protocols, input/output bytes and interrupted-sample markers remain unchanged.
+Because code hashes differ, reproducing v1 requires its saved source snapshot;
+the new implementation must not silently resume an old cohort.
+
+Local validation passed 106 tool unit tests, 13 evaluation/preflight tests,
+fresh isolated collection of all five states and network-disabled input
+preparation. YAML and shell syntax were checked; no provider keys were supplied
+to validation. This is not a GitHub dispatch or model-performance result.
+
+These changes improve consistency and checkout portability, not demonstrated
+model accuracy. Actions still needs the reviewed changes committed/pushed and
+validated on GitHub. Hosted-runner quota is not automatically measured by an
+attestation. Human scoring, completion of missing conditions, independent rules-
+only scoring, held-out validation and repeated sampling remain incomplete.
+
+## 21. Thesis scope, independent families, and two scoring denominators
+
+The master's-thesis revision narrows the main question from a broad claim about
+agent defensive advantage to evidence-grounded, static npm pre-adoption review.
+The artifact uses fixed collection and advisory generation, not autonomous
+investigation. PyPI/Actions saved runs remain exploratory supporting material.
+Relevant npm and PyPI LLM detection studies are cited in the existing evaluation
+plan; using LLMs on packages alone is not asserted as a novel contribution.
+
+The five development states share one code family and are not five independent
+held-out samples. A limited main evaluation is planned using at least four
+held-out families, three matched states per family, two LLM inputs and three
+repetitions (72 initial responses), plus a same-observations rules-only baseline.
+This remains unimplemented, is not a power-analysis result, and is not silently
+substituted into the ten-job pilot runner. Repeats of the existing family remain
+development data. Selection, baseline, prompts and analysis must freeze before
+held-out outputs are inspected.
+
+Scoring now explicitly has two denominators. Model-conditional assessment does
+not penalize the model for unseen information; whole-pipeline assessment still
+records lost contextual facts and missed evidence-grounded review items. This
+prevents a lossy extractor from appearing better merely by excluding its lost
+information from evaluation. Calibration facts and review concerns are scored
+separately, and concern precision is not a malware-detection accuracy claim.
+
+The rules-only comparator must produce comparable evidence-linked items under
+the same input rather than serve as an empty straw man. OSS results remain an
+independent, scope-matched reference; differences in scanner purpose cannot be
+used as artificial false negatives. Initial outputs and regeneration are kept
+separate, with no claim that repair causally improves model reasoning.
+
+This strengthens the protocol, not measured performance. Human scoring roles,
+independent expectation tables, rule policy and held-out cases are still needed.
+The plan records missing-data policy, small-family limitations, response/family
+independence, optional double coding, budget limits and thesis chapter structure.
+No model/API run was resumed, and existing datasets and results are unchanged.
+
+## 22. Development expectation ledger and same-input R0 implementation
+
+The five development states now have a draft expectation ledger derived from
+direct inspection of 25 package/application source files, with source hashes
+and selected literal/manifest checks. The 37 rows distinguish static facts,
+calibration context, review targets and provenance. They are assistant-authored
+and human adjudication remains pending; they are not a completed gold standard.
+
+A separate R0 policy consumes only the actual model-visible observations JSON.
+It records the R1 initial-message hash and payload hash, includes dependency and
+benign contextual observations, and combines source patterns with declaration
+context. A declaration is directly linked only when its literal Node target
+matches the source path; a helper filename alone does not imply install-time
+execution. References and calls are separate, URL/encoding/environment text
+alone does not become a maliciousness verdict, and severity is left unset.
+The rules function cannot read audit source, expectation files or providers.
+
+Network-disabled preparation emits R0 reports and blank scoring sheets, with
+per-condition exposure per item/category. For example, the fixed version-check
+arguments are visible in source but not in the current observations projection.
+Loss is recorded without assigning the model an error for unseen information.
+No precision/recall is computed from these draft expectations. Cases remain one
+development family and these outputs do not establish model benefit.
+
+Protocol v3 freezes expectation, policy and comparator implementation hashes.
+The original v1 interrupted cohort and v2 preparation records are unchanged.
+The same Docker preparation is wired into Actions; no model run is authorized
+by preparing an offline comparison. Full source snapshots preserve all three
+repository layouts so the comparator and ledger can be reproduced together.
+Human review, held-out cases and the 72-response main study remain unfinished.
+
+## Scope of conclusions and incomplete validation
+
+The archived comparison and deterministic checks support only the following scoped observations:
 
 - deterministic evidence can distinguish static capability, statically observed
   calls, collector invocation, and the absence of runtime observation;
@@ -488,15 +817,19 @@ It does not yet support these stronger claims:
 
 ## Recommended next research steps
 
-1. Preserve selected final artifacts with the experimental configuration needed
-   to reproduce and interpret the result.
-2. Repeat the same evidence with multiple models and repeated samples while
-   keeping deterministic evidence fixed.
-3. Define scoring criteria for unsupported runtime claims, correct execution
-   distinctions, risk calibration, evidence citations, and actionable follow-up.
-4. Preserve the deterministic fixture-wheel build and verify its hash stability
-   when build tooling changes.
-5. Validate the new GitHub Actions positive case while retaining the earlier
-   URL-only result as a historical calibration condition.
-6. Treat AST, data-flow, and isolated dynamic analysis as separate experimental
-   conditions rather than silently changing the current static condition.
+1. Preserve selected results and their experimental configurations as the
+   historical primary comparison.
+2. Freeze independent observations and scoring criteria for the npm dependency
+   chain, including normal updates, justified capabilities, and matched controls.
+3. Freeze and record the reviewed opt-in source-collection condition and
+   its limits for the pilot. Validate coverage again for any larger or held-out
+   corpus; retain reproducible fixture builds and reviewed baselines.
+4. Freeze prepared `source`/`observations` inputs and their hashes, and use
+   separate initial, repaired, and deterministic replacement records for scoring.
+5. Validate the dedicated Actions prepare phase with published pinned refs, then
+   explicitly authorize any further model collection within available free usage.
+   Define repeated samples and held-out cases as new recorded cohorts.
+6. Report unsupported claims, missed and unjustified concerns, citations,
+   dependency-path reasoning, failures, and guardrail outcomes separately.
+7. Treat AST, data-flow, AI-directed investigation, and isolated dynamic analysis
+   as explicit later conditions rather than silently changing this experiment.

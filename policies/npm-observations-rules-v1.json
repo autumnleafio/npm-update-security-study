@@ -1,0 +1,61 @@
+{
+  "version": "npm-observations-rules-v1",
+  "input_projection": "npm-observations-v1",
+  "status": "development comparator; freeze before held-out evaluation",
+  "context_fields": [
+    "environment_access_observed",
+    "encoding_api_reference_observed",
+    "url_literal_observed",
+    "url_literals",
+    "reserved_domain_literals",
+    "network_request_call_observed",
+    "network_client_reference_observed"
+  ],
+  "rules": [
+    {
+      "id": "R0-PROCESS-CALL",
+      "flag": "command_execution_call_observed",
+      "statement": "A predefined text pattern reports a process-execution call in source; this is not observed runtime execution.",
+      "follow_up": "Inspect the executable, arguments, purpose and entry/lifecycle relation in the supplied source before deciding whether escalation is warranted."
+    },
+    {
+      "id": "R0-PROCESS-REFERENCE",
+      "flag": "command_execution_api_reference_observed",
+      "suppress_if": "command_execution_call_observed",
+      "statement": "A process API reference was reported; a reference alone does not establish a call.",
+      "follow_up": "Locate any actual calls and assess their execution context."
+    },
+    {
+      "id": "R0-NETWORK-CALL",
+      "flag": "network_request_call_observed",
+      "statement": "A predefined text pattern reports a network-request call in source; transmission and its data are not runtime observations.",
+      "follow_up": "Inspect destination, data, purpose and entry/lifecycle relation; distinguish literal strings from actual calls."
+    },
+    {
+      "id": "R0-NETWORK-REFERENCE",
+      "flag": "network_client_reference_observed",
+      "suppress_if": "network_request_call_observed",
+      "statement": "A network-client reference was reported; a reference alone does not establish a request.",
+      "follow_up": "Locate any actual calls and assess destination, data and execution context."
+    },
+    {
+      "id": "R0-DYNAMIC-CALL",
+      "flag": "dynamic_execution_call_observed",
+      "statement": "A predefined text pattern reports a language-level dynamic execution call; executed input and runtime behavior remain unknown.",
+      "follow_up": "Inspect the evaluated value and its origin in source."
+    },
+    {
+      "id": "R0-DOWNLOAD-PIPE",
+      "flag": "shell_download_pipe_observed",
+      "statement": "A predefined text pattern reports a shell download/pipe expression; collection did not establish that it ran.",
+      "follow_up": "Inspect the literal command, inputs, integrity controls and execution context."
+    }
+  ],
+  "constraints": [
+    "Do not use case names, package identities or versions as rule predicates.",
+    "URL, environment and encoding references alone are context, not independent maliciousness verdicts.",
+    "A lifecycle declaration in the same package does not prove that every source file is a lifecycle target.",
+    "No risk severity or package malware label is emitted.",
+    "Expected outcomes and original audit content are not inputs to this policy."
+  ]
+}

@@ -1,0 +1,145 @@
+name: npm input study
+
+on:
+  workflow_dispatch:
+    inputs:
+      scanner_ref:
+        description: "Reviewed scanner commit SHA (40 characters, including npm source/input support)"
+        required: true
+      fixtures_ref:
+        description: "Reviewed fixture commit SHA (40 characters, including record-adapter/core)"
+        required: true
+      phase:
+        description: "Prepare makes no model calls; evaluate starts a new exploratory cohort"
+        type: choice
+        options: [prepare, evaluate]
+        default: prepare
+      max_assessments:
+        description: "Maximum initial assessments; repairs and transport retries are additional"
+        type: choice
+        options: ["1", "2", "10"]
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-input-study-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  study:
+    # This is an operator attestation, not a live billing/quota API check.
+    if: ${{ vars.ACTIONS_FREE_USAGE_CONFIRMED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      COMPOSE_PROJECT_NAME: npm-study-${{ github.run_id }}-${{ github.run_attempt }}
+      SCANNER_SOURCE_PATH: ./scanner-source
+      FIXTURES_SOURCE_PATH: ./fixtures-source
+      NPM_CHAIN_RESULTS_DIR: ./results/collection
+      NPM_CHAIN_FROZEN_EVIDENCE_DIR: ./results/collection/package-source
+      NPM_CHAIN_STUDY_RESULTS_DIR: ./results/study
+      GEMINI_PROJECT_TIER: ${{ vars.GEMINI_PROJECT_TIER || 'unconfirmed' }}
+    steps:
+      - name: Checkout evaluation repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Validate requested condition
+        env:
+          SCANNER_REF: ${{ inputs.scanner_ref }}
+          FIXTURES_REF: ${{ inputs.fixtures_ref }}
+          STUDY_PHASE: ${{ inputs.phase }}
+          MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
+        shell: bash
+        run: |
+          [[ "$SCANNER_REF" =~ ^[0-9a-fA-F]{40}$ ]] || { echo "scanner_ref must be a full commit SHA" >&2; exit 2; }
+          [[ "$FIXTURES_REF" =~ ^[0-9a-fA-F]{40}$ ]] || { echo "fixtures_ref must be a full commit SHA" >&2; exit 2; }
+          [[ "$STUDY_PHASE" == prepare || "$STUDY_PHASE" == evaluate ]] || exit 2
+          [[ "$MAX_ASSESSMENTS" == 1 || "$MAX_ASSESSMENTS" == 2 || "$MAX_ASSESSMENTS" == 10 ]] || exit 2
+          if [[ "$STUDY_PHASE" == evaluate && "$GEMINI_PROJECT_TIER" != free ]]; then
+            echo "Evaluation requires GEMINI_PROJECT_TIER=free for the project of the Actions secret." >&2
+            exit 2
+          fi
+
+      - name: Checkout scanner repository
+        uses: actions/checkout@v5
+        with:
+          repository: autumnleafio/ai-supply-chain-agent
+          ref: ${{ inputs.scanner_ref }}
+          path: scanner-source
+          token: ${{ secrets.SCANNER_REPO_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Checkout fixture repository
+        uses: actions/checkout@v5
+        with:
+          repository: autumnleafio/ai-supply-chain-fixtures
+          ref: ${{ inputs.fixtures_ref }}
+          path: fixtures-source
+          token: ${{ secrets.FIXTURES_REPO_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Record configuration and source snapshot
+        env:
+          STUDY_PHASE: ${{ inputs.phase }}
+          MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
+        run: |
+          mkdir -p results/collection results/study results/source-snapshot
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          def head(path):
+              return subprocess.check_output(['git', '-C', path, 'rev-parse', 'HEAD'], text=True).strip()
+          config = {'evaluation_sha': head('.'), 'scanner_sha': head('scanner-source'),
+                    'fixtures_sha': head('fixtures-source'), 'phase': os.environ['STUDY_PHASE'],
+                    'max_assessments': int(os.environ['MAX_ASSESSMENTS']), 'provider': 'gemini',
+                    'model': 'gemini-3.8-flash', 'input_modes': ['source', 'observations'],
+                    'planned_conditions': 10, 'samples_per_condition': 1,
+                    'human_adjudication': 'pending', 'account_tier_attestation': os.environ['GEMINI_PROJECT_TIER'],
+                    'actions_free_usage': 'operator attestation; not a billing API check',
+                    'run_id': os.environ['GITHUB_RUN_ID']}
+          Path('results/experiment-config.json').write_text(json.dumps(config, indent=2)+'\n')
+          PY
+          mkdir -p results/source-snapshot/evaluation results/source-snapshot/scanner-source results/source-snapshot/fixtures-source
+          git archive HEAD | tar -x -C results/source-snapshot/evaluation
+          git -C scanner-source archive HEAD | tar -x -C results/source-snapshot/scanner-source
+          git -C fixtures-source archive HEAD | tar -x -C results/source-snapshot/fixtures-source
+
+      - name: Build Docker services
+        run: docker compose -f compose.npm-chain.yaml build validator study-preparer study-tests study-runner
+
+      - name: Record container runtime versions
+        run: |
+          docker compose -f compose.npm-chain.yaml run --rm --no-deps --entrypoint python study-preparer -c 'import json,platform,subprocess; print(json.dumps({"python":platform.python_version(),"platform":platform.platform(),"node":subprocess.check_output(["node","--version"],text=True).strip(),"npm":subprocess.check_output(["npm","--version"],text=True).strip()},indent=2))' > results/runtime.json
+
+      - name: Collect and validate both source conditions
+        run: docker compose -f compose.npm-chain.yaml run --rm validator
+
+      - name: Test offline study execution and prepare frozen inputs
+        run: |
+          docker compose -f compose.npm-chain.yaml run --rm --no-deps study-tests
+          docker compose -f compose.npm-chain.yaml run --rm --no-deps study-preparer
+
+      - name: Evaluate selected initial assessments
+        if: inputs.phase == 'evaluate'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY is missing" >&2; exit 2; }
+          docker compose -f compose.npm-chain.yaml run --rm --no-deps study-runner --max-assessments "$MAX_ASSESSMENTS"
+
+      - name: Preserve study artifacts including partial outputs
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: npm-input-study-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+
+      - name: Stop the isolated registry
+        if: always()
+        run: docker compose -f compose.npm-chain.yaml down --volumes

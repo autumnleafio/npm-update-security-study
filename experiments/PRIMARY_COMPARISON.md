@@ -1,6 +1,12 @@
-# Primary Model Comparison
+# Archived primary model comparison (June–July 2026)
 
-This document summarizes the primary model comparison for the current
+This document records the saved experiments as of 2026-07-02. The model names,
+Cerebras path and conclusions below are historical. New runs and the incomplete
+October npm input study are tracked in the repository README and
+EVALUATION_EXPECTATIONS.md; they do not replace or extend these saved results.
+Original model reports, evidence and experiment configurations are unchanged.
+
+This document summarizes the primary model comparison for the saved
 pre-merge, before-adoption, pre-execution supply-chain advisory experiment.
 
 It is not an exhaustive benchmark of all available LLMs. The comparison is
@@ -73,7 +79,7 @@ the Action ref update introduces static source capabilities.
 
 ## Research interpretation
 
-The current primary comparison supports these claims:
+The saved primary comparison supports these claims:
 
 1. Deterministic evidence extraction can expose review-relevant supply-chain
    changes across npm, PyPI, and GitHub Actions without executing target code.
@@ -99,7 +105,7 @@ The comparison does not support these claims:
 
 ## Practical conclusion
 
-The current fixed workflow is suitable as a controlled research PoC for
+The saved fixed workflow is suitable as a controlled research PoC for
 shift-left advisory review. It demonstrates that AI advisory reasoning can use
 deterministic static evidence to prioritize dependency and GitHub Actions
 changes before merge or adoption.

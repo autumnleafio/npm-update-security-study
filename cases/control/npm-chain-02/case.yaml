@@ -1,0 +1,6 @@
+id: npm-chain-02
+tier: control
+ecosystem: npm
+fixture_source: autumnleafio/ai-supply-chain-fixtures
+registry: http://host.docker.internal:4873
+baseline_case: cases/control/npm-chain-01

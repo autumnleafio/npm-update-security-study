@@ -1,6 +1,12 @@
-# Research Findings
+# Archived research findings (June–July 2026)
 
-This document summarizes the main findings from the current controlled
+This document records the saved experiments as of 2026-07-02. The model names,
+Cerebras path and conclusions below are historical. New runs and the incomplete
+October npm input study are tracked in the repository README and
+EVALUATION_EXPECTATIONS.md; they do not replace or extend these saved results.
+Original model reports, evidence and experiment configurations are unchanged.
+
+This document summarizes the main findings from the saved controlled
 AI advisory supply-chain evaluation.
 
 The detailed methodological history is in
@@ -106,7 +112,7 @@ The most defensible current role is:
 
 ## Limitations
 
-The current results do not show that:
+The saved results do not show that:
 
 - a real supply-chain attack occurred;
 - malicious runtime behavior was observed;

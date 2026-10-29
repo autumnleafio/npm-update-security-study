@@ -11,3 +11,7 @@ evidence-diff.json
 evidence-diff-report*.md
 !experiments/
 !experiments/**
+
+.env
+.env.*
+!.env.example
