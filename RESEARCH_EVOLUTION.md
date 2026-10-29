@@ -914,8 +914,14 @@ generated 144 initial jobs, twelve R0 reports and 156 blank scoring sheets with
 zero model requests. Checks cover source pins, isolated registry resolution,
 complete configured coverage, neutral inputs, repeated jobs, human-review guards,
 resumption, actual transport-message identity with synthetic HTTP responses,
-scoring denominators and missingness. Model success, Free-tier fit, human gold
-standard and generalization remain unverified.
+scoring denominators and missingness. The pinned [main-study Actions prepare run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40875460645) passed 20 main-study and eight
+fixture tests; the [scanner CI](https://github.com/autumnleafio/ai-supply-chain-agent/actions/runs/40875452672) also passed. It used evaluation
+`883e4ff9717ef2234ff0527691ccec3c8c37921f`, scanner
+`1c9ef6fb50e20fe1a42038f9d768aafc512aa692`, and fixtures
+`62e79be1615c227d4cc9b994466e4f8a8e6e3e2b`. Downloaded artifacts verified 144 jobs,
+paired/repeated input hashes, twelve shared R0 outputs, 156 blank scoring sheets,
+pending human review and zero model requests. Model success, Free-tier fit,
+human gold standard and generalization remain unverified.
 
 ## Scope of conclusions and incomplete validation
 

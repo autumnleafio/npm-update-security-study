@@ -14,7 +14,7 @@
 | 追加の入力方法検証 | 間接依存を持つnpmの5状態 × `source` / `observations` | ローカルDockerで10件予定のうち8件完了、9件目の初回回答保存、10件目未実行 |
 | Actionsへの組込み | 上記の5状態を同じDockerスクリプトで収集・準備・評価する手動ワークフロー | v4の[Actions準備検証](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40862027517)が成功。2モデル・20条件の入力一致とR0・採点表を確認、モデル呼出し0件 |
 | 採点・反復 | 根拠のある指摘、見落とし、過剰な指摘、不確実性を点検 | アシスタントの点検は予備的。人による採点・各条件3回の反復評価は未完了 |
-| 修士論文の主評価 | 独立したルールbaselineと、未使用4家族を用いる限定的な比較 | 開発用に加え、本評価用4家族・12状態・反復runnerを実装。採点案65項目は人の確認待ち、モデル採取・採点は未実施 |
+| 修士論文の主評価 | 独立したルールbaselineと、未使用4家族を用いる限定的な比較 | 4家族・12状態・反復runnerを実装。[本評価の準備検証](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40875460645)成功。採点案65項目は人の確認待ち、モデル採取・採点は未実施 |
 
 ローカル記録は `results/npm-chain-pilot-20261029T045526Z/` と `results/npm-chain-study-20261029T0527Z/` にあります。後者は利用上限の表示を受けて停止しました。どのサービスの上限かは未確認で、Geminiの最終的な上限エラーとしては記録されていません。送信状況が不明な引用修正は自動再送しません。これらはgit管理外の予備記録で、保存済み主要実験や人の正解ラベルへ昇格させていません。
 
@@ -59,6 +59,8 @@ docker compose -f compose.npm-main.yaml down --volumes
 ```
 
 出力先は空の `results/npm-main-collection/` と `results/npm-main-study/` です。既存結果は上書きしません。採点基準・期待項目・選定理由を人が確認した後、準備artifact内の `review.json` にhuman・確認者・確認日時・確認項目を記録します。Actionsの `evaluate` には、そのprotocolに対応する確認記録をcheckout内の `review_file` として指定し、`prepared_run_id` / `prepared_run_attempt` で元artifactを選びます。準備時の未確認アカウント記録は変更せず、実行時のFree確認を別に保存します。
+
+本評価の[Actions準備検証](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40875460645)は、evaluation `883e4ff9717ef2234ff0527691ccec3c8c37921f`、scanner `1c9ef6fb50e20fe1a42038f9d768aafc512aa692`、fixtures `62e79be1615c227d4cc9b994466e4f8a8e6e3e2b` で成功しました。本評価20件・fixture 8件のテストと[ツール108件](https://github.com/autumnleafio/ai-supply-chain-agent/actions/runs/40875452672)がCIで通っています。取得したartifactの入力ハッシュ・144実行条件・共通R0 12件・156空欄採点表・人の確認pending・モデル要求0件を照合済みです。ローカル保存先はgit管理外の `results/npm-main-prepare-20261029-actions-40875460645/` です。
 
 ## ケースと実験条件
 
