@@ -807,6 +807,62 @@ Evaluation tests (23) and [tool tests (106)](https://github.com/autumnleafio/ai-
 reproducibility of the preparation path on a GitHub-hosted Docker runner; it does
 not validate model benefit, held-out generalization or runtime behavior.
 
+## 23. Approved Gemini and Groq GPT-OSS model set (2026-10-29)
+
+The user selected Groq `openai/gpt-oss-120b` as the second research model beside
+Gemini `gemini-3.8-flash`, under the existing no-additional-cost constraint.
+The purpose is to check whether conclusions about evidence representation and
+rule-versus-LLM review hold for a second model path, not to expand into a broad
+model leaderboard. GPT-OSS on Groq is distinct from the archived Cerebras route
+and from proprietary GPT models served by the OpenAI API.
+
+The same frozen corpus, messages, prompts and scoring criteria must be used.
+Record provider-specific generation/reasoning settings and limits; do not trim
+one provider's evidence to fit its tier. The existing development runner remains
+Gemini-only and no saved protocol or result is relabeled as a two-model run.
+Two-model study execution, Groq Free-account verification and input-size checks
+remain pending. No generation or cloud run was started for this plan change.
+
+The earlier size proposal yields 72 initial answers per model or 144 for both,
+before repairs/retries. It is provisional, not a required sample count or an
+automatic collection budget; freeze actual counts against free usage and human
+grading capacity before generation. An additional model increases grading and
+quota demands and still does not establish broad generalization. Required
+validation is offline preparation/input identity, separate reliability controls,
+usage/failure recording and later human-scored matched outputs.
+
+## 24. Two-model development execution and offline validation (2026-10-29)
+
+The approved second model initially existed only in the plan. The v4 development
+runner and its Docker/Actions entry points now implement Gemini, Groq GPT-OSS,
+or both. Both is the default: five states, two inputs and one sample yield
+20 initial jobs. This is still the existing development family, not held-out
+validation or the proposed repeated main study.
+
+Both provider paths consume identical logical and transport-message text for
+each paired input; R0 uses the same observations payload. Provider identity,
+model, output cap, reasoning setting, usage, finish status, response information,
+logical completions and transport attempts are recorded independently. Gemini's
+output cap and Groq's completion cap are both 4096; Groq reasoning effort is
+medium with returned reasoning excluded, while Gemini thinking remains the
+provider default. This is not a claim of equal effective reasoning budgets.
+
+Execution requires each selected account's Free attestation and API key before
+any provider call. The default cap is one initial assessment total, including
+failed assessments. HTTP 413 is terminal without retry or evidence trimming;
+transient errors retain provider-specific retries. Failures do not erase the
+other provider's outputs. Empty/truncated/blocked output is preserved as
+unavailable, not counted as a successful answer. In-flight requests block new
+collection until inspected; terminal results are never automatically rerun.
+
+Network-disabled Docker validation passed 36 tests and fresh preparation of
+20 paired jobs with zero provider requests. Tests exercise both real HTTP
+adapters with synthetic responses and check matching inputs, separate usage and retry controls, terminal
+size failures, missing-account guards, secret redaction and exclusion of returned
+reasoning. Frozen v1/v2/v3 runs are unchanged; new preparation uses v4. This
+validates software behavior only. Groq Free-account limits, actual API success,
+human scoring and the held-out main study remain unverified.
+
 ## Scope of conclusions and incomplete validation
 
 The archived comparison and deterministic checks support only the following scoped observations:

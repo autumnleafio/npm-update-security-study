@@ -155,8 +155,8 @@ def prepare(study_root, fixtures_root):
         inputs = study_root/'prepared'/group/'inputs'
         messages = {mode:json.loads((inputs/f'{mode}.messages.json').read_text()) for mode in ('source','observations')}
         for mode in messages:
-            job = next(j for j in protocol['jobs'] if j['case']==group and j['mode']==mode)
-            if canonical_hash(messages[mode]) != job['messages_sha256']:
+            jobs = [j for j in protocol['jobs'] if j['case']==group and j['mode']==mode]
+            if not jobs or any(canonical_hash(messages[mode]) != job['messages_sha256'] for job in jobs):
                 raise ValueError('Prepared model input changed')
         source, observations = (payload_from_messages(messages[m]) for m in ('source','observations'))
         report = evaluate(observations,policy)

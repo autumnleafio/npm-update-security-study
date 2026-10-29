@@ -14,10 +14,15 @@ on:
         type: choice
         options: [prepare, evaluate]
         default: prepare
+      providers:
+        description: "Frozen model paths; both uses Gemini and Groq GPT-OSS 120B"
+        type: choice
+        options: [both, gemini, groq]
+        default: both
       max_assessments:
         description: "Maximum initial assessments; repairs and transport retries are additional"
         type: choice
-        options: ["1", "2", "10"]
+        options: ["1", "2", "10", "20"]
         default: "1"
 
 permissions:
@@ -40,7 +45,9 @@ jobs:
       NPM_CHAIN_RESULTS_DIR: ./results/collection
       NPM_CHAIN_FROZEN_EVIDENCE_DIR: ./results/collection/package-source
       NPM_CHAIN_STUDY_RESULTS_DIR: ./results/study
+      NPM_STUDY_PROVIDERS: ${{ inputs.providers }}
       GEMINI_PROJECT_TIER: ${{ vars.GEMINI_PROJECT_TIER || 'unconfirmed' }}
+      GROQ_ACCOUNT_TIER: ${{ vars.GROQ_ACCOUNT_TIER || 'unconfirmed' }}
     steps:
       - name: Checkout evaluation repository
         uses: actions/checkout@v5
@@ -58,10 +65,21 @@ jobs:
           [[ "$SCANNER_REF" =~ ^[0-9a-fA-F]{40}$ ]] || { echo "scanner_ref must be a full commit SHA" >&2; exit 2; }
           [[ "$FIXTURES_REF" =~ ^[0-9a-fA-F]{40}$ ]] || { echo "fixtures_ref must be a full commit SHA" >&2; exit 2; }
           [[ "$STUDY_PHASE" == prepare || "$STUDY_PHASE" == evaluate ]] || exit 2
-          [[ "$MAX_ASSESSMENTS" == 1 || "$MAX_ASSESSMENTS" == 2 || "$MAX_ASSESSMENTS" == 10 ]] || exit 2
-          if [[ "$STUDY_PHASE" == evaluate && "$GEMINI_PROJECT_TIER" != free ]]; then
-            echo "Evaluation requires GEMINI_PROJECT_TIER=free for the project of the Actions secret." >&2
+          [[ "$NPM_STUDY_PROVIDERS" == both || "$NPM_STUDY_PROVIDERS" == gemini || "$NPM_STUDY_PROVIDERS" == groq ]] || exit 2
+          [[ "$MAX_ASSESSMENTS" == 1 || "$MAX_ASSESSMENTS" == 2 || "$MAX_ASSESSMENTS" == 10 || "$MAX_ASSESSMENTS" == 20 ]] || exit 2
+          if [[ "$NPM_STUDY_PROVIDERS" != both && "$MAX_ASSESSMENTS" == 20 ]]; then
+            echo "A single provider has only ten initial conditions." >&2
             exit 2
+          fi
+          if [[ "$STUDY_PHASE" == evaluate ]]; then
+            if [[ "$NPM_STUDY_PROVIDERS" != groq && "$GEMINI_PROJECT_TIER" != free ]]; then
+              echo "Evaluation requires GEMINI_PROJECT_TIER=free for the project of the Actions secret." >&2
+              exit 2
+            fi
+            if [[ "$NPM_STUDY_PROVIDERS" != gemini && "$GROQ_ACCOUNT_TIER" != free ]]; then
+              echo "Evaluation requires GROQ_ACCOUNT_TIER=free for the account of the Actions secret." >&2
+              exit 2
+            fi
           fi
 
       - name: Checkout scanner repository
@@ -93,12 +111,15 @@ jobs:
           from pathlib import Path
           def head(path):
               return subprocess.check_output(['git', '-C', path, 'rev-parse', 'HEAD'], text=True).strip()
+          models = {'gemini': 'gemini-3.8-flash', 'groq': 'openai/gpt-oss-120b'}
+          selected = list(models) if os.environ['NPM_STUDY_PROVIDERS'] == 'both' else [os.environ['NPM_STUDY_PROVIDERS']]
           config = {'evaluation_sha': head('.'), 'scanner_sha': head('scanner-source'),
                     'fixtures_sha': head('fixtures-source'), 'phase': os.environ['STUDY_PHASE'],
-                    'max_assessments': int(os.environ['MAX_ASSESSMENTS']), 'provider': 'gemini',
-                    'model': 'gemini-3.8-flash', 'input_modes': ['source', 'observations'],
-                    'planned_conditions': 10, 'samples_per_condition': 1,
-                    'human_adjudication': 'pending', 'account_tier_attestation': os.environ['GEMINI_PROJECT_TIER'],
+                    'max_assessments': int(os.environ['MAX_ASSESSMENTS']),
+                    'models': {p: models[p] for p in selected}, 'input_modes': ['source', 'observations'],
+                    'planned_conditions': 10 * len(selected), 'samples_per_condition': 1,
+                    'human_adjudication': 'pending', 'account_tier_attestations': {
+                        'gemini': os.environ['GEMINI_PROJECT_TIER'], 'groq': os.environ['GROQ_ACCOUNT_TIER']},
                     'actions_free_usage': 'operator attestation; not a billing API check',
                     'run_id': os.environ['GITHUB_RUN_ID']}
           Path('results/experiment-config.json').write_text(json.dumps(config, indent=2)+'\n')
@@ -127,9 +148,15 @@ jobs:
         if: inputs.phase == 'evaluate'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
         run: |
-          test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY is missing" >&2; exit 2; }
+          if [[ "$NPM_STUDY_PROVIDERS" != groq ]]; then
+            test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY is missing" >&2; exit 2; }
+          fi
+          if [[ "$NPM_STUDY_PROVIDERS" != gemini ]]; then
+            test -n "$GROQ_API_KEY" || { echo "GROQ_API_KEY is missing" >&2; exit 2; }
+          fi
           docker compose -f compose.npm-chain.yaml run --rm --no-deps study-runner --max-assessments "$MAX_ASSESSMENTS"
 
       - name: Preserve study artifacts including partial outputs

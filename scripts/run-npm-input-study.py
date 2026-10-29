@@ -1,4 +1,4 @@
-"""Prepare or run a frozen, Gemini-only, five-state exploratory comparison."""
+"""Prepare or run a frozen five-state Gemini/Groq exploratory comparison."""
 from __future__ import annotations
 
 import argparse
@@ -14,13 +14,34 @@ from datetime import datetime, timezone
 from ai_supply_chain_agent.ai_advisory import AdvisoryClient
 from ai_supply_chain_agent.gemini_client import GeminiClient
 from ai_supply_chain_agent.models import EvidenceFact
+from ai_supply_chain_agent.openai_compatible_client import OpenAICompatibleClient, _openai_compatible_messages
 import ai_supply_chain_agent
 
 CASES = {f"cases/{'control' if n < 4 else 'realistic'}/npm-chain-{n:02}": f"1.{n-1}.0"
          for n in range(1, 6)}
 CORE = "@ai-supply-chain-fixtures/record-core"
 ADAPTER = "@ai-supply-chain-fixtures/record-adapter"
-VERSION = "npm-five-state-exploratory-v3"
+VERSION = "npm-five-state-exploratory-v4"
+MODELS = {
+    'gemini': {'model': 'gemini-3.8-flash',
+               'generation': {'temperature': 0, 'maxOutputTokens': 4096},
+               'thinking_settings': 'provider default; not pinned'},
+    'groq': {'model': 'openai/gpt-oss-120b',
+             'generation': {'temperature': 0, 'max_completion_tokens': 4096,
+                            'reasoning_effort': 'medium', 'include_reasoning': False},
+             'thinking_settings': 'medium; returned reasoning excluded'},
+}
+GROQ_BASE_URL = 'https://api.groq.com/openai/v1'
+
+
+def selected_providers(selection):
+    if selection not in ('gemini', 'groq', 'both'):
+        raise ValueError('providers must be gemini, groq or both')
+    return ('gemini', 'groq') if selection == 'both' else (selection,)
+
+
+def report_model_name(model):
+    return model.replace('/', '-')
 
 
 def digest(data):
@@ -84,12 +105,17 @@ def read_case(path, group, version):
     return raw, artifacts, facts
 
 
-def account_attestation(args):
+def account_attestation(args, provider):
     if getattr(args, 'attestation', None):
-        return json.loads(args.attestation.read_text())['account_tier_attestation']
-    tier = os.environ.get('GEMINI_PROJECT_TIER', 'unconfirmed')
+        saved = json.loads(args.attestation.read_text())
+        if 'account_tier_attestations' in saved:
+            return saved['account_tier_attestations'].get(provider, {'tier': 'unconfirmed'})
+        if provider == 'gemini' and 'account_tier_attestation' in saved:
+            return saved['account_tier_attestation']
+    variable = 'GEMINI_PROJECT_TIER' if provider == 'gemini' else 'GROQ_ACCOUNT_TIER'
+    tier = os.environ.get(variable, 'unconfirmed')
     return {'tier': 'Free (billing not configured)' if tier == 'free' else 'unconfirmed',
-            'source': 'Operator-provided GEMINI_PROJECT_TIER; not a billing API check',
+            'source': f'Operator-provided {variable}; not a billing/quota API check',
             'recorded_at': datetime.now(timezone.utc).isoformat()}
 
 
@@ -110,24 +136,35 @@ def prepare(args):
                     '--evidence-root', str(args.evidence_root), '--output-root', str(args.output_root/'prepared')], check=True)
     summary = json.loads((args.output_root/'prepared/validation-summary.json').read_text())
     cases_by_name = {c['case']: c for c in summary['cases']}
+    providers = selected_providers(getattr(args, 'providers', 'both'))
+    provider_configs = {provider: {**MODELS[provider],
+        'reliability': {'timeout': 300, 'max_retries': 5, 'retry_backoff': 20, 'request_delay': 60},
+        'account_tier_attestation': account_attestation(args, provider)} for provider in providers}
     jobs = []
     for index, (group, case) in enumerate(cases.items()):
         destination = args.output_root/'corpus'/group/'evidence/evidence.json'
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(args.evidence_root/group/'evidence/evidence.json', destination)
         for mode in (('source', 'observations') if index % 2 == 0 else ('observations', 'source')):
-            jobs.append({'id': f"sample-{len(jobs)+1:02}", 'case': group, 'mode': mode,
-                         'sample': 1, 'messages_sha256': cases_by_name[group]['prompt_hashes'][mode],
-                         'evidence_sha256': case['evidence_sha256']})
+            # Pair providers on each identical input; alternate which provider is first.
+            order = providers if (index + (mode == 'observations')) % 2 == 0 else providers[::-1]
+            messages = json.loads((args.output_root/'prepared'/group/'inputs'/f'{mode}.messages.json').read_text())
+            wire_messages = _openai_compatible_messages(messages)
+            for provider in order:
+                jobs.append({'id': f"sample-{len(jobs)+1:02}", 'case': group, 'mode': mode,
+                             'provider': provider, 'model': MODELS[provider]['model'],
+                             'sample': 1, 'messages_sha256': cases_by_name[group]['prompt_hashes'][mode],
+                             'transport_messages_sha256': messages_hash(wire_messages),
+                             'input_utf8_bytes': sum(len(m['content'].encode()) for m in wire_messages),
+                             'input_token_count': None,
+                             'evidence_sha256': case['evidence_sha256']})
     protocol = {'schema': VERSION, 'created_at': datetime.now(timezone.utc).isoformat(),
                 'status': 'exploratory first pass; not the planned three-repetition study',
-                'provider': 'gemini', 'model': 'gemini-3.8-flash', 'samples_per_condition': 1,
+                'providers': provider_configs, 'samples_per_condition': 1,
                 'prompt_version': 'npm-review-v1', 'projection_version': 'npm-observations-v1',
                 'citation_validation_version': 'npm-visible-literals-v2',
-                'reliability': {'timeout': 300, 'max_retries': 5, 'retry_backoff': 20, 'request_delay': 60},
-                'temperature': 0, 'thinking_settings': 'provider default, not pinned',
-                'account_tier_attestation': account_attestation(args),
-                'order': 'Cases 01 to 05, alternating which representation is first; not randomized or fully balanced',
+                'input_size_policy': 'Record UTF-8 bytes, not an exact token estimate. Never trim evidence. HTTP 413 is unavailable, not transient.',
+                'order': 'Cases 01 to 05, alternating representation and provider order; not randomized or fully balanced',
                 'scoring': {'required_checks': ['dependency path', 'declared lifecycle', 'static versus runtime',
                             'supported source-specific context', 'unsupported change/compromise claims', 'follow-up'],
                             'statuses': ['supported', 'unsupported', 'not_addressed', 'not_exposed', 'needs_review'],
@@ -167,25 +204,85 @@ def prepare(args):
     print(json.dumps({'status': 'prepared', 'states': 5, 'jobs': len(jobs), 'model_requests': 0}), flush=True)
 
 
+def completion_started(client, payload, wire_messages):
+    number = len(client.response_metadata) + 1
+    actual_hash = messages_hash(wire_messages)
+    if number == 1 and actual_hash != client.job['transport_messages_sha256']:
+        raise ValueError('Transport prompt differs from frozen input; no provider call made')
+    dump(client.job_output/'requests'/f'completion-{number:02}.json', {
+         'started_at': datetime.now(timezone.utc).isoformat(),
+         'provider': client.job['provider'], 'model': client.job['model'],
+         'transport_messages_sha256': actual_hash, 'payload_sha256': messages_hash(payload),
+         'generation': client.generation_settings})
+    print(json.dumps({'event': 'completion_started', 'job': client.job['id'],
+                      'provider': client.job['provider'], 'mode': client.job['mode']}), flush=True)
+
+
+def completion_received(client, text, metadata):
+    client.response_metadata.append(metadata)
+    dump(client.job_output/'received'/f'completion-{len(client.response_metadata):02}.json', {
+         'received_at': datetime.now(timezone.utc).isoformat(),
+         'visible_provider_text': text, 'metadata': metadata})
+    dump(client.job_output/'response-metadata.json', client.response_metadata)
+    print(json.dumps({'event': 'completion_returned', 'job': client.job['id'],
+                      'provider': client.job['provider']}), flush=True)
+    if not text.strip():
+        raise ValueError('Empty provider response; not a successful assessment')
+
+
 class RecordedGeminiClient(GeminiClient):
     def _post_generate_content(self, url, payload):
-        print(json.dumps({'event': 'completion_started', 'job': self.job['id'],
-                          'mode': self.job['mode'], 'at': datetime.now(timezone.utc).isoformat()}), flush=True)
+        payload = {**payload, 'generationConfig': dict(self.generation_settings)}
+        wire = [{'role': 'system', 'content': ''.join(p.get('text','') for p in payload['systemInstruction']['parts'])},
+                {'role': 'user', 'content': ''.join(p.get('text','') for p in payload['contents'][0]['parts'])}]
+        completion_started(self, payload, wire)
         body = super()._post_generate_content(url, payload)
-        # Save returned usage and server model information before normalization.
-        # No API key, request URL, or hidden chain of thought is recorded here.
-        self.response_metadata.append({k: body[k] for k in ('usageMetadata', 'modelVersion', 'responseId', 'promptFeedback') if k in body})
-        self.response_metadata[-1]['candidates'] = [{k: c[k] for k in ('finishReason', 'safetyRatings', 'index') if k in c}
-                                                  for c in body.get('candidates', [])]
-        dump(self.job_output/'received'/f'completion-{len(self.response_metadata):02}.json', {
-             'received_at': datetime.now(timezone.utc).isoformat(),
-             'visible_provider_text': ''.join(p.get('text', '') for c in body.get('candidates', [])
-                     for p in c.get('content', {}).get('parts', []) if not p.get('thought')),
-             'metadata': self.response_metadata[-1]})
-        dump(self.job_output/'response-metadata.json', self.response_metadata)
-        print(json.dumps({'event': 'completion_returned', 'job': self.job['id'],
-                          'at': datetime.now(timezone.utc).isoformat()}), flush=True)
+        metadata = {k: body[k] for k in ('usageMetadata', 'modelVersion', 'responseId', 'promptFeedback') if k in body}
+        metadata['candidates'] = [{k: c[k] for k in ('finishReason', 'safetyRatings', 'index') if k in c}
+                                  for c in body.get('candidates', [])]
+        visible = ''.join(p.get('text', '') for c in body.get('candidates', [])
+                          for p in c.get('content', {}).get('parts', []) if not p.get('thought'))
+        completion_received(self, visible, metadata)
+        if any(c.get('finishReason') not in (None, 'STOP') for c in body.get('candidates', [])):
+            raise ValueError('Provider response incomplete or blocked; inspect saved finish reason')
+        body = json.loads(json.dumps(body))
+        for candidate in body.get('candidates', []):
+            content = candidate.get('content', {})
+            content['parts'] = [p for p in content.get('parts', []) if not p.get('thought')]
         return body
+
+
+class RecordedGroqClient(OpenAICompatibleClient):
+    def __init__(self, api_key, **reliability):
+        super().__init__(api_key, GROQ_BASE_URL, 'Groq', **reliability)
+
+    def _post_chat_completions(self, payload):
+        payload = {**payload, **self.generation_settings}
+        completion_started(self, payload, payload['messages'])
+        body = super()._post_chat_completions(payload)
+        metadata = {k: body[k] for k in ('usage', 'model', 'id', 'created', 'system_fingerprint') if k in body}
+        metadata['choices'] = [{k: c[k] for k in ('finish_reason', 'index') if k in c}
+                               for c in body.get('choices', [])]
+        visible = ''.join(str(c.get('message', {}).get('content') or '') for c in body.get('choices', [])[:1])
+        completion_received(self, visible, metadata)
+        if any(c.get('finish_reason') not in (None, 'stop') for c in body.get('choices', [])):
+            raise ValueError('Provider response incomplete or blocked; inspect saved finish reason')
+        return body
+
+
+def validate_frozen_inputs(root, protocol):
+    for job in protocol['jobs']:
+        if job['provider'] not in protocol['providers'] or job['model'] != MODELS[job['provider']]['model']:
+            raise ValueError('Unsupported job model or provider')
+        raw, artifacts, facts = read_case(root/'corpus'/job['case']/'evidence/evidence.json', job['case'], protocol['cases'][job['case']]['version'])
+        if digest(raw) != job['evidence_sha256']:
+            raise ValueError('Frozen evidence hash changed; no provider call made')
+        messages = AdvisoryClient('http://unused.invalid').build_messages(artifacts, job['case'], facts=facts, input_mode=job['mode'])
+        prepared = json.loads((root/'prepared'/job['case']/'inputs'/f"{job['mode']}.messages.json").read_text())
+        if messages_hash(messages) != job['messages_sha256'] or messages_hash(prepared) != job['messages_sha256']:
+            raise ValueError('Prepared prompt hash changed; freeze a new study instead')
+        if messages_hash(_openai_compatible_messages(messages)) != job['transport_messages_sha256']:
+            raise ValueError('Frozen transport prompt hash changed')
 
 
 def run(args, client_factory=None):
@@ -193,7 +290,7 @@ def run(args, client_factory=None):
     protocol = json.loads((root/'protocol.json').read_text())
     if digest((root/'protocol.json').read_bytes()) != (root/'protocol.sha256').read_text().strip():
         raise ValueError('Frozen protocol changed; no provider call made')
-    if protocol['schema'] != VERSION or protocol['provider'] != 'gemini' or protocol['model'] != 'gemini-3.8-flash':
+    if protocol['schema'] != VERSION or not protocol.get('providers') or set(protocol['providers']) - set(MODELS):
         raise ValueError('Unsupported study protocol; no provider call made')
     if implementation_hashes() != protocol['implementation_sha256']:
         raise ValueError('Study implementation changed; no provider call made')
@@ -203,16 +300,34 @@ def run(args, client_factory=None):
     offline = json.loads((root/'offline-assessment/validation.json').read_text())
     if offline.get('status') != 'passed-offline-preparation' or len(offline.get('cases', [])) != len(CASES):
         raise ValueError('Offline comparison preparation is incomplete; no provider call made')
-    key = os.environ.get('GEMINI_API_KEY', '')
-    if not key:
-        raise ValueError('GEMINI_API_KEY is missing; no provider call made')
-    if protocol['account_tier_attestation']['tier'] != 'Free (billing not configured)':
-        raise ValueError('This study requires the previously confirmed Free project')
-    client = (client_factory or RecordedGeminiClient)(key, **protocol['reliability'])
     if args.max_assessments < 1 or args.max_assessments > len(protocol['jobs']):
         raise ValueError('max-assessments must be between 1 and the frozen job count')
+    validate_frozen_inputs(root, protocol)
+    for job in protocol['jobs']:
+        output = root/'samples'/job['id']/job['case']
+        if (output/'in-progress.json').exists() and not (output/'result.json').exists():
+            raise ValueError('Interrupted request found; inspect it before resuming to avoid duplicate samples')
+    factories = {'gemini': RecordedGeminiClient, 'groq': RecordedGroqClient}
+    if client_factory is not None:
+        factories.update(client_factory if isinstance(client_factory, dict) else {p: client_factory for p in protocol['providers']})
+    keys, clients = {}, {}
+    for provider, config in protocol['providers'].items():
+        key_name = 'GEMINI_API_KEY' if provider == 'gemini' else 'GROQ_API_KEY'
+        keys[provider] = os.environ.get(key_name, '')
+        if not keys[provider]:
+            raise ValueError(f'{key_name} is missing; no provider call made')
+        if config['account_tier_attestation']['tier'] != 'Free (billing not configured)':
+            raise ValueError(f'{provider} requires a confirmed Free project/account; no provider call made')
+        if config['model'] != MODELS[provider]['model'] or config['generation'] != MODELS[provider]['generation']:
+            raise ValueError('Unsupported model or generation settings')
+    for provider, config in protocol['providers'].items():
+        client = factories[provider](keys[provider], **config['reliability'])
+        client.generation_settings = dict(config['generation'])
+        clients[provider] = client
     performed = 0
     for job in protocol['jobs']:
+        client = clients[job['provider']]
+        model_name = report_model_name(job['model'])
         output = root/'samples'/job['id']/job['case']
         result = output/'result.json'
         if result.exists():
@@ -221,7 +336,7 @@ def run(args, client_factory=None):
             if saved.get('job') != job:
                 raise ValueError('Existing sample does not match the frozen job')
             if saved['status'] == 'recorded':
-                saved_trace = json.loads((output/'reports/models'/f"{protocol['model']}.assessment.json").read_text())
+                saved_trace = json.loads((output/'reports/models'/f'{model_name}.assessment.json').read_text())
                 if saved_trace['attempts'][0]['messages_sha256'] != job['messages_sha256']:
                     raise ValueError('Recorded sample does not match frozen prompt')
             continue
@@ -244,22 +359,27 @@ def run(args, client_factory=None):
         dump(output/'in-progress.json', {'started_at': datetime.now(timezone.utc).isoformat(), 'job': job})
         print(json.dumps({'event': 'job_started', **job}), flush=True)
         try:
-            report = client.assess(artifacts, protocol['model'], facts=facts, input_mode=job['mode'])
+            report = client.assess(artifacts, job['model'], facts=facts, input_mode=job['mode'])
             trace = client.assessment_traces[job['case']]
             if trace['attempts'][0]['messages_sha256'] != job['messages_sha256'] or trace.get('citation_validation_version') != protocol['citation_validation_version']:
                 raise ValueError('Actual assessment differs from frozen condition')
         except Exception as error:
             dump(result, {'status': 'unavailable', 'job': job,
-                          'error_type': type(error).__name__, 'error': str(error).replace(key, '[redacted]')})
+                          'error_type': type(error).__name__, 'error': redact_error(error, keys.values()),
+                          'completion_attempts': client.assessment_traces.get(job['case'], {}).get('completion_attempts', 0),
+                          'transport_attempts': client.assessment_traces.get(job['case'], {}).get('transport_attempts', 0)})
             trace = client.assessment_traces.get(job['case'])
             if trace:
-                dump(report_dir/f"{protocol['model']}.assessment.json", trace)
+                dump(report_dir/f'{model_name}.assessment.json', json.loads(redact_error(json.dumps(trace), keys.values())))
             print(json.dumps({'event': 'job_unavailable', 'job': job['id'], 'error_type': type(error).__name__}), flush=True)
-            break
+            if (output/'in-progress.json').exists():
+                (output/'in-progress.json').unlink()
+            performed += 1
+            continue
         else:
-            dump(report_dir/f"{protocol['model']}.assessment.json", trace)
-            (report_dir/f"{protocol['model']}.md").write_text(trace['final_markdown']+'\n')
-            (output/'reports/report.md').write_text(f"# Exploratory npm assessment\n\nInput: `{job['mode']}`; sample 1; model: `{protocol['model']}`.\n\n"+report+'\n')
+            dump(report_dir/f'{model_name}.assessment.json', trace)
+            (report_dir/f'{model_name}.md').write_text(trace['final_markdown']+'\n')
+            (output/'reports/report.md').write_text(f"# Exploratory npm assessment\n\nInput: `{job['mode']}`; sample 1; provider: `{job['provider']}`; model: `{job['model']}`.\n\n"+report+'\n')
             # Only preserve candidate text for scoring; no compiler interpretation.
             candidate = root/'blind-candidates'/job['id']
             candidate.mkdir(parents=True, exist_ok=True)
@@ -273,7 +393,18 @@ def run(args, client_factory=None):
             performed += 1
     results = [json.loads(p.read_text()) for p in sorted((root/'samples').rglob('result.json'))]
     dump(root/'progress.json', {'status': 'complete-first-pass' if len(results)==len(protocol['jobs']) and all(r['status']=='recorded' for r in results) else 'partial',
-                              'jobs': results, 'model_accuracy': 'not assessed', 'human_adjudication': 'pending'})
+                              'jobs': results, 'generation_requests': sum(r.get('transport_attempts', 0) for r in results),
+                              'completion_attempts': sum(r.get('completion_attempts', 0) for r in results),
+                              'transport_attempts': sum(r.get('transport_attempts', 0) for r in results),
+                              'model_accuracy': 'not assessed', 'human_adjudication': 'pending'})
+
+
+def redact_error(error, keys):
+    message = str(error)
+    for key in keys:
+        if key:
+            message = message.replace(key, '[redacted]')
+    return message
 
 
 def main():
@@ -283,7 +414,10 @@ def main():
     parser.add_argument('--output-root', type=Path, default=Path('/results'))
     parser.add_argument('--attestation', type=Path, default=None)
     parser.add_argument('--fixtures-root', type=Path, default=Path('/fixtures'))
-    parser.add_argument('--max-assessments', type=int, default=10)
+    parser.add_argument('--providers', choices=['gemini', 'groq', 'both'],
+                        default=os.environ.get('NPM_STUDY_PROVIDERS', 'both'),
+                        help='Preparation only; run uses the frozen provider selection')
+    parser.add_argument('--max-assessments', type=int, default=1)
     args = parser.parse_args()
     if args.action == 'prepare':
         prepare(args)

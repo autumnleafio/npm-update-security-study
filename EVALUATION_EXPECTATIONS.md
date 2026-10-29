@@ -14,11 +14,11 @@ to the model. They are separate experiments with separate claims.
 The local ten-condition first pass is incomplete: eight assessments finished,
 a ninth initial answer was saved before interruption, and the tenth condition
 was not started. Human scoring and three-repetition evaluation remain pending.
-The current runner implements one sample per condition (ten planned initial
-answers), not a thirty-answer development repeat or the planned seventy-two-
-answer held-out study. Its v3 setup permits
+The v4 development runner implements one sample per condition: ten planned
+initial answers per selected model, twenty with both Gemini and Groq GPT-OSS.
+It does not implement repetitions or the held-out main study. Its setup permits
 offline preparation without account credentials; execution still requires a
-Free-project attestation. v1/v2 saved protocols remain unchanged and require their
+Free-project attestation. v1/v2/v3 saved protocols remain unchanged and require their
 saved implementation snapshot for reproduction.
 
 The dedicated manual Actions workflow passed its pinned
@@ -54,6 +54,12 @@ R0とR1の差がAIの追加価値の比較です。R0とR2を直接比較してA
 
 zizmorやOpenSSF Scorecard等の既存OSS検査は独立の参考軸です。比較できる機能・脅威の範囲が一致した項目だけ対応付け、対象外をfalse negativeと数えません。例えば既知脆弱性を照合するOSV-Scannerと、未知の静的記述から確認点を説明する課題には違いがあります。既存OSSが反応しない合成例を作っただけで、AIがOSSを上回ったとは結論づけません。
 
+### 採用モデルと実装状況
+
+採用するAIは **Gemini API `gemini-3.8-flash`** と **Groq API `openai/gpt-oss-120b`** の2モデルです。GPT-OSSはOpenAIの公開モデルをGroqで利用する経路で、過去のCerebras経路やOpenAI公式APIのGPTとは区別します。各モデルで「抽出情報＋AI」「ソース本文＋AI」を評価し、共通の抽出情報を使う固定ルール出力と同じ基準で採点します。証拠・入力メッセージ・prompt・採点基準を揃え、モデル固有の推論設定・出力上限・サービス情報は記録します。
+
+Groqの[モデル資料](https://console.groq.com/docs/model/openai/gpt-oss-120b)と[無料枠の上限](https://console.groq.com/docs/rate-limits)は2026-10-29に確認しました。公開上限は8K tokens/min・200K tokens/dayですが、利用アカウントのFree状態と個別上限は未確認です。モデル追加は実行許可・無料枠確認の代用にはしません。上限に収まらない条件は欠測として記録し、片方のモデルだけ証拠を削りません。専用runner/Actionsのv4にGroq対応・モデル別使用量／失敗記録・オフライン検証を実装しました。準備は既定で5状態×2形式×2モデル＝20初回条件、実行上限は既定で全モデル合計1件です。Geminiは最大出力4096、Groqはmax_completion_tokens=4096・reasoning_effort=medium・include_reasoning=falseで固定し、Geminiの推論設定はprovider既定のままと記録します。これは生成設定も変わる新条件で、旧protocolを再開・上書きしません。入力のUTF-8バイト数と実際の送信メッセージのハッシュを記録しますが、正確なトークン数・無料枠への適合は未確認です。実APIの成功やモデル性能をオフライン検証から主張しません。
+
 ### データの役割と独立性
 
 現在の5状態は **1つの開発用ケース家族の5変形**です。抽出器・プロンプト・検証器の調整に使ったため、主評価の未使用データとして扱いません。名称やバージョンだけを変えても独立したケース家族にはしません。現在の部分的な実行結果は予備記録のまま保持します。
@@ -64,9 +70,9 @@ zizmorやOpenSSF Scorecard等の既存OSS検査は独立の参考軸です。比
 
 開発後に抽出器・プロンプト・baselineを固定し、主評価用家族では調整しません。観察後に修正する場合は別バージョンの探索的追試として保存します。公開事例・ソースの参照を追加する場合は利用条件と出典を記録し、実害のあるコードの実行・公開は行いません。既知事例のモデル学習への混入は否定できないため、その限界も示します。
 
-主評価の計画件数は12状態×2LLM入力×3回＝**72初回回答**です。R0はモデル呼出しを使いません。各回は会話履歴を共有せず、ケース・入力の順序を記録したseedで配分し、各組の順序の偏りも報告します。3回は揺らぎを見る小規模反復であり、独立ケースが72個あるとは数えません。case家族を独立性の基本単位とし、同じコードの変形と繰返し出力を区別します。
+主評価の規模案は12状態×2LLM入力×3回＝**72初回回答／モデル**で、GeminiとGroq GPT-OSSの両方で全件採る場合は**計144初回回答**です。これは既存案の件数計算で、必要数が実証されたわけではありません。件数・家族数・反復は無料枠と採点負担を踏まえて採取前に固定し、モデル追加だけで自動増量しません。R0は両モデルに共通の比較対象で、モデル呼出しを使いません。各回は会話履歴を共有せず、ケース・入力の順序を記録したseedで配分し、各組の順序の偏りも報告します。3回は揺らぎを見る小規模反復であり、独立ケースが72個あるとは数えません。case家族を独立性の基本単位とし、同じコードの変形と繰返し出力を区別します。
 
-現runner/Actionsは開発用5状態×2形式×1回の10件専用で、72件の主評価用manifest・反復実行は未実装です。既存5状態の30初回回答を採る案は、必要なら開発用反復として扱い、未使用データの主評価の代用にはしません。無料枠・日程が足りない場合は支払いへ切り替えず、欠測と未実施を報告し、結論を実施範囲へ狭めます。結果が良いか悪いかでケース数を増減しません。
+現runner/Actionsは開発用5状態×2形式×1回＝10件／モデル（両モデルで20件）に対応し、主評価用manifest・反復実行は未実装です。既存5状態の30初回回答を採る案は、必要なら開発用反復として扱い、未使用データの主評価の代用にはしません。無料枠・日程が足りない場合は支払いへ切り替えず、欠測と未実施を報告し、結論を実施範囲へ狭めます。結果が良いか悪いかでケース数を増減しません。
 
 ### 正解表と採点者
 
@@ -105,7 +111,7 @@ zizmorやOpenSSF Scorecard等の既存OSS検査は独立の参考軸です。比
 
 GitHub Actionsを主な実行基盤とし、コミットSHA、実行環境、model/request設定、コーパス・入力ハッシュ、実行順、全応答、欠測を記録します。同じ証拠を全条件で使い、providerを替えるための入力切詰めはしません。Freeプロジェクト確認とActionsの無料範囲確認は別です。固定した最大初回件数に、引用修正・通信再試行の追加数も併記し、取得成功分のusageだけを請求額や全試行の使用量と読み替えません。未取得や拒否を黙って除去しません。
 
-内的妥当性では、抽出による情報差、collector範囲、prompt／修正処理、実行順、モデルサービスの変化を扱います。構成概念妥当性では、危険度ラベルを安全性や人の作業削減と同一視しないこと、レビュー基準の判断性を扱います。外的妥当性では、合成・小規模npmケース、一つのモデル、実行監視なし、公開事例への学習混入の可能性を明記します。人が速く判断できるという主張には、別途の人参加評価が必要です。
+内的妥当性では、抽出による情報差、collector範囲、prompt／修正処理、実行順、モデルサービスの変化を扱います。構成概念妥当性では、危険度ラベルを安全性や人の作業削減と同一視しないこと、レビュー基準の判断性を扱います。外的妥当性では、合成・小規模npmケース、限定したモデル数（現記録はGeminiのみ、計画は2モデル）、実行監視なし、公開事例への学習混入の可能性を明記します。人が速く判断できるという主張には、別途の人参加評価が必要です。
 
 ### 関連研究との位置付け
 
@@ -119,9 +125,9 @@ GitHub Actionsを主な実行基盤とし、コミットSHA、実行環境、mod
 1. **済／部分済**：開発用5状態の収集・入力・記録経路を検証し、予備評価の欠測と問題を記録する。
 2. **済**：専用Actionsの[prepare実走](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40845511019)と成果物を検証済み。3リポジトリをSHAで固定し、モデル要求0件・人手採点未実施を確認した。
 3. **主評価の前提・部分実装**：開発用R0・期待項目表・露出表は実装済み。人による確認、未使用4家族、採点担当を用意し、prompt・抽出・baseline・採取順・分析方針を固定する。
-4. **未実装**：12状態×2形式×3回のmanifest駆動の主評価runnerを追加し、モデルを呼ばず件数・条件・採取ログをテストする。現在の10件専用runnerを主評価済みと扱わない。
+4. **未実装**：採取前に確定したケース・2形式・反復・2モデルを扱うmanifest駆動の主評価runnerを追加し、モデルを呼ばず件数・条件・採取ログをテストする。現在の開発用20件runnerを主評価済みと扱わない。
 5. **未実施**：明示的に実行可能となった時点で無料範囲内の主評価を採取し、人が採点する。足りない場合は観測範囲と欠測を報告する。
-6. **任意の後続条件**：文脈追加、他モデル、他エコシステム、実行観測。主実験と混ぜず、主評価の最低成立条件を満たしてから検討する。
+6. **任意の後続条件**：文脈追加、採用した2モデル以外、他エコシステム、実行観測。主実験と混ぜず、主評価の最低成立条件を満たしてから検討する。
 
 章立ては、①背景・限定した問い、②関連研究と対象脅威、③証拠収集・入力・検証の設計、④比較条件・データ・採点手順、⑤実測結果と失敗例、⑥妥当性・費用／可用性・運用上の限界、⑦結論と再現資料、を想定します。未実装・未実施の項目は結果章に書かず、AIが優れない場合にも成立する問いと評価を先に確定します。
 
@@ -495,7 +501,7 @@ npm-visible-literals-v2 を固定し、5状態×2入力形式の10件を別に�
 
 ### 開発用R0と期待項目表の実装
 
-protocol v3の準備は、原資料25ファイルのSHA256と選択した記述を照合し、5状態の37期待項目を採点用ファイルへ出します。期待項目と人の正解は同一ではなく、`draft_not_human_adjudicated` のままです。判定欄を自動で支持・不支持へ埋めず、適合率・捕捉率も算出しません。
+protocol v3/v4の準備は、原資料25ファイルのSHA256と選択した記述を照合し、5状態の37期待項目を採点用ファイルへ出します。期待項目と人の正解は同一ではなく、`draft_not_human_adjudicated` のままです。判定欄を自動で支持・不支持へ埋めず、適合率・捕捉率も算出しません。
 
 R0はAIと同一の観察情報payloadと初回messagesハッシュを記録します。元の監査用本文や期待表をR0計算に渡しません。install宣言は同じpackageにあるだけで任意のソースへ結び付けず、現在のv1ではliteralな `node <relative-js-file>` だけを直接対象と扱います。複合コマンドや間接参照の結び付きは不明とし、Node resolverや呼出しグラフを実装したとは主張しません。
 

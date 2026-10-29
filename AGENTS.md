@@ -28,7 +28,7 @@ The primary execution platform is manual API-first GitHub Actions with Docker. L
 | All API models | `all-api` | Gemini + Groq | configured API models |
 | Local Qwen | `ollama` | Ollama | `qwen2.5-coder` |
 
-The current additional study uses Gemini only; Groq/Qwen, all-api and local Ollama are optional tool paths rather than active study conditions.
+The table above describes existing tool defaults. The approved research models are Gemini `gemini-3.8-flash` and Groq `openai/gpt-oss-120b`; Qwen is not a selected research model. The v4 development runner/Actions supports Gemini, Groq GPT-OSS, or both (default), planning ten initial jobs per selected model with shared evidence and input hashes. Offline adapter/HTTP tests are implemented; actual Groq generation and account validation remain pending. Preserve frozen historical protocols and require the Groq account Free status and input limits to be verified before generation.
 
 Cerebras is retired from new runs at the user’s request because it is paid. `all-api` includes only Gemini and Groq. Keep historical results unchanged.
 
@@ -153,8 +153,8 @@ The archived case family is six update-diff cases plus two supplementary absolut
 
 - Use README for current milestones and EVALUATION_EXPECTATIONS.md for scoring.
 - Historical FINDINGS and PRIMARY_COMPARISON describe June/July saved runs.
-- Keep the stopped v1 local cohort unchanged; new preparation uses v3 and cannot silently resume changed implementation hashes.
-- The implemented input-study runner plans ten initial answers (one per condition). Thirty initial answers require a separately implemented/frozen repeated study.
+- Keep stopped v1 and saved v2/v3 cohorts unchanged; new preparation uses v4 and cannot silently resume changed implementation hashes.
+- The implemented development runner plans ten initial answers per selected provider (twenty with both). Repetitions and held-out manifests remain unimplemented. Execution defaults to one initial assessment total; failures count against that cap. Record usage and transport attempts per provider.
 - Workflow scanner/fixture refs must be explicit full commit SHAs. Never invent hashes for uncommitted features.
 - `prepare` must work without model credentials, ignored prior-run files, or provider requests. `evaluate` requires the relevant Free-project attestation; Actions runner usage is separate.
 - Account confirmation for a local key is not confirmation for a different GitHub secret. No automatic dispatch or model retry after a user-reported usage stop.
@@ -163,7 +163,7 @@ The archived case family is six update-diff cases plus two supplementary absolut
 
 - Primary questions concern evidence-grounded npm review, LLM value over a same-input rule baseline, extraction losses, and auditable outputs. Autonomous agents, live attack defense and cross-ecosystem superiority are not established.
 - The five npm states are one development family. Do not relabel them as independent held-out cases.
-- The planned main study (four held-out families, three states, two inputs, three repetitions; 72 initial responses) is not implemented by the ten-job pilot runner. The development R0 comparator and source-pinned draft expectation table are implemented; human adjudication, held-out freezing and the main runner remain pending.
+- The provisional main-study size (four held-out families, three states, two inputs, three repetitions) is 72 initial responses per model, or 144 across both selected models, excluding repairs/retries. Counts must be frozen against free usage and grading capacity before collection; this is not an automatic dispatch or a required sample-size claim. The development v4 runner implements one-sample two-model collection, not the held-out main study or repetitions. The development R0 comparator and source-pinned draft expectation table are implemented; human adjudication, held-out freezing and the main runner remain pending.
 - Keep model-conditional scoring and whole-pipeline scoring separate. Unexposed details are not model misses, but extraction loss must remain measurable at pipeline level.
 - Scope-match OSS comparisons. Out-of-scope tool findings cannot be counted as false negatives to manufacture an AI advantage.
 - Human ground truth must be checked from source, not copied from compiler flags or AI answers. Keep unresolved judgements and independent family counts visible.

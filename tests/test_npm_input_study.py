@@ -32,7 +32,7 @@ class StudyTest(unittest.TestCase):
         attestation = Path(cls.workspace.name)/'account.json'
         attestation.write_text(json.dumps({'account_tier_attestation': {'tier': 'Free (billing not configured)', 'source': 'unit test'}}))
         study.prepare(argparse.Namespace(evidence_root=Path('/evidence'), output_root=cls.prepared,
-                                         attestation=attestation))
+                                         attestation=attestation, providers="gemini"))
 
     @classmethod
     def tearDownClass(cls):
@@ -55,7 +55,7 @@ class StudyTest(unittest.TestCase):
     def test_preparation_does_not_need_an_account_or_old_ignored_results(self):
         path = Path(self.workspace.name)/'unconfirmed'
         with patch.dict(os.environ, {'GEMINI_PROJECT_TIER': 'unconfirmed'}):
-            study.prepare(argparse.Namespace(evidence_root=Path('/evidence'), output_root=path, attestation=None))
+            study.prepare(argparse.Namespace(evidence_root=Path('/evidence'), output_root=path, attestation=None, providers="gemini"))
         args = argparse.Namespace(output_root=path, max_assessments=1)
         with self.assertRaisesRegex(ValueError, 'confirmed Free project'):
             study.run(args, FakeClient)
@@ -142,14 +142,20 @@ class StudyTest(unittest.TestCase):
 
     def test_success_metadata_is_durable_without_hidden_thoughts(self):
         client = study.RecordedGeminiClient('test-secret')
-        client.job = {'id': 'sample-x', 'mode': 'source'}
+        wire = [{'role': 'system', 'content': 'system'}, {'role': 'user', 'content': 'user'}]
+        client.job = {'id': 'sample-x', 'mode': 'source', 'provider': 'gemini', 'model': 'gemini-3.8-flash',
+                      'transport_messages_sha256': study.messages_hash(wire)}
+        client.generation_settings = dict(study.MODELS['gemini']['generation'])
         client.job_output = self.root/'metadata'
         client.response_metadata = []
         body = {'modelVersion': 'server-version', 'usageMetadata': {'totalTokenCount': 7},
                 'candidates': [{'content': {'parts': [{'text': 'visible'}, {'text': 'private reasoning', 'thought': True}]},
                                 'finishReason': 'STOP'}]}
         with patch.object(study.GeminiClient, '_post_generate_content', return_value=copy.deepcopy(body)):
-            client._post_generate_content('https://unused.invalid', {})
+            filtered = client._post_generate_content('https://unused.invalid', {
+                'systemInstruction': {'parts': [{'text': 'system'}]},
+                'contents': [{'parts': [{'text': 'user'}]}]})
+        self.assertNotIn('private reasoning', json.dumps(filtered))
         received = json.loads((client.job_output/'received/completion-01.json').read_text())
         self.assertEqual(received['visible_provider_text'], 'visible')
         self.assertEqual(received['metadata']['usageMetadata']['totalTokenCount'], 7)
