@@ -19,7 +19,7 @@ Do not feed OSS scanner findings into the AI scan unless the experiment explicit
 
 ## AI Runtime Policy
 
-The primary execution platform is manual API-first GitHub Actions with Docker. Local Docker runs are preliminary checks, not evidence of a successful CI run. Use `npm-input-study.yml` for the separate five-state source/observations study, and the legacy advisory workflow for the archived case family. Do not mix absolute state review with baseline/update diff review.
+The primary execution platform is manual API-first GitHub Actions with Docker. Local Docker runs are preliminary checks, not evidence of a successful CI run. Use `npm-input-study.yml` for development, `npm-main-study.yml` for the manifest-driven main study, and the legacy advisory workflow for archived cases. Do not mix absolute state review with baseline/update diff review.
 
 | Comparison Label | Workflow Provider ID | Provider / Runtime | Default Model |
 | --- | --- | --- | --- |
@@ -133,6 +133,17 @@ Evaluation workflows are intended for manual `workflow_dispatch` experiments. Do
 
 For update-triggered scenarios, preserve the current controlled design: keep the base state and update state as separate static case directories, then compare generated `evidence.json` files. The research focus is AI reasoning over deterministic supply chain evidence changes, not GitHub pull request orchestration.
 
+## Main-study protocol
+
+- Keep `studies/npm-main-v1.json`, `expectations/npm-main-v1.json` and `policies/npm-review-scoring-v1.json` out of model inputs.
+- Fixture code belongs in the fixtures repository; `cases/main/` contains applications and orchestration only.
+- Main collection uses the same scanner/extraction settings for every provider. Do not tune collectors, prompts or R0 against main model outputs.
+- The new synthetic families were authored by an agent familiar with the extractor. Describe them as response-unseen synthetic families, not independent real-world samples or fully blinded selection.
+- Main preparation emits a pending `review.json`. Only a real human can attest that criteria, sources/expectations and selection were checked. Never fill human review or scoring fields as completed on the user's behalf.
+- Main evaluate reuses a specific prepared artifact; it must not recollect dependencies or silently regenerate in-flight/terminal samples. Both account Free attestations are checked again at execution.
+- Main tests live in `tests/main_study/` and run via `compose.npm-main.yaml` with main evidence; legacy development tests still use their original corpus.
+- `main-summary` aggregates human-entered initial-response judgements only, preserving original denominators, missingness and family grouping. No automated grading or claims of model superiority from successful CI.
+
 ## Expected Layout
 
 The archived case family is six update-diff cases plus two supplementary absolute-assessment cases. Five additional npm-chain states belong to the separate input-method study, not the legacy primary groups.
@@ -163,7 +174,7 @@ The archived case family is six update-diff cases plus two supplementary absolut
 
 - Primary questions concern evidence-grounded npm review, LLM value over a same-input rule baseline, extraction losses, and auditable outputs. Autonomous agents, live attack defense and cross-ecosystem superiority are not established.
 - The five npm states are one development family. Do not relabel them as independent held-out cases.
-- The provisional main-study size (four held-out families, three states, two inputs, three repetitions) is 72 initial responses per model, or 144 across both selected models, excluding repairs/retries. Counts must be frozen against free usage and grading capacity before collection; this is not an automatic dispatch or a required sample-size claim. The development v4 runner implements one-sample two-model collection, not the held-out main study or repetitions. The development R0 comparator and source-pinned draft expectation table are implemented; human adjudication, held-out freezing and the main runner remain pending.
+- The provisional main-study size (four held-out families, three states, two inputs, three repetitions) is 72 initial responses per model, or 144 across both selected models, excluding repairs/retries. Counts must be frozen against free usage and grading capacity before collection; this is not an automatic dispatch or a required sample-size claim. The development v4 runner remains separate. The main-study manifest/runner now implements four additional synthetic families, twelve states and three repetitions (144 initial jobs, twelve shared R0 candidates). Source-pinned expectations (65) and scoring are draft; human review, account validation, generation and human scoring remain pending.
 - Keep model-conditional scoring and whole-pipeline scoring separate. Unexposed details are not model misses, but extraction loss must remain measurable at pipeline level.
 - Scope-match OSS comparisons. Out-of-scope tool findings cannot be counted as false negatives to manufacture an AI advantage.
 - Human ground truth must be checked from source, not copied from compiler flags or AI answers. Keep unresolved judgements and independent family counts visible.

@@ -1,0 +1,64 @@
+services:
+  verdaccio:
+    image: verdaccio/verdaccio:6.1.6
+    volumes:
+      - ./scripts/npm-chain-registry.yaml:/verdaccio/conf/config.yaml:ro
+      - main-registry-data:/verdaccio/storage
+    networks: [collection]
+
+  main-collector:
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    depends_on: [verdaccio]
+    entrypoint: [python, /evaluation/scripts/collect-npm-main-study.py]
+    volumes:
+      - .:/evaluation:ro
+      - ${FIXTURES_SOURCE_PATH:-../ai-supply-chain-fixtures}:/fixtures:ro
+      - ${NPM_MAIN_COLLECTION_DIR:-./results/npm-main-collection}:/results
+    networks: [collection]
+
+  main-preparer:
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    entrypoint: [python, /evaluation/scripts/run-npm-main-study.py, prepare]
+    network_mode: none
+    environment:
+      GEMINI_PROJECT_TIER: ${GEMINI_PROJECT_TIER:-unconfirmed}
+      GROQ_ACCOUNT_TIER: ${GROQ_ACCOUNT_TIER:-unconfirmed}
+    volumes: &main-volumes
+      - .:/evaluation:ro
+      - ${FIXTURES_SOURCE_PATH:-../ai-supply-chain-fixtures}:/fixtures:ro
+      - ${NPM_MAIN_COLLECTION_DIR:-./results/npm-main-collection}/corpus:/evidence:ro
+      - ${NPM_MAIN_RESULTS_DIR:-./results/npm-main-study}:/results
+
+  main-tests:
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    entrypoint: [python, -m, unittest, discover, -s, /evaluation/tests/main_study]
+    network_mode: none
+    volumes: *main-volumes
+
+  main-summary:
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    entrypoint: [python, /evaluation/scripts/run-npm-main-study.py, summarize]
+    network_mode: none
+    volumes: *main-volumes
+
+  main-runner:
+    profiles: [api-main]
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    entrypoint: [python, /evaluation/scripts/run-npm-main-study.py, run]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GEMINI_PROJECT_TIER: ${GEMINI_PROJECT_TIER:-unconfirmed}
+      GROQ_ACCOUNT_TIER: ${GROQ_ACCOUNT_TIER:-unconfirmed}
+    volumes: *main-volumes
+
+networks:
+  collection:
+    internal: true
+volumes:
+  main-registry-data:

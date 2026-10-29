@@ -1,0 +1,11 @@
+{
+  "name": "dispatch-summary-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@ai-supply-chain-fixtures/dispatch-summary-adapter": "1.0.0"
+  },
+  "overrides": {
+    "@ai-supply-chain-fixtures/dispatch-summary": "1.0.0"
+  }
+}

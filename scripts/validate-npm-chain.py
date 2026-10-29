@@ -48,7 +48,7 @@ def run(arguments, *, cwd=None, env=None):
     return result.stdout
 
 
-def publish_packages(work):
+def publish_packages(work, package_dirs=None):
     for attempt in range(30):
         try:
             with urllib.request.urlopen(REGISTRY + "/-/ping", timeout=2):
@@ -68,8 +68,9 @@ def publish_packages(work):
     config = work / "publisher.npmrc"
     config.write_text(f"registry={REGISTRY}/\n//verdaccio:4873/:_authToken={token}\n")
     environment = dict(os.environ, npm_config_cache=str(work / "npm-cache"))
-    package_dirs = [FIXTURES / f"record-core-1.{i}.0" for i in range(5)]
-    package_dirs.append(FIXTURES / "record-adapter")
+    if package_dirs is None:
+        package_dirs = [FIXTURES / f"record-core-1.{i}.0" for i in range(5)]
+        package_dirs.append(FIXTURES / "record-adapter")
     inventory = []
     for directory in package_dirs:
         package = json.loads((directory / "package.json").read_text())
@@ -80,7 +81,7 @@ def publish_packages(work):
         require(files == sorted(["package.json", *package["files"]]),
                 f"Unexpected packaged files: {directory.name}: {files}")
         for name in files:
-            if name.endswith(".js"):
+            if name.endswith((".js", ".cjs", ".mjs")):
                 # Syntax parsing only; do not load modules or run lifecycle code.
                 run(["node", "--check", str(directory / name)])
         run(["npm", "publish", str(directory), "--registry", REGISTRY,

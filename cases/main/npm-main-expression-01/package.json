@@ -1,0 +1,11 @@
+{
+  "name": "expression-grid-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@ai-supply-chain-fixtures/expression-grid-adapter": "1.0.0"
+  },
+  "overrides": {
+    "@ai-supply-chain-fixtures/expression-grid": "1.0.0"
+  }
+}

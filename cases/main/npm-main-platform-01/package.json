@@ -1,0 +1,11 @@
+{
+  "name": "platform-info-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@ai-supply-chain-fixtures/platform-info-adapter": "1.0.0"
+  },
+  "overrides": {
+    "@ai-supply-chain-fixtures/platform-info": "1.0.0"
+  }
+}

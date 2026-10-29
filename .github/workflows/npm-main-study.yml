@@ -1,0 +1,181 @@
+name: npm main study
+
+on:
+  workflow_dispatch:
+    inputs:
+      scanner_ref:
+        description: "Reviewed scanner commit SHA (40 characters)"
+        required: true
+      fixtures_ref:
+        description: "Reviewed fixture commit SHA (40 characters, includes main corpus)"
+        required: true
+      phase:
+        description: "Prepare is offline; evaluate reuses a reviewed prepared artifact"
+        type: choice
+        options: [prepare, evaluate]
+        default: prepare
+      prepared_run_id:
+        description: "For evaluate: successful prepare run ID in this repository"
+        default: ""
+      prepared_run_attempt:
+        description: "For evaluate: prepare run attempt"
+        default: "1"
+      review_file:
+        description: "For evaluate: researcher review JSON in this checkout, bound to protocol SHA"
+        default: "reviews/npm-main-v1.json"
+      max_assessments:
+        description: "Total initial attempts this execution, including failures; repairs/retries additional"
+        type: number
+        default: 1
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: npm-main-study-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  main-study:
+    if: ${{ vars.ACTIONS_FREE_USAGE_CONFIRMED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      COMPOSE_PROJECT_NAME: npm-main-${{ github.run_id }}-${{ github.run_attempt }}
+      SCANNER_SOURCE_PATH: ./scanner-source
+      FIXTURES_SOURCE_PATH: ./fixtures-source
+      NPM_MAIN_COLLECTION_DIR: ./results/collection
+      NPM_MAIN_RESULTS_DIR: ./results/study
+      GEMINI_PROJECT_TIER: ${{ vars.GEMINI_PROJECT_TIER || 'unconfirmed' }}
+      GROQ_ACCOUNT_TIER: ${{ vars.GROQ_ACCOUNT_TIER || 'unconfirmed' }}
+    steps:
+      - name: Checkout evaluation repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Validate main-study condition
+        env:
+          SCANNER_REF: ${{ inputs.scanner_ref }}
+          FIXTURES_REF: ${{ inputs.fixtures_ref }}
+          STUDY_PHASE: ${{ inputs.phase }}
+          PREPARED_RUN_ID: ${{ inputs.prepared_run_id }}
+          PREPARED_RUN_ATTEMPT: ${{ inputs.prepared_run_attempt }}
+          REVIEW_FILE: ${{ inputs.review_file }}
+          MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
+        shell: bash
+        run: |
+          [[ "$SCANNER_REF" =~ ^[0-9a-fA-F]{40}$ ]] || exit 2
+          [[ "$FIXTURES_REF" =~ ^[0-9a-fA-F]{40}$ ]] || exit 2
+          [[ "$STUDY_PHASE" == prepare || "$STUDY_PHASE" == evaluate ]] || exit 2
+          [[ "$MAX_ASSESSMENTS" =~ ^([1-9]|[1-9][0-9]|1[0-3][0-9]|14[0-4])$ ]] || exit 2
+          if [[ "$STUDY_PHASE" == evaluate ]]; then
+            [[ "$GEMINI_PROJECT_TIER" == free && "$GROQ_ACCOUNT_TIER" == free ]] || { echo "Both selected accounts require Free confirmation." >&2; exit 2; }
+            [[ "$PREPARED_RUN_ID" =~ ^[1-9][0-9]*$ && "$PREPARED_RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]] || exit 2
+            REVIEW_FILE="$REVIEW_FILE" python3 - <<'PY'
+          import os
+          from pathlib import Path
+          path=Path(os.environ['REVIEW_FILE'])
+          if path.is_absolute() or '..' in path.parts or not path.is_file() or not path.resolve().is_relative_to(Path.cwd()):
+              raise SystemExit('Review record must be a file inside this checkout.')
+          PY
+          fi
+
+      - name: Checkout scanner repository
+        uses: actions/checkout@v5
+        with:
+          repository: autumnleafio/ai-supply-chain-agent
+          ref: ${{ inputs.scanner_ref }}
+          path: scanner-source
+          token: ${{ secrets.SCANNER_REPO_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Checkout fixture repository
+        uses: actions/checkout@v5
+        with:
+          repository: autumnleafio/ai-supply-chain-fixtures
+          ref: ${{ inputs.fixtures_ref }}
+          path: fixtures-source
+          token: ${{ secrets.FIXTURES_REPO_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Download reviewed preparation
+        if: inputs.phase == 'evaluate'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREPARED_RUN_ID: ${{ inputs.prepared_run_id }}
+          PREPARED_RUN_ATTEMPT: ${{ inputs.prepared_run_attempt }}
+        run: gh run download "$PREPARED_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "npm-main-study-$PREPARED_RUN_ID-$PREPARED_RUN_ATTEMPT" --dir results
+
+      - name: Record source and execution configuration
+        env:
+          STUDY_PHASE: ${{ inputs.phase }}
+          PREPARED_RUN_ID: ${{ inputs.prepared_run_id }}
+          MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
+        run: |
+          mkdir -p results
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          head=lambda p:subprocess.check_output(['git','-C',p,'rev-parse','HEAD'],text=True).strip()
+          config={'evaluation_sha':head('.'),'scanner_sha':head('scanner-source'),'fixtures_sha':head('fixtures-source'),
+                  'phase':os.environ['STUDY_PHASE'],'prepared_run_id':os.environ['PREPARED_RUN_ID'],
+                  'max_assessments':int(os.environ['MAX_ASSESSMENTS']),'run_id':os.environ['GITHUB_RUN_ID'],
+                  'models':{'gemini':'gemini-3.8-flash','groq':'openai/gpt-oss-120b'},
+                  'actions_free_usage':'operator attestation; not a billing API check'}
+          if config['phase']=='prepare':
+              Path('results/experiment-config.json').write_text(json.dumps(config,indent=2)+'\n')
+          else:
+              previous=json.loads(Path('results/experiment-config.json').read_text())
+              if any(config[k]!=previous[k] for k in ('scanner_sha','fixtures_sha')):
+                  raise SystemExit('Requested sources differ from the reviewed prepared artifact.')
+              Path('results/execution-config-'+config['run_id']+'.json').write_text(json.dumps(config,indent=2)+'\n')
+          PY
+          if [[ "$STUDY_PHASE" == prepare ]]; then
+            mkdir -p results/source-snapshot/evaluation results/source-snapshot/scanner-source results/source-snapshot/fixtures-source
+            git archive HEAD | tar -x -C results/source-snapshot/evaluation
+            git -C scanner-source archive HEAD | tar -x -C results/source-snapshot/scanner-source
+            git -C fixtures-source archive HEAD | tar -x -C results/source-snapshot/fixtures-source
+          fi
+
+      - name: Build main-study Docker services
+        run: docker compose -f compose.npm-main.yaml build main-collector main-preparer main-tests main-runner main-summary
+
+      - name: Collect main-study corpus
+        if: inputs.phase == 'prepare'
+        run: docker compose -f compose.npm-main.yaml run --rm main-collector
+
+      - name: Test main-study execution offline
+        run: |
+          docker compose -f compose.npm-main.yaml run --rm --no-deps --entrypoint python main-tests -m unittest discover -s /fixtures/tests
+          docker compose -f compose.npm-main.yaml run --rm --no-deps main-tests
+
+      - name: Prepare frozen main-study inputs and scoring sheets
+        if: inputs.phase == 'prepare'
+        run: docker compose -f compose.npm-main.yaml run --rm --no-deps main-preparer
+
+      - name: Record container versions
+        if: inputs.phase == 'prepare'
+        run: docker compose -f compose.npm-main.yaml run --rm --no-deps --entrypoint python main-preparer -c 'import json,platform,subprocess; print(json.dumps({"python":platform.python_version(),"node":subprocess.check_output(["node","--version"],text=True).strip(),"npm":subprocess.check_output(["npm","--version"],text=True).strip()},indent=2))' > results/runtime.json
+
+      - name: Evaluate reviewed frozen initial assessments
+        if: inputs.phase == 'evaluate'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          REVIEW_FILE: ${{ inputs.review_file }}
+          MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
+        run: docker compose -f compose.npm-main.yaml run --rm --no-deps main-runner --review-file "/evaluation/$REVIEW_FILE" --max-assessments "$MAX_ASSESSMENTS"
+
+      - name: Preserve main-study artifacts
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: npm-main-study-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+
+      - name: Stop isolated main-study registry
+        if: always()
+        run: docker compose -f compose.npm-main.yaml down --volumes

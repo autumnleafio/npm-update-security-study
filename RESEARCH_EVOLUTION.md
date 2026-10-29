@@ -868,6 +868,55 @@ jobs with paired input hashes, five shared R0 reports, blank grading and zero
 model requests. Groq Free-account limits, actual API success, human scoring and
 the held-out main study remain unverified.
 
+## 25. Main corpus, draft rubric and manifest-driven repeated study (2026-10-29)
+
+The earlier five states were one tuned development family and could not serve
+as independent validation. Four new synthetic code families now cover lifecycle
+links across files, data versus dynamic evaluation, local bindings that resemble
+network APIs, and API references versus explicit branch conditions. Three states
+per family produce twelve states. Cases were specified from source/review
+boundaries before model output, not selected for successful model results. The
+author knew the extractor and policy, so this is not independent real-package
+sampling or fully blinded corpus design. No attack-detection claim is supported.
+
+The source ledger pins sixty application/package files and sixty-five draft
+expectations. The human rubric separates claims, concern capture, calibration,
+provenance, input exposure and whole-pipeline extraction loss. Human review and
+grading stay pending. Zero denominators remain undefined; unresolved judgements
+and bounds are retained. Initial answers are primary, repairs secondary. R0 uses
+the same observations and is scored once per state, not once per repetition.
+
+The main runner prepares 144 initial jobs (12 states, 2 representations, 2
+models, 3 repetitions), twelve R0 outputs and 156 blank scoring sheets. A seeded
+order shuffles cases per repetition and the four conditions per case. Corpus,
+logical/transport messages, policy, rubric, code and orchestration are frozen.
+Evaluation reuses a specific prepared artifact; it does not recollect evidence.
+A protocol-bound human review declaration and fresh per-account Free attestations
+are required before any provider call. Default execution attempts one initial
+sample, counting failures. Terminal and interrupted requests cannot be silently
+repeated. Human grading is validated against frozen candidates and denominators,
+then summarized descriptively by family and condition with missingness intact.
+
+Collection validation exposed case-label leakage: blinding recognized only
+control/realistic paths. It now recognizes the generic cases/group/case structure
+already used by report grouping. Audit evidence is unchanged. Regression tests
+cover all five input modes and relative diff aliases. This is an orchestration
+anonymization correction before model generation, not tuning risk extraction,
+prompts or R0 after observing held-out model performance.
+
+All fixtures remain non-destructive: process commands are fixed version/printf
+operations, dynamic evaluation uses a fixed arithmetic expression, and request-
+shaped functions return descriptor objects instead of using real network APIs.
+Syntax is parsed and packages are installed with scripts disabled. Validation
+passed 20 main-study tests, 108 scanner tests, 8 fixture tests and 36 existing
+development tests in network-disabled Docker containers. Fresh preparation
+generated 144 initial jobs, twelve R0 reports and 156 blank scoring sheets with
+zero model requests. Checks cover source pins, isolated registry resolution,
+complete configured coverage, neutral inputs, repeated jobs, human-review guards,
+resumption, actual transport-message identity with synthetic HTTP responses,
+scoring denominators and missingness. Model success, Free-tier fit, human gold
+standard and generalization remain unverified.
+
 ## Scope of conclusions and incomplete validation
 
 The archived comparison and deterministic checks support only the following scoped observations:
