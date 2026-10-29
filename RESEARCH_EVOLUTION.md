@@ -794,6 +794,19 @@ by preparing an offline comparison. Full source snapshots preserve all three
 repository layouts so the comparator and ledger can be reproduced together.
 Human review, held-out cases and the 72-response main study remain unfinished.
 
+Validation now includes the pinned [Actions prepare run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40845511019), not only local
+Docker execution. It used evaluation `777c0239f22cbaf834aec144b4761b56c14996a4`,
+scanner `afeae66b3ec086d832b84ad9e7884bbf9b3ac785`, and fixtures
+`48ba33e37211239b30d6d0bacd27301f36ed3584`. The downloaded artifact's protocol,
+ten input-message hashes and frozen R0 output hashes were verified. R0 consumed
+the identical observations messages designated for R1 in all five states; no
+model request was made and grading fields remained blank. The draft exposure
+check reports 37 source-visible items and 25 observations-visible items; these
+counts describe information availability, not accuracy or human-approved truth.
+Evaluation tests (23) and [tool tests (106)](https://github.com/autumnleafio/ai-supply-chain-agent/actions/runs/40844660723) passed in CI. This supports
+reproducibility of the preparation path on a GitHub-hosted Docker runner; it does
+not validate model benefit, held-out generalization or runtime behavior.
+
 ## Scope of conclusions and incomplete validation
 
 The archived comparison and deterministic checks support only the following scoped observations:
@@ -826,9 +839,10 @@ It does not yet support these stronger claims:
    corpus; retain reproducible fixture builds and reviewed baselines.
 4. Freeze prepared `source`/`observations` inputs and their hashes, and use
    separate initial, repaired, and deterministic replacement records for scoring.
-5. Validate the dedicated Actions prepare phase with published pinned refs, then
-   explicitly authorize any further model collection within available free usage.
-   Define repeated samples and held-out cases as new recorded cohorts.
+5. Preserve the completed pinned Actions prepare validation. Human-review the
+   development expectations and R0 before freezing held-out cases, repeated
+   samples and the main runner as a new cohort. Any further model collection
+   needs explicit authorization within available free usage.
 6. Report unsupported claims, missed and unjustified concerns, citations,
    dependency-path reasoning, failures, and guardrail outcomes separately.
 7. Treat AST, data-flow, AI-directed investigation, and isolated dynamic analysis

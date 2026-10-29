@@ -21,10 +21,12 @@ offline preparation without account credentials; execution still requires a
 Free-project attestation. v1/v2 saved protocols remain unchanged and require their
 saved implementation snapshot for reproduction.
 
-The dedicated manual Actions workflow is implemented with prepare-only default,
-but has not been pushed/dispatched in this session. Local preparation is not
-proof that a pinned GitHub Actions run succeeded. The use-limit notification did
-not establish which service reached a limit.
+The dedicated manual Actions workflow passed its pinned
+[prepare-only run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40845511019) on 2026-10-29. Downloaded artifacts were checked for five
+states, ten frozen inputs, R0/R1 observations input identity, blank human grading,
+and zero model requests. Evaluation tests (23) and tool CI tests (106) passed.
+This validates CI preparation, not model performance or human adjudication.
+The earlier use-limit notification did not establish which service reached a limit.
 
 ## 修士論文としての研究設計（2026-10-29改訂）
 
@@ -115,7 +117,7 @@ GitHub Actionsを主な実行基盤とし、コミットSHA、実行環境、mod
 ### 実施順序と論文章立て
 
 1. **済／部分済**：開発用5状態の収集・入力・記録経路を検証し、予備評価の欠測と問題を記録する。
-2. **実装済・Actions実走未検証**：専用Actionsをprepareモードで検証する。今回の変更のcommit/pushと、実在SHA・無料利用範囲の確認が先に必要で、現在は起動しない。
+2. **済**：専用Actionsの[prepare実走](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40845511019)と成果物を検証済み。3リポジトリをSHAで固定し、モデル要求0件・人手採点未実施を確認した。
 3. **主評価の前提・部分実装**：開発用R0・期待項目表・露出表は実装済み。人による確認、未使用4家族、採点担当を用意し、prompt・抽出・baseline・採取順・分析方針を固定する。
 4. **未実装**：12状態×2形式×3回のmanifest駆動の主評価runnerを追加し、モデルを呼ばず件数・条件・採取ログをテストする。現在の10件専用runnerを主評価済みと扱わない。
 5. **未実施**：明示的に実行可能となった時点で無料範囲内の主評価を採取し、人が採点する。足りない場合は観測範囲と欠測を報告する。
