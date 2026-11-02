@@ -8,7 +8,7 @@ from pathlib import Path
 
 from ai_supply_chain_agent.model_input_blinding import blind_model_group
 from ai_supply_chain_agent.research_evidence import research_artifacts, observation_facts, observation_payload
-from npm_review_baseline import canonical_hash
+from study_runtime import messages_hash as canonical_hash
 
 SCHEMA = 'npm-pr-input-v1'
 PROMPT = '''Review the supplied npm dependency-update pull request before merge.

@@ -1101,3 +1101,16 @@ It does not yet support these stronger claims:
 5. Freeze a new cohort and actual response budget after human source/criteria review and account/free-usage checks. Existing absolute-review CI does not validate the PR implementation.
 6. Collect matched answers only within execution prerequisites, and report supported/unsupported concerns, missed changes, citations, repairs, failures and missingness separately.
 7. Treat real-OSS applicability, human-review efficiency, automatic PR integration and runtime analysis as separate later validation conditions before making corresponding claims.
+
+
+## 2026-11-02 — Separate active PR infrastructure from archived studies
+
+The PR runner still depended on provider, evidence and scoring code inside the retired single-state runners, and its preparation workflow required an old absolute-study collection artifact. Merely deleting old files would therefore break the current experiment or keep an obsolete workflow operational.
+
+Shared provider settings/durable receipts, snapshot checks, source pins/human scoring and isolated registry publishing now have independent modules. The PR workflow freshly collects only its selected snapshots, then tests/prepares without networking or provider keys. The active protocol advances to v2 because implementation/orchestration hashes change; the v1 prompt, projection, fixed-rule/scoring policies, source bytes, expectations and configured models are retained. Same-corpus message equivalence is a cleanup validation, not new model evidence.
+
+All three repositories preserve pre-cleanup source in `archive-before-pr-cleanup-20261102`. Old executable studies, unused initial samples and PyPI/Action fixture source leave the active tree; tracked reports, baseline evidence, source snapshots, findings and unique ignored results remain intact. Regenerable registry cache and wheel/index output are removed. Generic tool ecosystem collectors are not removed.
+
+This reduces active workflow ambiguity and permits preparation without old experiment artifacts. Reproducing or resuming historical cohorts requires their original pinned source/snapshot. Current eight PR transitions remain development data with missing communication/sensitive-data coverage, pending real human review and no collected v2 model answers. Validation details are recorded in the README when complete; preparation does not establish AI usefulness.
+
+Cleanup validation passed 29 paired PR/collection tests and four fixture contracts. Fresh collection retained twelve snapshots/sixteen packages. All sixteen model-message files match the saved v1 cohort byte for byte; job order/hashes, provider settings, sixty source pins and exposure records are unchanged. The new preparation retains 32 planned initial jobs/eight R0/forty pending sheets, with zero real provider requests. A hash audit verified 2,040 retained data/private-configuration files unchanged, apart from the two explicitly maintained archive-index documents. These checks substantiate infrastructure equivalence only.

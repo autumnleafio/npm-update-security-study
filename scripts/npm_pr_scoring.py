@@ -1,5 +1,5 @@
 """Source-checked PR expectations, conservative exposure and human-only scoring."""
-from npm_main_scoring import score_sheet
+from study_scoring import score_sheet
 
 
 def expectation_rows(items, payloads, mapping, definition):

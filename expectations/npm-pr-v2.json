@@ -1,5 +1,5 @@
 {
-  "schema": "npm-pr-expectations-v1",
+  "schema": "npm-pr-expectations-v2",
   "status": "draft_not_human_adjudicated",
   "human_review": {
     "status": "pending",

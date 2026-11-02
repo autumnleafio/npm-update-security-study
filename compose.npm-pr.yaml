@@ -1,4 +1,20 @@
 services:
+  verdaccio:
+    image: verdaccio/verdaccio:6.1.6
+    volumes:
+      - ./scripts/npm-registry.yaml:/verdaccio/conf/config.yaml:ro
+      - pr-registry-data:/verdaccio/storage
+    networks: [collection]
+  pr-collector:
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    depends_on: [verdaccio]
+    entrypoint: [python, /evaluation/scripts/collect-npm-pr.py]
+    volumes:
+      - .:/evaluation:ro
+      - ${FIXTURES_SOURCE_PATH:-../ai-supply-chain-fixtures}:/fixtures:ro
+      - ${NPM_PR_COLLECTION_DIR:-./results/npm-pr-collection}:/collection
+    networks: [collection]
   pr-preparer:
     build:
       context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
@@ -7,8 +23,8 @@ services:
     volumes: &pr-volumes
       - .:/evaluation:ro
       - ${FIXTURES_SOURCE_PATH:-../ai-supply-chain-fixtures}:/fixtures:ro
-      - ${NPM_PR_EVIDENCE_DIR:-./results/npm-main-collection/corpus}:/evidence:ro
-      - ${NPM_PR_RESULTS_DIR:-./results/npm-pr-study}:/results
+      - ${NPM_PR_EVIDENCE_DIR:-./results/npm-pr-collection/corpus}:/evidence:ro
+      - ${NPM_PR_RESULTS_DIR:-./results/npm-pr-v2}:/results
   pr-tests:
     build:
       context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
@@ -32,3 +48,8 @@ services:
       GEMINI_PROJECT_TIER: ${GEMINI_PROJECT_TIER:-unconfirmed}
       GROQ_ACCOUNT_TIER: ${GROQ_ACCOUNT_TIER:-unconfirmed}
     volumes: *pr-volumes
+networks:
+  collection:
+    internal: true
+volumes:
+  pr-registry-data:

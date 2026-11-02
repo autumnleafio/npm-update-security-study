@@ -21,7 +21,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 import npm_pr_study as study
 from npm_pr_inputs import messages, neutral_delta, evaluate_rules, evidence_refs, relative_file, paired_inputs
 from npm_pr_scoring import grade, expectation_rows
-from npm_main_scoring import blank_sheet
+from study_scoring import blank_sheet
 
 
 class Response:
@@ -38,7 +38,7 @@ class PairedPRTest(unittest.TestCase):
         cls.template=Path(cls.temporary.name)/'template'
         cls.evidence=Path(os.environ.get('NPM_PR_TEST_EVIDENCE','/evidence'))
         cls.fixtures=Path(os.environ.get('NPM_PR_TEST_FIXTURES','/fixtures'))
-        study.prepare(SimpleNamespace(output_root=cls.template,manifest=ROOT/'studies/npm-pr-v1.json',
+        study.prepare(SimpleNamespace(output_root=cls.template,manifest=ROOT/'studies/npm-pr-v2.json',
             evidence_root=cls.evidence,fixtures_root=cls.fixtures))
 
     @classmethod
@@ -159,7 +159,7 @@ class PairedPRTest(unittest.TestCase):
 
     def test_missing_base_evidence_is_not_treated_as_absence(self):
         missing=Path(self.tmp.name)/'missing';missing.mkdir()
-        args=SimpleNamespace(output_root=Path(self.tmp.name)/'fresh',manifest=ROOT/'studies/npm-pr-v1.json',
+        args=SimpleNamespace(output_root=Path(self.tmp.name)/'fresh',manifest=ROOT/'studies/npm-pr-v2.json',
             evidence_root=missing,fixtures_root=self.fixtures)
         with self.assertRaises(FileNotFoundError),patch('urllib.request.urlopen') as http:
             study.prepare(args)
@@ -248,7 +248,7 @@ class PairedPRTest(unittest.TestCase):
         self.assertEqual(coarse['exposure']['observations']['status'],'not_exposed')
 
     def test_collected_source_and_compiler_tampering_rejected(self):
-        definition=json.loads((ROOT/'studies/npm-main-v1.json').read_text())['cases'][0]
+        definition=json.loads((ROOT/'studies/npm-snapshots-v1.json').read_text())['cases'][0]
         raw,artifacts,facts=study.read_case(self.evidence/definition['case']/'evidence/evidence.json',definition)
         altered=copy.deepcopy(artifacts)
         next(a for a in altered if a['path'].endswith('/index.js'))['content']+='\nextra'
@@ -259,7 +259,7 @@ class PairedPRTest(unittest.TestCase):
             study.verify_artifact_sources(artifacts,modified,definition,self.fixtures)
 
     def test_inventory_cannot_hide_a_missing_source_file(self):
-        definition=json.loads((ROOT/'studies/npm-main-v1.json').read_text())['cases'][1]
+        definition=json.loads((ROOT/'studies/npm-snapshots-v1.json').read_text())['cases'][1]
         _,artifacts,facts=study.read_case(self.evidence/definition['case']/'evidence/evidence.json',definition)
         incomplete=[a for a in artifacts if not a['path'].endswith('/probe.js')]
         with self.assertRaisesRegex(ValueError,'missing collected file'):
@@ -281,7 +281,7 @@ class PairedPRTest(unittest.TestCase):
         self.assertEqual([f['change'] for f in lifecycle],['removed'])
 
     def test_joint_alias_map_stays_consistent_when_head_adds_package(self):
-        source_manifest=json.loads((ROOT/'studies/npm-main-v1.json').read_text())
+        source_manifest=json.loads((ROOT/'studies/npm-snapshots-v1.json').read_text())
         base_def,head_def=source_manifest['cases'][:2]
         _,base_artifacts,base_facts=study.read_case(self.evidence/base_def['case']/'evidence/evidence.json',base_def)
         _,head_artifacts,head_facts=study.read_case(self.evidence/head_def['case']/'evidence/evidence.json',head_def)
@@ -326,7 +326,8 @@ class PairedPRTest(unittest.TestCase):
         self.assertNotIn('secrets.GEMINI_API_KEY',preparation)
         self.assertNotIn('secrets.GROQ_API_KEY',preparation)
         self.assertIn("if: inputs.phase == 'evaluate'",workflow)
-        self.assertIn('source_prepare_run_id',workflow)
+        self.assertNotIn('source_prepare_run_id',workflow)
+        self.assertIn('Collect selected npm snapshots',workflow)
         compose=(ROOT/'compose.npm-pr.yaml').read_text()
         self.assertEqual(compose.count('network_mode: none'),3)
         self.assertIn('profiles: [api-pr]',compose)
@@ -337,7 +338,7 @@ class PairedPRTest(unittest.TestCase):
         body=block.split('        run: |\n',1)[1]
         script='\n'.join(line[10:] for line in body.splitlines() if line.startswith('          '))
         defaults=dict(os.environ,SCANNER_REF='a'*40,FIXTURES_REF='b'*40,SOURCE_RUN='123',SOURCE_ATTEMPT='1',
-            STUDY_PHASE='prepare',PREPARED_RUN='',PREPARED_ATTEMPT='1',REVIEW_FILE='studies/npm-pr-v1.json',
+            STUDY_PHASE='prepare',PREPARED_RUN='',PREPARED_ATTEMPT='1',REVIEW_FILE='studies/npm-pr-v2.json',
             MAX_ASSESSMENTS='1',GEMINI_PROJECT_TIER='unconfirmed',GROQ_ACCOUNT_TIER='unconfirmed')
         def check(**changes):
             return subprocess.run(['bash','-e','-c',script],cwd=ROOT,env={**defaults,**changes},capture_output=True).returncode

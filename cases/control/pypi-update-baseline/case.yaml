@@ -1,5 +1,0 @@
-id: control-pypi-update-baseline
-tier: control
-ecosystem: pypi
-fixture_source: autumnleafio/ai-supply-chain-fixtures
-registry: http://host.docker.internal:8080/simple

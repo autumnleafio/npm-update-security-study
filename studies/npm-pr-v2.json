@@ -1,6 +1,6 @@
 {
-  "schema": "npm-pr-study-v1",
-  "study_id": "npm-pr-v1-development",
+  "schema": "npm-pr-study-v2",
+  "study_id": "npm-pr-v2-development",
   "status": "draft_pending_human_review",
   "providers": [
     "gemini",
@@ -12,8 +12,8 @@
   ],
   "repetitions": 1,
   "order_seed": 20261102,
-  "source_manifest": "studies/npm-main-v1.json",
-  "expectations": "expectations/npm-pr-v1.json",
+  "source_manifest": "studies/npm-snapshots-v1.json",
+  "expectations": "expectations/npm-pr-v2.json",
   "rubric": "policies/npm-pr-scoring-v1.json",
   "rule_policy": "policies/npm-pr-rules-v1.json",
   "application_files": [
@@ -75,6 +75,7 @@
     "Development transitions reuse inspected synthetic families; not independent held-out samples.",
     "Four source families, eight PR changes; no representative OSS sampling or malware truth.",
     "Genuine communication and sensitive-data flow coverage remain missing. Request-shaped local calls are controls.",
-    "No runtime observations. Model availability and Free-tier fit unverified. Human source review pending."
+    "No runtime observations. Model availability and Free-tier fit unverified. Human source review pending.",
+    "Cleanup changes orchestration/code hashes, not review prompts or expected source statements; previous cohorts remain archived."
   ]
 }

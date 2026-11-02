@@ -1,4 +1,0 @@
-id: control-github-actions-update-baseline
-tier: control
-ecosystem: github-actions
-fixture_source: autumnleafio/ai-supply-chain-fixtures

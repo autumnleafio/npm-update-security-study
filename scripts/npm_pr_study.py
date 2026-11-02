@@ -15,14 +15,16 @@ import ai_supply_chain_agent
 from ai_supply_chain_agent.evidence_diff import build_evidence_diff, render_evidence_diff_markdown
 from ai_supply_chain_agent.fact_extractor import extract_facts
 from ai_supply_chain_agent.context_enricher import enrich_context_facts
-from npm_main_study import read_case, runtime, verify_review
-from npm_main_scoring import verify_sources, blank_sheet
+from study_evidence import read_case
+import study_runtime as runtime
+from study_runtime import verify_review
+from study_scoring import verify_sources, blank_sheet
 from npm_pr_inputs import (SUFFIX, PREFILL, application_patch, paired_inputs, messages,
                            evidence_refs, evaluate_rules, render_rules, relative_file)
 from npm_pr_scoring import expectation_rows, grade
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = 'npm-pr-study-v1'
+VERSION = 'npm-pr-study-v2'
 digest = runtime.digest
 dump = runtime.dump
 canonical_hash = runtime.messages_hash
@@ -32,7 +34,7 @@ def implementation_hashes():
     package = Path(ai_supply_chain_agent.__file__).parent
     files = {f'scanner/{p.relative_to(package)}': digest(p.read_bytes()) for p in sorted(package.rglob('*.py'))}
     for name in ('npm_pr_study.py', 'npm_pr_inputs.py', 'npm_pr_scoring.py', 'run-npm-pr-study.py',
-                 'npm_main_study.py', 'npm_main_scoring.py', 'npm_review_baseline.py', 'run-npm-input-study.py'):
+                 'study_runtime.py', 'study_evidence.py', 'study_scoring.py', 'collect-npm-pr.py', 'npm_registry.py'):
         files['evaluation/scripts/' + name] = digest((ROOT/'scripts'/name).read_bytes())
     for name in ('compose.npm-pr.yaml', '.github/workflows/npm-pr-study.yml'):
         files['evaluation/' + name] = digest((ROOT/name).read_bytes())
@@ -358,7 +360,7 @@ def summarize(args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['prepare','run','summarize'])
-    parser.add_argument('--manifest',type=Path,default=ROOT/'studies/npm-pr-v1.json')
+    parser.add_argument('--manifest',type=Path,default=ROOT/'studies/npm-pr-v2.json')
     parser.add_argument('--evidence-root',type=Path,default=Path('/evidence'))
     parser.add_argument('--fixtures-root',type=Path,default=Path('/fixtures'))
     parser.add_argument('--output-root',type=Path,default=Path('/results'))

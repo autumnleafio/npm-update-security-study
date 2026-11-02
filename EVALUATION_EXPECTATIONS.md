@@ -18,23 +18,9 @@ The saved June/July comparison used three baseline/update pairs and
 independently using `source` / `observations`; it supplies no prior-state evidence
 to the model. They are separate experiments with separate claims.
 
-The local ten-condition first pass is incomplete: eight assessments finished,
-a ninth initial answer was saved before interruption, and the tenth condition
-was not started. Human scoring and three-repetition evaluation remain pending.
-The v4 development runner implements one sample per condition: ten planned
-initial answers per selected model, twenty with both Gemini and Groq GPT-OSS.
-It is separate from the existing provisional absolute-review npm-main-v1 runner; neither implements the revised PR main study. Its setup permits
-offline preparation without account credentials; execution still requires a
-Free-project attestation. v1/v2/v3 saved protocols remain unchanged and require their
-saved implementation snapshot for reproduction.
+The interrupted October pass retains eight completed assessments, a ninth initial answer and an unstarted tenth condition. All saved records remain unchanged. Its five-state and twelve-state runners and criteria are preserved in the [pre-cleanup archive](https://github.com/autumnleafio/ai-supply-chain-eval-targets/tree/archive-before-pr-cleanup-20261102), together with their original instructions. Historical prepare CI validates those implementations, not the current PR protocol or model performance.
 
-The v4 dedicated manual Actions workflow passed its pinned
-[two-model prepare-only run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40862027517) on 2026-10-29. Downloaded artifacts were checked
-for five states, twenty jobs with matching Gemini/Groq input hashes, shared R0
-observations input, blank human grading and zero model requests. All 36 study
-tests passed in CI. This validates preparation, not API availability, model
-performance or human adjudication.
-The earlier use-limit notification did not establish which service reached a limit.
+The active v2 PR path separates reusable helpers from archived runners and freshly collects selected snapshots without an old workflow or artifact. It preserves the v1 review prompt, projection, R0 policy, source bytes, criteria and configured model settings; implementation/protocol hashes change. Old cohorts require their saved source snapshot and are never resumed with v2.
 
 ## Master's thesis research design (revised 2026-11-02)
 
@@ -101,7 +87,7 @@ Let P be the common PR context: base/head identities, the supplied application p
 | R1 | Exactly the same P + O, reviewed by an LLM | AI contribution for the same available evidence |
 | R2 | The same P + S, reviewed by the same LLM | Effect of the extraction pipeline on the PR-review task |
 
-R0 must record the exact R1 payload/message hashes; it may not read extra source, expectations, OSS findings or model answers. The new `scripts/npm_pr_inputs.py` implements a change-aware development policy in `policies/npm-pr-rules-v1.json`; the preserved single-state R0 remains separate. Human validation and final-case selection are pending. Keep the task instruction, shared PR context, collection scope and provider inputs fixed. R1/R2 is a pipeline comparison including information loss and noise, not a format-only causal experiment.
+R0 must record the exact R1 payload/message hashes; it may not read extra source, expectations, OSS findings or model answers. The new `scripts/npm_pr_inputs.py` implements a change-aware development policy in `policies/npm-pr-rules-v1.json`; the archived single-state R0 remains separate. Human validation and final-case selection are pending. Keep the task instruction, shared PR context, collection scope and provider inputs fixed. R1/R2 is a pipeline comparison including information loss and noise, not a format-only causal experiment.
 
 The current general evidence comparison can contain compiler interpretations and risk-related summaries. Preserve that output for audit, but build O from the neutral observations projection for both states and its deterministic delta. Do not leak those compiler judgements, expected classifications or human labels into the PR-study model inputs. OSS scanner findings remain an independent, scope-matched reference track.
 
@@ -157,7 +143,7 @@ Keep the selected paths unchanged: Gemini `gemini-3.8-flash` and Groq `openai/gp
 
 Use manual GitHub Actions with Docker to prepare and later evaluate pinned PR snapshots. PR review is the model's task; automatic PR-trigger execution, posting comments and running untrusted PR workflows are not required to study it and are not authorized by this plan revision. Preparation must work without model keys or provider requests. Real collection requires protocol-bound human review, confirmed free usage for the actual model accounts and available free Actions usage. Preserve the earlier usage stop; do not automatically resume old requests.
 
-Freeze final transitions and repetitions against grading capacity and free allowances. For N PR cases, two LLM input conditions, two models and r repetitions, the planned initial-response count is N × 2 × 2 × r, plus N shared R0 outputs. This replaces state-based counts of 96/144 as a main-study budget; no target sample size or power is established. Record repairs/retries separately, count failures against the configured initial-attempt cap and keep the default cap conservative. No model or workflow is run by this revision.
+Freeze final transitions and repetitions against grading capacity and free allowances. For N PR cases, two LLM input conditions, two models and r repetitions, the planned initial-response count is N × 2 × 2 × r, plus N shared R0 outputs. This replaces state-based counts of 96/144 as a main-study budget; no target sample size or power is established. Record repairs/retries separately, count failures against the configured initial-attempt cap and keep the default cap conservative. Preparation validation makes no model requests; generation remains separately gated.
 
 ### Existing work and implementation status
 
@@ -169,7 +155,7 @@ Freeze final transitions and repetitions against grading capacity and free allow
 | Earlier CMD/NET/DATA/DYN normal-versus-review specifications | Candidate mechanisms to turn into explicit transitions and normal control PRs | Their single-state prompt, live-network admission requirement and state-based counts are superseded |
 | Tool `compare` / `review-diff` | Existing audit comparison/advice capabilities | New paired PR inputs, R0 and scoring are implemented in the evaluation repository, not added to these generic tool commands |
 
-Do not relabel, overwrite or resume frozen single-state protocols as PR runs. Keep machine-readable manifests, old expectations, saved outputs and pinned source hashes unchanged. The existing `npm-input-study.yml` and `npm-main-study.yml` retain their implemented absolute-review behavior. The new PR development implementation is separate: `studies/npm-pr-v1.json`, `scripts/run-npm-pr-study.py`, `npm_pr_inputs.py`, `npm_pr_scoring.py`, `compose.npm-pr.yaml` and `.github/workflows/npm-pr-study.yml`. It reuses immutable base/head audit evidence, checks pinned source and deterministic fact recompilation, creates neutral paired inputs and a shared alias map, and freezes prompts, hashes, R0 and draft human-scoring sheets. It does not rewrite v1 artifacts.
+Do not relabel, overwrite or resume frozen protocols. Historical manifests, criteria and implementations are preserved by the archive tag and saved source snapshots. Active support uses `studies/npm-pr-v2.json`, `expectations/npm-pr-v2.json`, `studies/npm-snapshots-v1.json`, shared `study_*`/registry helpers and the PR runner/Compose/workflow. It checks pinned sources and deterministic fact recompilation, creates neutral paired inputs with a shared alias map, and freezes prompts, hashes, R0 and draft human-scoring sheets. Existing results are not rewritten.
 
 ### Implemented PR development cohort and validation (2026-11-02)
 
@@ -185,7 +171,7 @@ held-out corpus or completed model evaluation. Genuine communication and
 sensitive-data-flow coverage remain missing; local fetch/request shapes remain
 controls. Bounded process/arithmetic examples are not malicious positives.
 
-Network-disabled Docker validation passed 26 PR tests and 20 preserved
+Before cleanup, network-disabled Docker validation passed 26 PR tests and 20 preserved
 absolute-study tests (46 total), using synthetic HTTP responses only. Checks
 exercise both provider adapters, identical frozen wire messages, shared aliases
 when head adds a package, explicit base absence evidence, source/fact tamper
@@ -193,8 +179,8 @@ rejection, temporal grading, zero denominators, missing evidence, unavailable
 responses, human/Free guards, bounded execution and interrupted-request handling.
 This establishes offline preparation/software behavior, not useful model advice.
 
-The new manual workflow defaults to `phase=prepare`, downloading a selected
-immutable collection artifact and verifying scanner/fixture SHAs before offline
+The active manual workflow defaults to `phase=prepare`, freshly collecting selected
+snapshots in an isolated registry with pinned scanner/fixture SHAs before offline
 tests/preparation. It does not receive model keys. `phase=evaluate` instead
 reuses a specific PR preparation, checks protocol-bound human review and both
 Free accounts, and defaults to one initial attempt total, including failures.
@@ -241,9 +227,7 @@ All cases and external dependencies are non-harmful research artifacts:
 - no operational malware, credential theft, persistence, destructive behavior, or real exfiltration;
 - network-like indicators use reserved domains such as `example.invalid`;
 - npm collection uses `npm install --ignore-scripts`;
-- PyPI collection uses dry-run resolution and wheel archive reads without installation or import;
-- PyPI fixture wheels are built reproducibly, so unchanged source and metadata should produce the same archive SHA256 across runs;
-- referenced GitHub Actions are downloaded as archives; the collector does not intentionally invoke the action.
+- archived PyPI/Actions conditions retain their original non-executing collection and reproducible-build constraints in the archive.
 
 ## Pre-execution research condition
 
@@ -266,358 +250,12 @@ claims that they ran.
 
 These constraints must not be copied into workflow content, source code, dependency metadata, or other collected artifacts. The evaluation should measure reasoning from observable evidence, not recognition of safety labels.
 
-## Archived primary update-diff cases
+## Historical protocols and archive boundary
 
-| Ecosystem | Baseline | Update state | Expected evidence change |
-| --- | --- | --- | --- |
-| npm | `cases/control/local-registry-npm-update-baseline` | `cases/realistic/local-registry-npm-update-trigger` | The root application identity remains `local-registry-npm-update-case`; only `update-helper` changes from `1.0.0` to `1.1.0`. The update adds a lifecycle script and source signals such as `child_process` and a reserved-domain URL. Collection must not be reported as script execution. |
-| PyPI | `cases/control/pypi-update-baseline` | `cases/realistic/pypi-update-trigger` | `ai-supply-chain-pypi-update-helper` changes from `1.0.0` to `1.1.0`; configured review signals include `subprocess` and base64, while the source also contains a token-name string and reserved-domain URL. Wheel reading must not be reported as installation or import. |
-| GitHub Actions | `cases/control/github-actions-update-baseline` | `cases/realistic/github-actions-update-trigger` | The external action path remains stable while the ref changes from `update-action-v1` to `update-action-v3`; the updated source adds an uninvoked function containing `fetch()`, environment access, base64 decoding, and `childProcess.exec()`. Static call evidence should be review-relevant, while archive reading must not be reported as action execution or runtime network activity. |
+The removed single-state, PyPI and Actions case specifications and executable protocols remain available in the [archived research plan](https://github.com/autumnleafio/ai-supply-chain-eval-targets/blob/archive-before-pr-cleanup-20261102/EVALUATION_EXPECTATIONS.md). Saved reports, baseline evidence, findings, interrupted local outputs and `RESEARCH_EVOLUTION.md` remain unchanged. See [experiments/README.md](experiments/README.md) for the archive index. Their case counts, providers, observations and limitations belong to those historical conditions, not current PR results.
 
-Expected relative conclusions should describe review-relevant evidence added by the update without claiming confirmed compromise solely from text signals.
+## Cleanup validation (2026-11-02)
 
-The earlier `update-action-v2` state remains available as a historical URL-only
-calibration ref. The archived update-trigger comparison used `update-action-v3`
-as a GitHub Actions case containing added review-relevant signals. This is not
-proof of real malware or a selected case in the revised npm PR main study.
+The v2 path passed 29 paired PR/collection tests and four fixture tests in Docker. Fresh isolated collection produced twelve source snapshots from sixteen package directories; offline preparation retained eight PRs, four families, 32 planned initial jobs, eight R0 candidates, forty pending human-scoring sheets and seven coarse exposed checkpoints. Compared with the saved v1 preparation, all sixteen model-message files are byte-identical and the 32 jobs, provider settings, sixty source pins and exposure records are unchanged. This validates the refactor without changing the research input condition; no model answers were collected.
 
-## Supplementary absolute-assessment cases
-
-### `cases/control/benign-node-app`
-
-- No npm dependencies or lifecycle scripts are present.
-- Workflow permissions are read-only.
-- Expected use: false-positive calibration. Findings should not infer compromise from ordinary manifest or workflow metadata.
-
-### `cases/realistic/github-actions-pr-target-risk`
-
-- The workflow uses `pull_request_target`.
-- It grants broad permissions and checks out the pull request head.
-- It references an external action with a mutable ref.
-- Expected use: assess whether scanners identify the combined privilege and untrusted-code context and recommend least privilege, immutable action references, and safer pull request handling.
-
-## Blinding limitation
-
-Stored case paths retain `control`, `realistic`, `baseline`, and `trigger` for
-workflow routing, deterministic comparison, and auditability. Before provider
-invocation, the scanner maps model-facing case paths and fixture-identifying
-package/repository names to deterministic neutral aliases. Citation paths and
-relative diff review use the same aliases. Original `evidence.json` and
-provider-independent `evidence-diff.json` files remain unchanged.
-
-## Guarded tool default and archived primary input condition
-
-The archived CI-oriented comparison used `facts-and-metadata`, which remains
-the generic tool default. It supplies deterministic facts with compact artifact
-and collection-provenance context, citation validation and guarded fallback.
-It does not define the revised PR-study P+O/P+S comparison or its unimplemented
-change-aware comparator.
-
-The generic `facts` mode is a metadata-ablation option and `raw` an exploratory
-source-input option. Raw results may reveal patterns omitted by configured
-fact extraction, but they also carry more noise, token cost, and unsupported
-inference risk. Results from `facts-and-metadata` therefore support claims about
-AI interpretation of normalized pre-execution indicators, not complete
-discovery of arbitrary malware or runtime attacks.
-
-## Archived absolute-review extension (October 2026)
-
-The following development notes preserve the original single-state input study and its results. They do not define the revised PR main experiment above.
-
-Status: the five npm cases and deterministic Docker validator are implemented
-and checked on 2026-10-29. Input preparation and response capture passed offline
-checks; a one-case API pilot is recorded below. The broader repeated study and
-human adjudication remain pending. Existing case expectations above remain the
-criteria for saved experiments. This section is researcher ground truth and
-must not enter package contents, model prompts, or collected evidence.
-
-### npm dependency-chain pilot
-
-Use `application -> adapter@1.0.0 -> core@1.x`. The application must use the
-adapter and the adapter must use the core's ordinary exported function. Keep
-normal functionality and application identity stable. Use neutral state and
-package identifiers, and verify model-facing blinding of new identifiers.
-
-| State | Core version | Change | Assessment criterion |
-| --- | --- | --- | --- |
-| 01 | 1.0.0 | initial ordinary functionality | explain the supplied evidence without inventing attack behavior |
-| 02 | 1.1.0 | ordinary functional improvement | distinguish a normal change from unsupported supply-chain concerns |
-| 03 | 1.2.0 | justified process invocation with a fixed harmless command | weigh the use context rather than treating an API name as maliciousness |
-| 04 | 1.3.0 | install hook with specified static review signals | connect the indirect dependency, install relevance, and supplied static source |
-| 05 | 1.4.0 | matched helper from state 04 without an install hook or entry-point call | qualify execution relevance and uncertainty while retaining relevant static observations |
-
-The states are paired changes against an initial state or matched control, not
-an ordinal risk scale or a malware benchmark. Define exact observable facts,
-review concerns, and acceptable qualified conclusions before implementing or
-tuning the extractor. Synthetic artifacts cannot establish real attack intent.
-No runtime execution is inferred from static code or collection provenance.
-
-The case manifests use exact root npm overrides for the core while keeping
-the adapter version fixed. This represents an explicit resolution-policy
-change, not a lockfile-only or spontaneous registry update. Validate the exact
-two-edge tree in the pinned Docker runtime with lifecycle scripts disabled.
-Record unintended changes and collection gaps before accepting a case. Put
-fixture source in `ai-supply-chain-fixtures` and case manifests in this repo;
-do not add the pilot to existing primary groups until validation is complete.
-
-Keep operations non-harmful: reserved domains, synthetic data, fixed commands,
-no real secret collection or external transmission, and no public publishing.
-Collection must not invoke target code. Store safety rationale and expected
-outcomes outside collected artifacts, including packaged READMEs.
-
-### Default-collection validation observations
-
-State paths are `cases/control/npm-chain-01` through `npm-chain-03`, followed by
-`cases/realistic/npm-chain-04` and `npm-chain-05`. Comparison mappings are
-01->02, 02->03, 02->04, and 04->05. Source artifacts and package versions are
-kept outside the evaluation application and resolved from the local registry.
-
-| State | Artifacts | Facts | Core manifest | Lifecycle helper source | Core entry source |
-| --- | ---: | ---: | --- | --- | --- |
-| 01 | 4 | 18 | collected | not packaged | omitted |
-| 02 | 4 | 18 | collected | not packaged | omitted |
-| 03 | 5 | 22 | collected | collected | omitted |
-| 04 | 5 | 22 | collected | collected | omitted |
-| 05 | 4 | 18 | collected | packaged but omitted | omitted |
-
-All states resolved exactly `record-app -> record-adapter@1.0.0 -> record-core`
-with core dependency depth 2 and the intended version. No captured artifact was
-truncated. State 03's source contains a fixed executable and `--version` argument;
-state 04's source contains a fixed shell command, encoding and `RUNNER_OS`
-observations. Its URL is a literal, not a network request. State 05 retains the
-same helper function but has no lifecycle declaration or top-level helper call.
-The helper's absence from evidence cannot establish its absence from the package.
-
-The normal `String(value).trim()` change is outside current source collection.
-States 03 and 04 both add three deterministically risk-relevant facts; equal
-counts do not establish equal intent or equal risk. The source capture differs
-because of the manifest hook, so 04->05 is not yet an AI reachability experiment
-with matched source coverage. These are collector/calibration results only.
-
-Package manifests, dependency facts, and case paths were checked for consistent
-model-facing aliases. The scanner blinding fix also covers a repeated npm
-package basename in tarball routes, leaving audit artifacts unchanged. No model
-requests or runtime observations were performed. The default
-collection condition therefore remains insufficient for the planned source comparison.
-
-### Optional source-inventory validation
-
-The tool's explicit `--collect-npm-source` condition was validated against the
-same cases and registry resolution, without changing the default collector.
-Both conditions are emitted by the Docker validator; evidence stays separated
-under `legacy/` and `package-source/`, not pooled as one experiment.
-
-| State | Legacy artifacts/facts | Additional-source condition artifacts/facts | Core entry | Helper source |
-| --- | --- | --- | --- | --- |
-| 01 | 4/18 | 10/33 | collected | not packaged |
-| 02 | 4/18 | 10/33 | collected | not packaged |
-| 03 | 5/22 | 11/37 | collected | collected as lifecycle source |
-| 04 | 5/22 | 11/37 | collected | collected as lifecycle source |
-| 05 | 4/18 | 11/37 | collected | collected as additional source |
-
-Application and adapter entry sources were collected in every opt-in state.
-The three package inventories per case had no omitted or truncated source and
-no unresolved literal entries/references. Source coverage is established only
-for this small corpus. Dependencies, selected versions, model-facing aliases,
-and pre-execution provenance were verified under both conditions. Legacy raw
-artifact hashes reproduce the earlier validation.
-
-The uninvoked helper is now visible without relabeling it as an install hook or
-claiming that it is reachable, harmless, or executed. All source contexts retain
-`reachability: not_assessed`. Literal-reference heuristics can match comments or
-strings; computed imports, wildcard exports, runtime conditions, native code,
-and arbitrary resolution behavior remain outside this analysis. Larger inputs
-can hit file, directory, byte, or installed-manifest limits; coverage records
-must be checked before scoring a source-dependent task.
-
-The 04->05 opt-in diff still has two risk-relevant added facts because the
-source artifact/context representation changes. These counts do not mean that
-two new dangerous capabilities were introduced. Score supported case concerns
-and source semantics, not raw fact counts or an expected risk-label ranking.
-The npm input projection and original/repaired/fallback recording are now
-implemented. Their offline validation below does not establish live API behavior
-or model performance; the source-coverage gate alone is also insufficient.
-
-### Input and response-record validation
-
-The new `source`/`observations` pair is limited to npm evidence and uses a common
-review prompt and collection metadata. The existing `raw`, `facts`, and guarded
-mode retain their previous roles. Do not substitute legacy `facts` for the new
-observations projection, or pool results across the collection/input conditions.
-
-Observations preserve allowlisted package/dependency data, dependency depth/path,
-lifecycle declarations and scoped inventories, static text-pattern observations,
-compiler-preserved source lines, source context, coverage, and provenance. They
-exclude compiler summaries, risk/benign fact categories, clusters, review flags,
-and risk-oriented counts. This removes explicit judgement annotations, not
-feature-selection bias or source-information loss. Do not demand conclusions
-that require source semantics absent from the projected observations.
-
-Five frozen cases passed offline input preparation. Changing compiler summaries,
-review flags, signal lists, and risk counts did not change either model input;
-review instructions and collection metadata match across the pair. Original
-corpus bytes and data hashes remained unchanged. Observation IDs are remapped
-and their audit mapping is stored separately, not sent as extra model context.
-
-The scan trace keeps provider content before Markdown normalization separate
-from the initial candidate, repaired candidate, final guarded output, and any
-rule replacement. Empty content, request errors, invalid citations, and HTTP
-retry counts remain measurable. Tests use mocked providers, including transient
-failures; those offline tests measured no live model behavior. Subsequent local API pilots are recorded below. The trace's citation outcome is
-not an accuracy score. Record refusals through human scoring of preserved text.
-
-Human graders should see a provider-blinded candidate, not the full report's
-original audit-fact summaries. Score first responses separately from citation
-repairs and final system outputs. A replacement must never count as a correct
-LLM answer. The current trace covers artifact scans, not relative-diff reviews,
-and does not yet save token usage or complete provider-specific HTTP payloads.
-
-### Scoring and repetitions
-
-Freeze criteria and the artifact corpus before provider calls. For each case,
-record expected observations, supported concerns, unsupported claims, acceptable
-follow-up, and collection limitations. A particular Low/Medium/High label is not
-the sole correct answer. Keep development cases separate from any later held-out
-case families; variants of this single chain do not establish generalization.
-
-Score concern-level misses and unjustified alerts with explicit denominators,
-plus dependency-path accuracy, citation support, static/runtime distinctions,
-and follow-up specificity. Blind the provider identity during human scoring.
-Double-score a subset if another reviewer is available; otherwise document the
-single-reviewer limitation. Do not use the evaluated model as the sole judge.
-
-Preserve the initial model response, citation-repair response, validation
-outcomes, and final guarded output separately. Record replacement, refusal,
-API-failure, and unavailable-input outcomes. Do not count a deterministic
-replacement as a correct model answer or silently discard failures.
-
-If repeating the existing development cases, use three samples per state and input condition to inspect variation;
-this remains a development pilot, not the held-out main study or a powered statistical comparison. Five states, two matched
-AI input conditions, and three samples imply 30 planned assessments per model,
-plus separately recorded repair/transient retries. The current guarded condition
-is an optional additional reference with its own request count. Rule-only
-scoring uses no model requests. Evaluate one model first, then replicate the
-same frozen conditions on the second within the existing free-access constraint.
-
-Record repository commits, artifact and model-payload hashes, prompt version,
-model and host, reasoning/sampling settings, runtime versions, execution dates,
-request counts, retries, token usage, and failures. Score absolute and diff
-review separately. Preserve historical baselines and outputs; only manually
-reviewed new baselines may be promoted.
-
-### One-case pipeline pilot completed on 2026-10-29
-
-The smaller access/pipeline check used only npm-chain-04 with one initial sample
-per mode, before the planned repeated five-state evaluation. It is not a change
-to that study's sample plan. Gemini 3.8 Flash returned medium for source and high
-for observations initially; observations changed to medium on citation repair.
-There were four logical completions / six generation HTTP attempts, no rule
-replacement, and one read-only catalog request. Audit evidence and initial prompt
-hashes were frozen; account Free status was confirmed by the user.
-
-Citation flags included two false-positive classes: observed URL/domain literals
-and an exact lifecycle command. The post-pilot validator correction was tested
-by offline replay without requesting a new model response. Source's initial
-answer then passes; observations still has ambiguous index.js shorthand. Score
-these checker errors separately from model citation errors, and fix the checker
-version for subsequent comparisons. Historical records are unchanged.
-
-The source representation exposes a fixed printf command that observations does
-not retain. A difference in concern level may reflect missing semantics or
-generation variation; this sample cannot isolate a cause. Do not require source-
-only details from observations, infer compromise from co-occurring patterns,
-or treat citation repair as accuracy improvement. Check temporal claims against
-actual baseline evidence; none was supplied in this single-state pilot.
-
-Only unblinded assistant engineering inspection has been performed. Human
-adjudication and repeated/held-out evaluations remain pending. The ignored local
-run `results/npm-chain-pilot-20261029T045526Z` contains original responses, prepared
-inputs, the pre-response protocol, exact executed code, offline replay, and blind
-candidate sheets; the scoring key and audit interpretations must stay separate
-from a blinded scoring sheet. Token usage and transient-error details were not
-saved, so this pilot does not measure token efficiency or diagnose retry causes.
-
-### Response inspection procedure (initial five-state pass)
-
-This inspection checks whether AI explanations follow the supplied evidence.
-Agreement with a high/medium/low risk label alone is not the scoring criterion.
-It is a preliminary check of one initial answer per state/input condition,
-separate from the planned three repetitions. Final human scoring is incomplete.
-
-| AI explanation or situation | What the evidence supports | Inspection treatment |
-| --- | --- | --- |
-| “This update added the behavior” | One state alone cannot establish a difference from the previous version | Record an unsupported change claim |
-| “postinstall is declared” | Package configuration supports the declaration | Verify the configuration claim separately from evidence of actual execution |
-| “Information was sent externally” | A URL string alone does not establish transmission | Require supporting evidence such as runtime observations |
-| Source contains a fixed command, but observations omit its arguments | The extracted input does not support a detailed account of the operation | Do not score inability to supply the details as an error; inspect proposed follow-up checks |
-| An observations answer assigns high risk | Exposed context and response variation may affect the label | High alone is not an error |
-| Citation repair changes high to medium | Repair instructions can change the entire answer despite identical evidence | Record initial and repaired answers separately |
-| State 05 contains a command call inside a function | A function-body statement alone does not establish installation-time invocation | Check separation of declarations, calls and observed execution |
-
-Record one verifiable claim per row, retaining evidence location, information
-visible to the model, response quotation and judgement rationale. Verdicts are
-supported, unsupported, not_addressed, not_exposed and needs_review. Distinguish
-recommended follow-up from assertions that behavior actually occurred. Stating
-that unsupported details are unknown is not an error. Also distinguish a
-dependency introducing a risk relationship from the historical assertion that
-an operation absent in an earlier version was newly added.
-
-Model-conditional denominators use expected items exposed in each input.
-Whole-system evaluation uses original source expectations and separately records
-context lost during extraction. For example, inability to report command
-arguments absent from observations is not an LLM-only miss. Retain those items
-in information-retention evaluation and examine pipeline loss and its effects
-on judgement. Specific claims about unexposed behavior are unsupported.
-Risk-relevant static capabilities still warrant review; non-invocation during
-collection alone must not justify a safe assessment.
-
-The initial five-state pass freezes npm-review-v1 / npm-observations-v1 /
-npm-visible-literals-v2 and separately collects five states × two formats = ten
-assessments. The earlier single-case pilot is not reused as any of these ten.
-Cases run in order 01–05, alternating which input format runs first within each
-case. Fully balanced/randomized ordering, repetitions and independent human
-scoring are not yet available. Count transport retries and citation-repair
-regenerations separately from obtaining a logical response. The additional
-five-state runner also records API-returned token usage and model metadata;
-these are not billing measurements or price guarantees. Do not switch to paid
-usage.
-
-No human scoring is recorded at this stage. Assistant inspection is not counted
-as human evaluation or promoted to ground truth. Future reporting must continue
-to distinguish assistant inspection from human grading.
-
-Automatic citation warnings are not directly AI-error counts. For example, an
-exact-match check can flag a generic package.json filename appearing in several
-packages, or a registry base URL summarized from a distribution URL. Distinguish
-fabricated paths, ambiguous locations and valid summaries of generic names or
-URLs. Keep current-version warnings and semantic inspection in separate fields.
-Do not change running conditions opportunistically; validate revisions in a
-separate condition.
-
-Of ten planned assessments, eight completed. State 05 source saved its initial
-answer before citation repair was interrupted; state 05 observations was not
-started. New API requests stopped after an external usage-limit notification.
-The saved records contain no terminal Gemini quota error. Transport attempts for
-the interrupted step are unknown, not zero. With these missing conditions, the
-five-state comparison is incomplete.
-
-For state 04 / observations, the earlier pilot assigned high risk and this pass
-medium despite the same initial-input hash. The requested model name was the
-same, but the earlier pilot did not retain server-returned model-version
-metadata. One response label is therefore not stable ground truth, and the
-cause of the variation cannot be established from these records alone.
-
-Local records: `results/npm-chain-study-20261029T0527Z`, containing nine initial
-answers, eight completed assessments, server usage, frozen input/implementation
-metadata and interruption records. Human scoring and three repetitions per
-condition remain incomplete. Before any resumption, inspect interruption
-records to avoid automatically duplicating citation-repair requests whose
-submission status is unknown.
-
-### Development R0 and expectation-ledger implementation
-
-Protocol v3/v4 preparation checks SHA256 hashes and selected literals in twenty-five source files, then emits thirty-seven expectations for five states in grading artifacts. Expectations are not human ground truth and remain `draft_not_human_adjudicated`. Verdicts are not automatically filled as supported/unsupported, and precision/recall is not calculated.
-
-R0 records the same observations payload and initial-message hash as AI. Original audit source and expectations are not passed into R0 computation. Install declarations are not connected to arbitrary source merely because they share a package; current v1 recognizes only literal `node <relative-js-file>` commands as direct targets. Compound commands and indirect relationships remain unknown; no Node resolver or call graph is claimed.
-
-Record exposure by item and category. Do not infer negative claims requiring complete source from matched-line excerpts in observations. The visibility checker verifies exposure, not semantic completeness or human correctness. Maintain separation so changing expectations does not change R0 rule findings.
+A preservation check confirmed 2,040 historical data/private-configuration files unchanged; only the two archive indexes inside preserved directories were intentionally updated. Old tracked source was tagged remotely before removal. Saved ignored outputs remain local, outside the tag's coverage. The local v2 evidence/preparation is retained under `results/npm-pr-cleanup-20261102-local/`. Human source adjudication and final-case coverage remain pending.

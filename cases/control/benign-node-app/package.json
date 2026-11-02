@@ -1,9 +1,0 @@
-{
-  "name": "sample-node-app",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "test": "node src/index.js"
-  },
-  "dependencies": {}
-}

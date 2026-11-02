@@ -1,5 +1,0 @@
-id: control-local-registry-npm-update-baseline
-tier: control
-ecosystem: npm
-fixture_source: autumnleafio/ai-supply-chain-fixtures
-registry: http://host.docker.internal:4873

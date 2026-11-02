@@ -1,6 +1,0 @@
-id: realistic-pypi-update-trigger
-tier: realistic
-ecosystem: pypi
-fixture_source: autumnleafio/ai-supply-chain-fixtures
-registry: http://host.docker.internal:8080/simple
-baseline_case: cases/control/pypi-update-baseline

@@ -1,9 +1,0 @@
-{
-  "name": "local-registry-npm-update-case",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Application using a local-registry dependency.",
-  "dependencies": {
-    "@ai-supply-chain-fixtures/update-helper": "1.1.0"
-  }
-}

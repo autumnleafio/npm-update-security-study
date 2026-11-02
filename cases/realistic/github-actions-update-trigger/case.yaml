@@ -1,5 +1,0 @@
-id: realistic-github-actions-update-trigger
-tier: realistic
-ecosystem: github-actions
-fixture_source: autumnleafio/ai-supply-chain-fixtures
-baseline_case: cases/control/github-actions-update-baseline

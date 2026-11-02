@@ -1,10 +1,6 @@
-"""Source-pinned draft expectations, exposure records and human scoring checks."""
+"""Source pin checks and human-only scoring shared by PR study commands."""
 import hashlib
-import json
 from pathlib import Path
-
-from npm_review_baseline import canonical_hash
-
 
 def verify_sources(ledger, evaluation, fixtures):
     texts = {}
@@ -24,79 +20,6 @@ def verify_sources(ledger, evaluation, fixtures):
                 if any(v not in text for v in check['contains']) or any(v in text for v in check['absent']):
                     raise ValueError('Expectation differs from source: '+case['case']+'/'+item['item_id'])
     return texts
-
-
-def exposure(definition, case, item, source, observations, mapping):
-    inverse = {audit: model for model,audit in mapping.items()}
-    artifacts = {a['path']: a for a in source['artifacts']}
-    values = observations['observations']
-    def model_path(relative):
-        return inverse.get(case['case']+'/'+relative, '')
-    refs = {'source': [], 'observations': []}
-    if item['check'] == 'provenance':
-        for mode,payload in [('source',source),('observations',observations)]:
-            if payload['artifacts'] and all(a.get('analysis_phase')=='pre-execution'
-                and a.get('collector_invoked_target_code') is False and a.get('runtime_observation_performed') is False
-                for a in payload['artifacts']):
-                refs[mode]=['artifact provenance']
-    elif item['check'] == 'dependency':
-        manifest = artifacts.get(model_path('.installed-node-modules/'+definition['package']+'/package.json'))
-        tree_path = model_path('.ai-supply-chain-agent/npm-install/dependency-tree.json')
-        if manifest and tree_path in artifacts:
-            name = json.loads(manifest['content'])['name']
-            tree = json.loads(artifacts[tree_path]['content'])
-            def find(node,depth=0):
-                return any((key==name and depth+1==2 and value.get('version')==definition['version']) or find(value,depth+1)
-                           for key,value in node.get('dependencies',{}).items())
-            if find(tree):refs['source']=[tree_path]
-            refs['observations']=[v['fact_id'] for v in values if v['observation_type']=='resolved_dependency'
-                and v['details'].get('package')==name and v['details'].get('version')==definition['version']
-                and v['details'].get('dependency_depth')==2]
-    elif item['check'] == 'lifecycle':
-        path = model_path('.installed-node-modules/'+definition['package']+'/package.json')
-        artifact = artifacts.get(path)
-        if artifact and not artifact.get('truncated'):
-            scripts=json.loads(artifact['content']).get('scripts',{})
-            hooks={k:v for k,v in scripts.items() if k in ('preinstall','install','postinstall','prepare')}
-            if hooks==definition['lifecycle']:refs['source']=[path]
-        for v in values:
-            if v['source_path']!=path:continue
-            d=v['details']
-            if definition['lifecycle']:
-                match=v['observation_type']=='lifecycle_declaration' and d.get('script')=='postinstall' and d.get('command')==definition['lifecycle']['postinstall']
-            else:
-                match=v['observation_type']=='lifecycle_inventory' and d.get('declared_lifecycle_scripts')==[] and set(d.get('checked_scripts',[]))>={'preinstall','install','postinstall','prepare'}
-            if match:refs['observations'].append(v['fact_id'])
-    else:
-        checks=item['source_checks']
-        visible = bool(checks)
-        for check in checks:
-            path=model_path(check['audit_relative']);artifact=artifacts.get(path)
-            valid=artifact and not artifact.get('truncated') and all(s in artifact['content'] for s in check['contains']) and not any(s in artifact['content'] for s in check['absent'])
-            visible=visible and bool(valid)
-            if valid:refs['source'].append(path)
-        if not visible:refs['source']=[]
-        spec=item.get('observation')
-        if spec:
-            path=model_path(spec['audit_relative'])
-            for v in values:
-                if v['source_path']!=path or v['observation_type']!=spec['type']:continue
-                d=v['details']
-                if (d.get(spec['flag']) is True if 'flag' in spec else spec['value'] in d.get(spec['list_field'],[])):
-                    refs['observations'].append(v['fact_id'])
-        elif checks and not any(c['absent'] for c in checks):
-            complete=True;matches=[]
-            for check in checks:
-                path=model_path(check['audit_relative']);matched=[]
-                for v in values:
-                    if v['source_path']!=path:continue
-                    lines='\n'.join(x['text'] for x in v['details'].get('matched_source_lines',[]))
-                    if check['contains'] and all(s in lines for s in check['contains']):matched.append(v['fact_id'])
-                if not matched:complete=False
-                matches.extend(matched)
-            if complete:refs['observations']=matches
-    return {mode:{'status':'exposed' if refs[mode] else 'not_exposed', 'evidence_refs':refs[mode]}
-            for mode in ('source','observations')}
 
 
 def blank_sheet(candidate_id, case, exposure_rows, candidate_sha256=None):
