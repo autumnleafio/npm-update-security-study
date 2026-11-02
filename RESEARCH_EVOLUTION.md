@@ -1046,9 +1046,17 @@ review and both Free accounts, preserves raw initial responses/usage/failures,
 and refuses altered inputs or ambiguous interrupted resubmission. Summary uses
 human entries only, includes temporal judgements, and preserves missingness,
 zero denominators and family grouping. No automatic repair/fallback is enabled.
-Manual Actions preparation/evaluation is implemented; cloud validation remains
-pending and no real provider request was made. Network-disabled Docker passed
-26 PR tests and 20 preserved absolute-study tests with synthetic HTTP responses.
+Manual Actions preparation/evaluation is implemented. The pinned
+[PR prepare run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/41442565761) passed 26 PR tests using evaluation
+`f00e8ba7dcbd8135316db32fe78f2a8c24811c73`, scanner
+`1c9ef6fb50e20fe1a42038f9d768aafc512aa692` and fixtures
+`62e79be1615c227d4cc9b994466e4f8a8e6e3e2b`. Downloaded artifacts verified all
+frozen/code hashes, matching provider inputs, eight R0 candidates, forty blank
+sheets, pending human review and zero model requests. Evaluation was skipped.
+Network-disabled local Docker also passed 26 PR tests and 20 preserved
+absolute-study tests with synthetic HTTP responses. Input bytes are recorded;
+actual token counts and Free-tier fit remain unverified. Observations serialize
+more bytes than source in this cohort; extraction is not a compression claim.
 
 The plan also grounds npm selection in observed abuse volume and documented
 harm, citing Sonatype Q3 2026 package classifications and Wiz's 2025 credential-

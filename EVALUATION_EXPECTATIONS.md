@@ -203,8 +203,23 @@ repair or deterministic replacement in this initial PR runner; raw initial
 provider text, response metadata, citation warnings and failures are preserved.
 Human scoring and temporal judgements are never inferred automatically.
 
-The Actions workflow is implemented; a cloud run of the new workflow has not
-yet been validated. No real model API requests were made during implementation.
+The pinned [Actions preparation run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/41442565761) passed all 26 PR tests and
+produced eight transitions, 32 planned initial jobs, eight R0 candidates and
+forty blank scoring sheets, with seven visible review checkpoints. It used
+evaluation `f00e8ba7dcbd8135316db32fe78f2a8c24811c73`, scanner
+`1c9ef6fb50e20fe1a42038f9d768aafc512aa692` and fixtures
+`62e79be1615c227d4cc9b994466e4f8a8e6e3e2b`. Downloaded artifacts were checked for
+all frozen/code hashes, paired provider input identity, preserved hidden source
+files, pending human review and empty judgement fields. The model-evaluation
+step was skipped and actual provider requests were zero. The ignored local
+copy is `results/npm-pr-prepare-20261102-actions-41442565761/`.
+
+Prepared inputs contain 27,460–30,310 UTF-8 bytes for source and 60,893–70,612
+for observations. Extraction is not guaranteed to reduce serialized size;
+paired metadata and delta context also contribute. These are byte counts, not
+token measurements. Actual account token limits and Free-tier fit remain
+unverified; do not trim evidence for one provider or start generation without
+the required account and human checks.
 
 ### Next steps and readiness criteria
 

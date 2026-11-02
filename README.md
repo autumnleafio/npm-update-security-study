@@ -6,7 +6,7 @@ The research plan and human-scoring criteria are in [EVALUATION_EXPECTATIONS.md]
 
 ## Current status (2026-11-02)
 
-**Paired PR development preparation, execution and human-scoring support are implemented.** A case consists of base, head and the supplied patch. The new `npm-pr-study.yml` / `run-npm-pr-study.py` path is separate from the preserved single-state runners. Offline validation passed 26 PR tests and 20 regression tests. Final-case coverage, human review/scoring and real model collection remain pending; the new Actions workflow has not yet been cloud-validated.
+**Paired PR development preparation, execution and human-scoring support are implemented.** A case consists of base, head and the supplied patch. The new `npm-pr-study.yml` / `run-npm-pr-study.py` path is separate from the preserved single-state runners. Offline validation passed 26 PR tests and 20 regression tests. Final-case coverage, human review/scoring and real model collection remain pending. The [Actions prepare run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/41442565761) passed 26 tests with zero model requests.
 
 | Existing work | Current role |
 | --- | --- |
@@ -73,8 +73,11 @@ the collection identities, tests/prepares offline, and saves a new artifact.
 file bound to that protocol, both Free-account confirmations and a bounded
 initial-attempt cap (default one total). It downloads rather than regenerates
 the reviewed inputs. The equivalent opt-in local service is `pr-runner`.
-No model collection was started during implementation, and the new workflow
-has not yet been validated in cloud CI. Existing free-usage constraints remain.
+The pinned [Actions prepare run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/41442565761) passed 26 PR tests. Downloaded
+artifacts verified matching inputs, 32 planned jobs, forty blank sheets, pending
+human review and zero real model requests. The local ignored copy is
+`results/npm-pr-prepare-20261102-actions-41442565761/`. Free-tier input fit and
+human approval remain pending; no model collection was started.
 
 The PR runner preserves initial text, usage/model metadata, unavailable results
 and interruption markers. It has no automatic citation repair or deterministic
