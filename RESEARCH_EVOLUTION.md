@@ -482,7 +482,7 @@ can replace citation-invalid model prose with deterministic text. Small update
 cases also provide limited dependency-chain and false-positive controls. These
 issues motivate extending the existing research design in the
 [README](README.md#research-design-and-next-validation) and its
-[evaluation criteria](EVALUATION_EXPECTATIONS.md#planned-evaluation-extension).
+[evaluation criteria](EVALUATION_EXPECTATIONS.md#archived-absolute-review-extension-october-2026).
 
 The hypothesis is that matched npm chain states, neutral/source input comparison,
 and separate model/repair/replacement scoring will make information loss and
@@ -923,6 +923,146 @@ paired/repeated input hashes, twelve shared R0 outputs, 156 blank scoring sheets
 pending human review and zero model requests. Model success, Free-tier fit,
 human gold standard and generalization remain unverified.
 
+## 26. Coverage and scoring-design audit before main generation (2026-10-31)
+
+Source inspection found that the twelve candidate states emphasize normal
+operations, API lookalikes and invocation conditions. The only postinstall runs
+a fixed Node version query. There is no source example calling a real network
+API or handling a secret-like value; dynamic evaluation uses fixed arithmetic.
+These controls do not establish capture of review-worthy sensitive data flows
+or broad practical effectiveness. Successful preparation CI did not validate
+the scientific coverage of the case selection.
+
+The existing plan now maps command use, communication, sensitive data handling,
+dynamic evaluation, entry conditions and dependency structure to actual source
+examples and missing conditions. The hypothesis is that matched review-target
+and ordinary examples can distinguish grounded review from over-alerting. New
+examples, final sample counts and their safety feasibility remain to be defined;
+no fixture or model input changed in this audit. Real-OSS applicability remains
+an additional validation condition before any practical-effectiveness claim.
+
+The frozen exposure records also show that all seven current review_target
+items are unexposed in observations (65 total items: 65 source-exposed, 43
+observations-exposed). Consequently every R0/R1 model-conditional recall
+denominator is zero. Returning undefined is correct software behavior, but this
+metric cannot yet answer the proposed recall comparison. The plan calls for
+source-derived coarse review checkpoints separate from detailed calibration
+and conditions, followed by exposure validation and human review. No revised
+category or count is approved, and no gold label is inferred from R0 output.
+
+The improvement is an explicit scope and a documented obstacle to interpreting
+the planned comparison; case coverage and the scoring defect remain unresolved.
+Required validation is safe paired source cases, human-checked expectations,
+nonzero comparison-level visible review denominators, and fresh matched,
+anonymized inputs before generation. Normal controls may retain zero review
+denominators. Preserved preparation artifacts and historical responses remain
+unchanged. This documentation audit made zero provider requests and ran no CI.
+
+## 27. Concrete paired-case and scoring specification (2026-11-02)
+
+The coverage audit identified missing review-target contrasts and unusable
+observations-side recall denominators. The existing research plan now specifies
+four candidate pairs: command purpose at installation, request invocation entry,
+dummy authentication data logging, and decoded data versus evaluated code. Each
+pair records files, changed factors, entry conditions, accepted source claims
+and claims that the evidence cannot support. Bounded command/dynamic examples
+remain review-mechanism cases, not malicious positives or arbitrary external
+code execution. Related structures are not independent real-world samples.
+
+The hypothesis is that separating coarse checkpoints from detailed calibration
+will permit meaningful same-input review comparison while preserving extraction
+loss. Proposed scoring distinguishes a qualified follow-up from unsupported
+data-flow assertions; the DATA relationship is unexposed unless actual excerpts
+support it. Source-derived expectations must precede exposure checks and may
+not be fitted to R0 findings. Existing ledgers and scoring code remain unchanged.
+
+Communication feasibility exposed a concrete limit: genuine loopback requests
+still violate the current fixture no-network policy. The NET pair is specified
+but ineligible without an explicit scoped policy change. Descriptor mocks and
+permanently unreachable calls will not be substituted and counted as genuine
+communication coverage. No policy exception or runtime experiment was approved.
+
+The improvement is a reviewable implementation contract and explicit admission
+criteria. Remaining limits include synthetic selection, closed arithmetic,
+dummy data, pending NET eligibility and pending human review. Required validation
+is safe implementation, source-pinned revised expectations, full source coverage,
+matched blinded inputs, nonzero comparison-level visible denominators and
+meaningful offline scoring checks before new collection. No new fixtures,
+protocol, scoring code, model requests or CI run resulted from this design step.
+
+## 28. Restore the PR-review research objective (2026-11-02)
+
+The researcher clarified that the intended outcome is AI assistance during PR
+review. The recent main-study design instead evaluated independent package
+states without prior-state input. That task can validate evidence interpretation
+but cannot establish review of a proposed change or support temporal claims.
+
+The active research plan now defines one case as pinned base/head snapshots and
+the supplied application patch, with matching external dependency evidence from
+both states. R0/R1 share PR context and neutral observations/deltas; R2 shares
+PR context with corresponding source. Change checkpoints, temporal attribution,
+normal-update calibration and state-specific citations replace single-state
+interpretation as the primary outcome. A shared alias map must span base/head.
+The hypothesis is that this alignment tests supported advice about the actual
+proposed change while still isolating extraction losses and same-input AI value.
+
+The required live-loopback receiver is withdrawn. Static evidence can support
+review of a request path without a successful transmission experiment. This does
+not waive fixture safety or make descriptor mocks genuine network evidence.
+Runtime observation would be a separate optional condition.
+
+Historical baseline/update runs and the five/twelve-state absolute studies are
+preserved as exploratory/development evidence. Their machine protocols, source
+pins and outputs are not rewritten or relabeled. The active plan and repository
+guidance now identify the PR manifest, neutral diff projection, change-aware R0,
+paired runner and scoring as pending implementation. State-based counts of
+96/144 do not define the PR-study budget. Manual snapshot/patch simulations can
+test the review task without automatic PR triggers or posted comments.
+
+This correction improves construct alignment, not measured model performance.
+Costs include new preparation/rule/scoring work and potentially larger paired
+inputs. Required validation includes source-derived transition expectations,
+matching provider inputs, addition/removal/unchanged and normal-update cases,
+missing-base behavior, temporal-claim checks, valid exposure denominators and
+real human review. Human efficiency, production utility and attack prevention
+remain untested. This documentation change made no model requests or CI runs.
+
+## 29. Paired PR development implementation and npm scope evidence (2026-11-02)
+
+The corrected PR objective lacked executable paired inputs and a usable
+same-input comparator. A new versioned development path now pairs eight
+transitions in four inspected source families, preserving the older protocols.
+It checks audit artifacts against source pins and deterministic recompilation,
+builds common application patches and dependency inventories, blinds base/head
+jointly, and produces neutral observations/deltas and corresponding source.
+R0 reads exactly the R1 payload. Seven coarse review checkpoints are visible in
+observations; detailed semantics remain separately measured extraction losses.
+The hypothesis is that this supports change-grounded comparison without fitting
+truth to model answers or treating missing details as LLM errors.
+
+The new manifest plans 32 initial jobs, eight shared R0 candidates and forty
+blank human-scoring sheets. Bounded execution requires protocol-bound human
+review and both Free accounts, preserves raw initial responses/usage/failures,
+and refuses altered inputs or ambiguous interrupted resubmission. Summary uses
+human entries only, includes temporal judgements, and preserves missingness,
+zero denominators and family grouping. No automatic repair/fallback is enabled.
+Manual Actions preparation/evaluation is implemented; cloud validation remains
+pending and no real provider request was made. Network-disabled Docker passed
+26 PR tests and 20 preserved absolute-study tests with synthetic HTTP responses.
+
+The plan also grounds npm selection in observed abuse volume and documented
+harm, citing Sonatype Q3 2026 package classifications and Wiz's 2025 credential-
+exfiltration investigation. Detected packages are not distinct victims or a
+global success-rate comparison. Limiting ecosystems controls task semantics and
+grading cost, rather than establishing that other ecosystems are safe.
+
+Remaining limitations include reused synthetic source, only four families,
+missing genuine communication and sensitive-data-flow cases, pending final
+case selection/human adjudication, and unverified live API/Free-tier fit. Local
+software success is not evidence of useful model advice, malware detection,
+human time savings or a completed thesis evaluation. A separate reviewed final
+corpus and new frozen cohort remain necessary before stronger conclusions.
+
 ## Scope of conclusions and incomplete validation
 
 The archived comparison and deterministic checks support only the following scoped observations:
@@ -946,20 +1086,10 @@ It does not yet support these stronger claims:
 
 ## Recommended next research steps
 
-1. Preserve selected results and their experimental configurations as the
-   historical primary comparison.
-2. Freeze independent observations and scoring criteria for the npm dependency
-   chain, including normal updates, justified capabilities, and matched controls.
-3. Freeze and record the reviewed opt-in source-collection condition and
-   its limits for the pilot. Validate coverage again for any larger or held-out
-   corpus; retain reproducible fixture builds and reviewed baselines.
-4. Freeze prepared `source`/`observations` inputs and their hashes, and use
-   separate initial, repaired, and deterministic replacement records for scoring.
-5. Preserve the completed pinned Actions prepare validation. Human-review the
-   development expectations and R0 before freezing held-out cases, repeated
-   samples and the main runner as a new cohort. Any further model collection
-   needs explicit authorization within available free usage.
-6. Report unsupported claims, missed and unjustified concerns, citations,
-   dependency-path reasoning, failures, and guardrail outcomes separately.
-7. Treat AST, data-flow, AI-directed investigation, and isolated dynamic analysis
-   as explicit later conditions rather than silently changing this experiment.
+1. Preserve archived outputs, configurations and frozen absolute-study protocols.
+2. Specify base/head PR transitions and matched normal updates from source, with explicit safety, collection coverage and expected change checkpoints.
+3. Implement a versioned PR manifest, paired evidence preparation, neutral diff input and shared base/head aliases. Preserve collection parity and omission records.
+4. Implement and validate same-input change-aware R0 and human scoring, including temporal claims, unchanged behavior, missing evidence, extraction losses and zero denominators.
+5. Freeze a new cohort and actual response budget after human source/criteria review and account/free-usage checks. Existing absolute-review CI does not validate the PR implementation.
+6. Collect matched answers only within execution prerequisites, and report supported/unsupported concerns, missed changes, citations, repairs, failures and missingness separately.
+7. Treat real-OSS applicability, human-review efficiency, automatic PR integration and runtime analysis as separate later validation conditions before making corresponding claims.

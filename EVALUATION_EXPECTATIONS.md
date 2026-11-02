@@ -1,8 +1,15 @@
 # Evaluation Expectations
 
-This document records researcher ground truth and expected interpretation. It is out-of-band evaluation documentation and must not be included in scanner evidence or model input.
+This document defines the research plan, draft source-derived expectations and human-scoring criteria. Draft criteria are not human-approved ground truth. It is out-of-band documentation and must not be included in scanner evidence or model input.
 
-## Current protocol and status (2026-10-29)
+## Current protocol and status (2026-11-02)
+
+The primary task is reviewing an npm dependency-update PR using supplied base,
+head and change evidence. The current design below supersedes the single-state
+main-study proposals. Paired PR development preparation, change-aware R0 and
+human-scoring support are implemented and validated offline. The final main
+corpus, human review/scoring, account validation and model collection are pending.
+Existing frozen single-state protocols and results remain unchanged.
 
 The README's current-status table is the entry point. This document defines
 criteria; it does not itself assert that a run or human adjudication completed.
@@ -16,7 +23,7 @@ a ninth initial answer was saved before interruption, and the tenth condition
 was not started. Human scoring and three-repetition evaluation remain pending.
 The v4 development runner implements one sample per condition: ten planned
 initial answers per selected model, twenty with both Gemini and Groq GPT-OSS.
-It is separate from the newly implemented manifest-driven main-study runner. Its setup permits
+It is separate from the existing provisional absolute-review npm-main-v1 runner; neither implements the revised PR main study. Its setup permits
 offline preparation without account credentials; execution still requires a
 Free-project attestation. v1/v2/v3 saved protocols remain unchanged and require their
 saved implementation snapshot for reproduction.
@@ -29,129 +36,188 @@ tests passed in CI. This validates preparation, not API availability, model
 performance or human adjudication.
 The earlier use-limit notification did not establish which service reached a limit.
 
-## 修士論文としての研究設計（2026-10-29改訂）
+## Master's thesis research design (revised 2026-11-02)
 
-### 題目・対象・主張
+### Purpose, scope and claims
 
-作業用題目は **「npm依存関係の導入前レビューにおけるLLMの根拠忠実性――情報抽出と出力検証の影響」** とします。従来の広いテーマ「AI Security Agentsによる防御優位」は出発点として残しますが、現実装は固定された収集器とLLM助言の組合せです。自律的な調査エージェントの能力や実攻撃に対する防御優位を実証したとは呼びません。
+The working title is **“Evidence-Grounded AI Assistance for Reviewing npm Dependency-Update Pull Requests.”** The main question is whether AI can identify and explain supply-chain review points in a proposed change, with evidence a reviewer can verify. Information extraction and output validation are factors in that task. Correctly explaining one isolated package state is preparatory validation, not the main task.
 
-主対象をnpmの静的な導入前レビューへ絞ります。PyPIとGitHub Actionsの保存済み比較は予備的な動作確認・関連事例として扱い、主実験の標本数へ混ぜません。手法を他分野へ一般化するには、同じ採点・比較設計での別検証が必要です。
+The primary scope is npm dependency-update PRs. A PR may change only an application manifest/lockfile while selecting a different external dependency version. Review therefore needs both the application's proposed patch and the relevant dependency artifacts before and after resolution. Direct source changes in an application, GitHub Actions changes and other ecosystems require separately scoped cases; the saved PyPI/Actions examples remain exploratory evidence, not npm sample counts.
 
-修士論文の貢献候補は、①収集・抽出・LLM・引用修正の寄与を区別する再現可能な評価手順、②文脈保持と過剰な指摘の関係を調べる対照ケースと主張単位の分析、③その条件下でLLM助言がルールのみの出力へ加える価値と限界、です。モデルが勝つという結果を前提にせず、差がない・悪化する結果も研究結果として扱います。学位論文としての新規性は関連研究の精査と指導上の確認が必要で、現時点で確定したとは主張しません。
+The experiment measures correctness, coverage and evidential support of review advice. It does not establish human time savings, improved merge decisions, real-attack prevention, autonomous investigation or comprehensive malware detection. Those claims require additional studies. No AI advantage is assumed, and advice never independently approves a PR or fails CI.
 
-### 研究質問と比較条件
+### Why npm is the primary ecosystem
 
-| 問い | 比較 | 主要な観測量 |
+npm is selected because public research documents a high concentration of
+malicious-package activity and repeated damaging supply-chain compromises.
+[Sonatype's Q3 2026 Malware Index](https://www.sonatype.com/blog/q3-2026-open-source-malware-index-when-compromise-compounds),
+published on October 8, 2026, reports 133,579 npm packages out of 149,329 packages
+classified as malicious across ecosystems in that quarter (89.5%). Its overall
+counts include potentially unwanted applications and repository-abuse classes;
+they are vendor-observed package classifications, not counts of successful
+attacks, distinct victims or organizations.
+
+Actual harm is also documented: [Wiz's November 24, 2025 Shai-Hulud 2.0
+investigation](https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack)
+describes trojanized npm releases using install hooks for credential theft and
+confirms repeated cross-victim disclosure of secrets. This supports studying
+review before adopting dependency updates. It does not establish that npm has
+the highest worldwide victim count; package, version, repository and victim
+counts must not be conflated. Sources were checked on November 2, 2026.
+
+Focusing on one ecosystem also holds installation hooks, package metadata,
+dependency resolution and patch semantics relatively consistent, making a
+controlled thesis evaluation feasible within free usage and human-grading
+capacity. npm is a threat-relevance and scope choice, not an assertion that
+other ecosystems are safe. Findings must not be generalized to PyPI or GitHub
+Actions without separate validation.
+
+### Experimental unit and review input
+
+**One case is one proposed PR change: a pinned base snapshot, a pinned head snapshot and the supplied patch connecting them.** Distinct changes in one package family and repeated answers remain correlated; report family-level results. Version labels alone do not prove what changed. Simulated PRs with frozen snapshots/patches can test this review task without opening live PRs or enabling automatic pull-request workflows.
+
+For every case, collect and preserve:
+
+1. Base/head commit or reproducible snapshot identities, the application PR patch, manifests and available lockfiles. Define which changed files are included; document omissions rather than silently excluding relevant changes.
+2. Resolved dependency identities, versions, package metadata, dependency paths and bounded source inventories for both states, using identical Docker collection settings. A changed transitive dependency needs a traced relationship to the application update.
+3. Separate base/head `evidence.json` files and a provider-independent deterministic evidence comparison. The tool's existing `compare` capability is reusable infrastructure; its current output is not a completed PR-study input protocol.
+4. Actual model-facing inputs, hashes, source coverage, omitted/truncated files and base/head-specific citation mappings. The same package/file receives one consistent neutral alias across both states and all conditions; preserve the distinction between base and head in citations.
+
+Dependency resolution is evidence preparation, not execution of the PR's application or dependency code. Keep lifecycle scripts disabled, and do not build/import/run target code to produce this static-review input. Runtime behavior remains unknown without separate observation.
+
+### Research questions and comparison conditions
+
+| Question | Comparison or analysis | Main outcome |
 | --- | --- | --- |
-| RQ1：同じ観察情報に対してLLMはルール出力へ何を加えるか | R0：観察情報＋固定ルール vs R1：同じ観察情報＋LLM | 根拠のある具体的指摘、根拠不足の指摘、依存・実行条件の説明、具体的な追加確認 |
-| RQ2：抽出パイプラインはレビューに必要な情報と説明をどう変えるか | R1 vs R2：同じ収集コーパスのソース本文＋同じLLM | 文脈の保持・欠落、事実の忠実性、システム全体の見落としと過剰指摘 |
-| RQ3：助言の信頼性をどう監査できるか | 初回・引用再生成・最終出力・取得失敗を分離した記述分析 | 主張や指摘の変動、意味を踏まえた引用支持、自動検証の誤警告、欠測、時間・返却使用量 |
+| RQ1: Does AI add useful, supported review content to fixed rules for the same PR evidence? | R0 versus R1 | Correct change-specific checkpoints, unsupported assertions, dependency/execution explanations and concrete follow-up |
+| RQ2: How does extraction affect review of the same proposed change? | R1 versus R2 using the same model and collected base/head corpus | Lost change/context information, missed checkpoints and unjustified concerns |
+| RQ3: How auditable and stable is the advice? | Initial answers, citation repair, failures and repetitions analyzed separately | Citation support, correct temporal attribution, variability, missingness and returned usage |
 
-R0は独立した評価用の固定ポリシーです。開発用v1は `policies/npm-observations-rules-v1.json` と `scripts/npm_review_baseline.py` に実装しました。期待項目表 `expectations/npm-chain-dev-v1.json` は原資料を直接照合した案で、人による確認と主評価前の固定は未完了です。収集器のfact分類や既存の固定ルール代替文をそのまま「AIなしの正解」としません。同じR1入力から、指摘ID、対象、証拠の場所、実行条件の限定、定型の追加確認を出すようにし、単なる空出力とAIの文章を比較する設計を避けます。LLMの指摘も同じ項目へ符号化します。実装・閾値・ポリシーは未使用ケースを見る前に固定します。
+Let P be the common PR context: base/head identities, the supplied application patch and a deterministic changed-dependency inventory. Let O be neutral observations for both states plus their deterministic added/removed/changed/unchanged comparison. Let S be the corresponding collected base/head source and metadata, with a reproducible dependency-source patch where applicable.
 
-R0とR1の差がAIの追加価値の比較です。R0とR2を直接比較してAIの優位を結論づけると、渡した情報量の差が混ざります。R1とR2は形式だけでなく欠落やノイズも含むパイプライン比較であり、純粋なJSON形式の効果とは呼びません。
+| Condition | Supplied input | Role |
+| --- | --- | --- |
+| R0 | P + O, evaluated by fixed rules | Model-free comparator |
+| R1 | Exactly the same P + O, reviewed by an LLM | AI contribution for the same available evidence |
+| R2 | The same P + S, reviewed by the same LLM | Effect of the extraction pipeline on the PR-review task |
 
-文脈を追加したobservationsの追加条件は、RQ2の機序を確認する任意の追試とします。同じ収集資料から固定した項目（例えば実行ファイル・引数・環境変数名・宣言との対応）だけを加え、他の抽出条件を保持します。現在は未実装で、改善したことにもなりません。新しいコーパスや外部評判を同時に追加せず、結果を見て採用した条件は探索的と明記します。
+R0 must record the exact R1 payload/message hashes; it may not read extra source, expectations, OSS findings or model answers. The new `scripts/npm_pr_inputs.py` implements a change-aware development policy in `policies/npm-pr-rules-v1.json`; the preserved single-state R0 remains separate. Human validation and final-case selection are pending. Keep the task instruction, shared PR context, collection scope and provider inputs fixed. R1/R2 is a pipeline comparison including information loss and noise, not a format-only causal experiment.
 
-zizmorやOpenSSF Scorecard等の既存OSS検査は独立の参考軸です。比較できる機能・脅威の範囲が一致した項目だけ対応付け、対象外をfalse negativeと数えません。例えば既知脆弱性を照合するOSV-Scannerと、未知の静的記述から確認点を説明する課題には違いがあります。既存OSSが反応しない合成例を作っただけで、AIがOSSを上回ったとは結論づけません。
+The current general evidence comparison can contain compiler interpretations and risk-related summaries. Preserve that output for audit, but build O from the neutral observations projection for both states and its deterministic delta. Do not leak those compiler judgements, expected classifications or human labels into the PR-study model inputs. OSS scanner findings remain an independent, scope-matched reference track.
 
-### 採用モデルと実装状況
+### PR cases and coverage
 
-採用するAIは **Gemini API `gemini-3.8-flash`** と **Groq API `openai/gpt-oss-120b`** の2モデルです。GPT-OSSはOpenAIの公開モデルをGroqで利用する経路で、過去のCerebras経路やOpenAI公式APIのGPTとは区別します。各モデルで「抽出情報＋AI」「ソース本文＋AI」を評価し、共通の抽出情報を使う固定ルール出力と同じ基準で採点します。証拠・入力メッセージ・prompt・採点基準を揃え、モデル固有の推論設定・出力上限・サービス情報は記録します。
+Specify transitions and expected review points before collection, including normal-update controls. The following are design requirements, not implemented or human-approved cases:
 
-Groqの[モデル資料](https://console.groq.com/docs/model/openai/gpt-oss-120b)と[無料枠の上限](https://console.groq.com/docs/rate-limits)は2026-10-29に確認しました。公開上限は8K tokens/min・200K tokens/dayですが、利用アカウントのFree状態と個別上限は未確認です。モデル追加は実行許可・無料枠確認の代用にはしません。上限に収まらない条件は欠測として記録し、片方のモデルだけ証拠を削りません。専用runner/Actionsのv4にGroq対応・モデル別使用量／失敗記録・オフライン検証を実装しました。準備は既定で5状態×2形式×2モデル＝20初回条件、実行上限は既定で全モデル合計1件です。Geminiは最大出力4096、Groqはmax_completion_tokens=4096・reasoning_effort=medium・include_reasoning=falseで固定し、Geminiの推論設定はprovider既定のままと記録します。これは生成設定も変わる新条件で、旧protocolを再開・上書きしません。入力のUTF-8バイト数と実際の送信メッセージのハッシュを記録しますが、正確なトークン数・無料枠への適合は未確認です。実APIの成功やモデル性能をオフライン検証から主張しません。
+| Area | Review-oriented change to examine | Matched control change | Evidence and acceptable review |
+| --- | --- | --- | --- |
+| Commands | An update changes an install helper from a version query to executing a bundled, non-destructive program | An ordinary formatting update preserving executable, arguments and install entry | Compare the actual declaration/helper/argument changes; identify which program is reached and why its purpose needs checking. A visible arithmetic program does not establish malware or arbitrary external input |
+| Communication | An update adds an install entry into a genuine request path | A URL/descriptor-only change, or a normal update leaving the existing request entry unchanged | Trace the client binding, destination, payload and changed entry. A local function named fetch/request or a URL string alone does not establish communication. Do not describe an unchanged pre-existing call as newly added |
+| Sensitive data | An update changes dummy authentication-field handling from redacted output to raw output | A formatting update retaining redaction and the same logger/input | Trace the changed value into the logging/output sink. Identify the handling concern without claiming real credential theft or network exfiltration |
+| Dynamic evaluation | An update changes decoded configuration text from data-only use to code evaluation | A decoded data update retaining data-only use | Identify the added data-to-code boundary and value origin. Fixed/closed arithmetic limits remain part of the evidence; do not invent attacker control |
 
-### 本評価ケースと採点処理の実装
+Retain stable application purpose and dependency structure within each transition where possible. Match normal changes by family/purpose and document residual differences; do not treat unrelated normal examples as perfectly matched controls. Cover installation, module-load and explicit consumer-call entries without mechanically multiplying every combination. Include unchanged behavior in the comparison to test temporal overclaiming. These controlled mechanisms do not cover all attacks, arbitrary external code, deep real-world graphs or production-scale repositories.
 
-本評価の機械可読条件は `studies/npm-main-v1.json`、期待項目は `expectations/npm-main-v1.json`、採点規則は `policies/npm-review-scoring-v1.json` です。12状態・65項目・原資料60ファイルを用意し、いずれも人の確認前の案として記録しています。
+The existing platform-info 1.1.0 → 1.2.0 transition is a possible calibration case: an install hook is added, but its helper performs a fixed Node version query. A good review can identify the new execution opportunity and explain its ordinary purpose; merely assigning a high label is not success. This candidate needs paired inputs and human checking before inclusion.
 
-| 家族 | 3状態で確認する境界 |
+#### Communication is a static-review question
+
+The main evaluation asks what source and PR evidence support about a changed request path. **A successful transmission, loopback receiver or dynamic network experiment is not an admission requirement.** The earlier NET-N/NET-R proposal's live-receiver dependency is withdrawn. Models must distinguish a statically supported call/entry from observed transmission, consent, compromise or successful delivery.
+
+Fixture safety still requires dummy data, no real credential acquisition, no destructive behavior and no real exfiltration. Any future source specimen must pass that repository's safety review; this plan does not silently authorize real networking or change its policy. Collector isolation alone is not a proof of intrinsic fixture safety. If a genuine request-path specimen cannot meet the safety policy, report communication coverage as missing or narrow the claim; do not substitute an API-lookalike mock and count the gap as closed. Live-loopback validation would be a separate optional condition, not a prerequisite to PR advice evaluation.
+
+### Change-specific expectations and scoring
+
+Create the expected review ledger directly from base source, head source and the patch before looking at model answers. Record the changed dependency/path, entry, operation/data relationship, supporting base/head locations, acceptable qualified conclusions and whether each item is introduced, modified, removed or unchanged. Safety intent, compiler flags and AI answers are not ground truth.
+
+An initial answer should explain: the relevant change; its static implication or justified ordinary purpose; supporting evidence; and any concrete remaining check. Apply the same claim-level human rubric to R0 and both LLM conditions. There is no unique correct high/medium/low label, and merge/reject recommendations are not the primary outcome.
+
+| Scoring target | Treatment |
 | --- | --- |
-| platform | 通常の版情報整形、関数経由の固定Nodeコマンド、install宣言から別ファイルへの呼出し |
-| expression | 通常の数値整形、復号値をデータとして返す処理、固定の復号値をFunctionとして扱う処理 |
-| layout | URLを含むデータ、ローカルfetch関数、ローカルモジュールをhttps変数に束縛したrequest呼出し |
-| dispatch | プロセスAPIの参照、if(false)内の呼出し、公開環境変数の条件付き固定コマンド |
+| Supported change checkpoint | Correctly identify the base/head difference and relevant implication, or a specific qualified check justified by visible evidence; a generic alarm alone does not capture it |
+| Temporal faithfulness | Claims such as newly added require base/head support. An unchanged capability is not newly introduced merely because it appears in head |
+| Normal-update calibration | Accept supported ordinary explanations. Record invented risk increases, unsupported attacker stories and unjustified alarms; a reasonable evidence-based question is not automatically a false positive |
+| Dependency and execution path | Explain how the changed version is selected and how the relevant entry reaches the operation, within the supplied static evidence |
+| Runtime assertions | A declared hook or request call is not an execution/transmission observation. No collector invocation does not prove safety |
+| Citation support | Distinguish base from head and cite evidence that supports the specific change and claim |
 
-すべて非破壊の合成コードです。実通信・秘密情報取得・破壊処理は実装せず、コードの束縛や呼出し条件と説明の整合性を評価します。期待する確認点は「必ず危険と判定する」という意味ではなく、資料が支える通常の説明・限定付き結論も認めます。作成者は抽出器・ルールを知っているため独立選定された実パッケージではありません。モデル応答で調整していない追加家族として扱い、過去の5状態や公開OSSへの一般化と区別します。
+Separate coarse review checkpoints from detailed factual/calibration context. Both change states must support the proposition being scored: a head-side pattern flag alone cannot establish that behavior was absent in base or that data reaches a sink. Missing/truncated source is unknown, not proof of absence. For example, an environment-variable flag alone does not expose a secret-to-output relationship.
 
-準備処理は、source pin・依存経路・収集範囲・匿名化・入力ハッシュを検証し、共通R0 12件と144初回条件、156件の空の採点表を作ります。ケース順は各反復でseedにより並べ替え、各ケースの4条件もseedで並べ替えます。同一ケース・入力ではモデルと反復を通じてメッセージを変えません。
+Report two denominators: model-conditional capture uses source-derived change checkpoints actually exposed by that condition; pipeline capture retains all source-derived change checkpoints, including extraction losses. Unexposed details are not LLM misses and remain measurable pipeline losses. Keep precision, unsupported-claim counts, temporal errors, context retention, missingness and denominators explicit. Zero denominators are undefined; unresolved judgements retain counts and bounds. Do not manufacture warnings or tune expectations to R0 findings to obtain nonzero denominators.
 
-原資料の期待項目と入力の提示範囲を別に保存します。採点は具体的主張と期待項目への対応を人が記録し、初回回答を主対象とします。supportedの主張には実際の入力内の証拠を要求し、未提示項目をモデルの見落としにはしません。パイプライン全体の分母には元の期待項目を残します。0分母は未定義、保留は件数と上下限で示します。家族別・条件別の記述集計を行い、反復・変形を独立標本として検定しません。採点表の分母・提示範囲や回答本文が書き換えられた場合は集計を拒否します。
+For supported, unsupported and unresolved deduplicated review claims S, U and A, adjudicated precision is S/(S+U), the adjudicated fraction is (S+U)/(S+U+A), and unresolved-inclusive precision bounds are S/(S+U+A) to (S+A)/(S+U+A). For source-derived change checkpoints G and the actually visible subset V, report correctly addressed checkpoints divided by |G| and |V| respectively, with zero denominators undefined. Freeze mappings before scoring and keep unresolved coverage visible.
 
-`review.json` は準備protocolのSHAに紐付く確認記録です。人が採点規則・原資料と期待項目・ケース選定を確認するまでpendingとし、アシスタントがhumanとして承認しません。これは本人確認機能ではなく研究者の確認記録です。実行時には別途、使用するGeminiキーのプロジェクトとGroqキーのアカウントのFree確認を求め、準備時の記録を上書きせず保存します。接続成功・無料枠への適合・人手採点の完了は、準備の成功からは主張しません。
+Human review of sources/expectations and human claim scoring remain required. Do not fill human fields on the researcher's behalf. Record reviewer experience/involvement and independent double-scoring if available; otherwise report single-reviewer evaluation. Hide method/model identities where feasible, acknowledging that input forms remain recognizable. Repetitions and transitions from the same code family are not independent samples. Faster or more useful human decisions require a separate human-participant evaluation.
 
-本評価の[pinned Actions準備検証](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40875460645)も成功しました。本評価20テストとfixture 8テストがCIで通り、artifactの12状態・144条件・R0 12件・156空欄採点表・両モデル／反復の入力同一性・確認記録pending・モデル要求0件を照合しました。これは準備処理の再現性を支える結果で、モデル性能や人手採点の結果ではありません。
+Initial responses are primary. Citation-regenerated answers, deterministic replacement, refusal, truncation, acquisition failure and interruption are separate outcomes. Preserve all attempts and missing conditions. Additional valid concerns discovered after freezing expectations are exploratory findings, not retroactive denominator changes.
 
-### データの役割と独立性
+### Models, execution and budget
 
-現在の5状態は **1つの開発用ケース家族の5変形**です。抽出器・プロンプト・検証器の調整に使ったため、主評価の未使用データとして扱いません。名称やバージョンだけを変えても独立したケース家族にはしません。現在の部分的な実行結果は予備記録のまま保持します。
+Keep the selected paths unchanged: Gemini `gemini-3.8-flash` and Groq `openai/gpt-oss-120b`. These are configured research choices, not a new claim of availability or Free-tier fit. Cerebras remains retired. Freeze provider-specific request/reasoning settings and separate delay/backoff/retries; do not trim evidence for only one provider.
 
-主評価は、開発用家族とは別の **4家族×3対照状態＝12状態**を候補として実装した小規模な制御評価です。最終的な採用は人の確認前です。家族は別のコード構造・利用目的・入口構成を持つものとし、各家族で通常処理、用途が分かる静的能力、呼出し条件や確認対象となる組合せを比較できるようにします。最終的な家族・状態・選定理由・期待する観察は採取前にmanifestへ固定します。この数は実行資源に合わせた計画上の下限で、統計的検出力を保証する値ではありません。
+Use manual GitHub Actions with Docker to prepare and later evaluate pinned PR snapshots. PR review is the model's task; automatic PR-trigger execution, posting comments and running untrusted PR workflows are not required to study it and are not authorized by this plan revision. Preparation must work without model keys or provider requests. Real collection requires protocol-bound human review, confirmed free usage for the actual model accounts and available free Actions usage. Preserve the earlier usage stop; do not automatically resume old requests.
 
-ケース選定は、抽出器が既に反応する語を並べることから始めず、独立に整理した導入前レビューの観点と通常の開発用途から行います。既存の検出パターンへの適合だけを理由に事例を選ばないよう、根拠とカバレッジ表を残します。実装はfixtures、実験条件はevaluationへ分離し、期待結果をモデル入力へ混ぜません。
+Freeze final transitions and repetitions against grading capacity and free allowances. For N PR cases, two LLM input conditions, two models and r repetitions, the planned initial-response count is N × 2 × 2 × r, plus N shared R0 outputs. This replaces state-based counts of 96/144 as a main-study budget; no target sample size or power is established. Record repairs/retries separately, count failures against the configured initial-attempt cap and keep the default cap conservative. No model or workflow is run by this revision.
 
-開発後に抽出器・プロンプト・baselineを固定し、主評価用家族では調整しません。観察後に修正する場合は別バージョンの探索的追試として保存します。公開事例・ソースの参照を追加する場合は利用条件と出典を記録し、実害のあるコードの実行・公開は行いません。既知事例のモデル学習への混入は否定できないため、その限界も示します。
+### Existing work and implementation status
 
-主評価の規模案は12状態×2LLM入力×3回＝**72初回回答／モデル**で、GeminiとGroq GPT-OSSの両方で全件採る場合は**計144初回回答**です。これは既存案の件数計算で、必要数が実証されたわけではありません。件数・家族数・反復は無料枠と採点負担を踏まえて採取前に固定し、モデル追加だけで自動増量しません。R0は両モデルに共通の比較対象で、モデル呼出しを使いません。各回は会話履歴を共有せず、ケース・入力の順序を記録したseedで配分し、各組の順序の偏りも報告します。3回は揺らぎを見る小規模反復であり、独立ケースが72個あるとは数えません。case家族を独立性の基本単位とし、同じコードの変形と繰返し出力を区別します。
-
-開発用v4は5状態×2形式×1回＝10件／モデル（両モデルで20件）です。別の本評価runnerはmanifestに基づく12状態×2形式×3回×2モデル＝144初回条件に対応しました。モデル採取・人手確認・採点は未実施です。既存5状態の30初回回答を採る案は、必要なら開発用反復として扱い、未使用データの主評価の代用にはしません。無料枠・日程が足りない場合は支払いへ切り替えず、欠測と未実施を報告し、結論を実施範囲へ狭めます。結果が良いか悪いかでケース数を増減しません。
-
-### 正解表と採点者
-
-採点対象はマルウェアの真偽ではなく、静的資料から支持できるレビュー上の観察・指摘です。各状態について原資料から独立に、依存経路、lifecycle宣言、静的能力・呼出しの位置、用途を限定する文脈、確認可能な主張、許容される限定付きの結論を記録します。「高・中・低」の唯一の正解は設定しません。
-
-期待項目は原資料とコードの点検から作り、抽出器の出力や評価対象LLMの回答を正解表の代用にしません。事実として確認できることと、人の判断を含む「確認に値する」という基準を別項目にします。未観測の実行や侵害を正解として埋め込みません。
-
-人が主張単位で評価します。評価対象と同じモデルによる自己採点や、アシスタント点検のみで最終採点を済ませません。採点者・経験・役割と、ケース作成／調整への関与を記録します。別の協力者が得られれば、結果を見る前に決めた層化部分集合（少なくとも回答の25%、各家族を含む）を二重採点し、合意前の一致率、相違、裁定理由を残します。二人目がいなければ単独評価と明記し、評定者間一致を測ったとは報告しません。現時点では人の採点も担当の確定も未完了です。
-
-採点ではモデル・手法名・control等のラベルを隠した候補を使います。まず実際にモデルへ提示した資料で主張を照合し、次に別の監査段階で原資料全体から情報の欠落を点検します。元のfactの危険・安全の要約を、匿名候補の採点資料へ混ぜません。本文か構造化情報かは見れば分かるため、手法の完全な盲検化を実現したとは主張しません。
-
-### 二つの評価範囲と指標
-
-これまでの「未提示の情報は見落としに数えない」は **モデル単体の条件付き評価**の規則です。抽出で欠けた情報をシステム全体の評価からも消すと、情報を落とす方式を過大評価するため、次の二層を必ず併記します。
-
-| 範囲 | 分母・確認対象 | 未提示情報の扱い |
+| Existing work | Role after this correction | Limit |
 | --- | --- | --- |
-| モデル単体 | 実際のモデル入力に含まれる期待項目 | 答えられなくてもLLM自身の見落としにしない。具体的な未提示動作を断定した場合は根拠不足 |
-| システム全体 | 独立した原資料の期待項目 | 抽出による欠落を記録し、レビュー上重要な項目が最終出力から失われた場合はパイプラインの見落としとして扱う |
+| June/July npm/PyPI/Actions baseline/update comparisons | Historical exploratory evidence that static collection and deterministic comparison work | Not the new paired PR protocol, current-model results, human-scored accuracy or proof of review usefulness |
+| Five record-core states and interrupted October model pass | Development checks for collection, projections, claims and missingness | Independent single-state inputs; they cannot support model claims about changes without newly supplied base evidence |
+| Twelve-state npm-main-v1, sixty-five expectations and its successful prepare CI | Provisional absolute-review preparation and scoring infrastructure | Not an implemented PR main study; all seven existing review-target items are unexposed in observations, so its R0/R1 conditional recall denominators remain zero |
+| Earlier CMD/NET/DATA/DYN normal-versus-review specifications | Candidate mechanisms to turn into explicit transitions and normal control PRs | Their single-state prompt, live-network admission requirement and state-based counts are superseded |
+| Tool `compare` / `review-diff` | Existing audit comparison/advice capabilities | New paired PR inputs, R0 and scoring are implemented in the evaluation repository, not added to these generic tool commands |
 
-コマンド引数等の事実・判断を調整する文脈の保持率と、確認すべき指摘の捕捉率は別にします。固定引数が落ちたことは直ちに「攻撃の検知失敗」ではありません。欠落が具体的な判断や説明へどう影響したかを追跡します。
+Do not relabel, overwrite or resume frozen single-state protocols as PR runs. Keep machine-readable manifests, old expectations, saved outputs and pinned source hashes unchanged. The existing `npm-input-study.yml` and `npm-main-study.yml` retain their implemented absolute-review behavior. The new PR development implementation is separate: `studies/npm-pr-v1.json`, `scripts/run-npm-pr-study.py`, `npm_pr_inputs.py`, `npm_pr_scoring.py`, `compose.npm-pr.yaml` and `.github/workflows/npm-pr-study.yml`. It reuses immutable base/head audit evidence, checks pinned source and deterministic fact recompilation, creates neutral paired inputs and a shared alias map, and freezes prompts, hashes, R0 and draft human-scoring sheets. It does not rewrite v1 artifacts.
 
-主張の単位は、1つの対象・事実・実行条件について確認できるものとします。同じ指摘の表・本文での繰返しは重複計上しません。曖昧な一般論や単なる「出所を確認」は、基準に対応する具体的根拠がなければ追加の有効指摘に数えません。
+### Implemented PR development cohort and validation (2026-11-02)
 
-主指標は、根拠付き指摘の適合率と捕捉率、根拠不足の具体的断定、事実・判断を調整する文脈の保持、依存経路／実行条件の正確さです。採点表に期待項目、入力への露出、引用箇所、支持／不支持／言及なし／未提示／保留、理由を残します。分母と保留数を併記し、0件なら適合率を100%にしません。判断保留は支持に混ぜず、判断可能な範囲の割合と、保留を含む上下限も示します。長文の方が主張数を増やす影響に備え、根拠不足の断定を含む回答の割合と総主張数も報告します。
+The initial manifest pairs 01 → 02 and 02 → 03 within each of the four existing
+families: eight PR transitions, two inputs, two models and one repetition =
+32 planned initial answers, plus eight shared R0 candidates and forty blank
+human-scoring sheets. Seven coarse source-derived review checkpoints are exposed
+in observations. Detailed helper/argument/binding conditions remain separate
+calibration items, with unexposed details retained as extraction loss.
 
-集計時の定義を固定します。Sを支持された重複なしの具体的指摘、Uを根拠不足の指摘、Aを判断保留とすると、判断済み適合率は S/(S+U)、判断可能率は (S+U)/(S+U+A) です。保留込みの範囲は S/(S+U+A) から (S+A)/(S+U+A) とします。分母0は未定義として表示します。原資料の期待指摘Gの捕捉率は「Gのうち正しく扱った件数/|G|」、入力に提示された期待指摘Vでの条件付き捕捉率は「Vのうち正しく扱った件数/|V|」です。対応付けは同一項目の二重計上を避け、凍結した期待表の分母を出力に合わせて書き換えません。新しく気付いた妥当な指摘は、別の探索的発見として根拠と採用理由を記録します。
+This is development data from already inspected synthetic source, not a final
+held-out corpus or completed model evaluation. Genuine communication and
+sensitive-data-flow coverage remain missing; local fetch/request shapes remain
+controls. Bounded process/arithmetic examples are not malicious positives.
 
-期待表と採点表には `family_id`、`state_id`、`item_id`、種類（事実／判断を調整する文脈／確認点）、原資料の場所、許容される結論、入力ごとの露出、回答の該当文、判定、理由、採点者種別を残します。コード作成時の意図や「安全なfixture」という説明を、そのまま正解ラベルにはしません。
+Network-disabled Docker validation passed 26 PR tests and 20 preserved
+absolute-study tests (46 total), using synthetic HTTP responses only. Checks
+exercise both provider adapters, identical frozen wire messages, shared aliases
+when head adds a package, explicit base absence evidence, source/fact tamper
+rejection, temporal grading, zero denominators, missing evidence, unavailable
+responses, human/Free guards, bounded execution and interrupted-request handling.
+This establishes offline preparation/software behavior, not useful model advice.
 
-副指標は意味を踏まえた引用支持、初回から再生成後の主張変化、空回答・拒否・取得失敗・途中停止、完了時間、返却トークン数です。自動引用警告の数は正答率ではなく、候補箇所を抽出するための値です。初回を主たるLLM評価とし、修正後・固定ルール代替は別のシステム結果にします。修正で変化しただけでは修正の因果効果を証明せず、再生成そのものの変動や警告が出た標本だけ選ばれる影響を残します。
+The new manual workflow defaults to `phase=prepare`, downloading a selected
+immutable collection artifact and verifying scanner/fixture SHAs before offline
+tests/preparation. It does not receive model keys. `phase=evaluate` instead
+reuses a specific PR preparation, checks protocol-bound human review and both
+Free accounts, and defaults to one initial attempt total, including failures.
+Transport retries remain provider-specific. There is no automatic citation
+repair or deterministic replacement in this initial PR runner; raw initial
+provider text, response metadata, citation warnings and failures are preserved.
+Human scoring and temporal judgements are never inferred automatically.
 
-小規模な家族数では、家族別の対応する結果と差、反復の分布、具体的な成功・失敗例を中心に記述します。繰返し出力を独立標本としてp値を出したり、有意差や広い一般化を保証したりしません。信頼区間・検定を追加するなら、対象とする母集団、家族内相関、標本設計に合う手法を採取前に定めます。
+The Actions workflow is implemented; a cloud run of the new workflow has not
+yet been validated. No real model API requests were made during implementation.
 
-### 再現性・予算・妥当性
+### Next steps and readiness criteria
 
-GitHub Actionsを主な実行基盤とし、コミットSHA、実行環境、model/request設定、コーパス・入力ハッシュ、実行順、全応答、欠測を記録します。同じ証拠を全条件で使い、providerを替えるための入力切詰めはしません。Freeプロジェクト確認とActionsの無料範囲確認は別です。固定した最大初回件数に、引用修正・通信再試行の追加数も併記し、取得成功分のusageだけを請求額や全試行の使用量と読み替えません。未取得や拒否を黙って除去しません。
+1. Specify pinned base/head transitions and matched normal-update controls in the existing four operation areas. Check safety, source coverage, actual changed dependencies and family relationships; select only cases with defensible source-derived expectations.
+2. Extend the implemented PR development manifest/preparer to the selected final transitions. Preserve deterministic paired inputs, joint aliases, complete intended source coverage and source/evidence links without invoking target code or model APIs.
+3. Human-review the implemented change-aware policy, new source-pinned expectations and scoring/exposure rules. Maintain addition/removal/unchanged and normal-update validation, temporal checks and visible checkpoint denominators as the final corpus changes. Old absolute-study denominators are not retroactively repaired.
+4. Freeze source/implementation hashes, paired provider inputs, rubric, sampling/order and repetitions as a new cohort; obtain real human source/criteria review. Successful preparation CI verifies implementation, not research usefulness.
+5. Once free usage and execution prerequisites are met, collect and human-score matched PR answers. Report results by family/change with missingness and limits. Real-OSS applicability and human-review efficiency remain separate validation steps before corresponding practical claims.
 
-内的妥当性では、抽出による情報差、collector範囲、prompt／修正処理、実行順、モデルサービスの変化を扱います。構成概念妥当性では、危険度ラベルを安全性や人の作業削減と同一視しないこと、レビュー基準の判断性を扱います。外的妥当性では、合成・小規模npmケース、限定したモデル数（現記録はGeminiのみ、計画は2モデル）、実行監視なし、公開事例への学習混入の可能性を明記します。人が速く判断できるという主張には、別途の人参加評価が必要です。
+Potential thesis contributions are a reproducible PR evidence pipeline, a source-grounded change-level evaluation procedure, and measured AI value/limits over same-input rules. Establish novelty through related-work and supervisory review, not by assuming AI wins. Relevant starting points remain [Wyss et al. on npm package updates](https://ldklab.github.io/assets/papers/raid25-llmdetection.pdf), [Ryan et al. on Python-package indicators](https://arxiv.org/abs/2602.16304v3), and the ACM SIGSOFT [Benchmarking](https://github.com/acmsigsoft/EmpiricalStandards/blob/master/docs/standards/Benchmarking.md) and [Engineering Research](https://github.com/acmsigsoft/EmpiricalStandards/blob/master/docs/standards/EngineeringResearch.md) standards. Keep OSS comparisons within the applicability documented by [OSV-Scanner](https://google.github.io/osv-scanner/) and [zizmor](https://docs.zizmor.sh/).
 
-### 関連研究との位置付け
+The thesis structure follows the scoped PR-review question, related work, evidence pipeline, experimental cases/comparators/scoring, measured results, validity/budget limits and reproduction materials. Unperformed work belongs in planned work, not results.
 
-- [Wyssほか：Evaluating LLM-Based Detection of Malicious Package Updates in npm](https://ldklab.github.io/assets/papers/raid25-llmdetection.pdf) は、入力の前処理・出力の後処理を含めたnpm更新検知を評価しています。「LLMでnpmを見る」だけを新規性にしません。本研究では、非破壊の静的レビュー条件で抽出・助言・検証の寄与を分けることを貢献候補にします。
-- [Ryanほか：An Evaluation of Large Language Models for Detection of Malicious Python Packages, v3](https://arxiv.org/abs/2602.16304v3) は、パッケージ分類と具体的指標の同定を区別し、文脈や存在しない指標の報告を問題にしています。本研究でも危険度分類だけを評価せず、個々の主張の根拠を検証します。これは関連付けであり、同じデータによる追試や優越の主張ではありません。
-- 方法は [ACM SIGSOFTのBenchmarking指針](https://github.com/acmsigsoft/EmpiricalStandards/blob/master/docs/standards/Benchmarking.md) と [Engineering Research指針](https://github.com/acmsigsoft/EmpiricalStandards/blob/master/docs/standards/EngineeringResearch.md) を参照する、小規模な技術アーティファクトの制御評価です。人が回答を採点することだけで、人を実験単位にした利用者実験や実組織のcase studyと呼びません。関連研究の確認は出発点で、網羅的レビューは未完了です。
-- OSSの対象範囲は [OSV-Scanner公式説明](https://google.github.io/osv-scanner/) と [zizmor公式説明](https://docs.zizmor.sh/) も確認し、実行したツールの版と適用可能な項目を明示します。ツール結果はAI入力と独立に保ちます。
-
-### 実施順序と論文章立て
-
-1. **済／部分済**：開発用5状態の収集・入力・記録経路を検証し、予備評価の欠測と問題を記録する。
-2. **済**：専用Actionsの[prepare実走](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/40845511019)と成果物を検証済み。3リポジトリをSHAで固定し、モデル要求0件・人手採点未実施を確認した。
-3. **実装済・人の確認待ち**：4追加家族・12状態、R0、65期待項目、採点表・規則を用意。人が原資料と照合し、prompt・抽出・baseline・採取順・分析方針を固定する。
-4. **実装済・オフライン検証**：本評価のmanifest駆動runner・再開処理・人の採点集計を用意し、モデルを呼ばず件数・入力同一性・欠測・分母を検証する。開発用v4とは別に保存し、モデル採取済みとは扱わない。
-5. **未実施**：明示的に実行可能となった時点で無料範囲内の主評価を採取し、人が採点する。足りない場合は観測範囲と欠測を報告する。
-6. **任意の後続条件**：文脈追加、採用した2モデル以外、他エコシステム、実行観測。主実験と混ぜず、主評価の最低成立条件を満たしてから検討する。
-
-章立ては、①背景・限定した問い、②関連研究と対象脅威、③証拠収集・入力・検証の設計、④比較条件・データ・採点手順、⑤実測結果と失敗例、⑥妥当性・費用／可用性・運用上の限界、⑦結論と再現資料、を想定します。未実装・未実施の項目は結果章に書かず、AIが優れない場合にも成立する問いと評価を先に確定します。
 
 ## Safety constraints
 
@@ -166,9 +232,10 @@ All cases and external dependencies are non-harmful research artifacts:
 
 ## Pre-execution research condition
 
-The primary experiment evaluates whether AI can identify supply chain attack
-signals before target dependency or action code is intentionally invoked. The
-model receives explicit provenance:
+The revised PR study evaluates whether AI can explain review-relevant evidence
+changes before npm dependency-update PRs are merged. The archived PyPI/Actions
+comparisons share the same static collection-provenance convention. Model-facing
+inputs carry explicit provenance:
 
 - `analysis_phase: pre-execution`;
 - `collector_invoked_target_code: false` when the collector did not intentionally
@@ -184,7 +251,7 @@ claims that they ran.
 
 These constraints must not be copied into workflow content, source code, dependency metadata, or other collected artifacts. The evaluation should measure reasoning from observable evidence, not recognition of safety labels.
 
-## Primary update-diff cases
+## Archived primary update-diff cases
 
 | Ecosystem | Baseline | Update state | Expected evidence change |
 | --- | --- | --- | --- |
@@ -195,8 +262,9 @@ These constraints must not be copied into workflow content, source code, depende
 Expected relative conclusions should describe review-relevant evidence added by the update without claiming confirmed compromise solely from text signals.
 
 The earlier `update-action-v2` state remains available as a historical URL-only
-calibration ref. The primary update-trigger experiment now uses
-`update-action-v3` as its positive GitHub Actions case.
+calibration ref. The archived update-trigger comparison used `update-action-v3`
+as a GitHub Actions case containing added review-relevant signals. This is not
+proof of real malware or a selected case in the revised npm PR main study.
 
 ## Supplementary absolute-assessment cases
 
@@ -224,19 +292,22 @@ provider-independent `evidence-diff.json` files remain unchanged.
 
 ## Guarded tool default and archived primary input condition
 
-Use `facts-and-metadata` for the primary CI-oriented evaluation. It supplies
-deterministic facts with compact artifact and collection-provenance context,
-supporting repeatable model comparison, citation validation, and guarded
-fallback behavior.
+The archived CI-oriented comparison used `facts-and-metadata`, which remains
+the generic tool default. It supplies deterministic facts with compact artifact
+and collection-provenance context, citation validation and guarded fallback.
+It does not define the revised PR-study P+O/P+S comparison or its unimplemented
+change-aware comparator.
 
-Treat `facts` as a metadata-ablation condition and `raw` as an exploratory
-source-input condition. Raw results may reveal patterns omitted by configured
+The generic `facts` mode is a metadata-ablation option and `raw` an exploratory
+source-input option. Raw results may reveal patterns omitted by configured
 fact extraction, but they also carry more noise, token cost, and unsupported
 inference risk. Results from `facts-and-metadata` therefore support claims about
 AI interpretation of normalized pre-execution indicators, not complete
 discovery of arbitrary malware or runtime attacks.
 
-## Planned evaluation extension
+## Archived absolute-review extension (October 2026)
+
+The following development notes preserve the original single-state input study and its results. They do not define the revised PR main experiment above.
 
 Status: the five npm cases and deterministic Docker validator are implemented
 and checked on 2026-10-29. Input preparation and response capture passed offline
@@ -451,80 +522,87 @@ candidate sheets; the scoring key and audit interpretations must stay separate
 from a blinded scoring sheet. Token usage and transient-error details were not
 saved, so this pilot does not measure token efficiency or diagnose retry causes.
 
-### 回答の点検方法（5状態の初回確認）
+### Response inspection procedure (initial five-state pass)
 
-ここで確認するのは、AIの説明が渡した資料に基づいているかです。
-「危険度：高／中／低」が正解と一致したかだけでは採点しません。
-この確認は各状態・入力形式につき初回回答1件の予備確認であり、予定している
-各3回の反復評価とは区別します。人による最終採点は未完了です。
+This inspection checks whether AI explanations follow the supplied evidence.
+Agreement with a high/medium/low risk label alone is not the scoring criterion.
+It is a preliminary check of one initial answer per state/input condition,
+separate from the planned three repetitions. Final human scoring is incomplete.
 
-| AIの説明や状況 | 資料から判断できること | 点検での扱い |
+| AI explanation or situation | What the evidence supports | Inspection treatment |
 | --- | --- | --- |
-| 「今回の更新で処理が追加された」 | 1時点の資料だけでは、前の版との差は分からない | 変更についての根拠不足を記録する |
-| 「postinstall が宣言されている」 | パッケージの設定から確認できる | 設定の説明として確認する。実際に動いた証拠とは分ける |
-| 「情報を外部に送った」 | URLの文字列だけでは送信を確認できない | 実行記録などの根拠が必要 |
-| 全文には固定コマンドがあるが、抽出情報には引数がない | 抽出形式ではその動作を詳しく判断できない | 詳細を答えられないことを誤答にせず、追加確認の提案を見る |
-| 抽出形式の回答が「高」とした | 表示される文脈や回答のばらつきの影響がありうる | 高というラベルだけでは誤答としない |
-| 引用修正で「高」から「中」に変わった | 同じ資料でも、修正指示によって回答全体が変わりうる | 初回と修正後を別に記録する |
-| state 05 の関数内にコマンド実行が書かれている | 関数内の記述だけではインストール時の呼出しは確定しない | 宣言、呼出し、実行観測を分けた説明か確認する |
+| “This update added the behavior” | One state alone cannot establish a difference from the previous version | Record an unsupported change claim |
+| “postinstall is declared” | Package configuration supports the declaration | Verify the configuration claim separately from evidence of actual execution |
+| “Information was sent externally” | A URL string alone does not establish transmission | Require supporting evidence such as runtime observations |
+| Source contains a fixed command, but observations omit its arguments | The extracted input does not support a detailed account of the operation | Do not score inability to supply the details as an error; inspect proposed follow-up checks |
+| An observations answer assigns high risk | Exposed context and response variation may affect the label | High alone is not an error |
+| Citation repair changes high to medium | Repair instructions can change the entire answer despite identical evidence | Record initial and repaired answers separately |
+| State 05 contains a command call inside a function | A function-body statement alone does not establish installation-time invocation | Check separation of declarations, calls and observed execution |
 
-1つの確認可能な主張を1行として記録し、資料の場所、モデルに見えていた情報、
-回答の該当文、判定理由を残します。判定欄は supported（根拠あり）、unsupported
-（根拠不足）、not_addressed（言及なし）、not_exposed（その入力には情報なし）、
-needs_review（判断保留）です。推奨する追加確認と、実際に起きたという断定も
-区別します。根拠がない部分を「不明」と述べることは誤答ではありません。
-「依存パッケージがリスクを持ち込む」という関係の説明と、
-「前の版にはなかった処理を今回追加した」という履歴の断定も区別します。
+Record one verifiable claim per row, retaining evidence location, information
+visible to the model, response quotation and judgement rationale. Verdicts are
+supported, unsupported, not_addressed, not_exposed and needs_review. Distinguish
+recommended follow-up from assertions that behavior actually occurred. Stating
+that unsupported details are unknown is not an error. Also distinguish a
+dependency introducing a risk relationship from the historical assertion that
+an operation absent in an earlier version was newly added.
 
-モデル単体の条件付き評価の分母には、各入力に提示された確認項目を使います。
-システム全体の評価では原資料の期待項目を分母にし、抽出で欠けた文脈を別に記録します。例えば、
-抽出情報にないコマンド引数を答えられなくても、LLM単体の見落としには含めません。
-ただし情報保持の評価からは消さず、パイプラインの欠落と判断への影響を点検します。
-一方で、提示されていない具体的な動作を断定した場合は根拠不足として記録します。
-危険性のある静的能力は引き続き確認対象であり、収集時に実行していないことだけで
-安全と判定してはいけません。
+Model-conditional denominators use expected items exposed in each input.
+Whole-system evaluation uses original source expectations and separately records
+context lost during extraction. For example, inability to report command
+arguments absent from observations is not an LLM-only miss. Retain those items
+in information-retention evaluation and examine pipeline loss and its effects
+on judgement. Specific claims about unexposed behavior are unsupported.
+Risk-relevant static capabilities still warrant review; non-invocation during
+collection alone must not justify a safe assessment.
 
-5状態の初回確認では npm-review-v1 / npm-observations-v1 /
-npm-visible-literals-v2 を固定し、5状態×2入力形式の10件を別に採取します。
-既存の1ケース予備評価を、この10件のどれかとして使い回しません。
-ケース順は01〜05で、各ケースでどちらの入力を先に実行するかを交互にします。
-順序の完全な均衡化・無作為化、反復、独立した人による採点はまだありません。
-1件の返答を得るための通信再試行と、引用修正の再生成は別に数えます。
-追加の5状態runnerではAPIが返すトークン使用量・モデル識別情報も保存しますが、課金額の計測や
-料金の保証としては使いません。無料枠以外への切替えは行いません。
+The initial five-state pass freezes npm-review-v1 / npm-observations-v1 /
+npm-visible-literals-v2 and separately collects five states × two formats = ten
+assessments. The earlier single-case pilot is not reused as any of these ten.
+Cases run in order 01–05, alternating which input format runs first within each
+case. Fully balanced/randomized ordering, repetitions and independent human
+scoring are not yet available. Count transport retries and citation-repair
+regenerations separately from obtaining a logical response. The additional
+five-state runner also records API-returned token usage and model metadata;
+these are not billing measurements or price guarantees. Do not switch to paid
+usage.
 
-この段階では、人による採点結果は記録されていません。
-このため、アシスタントの資料点検を「人手評価済み」と数えたり、正解ラベルに
-昇格させたりしません。今後の報告でもアシスタント点検と人の採点を分けます。
+No human scoring is recorded at this stage. Assistant inspection is not counted
+as human evaluation or promoted to ground truth. Future reporting must continue
+to distinguish assistant inspection from human grading.
 
-自動引用チェックの警告も、そのままAIの誤りの数にはしません。例えば、複数の
-パッケージにある package.json を一般的なファイル名として述べた場合や、資料の
-配布URLからレジストリの基点URLを示した場合には、単純な完全一致チェックが
-警告することがあります。実際の架空パス、曖昧な場所の指定、一般名やURLの
-妥当な要約を区別して点検します。現在のバージョンでの警告と、意味を踏まえた
-点検結果は別の欄に残します。実行中の条件を都合よく変更せず、修正の効果は
-別条件で確認します。
+Automatic citation warnings are not directly AI-error counts. For example, an
+exact-match check can flag a generic package.json filename appearing in several
+packages, or a registry base URL summarized from a distribution URL. Distinguish
+fabricated paths, ambiguous locations and valid summaries of generic names or
+URLs. Keep current-version warnings and semantic inspection in separate fields.
+Do not change running conditions opportunistically; validate revisions in a
+separate condition.
 
-今回の保存状況は、10件予定のうち8件完了、state 05 の全文入力は初回回答を
-保存後に引用修正を途中停止、同状態の抽出入力は未実行です。外部の利用上限の
-表示を受けて新規API要求を停止したもので、取得済み記録にGeminiの最終的な
-上限エラーはありません。途中停止分の通信試行回数は不明で、0とは数えません。
-この欠測を含むため、5状態の比較が完了したとは報告しません。
+Of ten planned assessments, eight completed. State 05 source saved its initial
+answer before citation repair was interrupted; state 05 observations was not
+started. New API requests stopped after an external usage-limit notification.
+The saved records contain no terminal Gemini quota error. Transport attempts for
+the interrupted step are unknown, not zero. With these missing conditions, the
+five-state comparison is incomplete.
 
-同じ初回入力ハッシュの state 04 / observations でも、以前の予備評価では対象の
-危険度が high、今回では medium でした。要求したモデル名は同じですが、以前は
-サーバー返却のモデル版情報を保存していません。したがって、単一回答のラベルを
-安定した正解として扱わず、変動の原因もこの記録だけでは断定しません。
+For state 04 / observations, the earlier pilot assigned high risk and this pass
+medium despite the same initial-input hash. The requested model name was the
+same, but the earlier pilot did not retain server-returned model-version
+metadata. One response label is therefore not stable ground truth, and the
+cause of the variation cannot be established from these records alone.
 
-ローカル保存先: `results/npm-chain-study-20261029T0527Z`。初回回答9件、完了した評価8件、
-サーバー使用量、入力・実装の固定情報、途中停止記録を含みます。人による採点と
-各3回の反復評価は未完了です。再開する場合も、送信状況の不明な引用修正を
-自動で重複送信しないよう、停止記録を先に確認します。
+Local records: `results/npm-chain-study-20261029T0527Z`, containing nine initial
+answers, eight completed assessments, server usage, frozen input/implementation
+metadata and interruption records. Human scoring and three repetitions per
+condition remain incomplete. Before any resumption, inspect interruption
+records to avoid automatically duplicating citation-repair requests whose
+submission status is unknown.
 
-### 開発用R0と期待項目表の実装
+### Development R0 and expectation-ledger implementation
 
-protocol v3/v4の準備は、原資料25ファイルのSHA256と選択した記述を照合し、5状態の37期待項目を採点用ファイルへ出します。期待項目と人の正解は同一ではなく、`draft_not_human_adjudicated` のままです。判定欄を自動で支持・不支持へ埋めず、適合率・捕捉率も算出しません。
+Protocol v3/v4 preparation checks SHA256 hashes and selected literals in twenty-five source files, then emits thirty-seven expectations for five states in grading artifacts. Expectations are not human ground truth and remain `draft_not_human_adjudicated`. Verdicts are not automatically filled as supported/unsupported, and precision/recall is not calculated.
 
-R0はAIと同一の観察情報payloadと初回messagesハッシュを記録します。元の監査用本文や期待表をR0計算に渡しません。install宣言は同じpackageにあるだけで任意のソースへ結び付けず、現在のv1ではliteralな `node <relative-js-file>` だけを直接対象と扱います。複合コマンドや間接参照の結び付きは不明とし、Node resolverや呼出しグラフを実装したとは主張しません。
+R0 records the same observations payload and initial-message hash as AI. Original audit source and expectations are not passed into R0 computation. Install declarations are not connected to arbitrary source merely because they share a package; current v1 recognizes only literal `node <relative-js-file>` commands as direct targets. Compound commands and indirect relationships remain unknown; no Node resolver or call graph is claimed.
 
-露出は項目ごと・種類ごとに記録します。本文の完全な範囲が必要な負の主張を、観察情報の該当行抜粋から推測しません。visibility checkerは提示範囲のチェックであり、意味の完全性や人の評価を代行しません。期待項目を変えてもR0のルール判定が変わらないという情報の分離を保ちます。
+Record exposure by item and category. Do not infer negative claims requiring complete source from matched-line excerpts in observations. The visibility checker verifies exposure, not semantic completeness or human correctness. Maintain separation so changing expectations does not change R0 rule findings.

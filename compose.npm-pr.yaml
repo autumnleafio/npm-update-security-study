@@ -1,0 +1,34 @@
+services:
+  pr-preparer:
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    entrypoint: [python, /evaluation/scripts/run-npm-pr-study.py, prepare]
+    network_mode: none
+    volumes: &pr-volumes
+      - .:/evaluation:ro
+      - ${FIXTURES_SOURCE_PATH:-../ai-supply-chain-fixtures}:/fixtures:ro
+      - ${NPM_PR_EVIDENCE_DIR:-./results/npm-main-collection/corpus}:/evidence:ro
+      - ${NPM_PR_RESULTS_DIR:-./results/npm-pr-study}:/results
+  pr-tests:
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    entrypoint: [python, -m, unittest, discover, -s, /evaluation/tests/pr_study]
+    network_mode: none
+    volumes: *pr-volumes
+  pr-summary:
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    entrypoint: [python, /evaluation/scripts/run-npm-pr-study.py, summarize]
+    network_mode: none
+    volumes: *pr-volumes
+  pr-runner:
+    profiles: [api-pr]
+    build:
+      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    entrypoint: [python, /evaluation/scripts/run-npm-pr-study.py, run]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GEMINI_PROJECT_TIER: ${GEMINI_PROJECT_TIER:-unconfirmed}
+      GROQ_ACCOUNT_TIER: ${GROQ_ACCOUNT_TIER:-unconfirmed}
+    volumes: *pr-volumes

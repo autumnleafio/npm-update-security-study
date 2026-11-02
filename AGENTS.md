@@ -2,6 +2,12 @@
 
 Guidance for AI coding agents working in this repository.
 
+## Documentation Language
+
+Write maintained repository documentation in English. Preserve recorded model
+responses, experimental artifacts and frozen research data in their original
+form; do not translate those records in place.
+
 ## Repository Role
 
 This is the evaluation target repository for `ai-supply-chain-agent`. It contains safe supply chain evaluation cases, baseline evidence, and GitHub Actions workflows used for research comparison.
@@ -19,7 +25,7 @@ Do not feed OSS scanner findings into the AI scan unless the experiment explicit
 
 ## AI Runtime Policy
 
-The primary execution platform is manual API-first GitHub Actions with Docker. Local Docker runs are preliminary checks, not evidence of a successful CI run. Use `npm-input-study.yml` for development, `npm-main-study.yml` for the manifest-driven main study, and the legacy advisory workflow for archived cases. Do not mix absolute state review with baseline/update diff review.
+The primary execution platform is manual API-first GitHub Actions with Docker. Local Docker runs are preliminary checks, not evidence of a successful CI run. The primary research task is PR change review using pinned base/head snapshots and the supplied patch. `npm-input-study.yml` and `npm-main-study.yml` currently implement preserved absolute-review studies, not the revised PR main study. The legacy advisory workflow also supports archived baseline/update comparisons. The new `npm-pr-study.yml` and `run-npm-pr-study.py` implement paired PR development preparation, bounded execution and human-only summary. Keep final corpus coverage and human validation separate from implemented support.
 
 | Comparison Label | Workflow Provider ID | Provider / Runtime | Default Model |
 | --- | --- | --- | --- |
@@ -131,9 +137,17 @@ The main AI advisory workflow should also run on GitHub-hosted runners and use A
 
 Evaluation workflows are intended for manual `workflow_dispatch` experiments. Do not add pull-request auto-runs without explicitly revisiting cost, rate limits, and runner safety.
 
-For update-triggered scenarios, preserve the current controlled design: keep the base state and update state as separate static case directories, then compare generated `evidence.json` files. The research focus is AI reasoning over deterministic supply chain evidence changes, not GitHub pull request orchestration.
+For PR-review scenarios, pin separate base/head snapshots, preserve the application patch, collect both dependency states identically and produce a deterministic evidence comparison. Manual frozen PR simulations can evaluate the review task. Automatic PR-trigger execution or posting comments is separate integration work and is not authorized by the research plan.
 
-## Main-study protocol
+## Revised PR-study requirements
+
+- The main unit is a proposed PR change, not an isolated package state. Supply base/head evidence and the patch before allowing claims about newly introduced behavior.
+- R0 and R1 must consume the same common PR context and neutral base/head observations/delta. R2 receives that same PR context and the corresponding collected source/metadata. Do not leak compiler risk summaries or expected outcomes into the neutral condition.
+- Use one neutral alias map across base/head and all conditions, retaining state-specific citation paths. Score temporal attribution, normal-update calibration, supported checkpoints and extraction loss separately.
+- Live transmission, a loopback server and runtime observation are not prerequisites to static PR review. Fixture safety policy still applies; do not infer genuine communication from mocks or silently authorize networking.
+- New PR support is implemented under `studies/npm-pr-v1.json`, `expectations/npm-pr-v1.json`, `policies/npm-pr-*.json` and `scripts/npm_pr_*.py`. The eight transitions are development data; final source coverage, human approval and model results remain pending. Do not relabel or resume old protocols.
+
+## Preserved absolute-review protocol
 
 - Keep `studies/npm-main-v1.json`, `expectations/npm-main-v1.json` and `policies/npm-review-scoring-v1.json` out of model inputs.
 - Fixture code belongs in the fixtures repository; `cases/main/` contains applications and orchestration only.
@@ -165,19 +179,19 @@ The archived case family is six update-diff cases plus two supplementary absolut
 - Use README for current milestones and EVALUATION_EXPECTATIONS.md for scoring.
 - Historical FINDINGS and PRIMARY_COMPARISON describe June/July saved runs.
 - Keep stopped v1 and saved v2/v3 cohorts unchanged; new preparation uses v4 and cannot silently resume changed implementation hashes.
-- The implemented development runner plans ten initial answers per selected provider (twenty with both). Repetitions and held-out manifests remain unimplemented. Execution defaults to one initial assessment total; failures count against that cap. Record usage and transport attempts per provider.
+- The implemented development runner plans ten single-state initial answers per selected provider (twenty with both), without repetitions. The provisional absolute-review main runner implements repetitions; the separate PR runner now supports one to three frozen repetitions and defaults to one in its development manifest. Keep default execution at one initial attempt total, including failures, and record provider-specific usage/attempts.
 - Workflow scanner/fixture refs must be explicit full commit SHAs. Never invent hashes for uncommitted features.
 - `prepare` must work without model credentials, ignored prior-run files, or provider requests. `evaluate` requires the relevant Free-project attestation; Actions runner usage is separate.
 - Account confirmation for a local key is not confirmation for a different GitHub secret. No automatic dispatch or model retry after a user-reported usage stop.
 
 ## Thesis scope and unit of analysis
 
-- Primary questions concern evidence-grounded npm review, LLM value over a same-input rule baseline, extraction losses, and auditable outputs. Autonomous agents, live attack defense and cross-ecosystem superiority are not established.
+- Primary questions concern evidence-grounded review of npm dependency-update PRs, LLM value over same-input change-aware rules, extraction loss and auditable advice. Autonomous agents, live defense, human time savings and cross-ecosystem superiority are not established.
 - The five npm states are one development family. Do not relabel them as independent held-out cases.
-- The provisional main-study size (four held-out families, three states, two inputs, three repetitions) is 72 initial responses per model, or 144 across both selected models, excluding repairs/retries. Counts must be frozen against free usage and grading capacity before collection; this is not an automatic dispatch or a required sample-size claim. The development v4 runner remains separate. The main-study manifest/runner now implements four additional synthetic families, twelve states and three repetitions (144 initial jobs, twelve shared R0 candidates). Source-pinned expectations (65) and scoring are draft; human review, account validation, generation and human scoring remain pending.
+- Preserved npm-main-v1 has four synthetic families, twelve single states, 65 draft expectations, 144 planned initial jobs and twelve R0 candidates. Its prepare CI is development evidence, not PR-study validation. For N selected PR transitions and r repetitions, the revised two-input/two-model plan has N × 2 × 2 × r initial answers plus N R0 outputs; freeze actual counts against free usage and grading capacity. No PR sample size or human ground truth is approved.
 - Keep model-conditional scoring and whole-pipeline scoring separate. Unexposed details are not model misses, but extraction loss must remain measurable at pipeline level.
 - Scope-match OSS comparisons. Out-of-scope tool findings cannot be counted as false negatives to manufacture an AI advantage.
 - Human ground truth must be checked from source, not copied from compiler flags or AI answers. Keep unresolved judgements and independent family counts visible.
 
-- R0 must consume exactly the R1 observations payload and record its messages/payload hashes. Do not feed original source, the expectation table, OSS output, provider output, case labels or version-specific verdicts into the rules function.
+- R0 must consume exactly the R1 payload and record its messages/payload hashes: common PR context plus neutral base/head observations/delta for the new study. Do not supply additional dependency source, expectations, OSS findings, provider output or case/version-specific verdicts to the rules function.
 - Keep `expectations/` and `policies/` out of collected model inputs. Draft expectation rows are not human-approved ground truth; never prefill their grading verdicts.
