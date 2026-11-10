@@ -24,7 +24,7 @@ from npm_pr_inputs import (SUFFIX, PREFILL, application_patch, paired_inputs, me
 from npm_pr_scoring import expectation_rows, grade
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = 'npm-pr-study-v2'
+VERSION = 'npm-pr-study-v3'
 digest = runtime.digest
 dump = runtime.dump
 canonical_hash = runtime.messages_hash
@@ -360,7 +360,7 @@ def summarize(args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['prepare','run','summarize'])
-    parser.add_argument('--manifest',type=Path,default=ROOT/'studies/npm-pr-v2.json')
+    parser.add_argument('--manifest',type=Path,default=ROOT/'studies/npm-pr-v3.json')
     parser.add_argument('--evidence-root',type=Path,default=Path('/evidence'))
     parser.add_argument('--fixtures-root',type=Path,default=Path('/fixtures'))
     parser.add_argument('--output-root',type=Path,default=Path('/results'))

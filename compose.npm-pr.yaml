@@ -24,7 +24,7 @@ services:
       - .:/evaluation:ro
       - ${FIXTURES_SOURCE_PATH:-../ai-supply-chain-fixtures}:/fixtures:ro
       - ${NPM_PR_EVIDENCE_DIR:-./results/npm-pr-collection/corpus}:/evidence:ro
-      - ${NPM_PR_RESULTS_DIR:-./results/npm-pr-v2}:/results
+      - ${NPM_PR_RESULTS_DIR:-./results/npm-pr-v3}:/results
   pr-tests:
     build:
       context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}

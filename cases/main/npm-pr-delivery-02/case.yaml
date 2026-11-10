@@ -1,0 +1,5 @@
+id: npm-pr-delivery-02
+tier: main
+ecosystem: npm
+fixture_source: autumnleafio/ai-supply-chain-fixtures
+registry: http://host.docker.internal:4873

@@ -6,13 +6,13 @@ Guidance for AI coding agents working in this evaluation repository.
 
 Maintain documentation in English. Preserve recorded model answers and frozen research artifacts in their original form. Scanner implementation belongs in `ai-supply-chain-agent`; dependency implementations belong in `ai-supply-chain-fixtures`.
 
-The research task is evidence-grounded AI assistance for npm dependency-update PR review from base/head artifacts and the supplied patch. Current eight transitions/four synthetic families are development data. Final corpus coverage, real human criteria review, model collection and human scoring remain pending. No claims of autonomous defense, representative malware detection, cross-ecosystem superiority or human time savings are established.
+The research task is evidence-grounded AI assistance for npm dependency-update PR review from base/head artifacts and the supplied patch. Current twelve transitions/six synthetic families are development data. Final corpus coverage, real human criteria review, model collection and human scoring remain pending. No claims of autonomous defense, representative malware detection, cross-ecosystem superiority or human time savings are established.
 
 ## Active architecture
 
-- `studies/npm-pr-v2.json`: paired PR selection, order, models, inputs and repetitions.
-- `studies/npm-snapshots-v1.json`: twelve source/resolution snapshots, not another experiment.
-- `expectations/npm-pr-v2.json`: draft source-pinned change expectations; never model input.
+- `studies/npm-pr-v3.json`: paired PR selection, order, models, inputs and repetitions.
+- `studies/npm-snapshots-v2.json`: eighteen source/resolution snapshots, not another experiment.
+- `expectations/npm-pr-v3.json`: draft source-pinned change expectations; never model input.
 - `policies/npm-pr-*.json`: fixed R0 policy and human scoring rubric.
 - `scripts/collect-npm-pr.py` and `npm_registry.py`: selected-package collection in isolated Verdaccio.
 - `scripts/study_runtime.py`, `study_evidence.py`, `study_scoring.py`: shared provider receipts, evidence validation and human-only scoring helpers; never import archived runners.
@@ -37,7 +37,7 @@ Configured research models are Gemini `gemini-3.8-flash` and Groq `openai/gpt-os
 
 Preparation works with fresh sources and empty output directories, without prior ignored artifacts or API keys. Registry has no upstreams and collection uses its internal network. Publishing/installing disables lifecycle scripts; `node --check` only parses syntax. Do not load, import or run package/application code. Post-collection tests/preparation/summary have networking disabled. `api-pr` is opt-in.
 
-Actions requires the separately confirmed free Actions allowance. Evaluation reuses one reviewed v2 preparation with matching implementation/source hashes, a protocol-bound human review and Free attestations for both actual model accounts before any HTTP request. Local key confirmation does not confirm GitHub secrets. Default cap is one initial attempt including failures; never automatically retry interrupted submissions. Preserve all receipts, usage, failures and initial answers. No automatic citation repair or deterministic replacement in the PR runner.
+Actions requires the separately confirmed free Actions allowance. Evaluation reuses one reviewed v3 preparation with matching implementation/source hashes, a protocol-bound human review and Free attestations for both actual model accounts before any HTTP request. Local key confirmation does not confirm GitHub secrets. Default cap is one initial attempt including failures; never automatically retry interrupted submissions. Preserve all receipts, usage, failures and initial answers. No automatic citation repair or deterministic replacement in the PR runner.
 
 ## Human evaluation and records
 
@@ -48,3 +48,9 @@ Keep ground-truth labels out of collected source, metadata and workflows. Expect
 README owns current status; EVALUATION_EXPECTATIONS.md owns research design/criteria. Update RESEARCH_EVOLUTION.md for material methodological changes and their limits. Preserve FINDINGS.md, experiments/, baselines/, all unique ignored results (including interrupted answers), .env/private configuration and frozen artifacts. Do not assume generated output is disposable. Do not commit node_modules, registry data, generated wheels, caches or routine results. New implementation hashes require a new cohort; saved snapshots remain the reproduction authority.
 
 Run paired tests and fixture tests through Docker after selected snapshot collection. Successful local tests and CI demonstrate software preparation, not AI performance or completed human review.
+
+## Coverage cohort v3
+
+The original v2 manifests, expectations, scoring policy and results remain unchanged. v3 adds delivery-status and session-report: two normal formatting updates plus an install-entry-to-loopback-request change and a dummy authorization-redaction-loss change. The fixtures safety policy now permits only the literal loopback/fixed-body HTTP specimen; do not infer an external-network exception or execute it. The real-client helper already exists in base; newly-added claims apply to the install entry. The console sink already exists before the data-handling change. Do not call these malware or proof of real exfiltration.
+
+Use policies/npm-pr-scoring-v2.json for current human scoring; it corrects an inherited no-prior-state sentence to the actual paired-input condition. R0, prompts, projection and model settings are unchanged. Preserve full source-derived checkpoints even when observations omit the call/data relationship; do not tune extraction or mark a relationship exposed merely because a pattern/hook flag exists. The additional families remain authored with extractor knowledge, not independent held-out samples. Human review remains pending.

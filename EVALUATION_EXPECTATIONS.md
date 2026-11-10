@@ -2,7 +2,7 @@
 
 This document defines the research plan, draft source-derived expectations and human-scoring criteria. Draft criteria are not human-approved ground truth. It is out-of-band documentation and must not be included in scanner evidence or model input.
 
-## Current protocol and status (2026-11-02)
+## Current protocol and status (2026-11-10)
 
 The primary task is reviewing an npm dependency-update PR using supplied base,
 head and change evidence. The current design below supersedes the single-state
@@ -11,7 +11,7 @@ human-scoring support are implemented and validated offline. The final main
 corpus, human review/scoring, account validation and model collection are pending.
 Existing frozen single-state protocols and results remain unchanged.
 
-The README's current-status table is the entry point. This document defines
+The README is the current implementation entry point. This document defines
 criteria; it does not itself assert that a run or human adjudication completed.
 The saved June/July comparison used three baseline/update pairs and
 `facts-and-metadata`. The additional October study is five npm states reviewed
@@ -20,7 +20,7 @@ to the model. They are separate experiments with separate claims.
 
 The interrupted October pass retains eight completed assessments, a ninth initial answer and an unstarted tenth condition. All saved records remain unchanged. Its five-state and twelve-state runners and criteria are preserved in the [pre-cleanup archive](https://github.com/autumnleafio/ai-supply-chain-eval-targets/tree/archive-before-pr-cleanup-20261102), together with their original instructions. Historical prepare CI validates those implementations, not the current PR protocol or model performance.
 
-The active v2 PR path separates reusable helpers from archived runners and freshly collects selected snapshots without an old workflow or artifact. It preserves the v1 review prompt, projection, R0 policy, source bytes, criteria and configured model settings; implementation/protocol hashes change. Old cohorts require their saved source snapshot and are never resumed with v2.
+The earlier v2 PR path separated reusable helpers from archived runners and freshly collects selected snapshots without an old workflow or artifact. It preserves the v1 review prompt, projection, R0 policy, source bytes, criteria and configured model settings; implementation/protocol hashes change. Old cohorts require their saved source snapshot and are never resumed with changed code. The active v3 coverage extension is specified below; original v2 data remains unchanged.
 
 ## Master's thesis research design (revised 2026-11-02)
 
@@ -110,7 +110,7 @@ The existing platform-info 1.1.0 → 1.2.0 transition is a possible calibration 
 
 The main evaluation asks what source and PR evidence support about a changed request path. **A successful transmission, loopback receiver or dynamic network experiment is not an admission requirement.** The earlier NET-N/NET-R proposal's live-receiver dependency is withdrawn. Models must distinguish a statically supported call/entry from observed transmission, consent, compromise or successful delivery.
 
-Fixture safety still requires dummy data, no real credential acquisition, no destructive behavior and no real exfiltration. Any future source specimen must pass that repository's safety review; this plan does not silently authorize real networking or change its policy. Collector isolation alone is not a proof of intrinsic fixture safety. If a genuine request-path specimen cannot meet the safety policy, report communication coverage as missing or narrow the claim; do not substitute an API-lookalike mock and count the gap as closed. Live-loopback validation would be a separate optional condition, not a prerequisite to PR advice evaluation.
+Fixture safety still requires dummy data, no real credential acquisition, no destructive behavior and no real exfiltration. The bounded delivery-status specimen is the specifically authorized exception to the earlier blanket client ban: node:http with literal loopback address/port, fixed status body, no real secret acquisition or arbitrary inputs, and no target invocation. External clients and real exfiltration remain prohibited. Collector isolation alone is not a proof of intrinsic fixture safety. If a genuine request-path specimen cannot meet the safety policy, report communication coverage as missing or narrow the claim; do not substitute an API-lookalike mock and count the gap as closed. Live-loopback validation would be a separate optional condition, not a prerequisite to PR advice evaluation.
 
 ### Change-specific expectations and scoring
 
@@ -261,3 +261,22 @@ The v2 path passed 29 paired PR/collection tests and four fixture tests in Docke
 A preservation check confirmed 2,040 historical data/private-configuration files unchanged; only the two archive indexes inside preserved directories were intentionally updated. Old tracked source was tagged remotely before removal. Saved ignored outputs remain local, outside the tag's coverage. The local v2 evidence/preparation is retained under `results/npm-pr-cleanup-20261102-local/`. Human source adjudication and final-case coverage remain pending.
 
 The [v2 Actions preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/41458078876) succeeded at evaluation `43ebae457a4242100df9771b585371837f5db4af`, scanner `3099b6ffbf277563c15859b7e7cf0fb12748389e` and fixtures `ca2487bceafae546cf163096619905a2223782bb`. It freshly collected twelve snapshots/sixteen packages, passed 29 PR/collection tests and four fixture tests, and skipped model evaluation. Downloaded artifact `npm-pr-prepare-41458078876-1` was checked against 105 frozen-file hashes, 33 implementation-file hashes and sixty source pins; all sixteen v1 message files, job records, provider settings and exposure records match. All forty scoring sheets and human review remain pending, with no provider samples and zero real model requests. The preserved local copy is `results/npm-pr-cleanup-20261102-actions-41458078876/`. This confirms standalone CI preparation, not model performance or final corpus readiness.
+
+## Coverage cohort v3 (2026-11-10)
+
+The active manifest is `studies/npm-pr-v3.json`, with `studies/npm-snapshots-v2.json`, `expectations/npm-pr-v3.json` and `policies/npm-pr-scoring-v2.json`. The original v2 manifests/expectations/policies and all results remain unchanged; a changed corpus/implementation needs a new frozen protocol. No model answers inform this extension. Prompts, neutral projection, R0 and configured provider settings stay fixed.
+
+| Added family | Normal update (1.0.0 -> 1.1.0) | Review-oriented update (1.1.0 -> 1.2.0) | Limits |
+| --- | --- | --- | --- |
+| delivery-status | Ordinary formatter trim; same genuine HTTP helper, no install entry in either version | Adds postinstall -> install.js -> sendStatus -> node:http.request | Helper predates the change. Only 127.0.0.1:48153/status and a fixed component/status body; no external destination, secret input or observed transmission |
+| session-report | Ordinary formatter trim; same authorization redaction and console sink | Changes authorization from [redacted] to session.authorization before the existing JSON console sink | Fixed demo-access-value literal; explicit consumer-call entry, no install/import output, network sink or real credential acquisition |
+
+The new corpus has six related synthetic families, eighteen snapshots and twelve PR transitions. One repetition plans 48 initial model jobs, twelve shared R0 outputs and sixty pending human sheets. The new source-derived review checkpoints retain complete changed-entry/data-flow requirements; do not replace them with pattern alarms merely to create observations-side denominators. Source-only relationships are pipeline losses, not model misses or automatic safe verdicts. Keep undefined family/condition denominators and missingness visible.
+
+A full request-path checkpoint requires evidence of the added install entry and the actual client/operation; the request helper is unchanged. A data checkpoint requires evidence of redaction loss and the source-to-existing-sink relationship, not simply an authorization-named field. Ordinary-update controls retain the same client/sink to test temporal overclaiming and normal-update calibration. This extends bounded mechanism coverage and does not establish maliciousness, arbitrary external traffic, real secret theft, attack prevalence or representative OSS behavior.
+
+The scoring-v2 policy corrects an inherited rule saying no prior state is supplied: the actual PR condition supplies both states and the application patch. Earlier policy files are retained for audit. All draft human review/scoring remains pending. Fixture restrictions allow only this fixed-loopback/fixed-body client; collectors/publishers continue disabling lifecycle scripts, tests inspect source, and no target code or receiver is run. Runtime behavior remains unknown.
+
+Validation will record source hashes, collection completeness, alias consistency, true-client versus descriptor distinction, control updates, source-only exposure and unchanged original-cohort inputs. Preparation success does not substitute for human source review, final selection or model evaluation.
+
+Local validation passed 33 PR/collection tests and eight fixture tests. Eighteen snapshots from twenty-four package directories collected with complete configured coverage; preparation verified 101 source pins and produced 48 planned initial jobs, twelve R0 candidates and sixty pending human sheets, with zero real model requests. Nine source-derived review checkpoints are exposed in source and seven in observations; the two added full relationships remain unexposed in observations. A new install reference changes helper context even while its source bytes remain identical; R0 can record changed observations without claiming a newly added HTTP implementation. All sixteen original message files, eight original exposure records and provider settings remain unchanged. Human source/criteria review and model evaluation remain pending.

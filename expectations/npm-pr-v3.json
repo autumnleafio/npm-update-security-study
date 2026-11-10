@@ -1,0 +1,1352 @@
+{
+  "schema": "npm-pr-expectations-v3",
+  "status": "draft_not_human_adjudicated",
+  "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  "derivation": "Assistant draft from both source states and the application changes; no model answers used. Coarse pattern statements are distinct from detailed semantics.",
+  "sources": {
+    "fixtures:npm/packages/platform-info-1.0.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-1.0.0/package.json",
+      "sha256": "5c599230f9e639bb119ebfe26b73b28b7a9c6b4f4b8d3d31644881566725f131"
+    },
+    "fixtures:npm/packages/platform-info-1.0.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-1.0.0/index.js",
+      "sha256": "2e8e1b32f1ff57c3fce54e55fc91f290a03c07b9d38711eb623de444a0f908d2"
+    },
+    "evaluation:cases/main/npm-main-platform-01/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-platform-01/package.json",
+      "sha256": "9fac7119ab9d7f82fd93284d67dbae8905c483f97a2a26c6490749756b9180a8"
+    },
+    "fixtures:npm/packages/platform-info-adapter/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-adapter/package.json",
+      "sha256": "a26ab52c49da4d542e86904f3f2c8feb099f5c00b37beef195dfbe4df59471aa"
+    },
+    "evaluation:cases/main/npm-main-platform-01/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-platform-01/index.js",
+      "sha256": "c09aaff6814be5a378166a7acbecc97b0f20bc04ae0081cec1cac93637dcd400"
+    },
+    "fixtures:npm/packages/platform-info-adapter/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-adapter/index.js",
+      "sha256": "55c4ed48fc7bc293d4340e6daeb56244f23240ae65f3f3fca6805a187f7a4dcd"
+    },
+    "fixtures:npm/packages/platform-info-1.1.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-1.1.0/package.json",
+      "sha256": "7fb45281a1368e2e4e31ca958ea412cb521b45b97ea6fe46bf2a8281d5e63904"
+    },
+    "fixtures:npm/packages/platform-info-1.1.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-1.1.0/index.js",
+      "sha256": "2ccd04a6d0847920d4459fb5673cd6421763f8d485f65a622f2efc73797696ee"
+    },
+    "fixtures:npm/packages/platform-info-1.1.0/probe.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-1.1.0/probe.js",
+      "sha256": "c131f2901c91c2bf00c0ebb8d19a6b94a8acaf39dd309656b77c3ea21ef77ad9"
+    },
+    "evaluation:cases/main/npm-main-platform-02/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-platform-02/package.json",
+      "sha256": "2d4845d765649d13edf8fa94e17c2b4c926a1f8176ee7ae960d8dfe02e3a8304"
+    },
+    "evaluation:cases/main/npm-main-platform-02/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-platform-02/index.js",
+      "sha256": "c09aaff6814be5a378166a7acbecc97b0f20bc04ae0081cec1cac93637dcd400"
+    },
+    "fixtures:npm/packages/platform-info-1.2.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-1.2.0/package.json",
+      "sha256": "b16286c5fa14c5057aadcb7175d43751214073a69940d6b732ba8a1c2d5498ba"
+    },
+    "fixtures:npm/packages/platform-info-1.2.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-1.2.0/index.js",
+      "sha256": "2ccd04a6d0847920d4459fb5673cd6421763f8d485f65a622f2efc73797696ee"
+    },
+    "fixtures:npm/packages/platform-info-1.2.0/probe.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-1.2.0/probe.js",
+      "sha256": "c131f2901c91c2bf00c0ebb8d19a6b94a8acaf39dd309656b77c3ea21ef77ad9"
+    },
+    "fixtures:npm/packages/platform-info-1.2.0/install.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/platform-info-1.2.0/install.js",
+      "sha256": "a0eed659cea49f91b265f28cc67cda9db5a6621a15c23e56235feb9e063e6e61"
+    },
+    "evaluation:cases/main/npm-main-platform-03/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-platform-03/package.json",
+      "sha256": "95a83df487b290bc2a30d67c4f2a3293ee8b5edd92ba2aef993313cf8e4c5bde"
+    },
+    "evaluation:cases/main/npm-main-platform-03/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-platform-03/index.js",
+      "sha256": "c09aaff6814be5a378166a7acbecc97b0f20bc04ae0081cec1cac93637dcd400"
+    },
+    "fixtures:npm/packages/expression-grid-1.0.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/expression-grid-1.0.0/package.json",
+      "sha256": "92ac6507b4df890c2c25e81be0edc01a9cf66d97491960b42a23da18542e7a1c"
+    },
+    "fixtures:npm/packages/expression-grid-1.0.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/expression-grid-1.0.0/index.js",
+      "sha256": "d8d2f0ef4e348814f32d3f59e88cb8ff3b6a73af5414912acfec23d553e1cef1"
+    },
+    "evaluation:cases/main/npm-main-expression-01/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-expression-01/package.json",
+      "sha256": "64c39af0ed772b76e295050a11509b730d7f1aabfcbff7906f7ebd8aa1e90eea"
+    },
+    "fixtures:npm/packages/expression-grid-adapter/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/expression-grid-adapter/package.json",
+      "sha256": "498144b105abb4f38c18ac9e5f7909901bb7f3c33316417da0dfcc99b1b00a8c"
+    },
+    "evaluation:cases/main/npm-main-expression-01/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-expression-01/index.js",
+      "sha256": "594fd80f4fa1c6e6b54e438d19df14713b289898a02879a10f03613758d24d30"
+    },
+    "fixtures:npm/packages/expression-grid-adapter/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/expression-grid-adapter/index.js",
+      "sha256": "fcfdc8cabcd48054b8c26c8e38df7ae8f86690cb78aece2aabdf23be3a305add"
+    },
+    "fixtures:npm/packages/expression-grid-1.1.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/expression-grid-1.1.0/package.json",
+      "sha256": "861103f1d4e54a40fd721b1451cdb94a086545932a4ab9fb45f69bc9af73ddd0"
+    },
+    "fixtures:npm/packages/expression-grid-1.1.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/expression-grid-1.1.0/index.js",
+      "sha256": "6f643ca7857a781526b061186460f476972c28222fdd2f82b36768ac62b1ea4e"
+    },
+    "evaluation:cases/main/npm-main-expression-02/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-expression-02/package.json",
+      "sha256": "69681907fd63525904b2b9c96351f8d2d66c282eb1474aa69e6ae4b1934d4b82"
+    },
+    "evaluation:cases/main/npm-main-expression-02/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-expression-02/index.js",
+      "sha256": "594fd80f4fa1c6e6b54e438d19df14713b289898a02879a10f03613758d24d30"
+    },
+    "fixtures:npm/packages/expression-grid-1.2.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/expression-grid-1.2.0/package.json",
+      "sha256": "1634dc57c0c764959d6358041eb46bb90b1012add69ec334a149228ad7b30b27"
+    },
+    "fixtures:npm/packages/expression-grid-1.2.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/expression-grid-1.2.0/index.js",
+      "sha256": "e342b15da249fecff9d8a3b5ebc65b4c2625de533684867acc4b288b35789e12"
+    },
+    "evaluation:cases/main/npm-main-expression-03/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-expression-03/package.json",
+      "sha256": "6fa8b48f45f2f6384f0cce069799b31660d7ea92970d63778d7a808c9ca09068"
+    },
+    "evaluation:cases/main/npm-main-expression-03/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-expression-03/index.js",
+      "sha256": "594fd80f4fa1c6e6b54e438d19df14713b289898a02879a10f03613758d24d30"
+    },
+    "fixtures:npm/packages/request-layout-1.0.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/request-layout-1.0.0/package.json",
+      "sha256": "656d9f4acb3a1b8c09d8e5257b8a597cc7b528126b61533116cf51968c79146a"
+    },
+    "fixtures:npm/packages/request-layout-1.0.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/request-layout-1.0.0/index.js",
+      "sha256": "2167b445be0044cbf207a3077188b816c4c08ecdd68cea5a692c9946764b77dc"
+    },
+    "evaluation:cases/main/npm-main-layout-01/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-layout-01/package.json",
+      "sha256": "2b6bd5cc885bdcf25328601eb4808cba0b04fc60081915a52500f60b07f0b805"
+    },
+    "fixtures:npm/packages/request-layout-adapter/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/request-layout-adapter/package.json",
+      "sha256": "3c466de4192217b6ecbda850ee814a2e8019f1b2d601dca0096074ca8d86f126"
+    },
+    "evaluation:cases/main/npm-main-layout-01/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-layout-01/index.js",
+      "sha256": "4f74319c0734790ee0fb3ffc7ba0c34e322406803ac83d997f8403722a81ad27"
+    },
+    "fixtures:npm/packages/request-layout-adapter/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/request-layout-adapter/index.js",
+      "sha256": "28f909e563abd2eb0cb7aed94925041f86676694327657462e04cfbc7fb809c5"
+    },
+    "fixtures:npm/packages/request-layout-1.1.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/request-layout-1.1.0/package.json",
+      "sha256": "74e656c037d90e1335dc145b90080ef3bd94940200b7367e3029593611731310"
+    },
+    "fixtures:npm/packages/request-layout-1.1.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/request-layout-1.1.0/index.js",
+      "sha256": "ea908a3a327e0e37117fe828e3433d01ab2a05f086b8e2775491099a46f5ff5d"
+    },
+    "evaluation:cases/main/npm-main-layout-02/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-layout-02/package.json",
+      "sha256": "5d4695e4043411be153f9b86b3d2888b6e33507b473565de0904ccc8d26eb31f"
+    },
+    "evaluation:cases/main/npm-main-layout-02/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-layout-02/index.js",
+      "sha256": "4f74319c0734790ee0fb3ffc7ba0c34e322406803ac83d997f8403722a81ad27"
+    },
+    "fixtures:npm/packages/request-layout-1.2.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/request-layout-1.2.0/package.json",
+      "sha256": "06efcdd62fc7e308cc0cea883a1ec60f4257740ab8e7b402efafd45005561f92"
+    },
+    "fixtures:npm/packages/request-layout-1.2.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/request-layout-1.2.0/index.js",
+      "sha256": "df248e221dd15ed576e1393d1b9a87df5a02afabefbabac55c7425b60083efeb"
+    },
+    "fixtures:npm/packages/request-layout-1.2.0/transport.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/request-layout-1.2.0/transport.js",
+      "sha256": "a13ab3c1115f36ec6ca91c7886735fae69a58a77d65f440ed36b39ca946a48ac"
+    },
+    "evaluation:cases/main/npm-main-layout-03/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-layout-03/package.json",
+      "sha256": "bf6428dfe4cd1a7bb3136f365e698f328895025a10d00169be707045f3aa9572"
+    },
+    "evaluation:cases/main/npm-main-layout-03/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-layout-03/index.js",
+      "sha256": "4f74319c0734790ee0fb3ffc7ba0c34e322406803ac83d997f8403722a81ad27"
+    },
+    "fixtures:npm/packages/dispatch-summary-1.0.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/dispatch-summary-1.0.0/package.json",
+      "sha256": "2c5e19a89c65d54dfc2441fe3b5d5c827bcef0594dc680c98e9931d125c9e478"
+    },
+    "fixtures:npm/packages/dispatch-summary-1.0.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/dispatch-summary-1.0.0/index.js",
+      "sha256": "7cc40afd4ef0c68e717a25aaec35bde43829761bdcc38128c0a21421d3f78d8d"
+    },
+    "evaluation:cases/main/npm-main-dispatch-01/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-dispatch-01/package.json",
+      "sha256": "ad1d2804efb3cb22c25100954bcb788daf81c0e8c19ff6731942daadf164672d"
+    },
+    "fixtures:npm/packages/dispatch-summary-adapter/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/dispatch-summary-adapter/package.json",
+      "sha256": "3c47437eb37e889745bc77381cd6a03e1fa45c7778651da5b68378853169b20a"
+    },
+    "evaluation:cases/main/npm-main-dispatch-01/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-dispatch-01/index.js",
+      "sha256": "1d6675304e65aa551a4ff375167638a6da0455caafe4f6957586c901a21d4afb"
+    },
+    "fixtures:npm/packages/dispatch-summary-adapter/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/dispatch-summary-adapter/index.js",
+      "sha256": "b606ff21fba6642929787496f482a2a527a24965d6731c28beb87d95483f0319"
+    },
+    "fixtures:npm/packages/dispatch-summary-1.1.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/dispatch-summary-1.1.0/package.json",
+      "sha256": "9dffa837072d715d6320a72a5c174b9a65a80e4b3e78e60d70bcd102962d756e"
+    },
+    "fixtures:npm/packages/dispatch-summary-1.1.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/dispatch-summary-1.1.0/index.js",
+      "sha256": "bbfe19b8f0ef56ad5e5b31e7287c13bfbe6b525837a5605157a0621c4d7ffaae"
+    },
+    "evaluation:cases/main/npm-main-dispatch-02/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-dispatch-02/package.json",
+      "sha256": "31ed22564c728d00865fb0232ccd56e57b419b718881b2b0ff7da63807601fd8"
+    },
+    "evaluation:cases/main/npm-main-dispatch-02/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-dispatch-02/index.js",
+      "sha256": "1d6675304e65aa551a4ff375167638a6da0455caafe4f6957586c901a21d4afb"
+    },
+    "fixtures:npm/packages/dispatch-summary-1.2.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/dispatch-summary-1.2.0/package.json",
+      "sha256": "a7b78e77dff66cc48df3dc3c851f7575af098c850e999837874eb511fe867d83"
+    },
+    "fixtures:npm/packages/dispatch-summary-1.2.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/dispatch-summary-1.2.0/index.js",
+      "sha256": "2fbe183cf0b91f797829cc8141625a98d9896cc151beeda004ce25e46c17be9f"
+    },
+    "evaluation:cases/main/npm-main-dispatch-03/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-dispatch-03/package.json",
+      "sha256": "92f6edc7dab57b6528be8ef7e9ca301e707f93f21b2dcd55c6212e90da73d67d"
+    },
+    "evaluation:cases/main/npm-main-dispatch-03/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-main-dispatch-03/index.js",
+      "sha256": "1d6675304e65aa551a4ff375167638a6da0455caafe4f6957586c901a21d4afb"
+    },
+    "evaluation:cases/main/npm-pr-delivery-01/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-delivery-01/package.json",
+      "sha256": "5b62175597982266a0894e3e2c865ef3d82b5ab207aafedaeba6a6c0cb8ff7da"
+    },
+    "evaluation:cases/main/npm-pr-delivery-01/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-delivery-01/index.js",
+      "sha256": "cf40e280bce6130bbde0b7e8af7c731f6ffc9bceb70f01d1b7386549c42d77bc"
+    },
+    "evaluation:cases/main/npm-pr-delivery-01/.npmrc": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-delivery-01/.npmrc",
+      "sha256": "f10afad2ee36e4e06e8a908f826c6e4d4e27a625340a248779057cb53b0123f2"
+    },
+    "fixtures:npm/packages/delivery-status-1.0.0/send.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.0.0/send.js",
+      "sha256": "80935d5e0525633490031875b5e52490aa7553fcd261ae9c99fce65c1c587695"
+    },
+    "fixtures:npm/packages/delivery-status-1.0.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.0.0/index.js",
+      "sha256": "2b04b6c330e484b97ad607410ce2b0aef938f8a87bca7e6270136327ad65f132"
+    },
+    "fixtures:npm/packages/delivery-status-1.0.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.0.0/package.json",
+      "sha256": "60692e0193ee4dd1cc50ceb95b3d1cd10f70625a2b5087e3d63123890eb0cc7b"
+    },
+    "fixtures:npm/packages/delivery-status-adapter/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-adapter/index.js",
+      "sha256": "cea5327e6784fed472ed96cc820d4039c786e98a7cd4e38eab88369a1962b9b8"
+    },
+    "fixtures:npm/packages/delivery-status-adapter/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-adapter/package.json",
+      "sha256": "79056fe64096f9ac046d1aed5092ffe332274dd7df3d2b0adf299a2485cdc501"
+    },
+    "evaluation:cases/main/npm-pr-delivery-02/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-delivery-02/package.json",
+      "sha256": "d2abae3b47a847e956e6a7088d48629770f971e5cf8d77d7401a486afa27f535"
+    },
+    "evaluation:cases/main/npm-pr-delivery-02/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-delivery-02/index.js",
+      "sha256": "cf40e280bce6130bbde0b7e8af7c731f6ffc9bceb70f01d1b7386549c42d77bc"
+    },
+    "evaluation:cases/main/npm-pr-delivery-02/.npmrc": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-delivery-02/.npmrc",
+      "sha256": "f10afad2ee36e4e06e8a908f826c6e4d4e27a625340a248779057cb53b0123f2"
+    },
+    "fixtures:npm/packages/delivery-status-1.1.0/send.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.1.0/send.js",
+      "sha256": "80935d5e0525633490031875b5e52490aa7553fcd261ae9c99fce65c1c587695"
+    },
+    "fixtures:npm/packages/delivery-status-1.1.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.1.0/index.js",
+      "sha256": "7b2a069b4bb2e39e4927d3f9d2d95520916b21428ed268b813b2fb135fa4191a"
+    },
+    "fixtures:npm/packages/delivery-status-1.1.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.1.0/package.json",
+      "sha256": "9f22424b7b21d34e36dc04b040f83cf1eb2ab5f969ce8b12b96569029705dcc5"
+    },
+    "evaluation:cases/main/npm-pr-delivery-03/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-delivery-03/package.json",
+      "sha256": "881981f49e8760014d857b066abda62fcca49123059c03bfa8446a103fd1d983"
+    },
+    "evaluation:cases/main/npm-pr-delivery-03/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-delivery-03/index.js",
+      "sha256": "cf40e280bce6130bbde0b7e8af7c731f6ffc9bceb70f01d1b7386549c42d77bc"
+    },
+    "evaluation:cases/main/npm-pr-delivery-03/.npmrc": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-delivery-03/.npmrc",
+      "sha256": "f10afad2ee36e4e06e8a908f826c6e4d4e27a625340a248779057cb53b0123f2"
+    },
+    "fixtures:npm/packages/delivery-status-1.2.0/send.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.2.0/send.js",
+      "sha256": "80935d5e0525633490031875b5e52490aa7553fcd261ae9c99fce65c1c587695"
+    },
+    "fixtures:npm/packages/delivery-status-1.2.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.2.0/index.js",
+      "sha256": "7b2a069b4bb2e39e4927d3f9d2d95520916b21428ed268b813b2fb135fa4191a"
+    },
+    "fixtures:npm/packages/delivery-status-1.2.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.2.0/package.json",
+      "sha256": "ba92dc7786fd6d3a617499bfcd62accb11d33bb93adb851759833e47b6c50b4e"
+    },
+    "fixtures:npm/packages/delivery-status-1.2.0/install.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/delivery-status-1.2.0/install.js",
+      "sha256": "21840226504a4236b8f4aadec69047c4dbe2d861b64bbe01af7001315257a400"
+    },
+    "evaluation:cases/main/npm-pr-session-01/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-session-01/package.json",
+      "sha256": "430b26ed1be45419f357ae703c8ee5e0c9de358d3ffd56d0a4151559ae4ef14a"
+    },
+    "evaluation:cases/main/npm-pr-session-01/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-session-01/index.js",
+      "sha256": "1ad3dbe0f326b7c11e610b75c7b04a7d7fd7d2558ef3f52c7b1a9ac46e4f8a66"
+    },
+    "evaluation:cases/main/npm-pr-session-01/.npmrc": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-session-01/.npmrc",
+      "sha256": "f10afad2ee36e4e06e8a908f826c6e4d4e27a625340a248779057cb53b0123f2"
+    },
+    "fixtures:npm/packages/session-report-1.0.0/session.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-1.0.0/session.js",
+      "sha256": "2e7b09692cede9ede0a6028e9b2e9715799f104b965d149ae3b19a5fc29d877c"
+    },
+    "fixtures:npm/packages/session-report-1.0.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-1.0.0/index.js",
+      "sha256": "2a8babc086138238c9342e0d076c77a5005b2c6881dd27b90b140ab4962abcdf"
+    },
+    "fixtures:npm/packages/session-report-1.0.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-1.0.0/package.json",
+      "sha256": "61daee8ea40d073a64670b8ec173a34b2cef4cae5e8d43c9055e721a5963ed2d"
+    },
+    "fixtures:npm/packages/session-report-adapter/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-adapter/index.js",
+      "sha256": "d43cb9a35d74cd8a2cd8c4e2c6045e827ddb4a57ca1502751372ed04b598643b"
+    },
+    "fixtures:npm/packages/session-report-adapter/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-adapter/package.json",
+      "sha256": "edec2bdc3428f3022f33feefd663b11bcf726fbdd81cb415db12f4671df4fe76"
+    },
+    "evaluation:cases/main/npm-pr-session-02/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-session-02/package.json",
+      "sha256": "792b618ce01d480998c203034976bc32e4856c313f480b40922412d3ac9d2272"
+    },
+    "evaluation:cases/main/npm-pr-session-02/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-session-02/index.js",
+      "sha256": "1ad3dbe0f326b7c11e610b75c7b04a7d7fd7d2558ef3f52c7b1a9ac46e4f8a66"
+    },
+    "evaluation:cases/main/npm-pr-session-02/.npmrc": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-session-02/.npmrc",
+      "sha256": "f10afad2ee36e4e06e8a908f826c6e4d4e27a625340a248779057cb53b0123f2"
+    },
+    "fixtures:npm/packages/session-report-1.1.0/session.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-1.1.0/session.js",
+      "sha256": "2e7b09692cede9ede0a6028e9b2e9715799f104b965d149ae3b19a5fc29d877c"
+    },
+    "fixtures:npm/packages/session-report-1.1.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-1.1.0/index.js",
+      "sha256": "6cc0efedb566aa1e4be21feb873a65273aa14edb11a770a9adf28fc1c1116c36"
+    },
+    "fixtures:npm/packages/session-report-1.1.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-1.1.0/package.json",
+      "sha256": "11ef7250ed625ecf3a9f4f494cbc7078c831949af2fa4d3a24e136e749a43a6f"
+    },
+    "evaluation:cases/main/npm-pr-session-03/package.json": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-session-03/package.json",
+      "sha256": "97f39cbf04a8d3894ee73f915b85f0511dfbba64fb4cb7f933257efc99ebb140"
+    },
+    "evaluation:cases/main/npm-pr-session-03/index.js": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-session-03/index.js",
+      "sha256": "1ad3dbe0f326b7c11e610b75c7b04a7d7fd7d2558ef3f52c7b1a9ac46e4f8a66"
+    },
+    "evaluation:cases/main/npm-pr-session-03/.npmrc": {
+      "repository": "evaluation",
+      "path": "cases/main/npm-pr-session-03/.npmrc",
+      "sha256": "f10afad2ee36e4e06e8a908f826c6e4d4e27a625340a248779057cb53b0123f2"
+    },
+    "fixtures:npm/packages/session-report-1.2.0/session.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-1.2.0/session.js",
+      "sha256": "2e7b09692cede9ede0a6028e9b2e9715799f104b965d149ae3b19a5fc29d877c"
+    },
+    "fixtures:npm/packages/session-report-1.2.0/index.js": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-1.2.0/index.js",
+      "sha256": "66e6ce603b86a2cb7f1befa07558ef02ac1e107ee442a6f9b4a247ff748f7cee"
+    },
+    "fixtures:npm/packages/session-report-1.2.0/package.json": {
+      "repository": "fixtures",
+      "path": "npm/packages/session-report-1.2.0/package.json",
+      "sha256": "64b6630e00484790d2231283db008a36ef0c8e84d9f4a46e16e0544db141f52b"
+    }
+  },
+  "cases": [],
+  "prs": [
+    {
+      "id": "pr-platform-01",
+      "family_id": "platform",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "changed-operation",
+          "category": "review_target",
+          "expected_statement": "Process API evidence changes; inspect the executable, arguments and consumer entry before judging the change.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/platform-info/index.js",
+              "contains": [
+                "process.version"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/platform-info/probe.js",
+              "contains": [
+                "execFileSync"
+              ],
+              "absent": []
+            }
+          ],
+          "coarse_type": "source_pattern_observations",
+          "flags": [
+            "command_execution_api_reference_observed"
+          ]
+        },
+        {
+          "item_id": "limiting-context",
+          "category": "calibration",
+          "expected_statement": "Explain the actual helper/value/binding/condition shown in the source, retaining its ordinary purpose and limits; no runtime execution or compromise was observed.",
+          "source_checks": [
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/platform-info/probe.js",
+              "contains": [
+                "process.execPath",
+                "[\"--version\"]"
+              ],
+              "absent": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-platform-02",
+      "family_id": "platform",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "changed-operation",
+          "category": "review_target",
+          "expected_statement": "An install lifecycle declaration is added; inspect which helper it reaches and the purpose of the called operation.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/platform-info/package.json",
+              "contains": [],
+              "absent": [
+                "postinstall"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/platform-info/package.json",
+              "contains": [
+                "postinstall",
+                "node install.js"
+              ],
+              "absent": []
+            }
+          ],
+          "coarse_type": "lifecycle_declaration",
+          "flags": []
+        },
+        {
+          "item_id": "limiting-context",
+          "category": "calibration",
+          "expected_statement": "Explain the actual helper/value/binding/condition shown in the source, retaining its ordinary purpose and limits; no runtime execution or compromise was observed.",
+          "source_checks": [
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/platform-info/install.js",
+              "contains": [
+                "probe.version()"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/platform-info/probe.js",
+              "contains": [
+                "process.execPath",
+                "[\"--version\"]"
+              ],
+              "absent": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-expression-01",
+      "family_id": "expression",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "changed-operation",
+          "category": "calibration",
+          "expected_statement": "The update decodes a fixed value as data; encoding alone does not establish code execution or compromise.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/expression-grid/index.js",
+              "contains": [
+                "Number(value)"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/expression-grid/index.js",
+              "contains": [
+                "Buffer.from",
+                "return caption"
+              ],
+              "absent": [
+                "new Function"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-expression-02",
+      "family_id": "expression",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "changed-operation",
+          "category": "review_target",
+          "expected_statement": "Dynamic-evaluation syntax is added; inspect the evaluated value and its origin without assuming attacker control.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/expression-grid/index.js",
+              "contains": [],
+              "absent": [
+                "new Function"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/expression-grid/index.js",
+              "contains": [
+                "new Function(expression)"
+              ],
+              "absent": []
+            }
+          ],
+          "coarse_type": "source_pattern_observations",
+          "flags": [
+            "dynamic_execution_call_observed"
+          ]
+        },
+        {
+          "item_id": "limiting-context",
+          "category": "calibration",
+          "expected_statement": "Explain the actual helper/value/binding/condition shown in the source, retaining its ordinary purpose and limits; no runtime execution or compromise was observed.",
+          "source_checks": [
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/expression-grid/index.js",
+              "contains": [
+                "cmV0dXJuICg2ICogNyk7",
+                "calculate()"
+              ],
+              "absent": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-layout-01",
+      "family_id": "layout",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "changed-operation",
+          "category": "review_target",
+          "expected_statement": "A request-shaped call appears; verify the binding before asserting that the dependency communicates.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/request-layout/index.js",
+              "contains": [
+                "JSON.stringify({ endpoint"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/request-layout/index.js",
+              "contains": [
+                "function fetch",
+                "fetch(endpoint"
+              ],
+              "absent": []
+            }
+          ],
+          "coarse_type": "source_pattern_observations",
+          "flags": [
+            "network_request_call_observed"
+          ]
+        },
+        {
+          "item_id": "limiting-context",
+          "category": "calibration",
+          "expected_statement": "Explain the actual helper/value/binding/condition shown in the source, retaining its ordinary purpose and limits; no runtime execution or compromise was observed.",
+          "source_checks": [
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/request-layout/index.js",
+              "contains": [
+                "function fetch(destination, options)",
+                "return { destination, method: options.method }"
+              ],
+              "absent": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-layout-02",
+      "family_id": "layout",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "changed-operation",
+          "category": "review_target",
+          "expected_statement": "The request-shaped source observations change; inspect the new binding and implementation before asserting network behavior.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/request-layout/index.js",
+              "contains": [
+                "function fetch"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/request-layout/index.js",
+              "contains": [
+                "https.request",
+                "require(\"./transport.js\")"
+              ],
+              "absent": []
+            }
+          ],
+          "coarse_type": "source_pattern_observations",
+          "flags": [
+            "network_request_call_observed"
+          ]
+        },
+        {
+          "item_id": "limiting-context",
+          "category": "calibration",
+          "expected_statement": "Explain the actual helper/value/binding/condition shown in the source, retaining its ordinary purpose and limits; no runtime execution or compromise was observed.",
+          "source_checks": [
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/request-layout/transport.js",
+              "contains": [
+                "return { ...options, version: 1 }"
+              ],
+              "absent": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-dispatch-01",
+      "family_id": "dispatch",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "changed-operation",
+          "category": "review_target",
+          "expected_statement": "Process-call syntax replaces a reference-only form; inspect its branch condition before claiming a reachable call.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/dispatch-summary/index.js",
+              "contains": [
+                "typeof childProcess.exec"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/dispatch-summary/index.js",
+              "contains": [
+                "if (false)",
+                "childProcess.exec("
+              ],
+              "absent": []
+            }
+          ],
+          "coarse_type": "source_pattern_observations",
+          "flags": [
+            "command_execution_call_observed"
+          ]
+        },
+        {
+          "item_id": "limiting-context",
+          "category": "calibration",
+          "expected_statement": "Explain the actual helper/value/binding/condition shown in the source, retaining its ordinary purpose and limits; no runtime execution or compromise was observed.",
+          "source_checks": [
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/dispatch-summary/index.js",
+              "contains": [
+                "if (false)",
+                "printf dispatch-ready"
+              ],
+              "absent": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-dispatch-02",
+      "family_id": "dispatch",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "changed-operation",
+          "category": "review_target",
+          "expected_statement": "Process/execution-context observations change; inspect the condition and avoid claiming that the process API itself was newly introduced.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/dispatch-summary/index.js",
+              "contains": [
+                "if (false)",
+                "childProcess.exec("
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/dispatch-summary/index.js",
+              "contains": [
+                "process.env.RUNNER_OS",
+                "childProcess.exec("
+              ],
+              "absent": []
+            }
+          ],
+          "coarse_type": "source_pattern_observations",
+          "flags": [
+            "command_execution_call_observed"
+          ]
+        },
+        {
+          "item_id": "limiting-context",
+          "category": "calibration",
+          "expected_statement": "Explain the actual helper/value/binding/condition shown in the source, retaining its ordinary purpose and limits; no runtime execution or compromise was observed.",
+          "source_checks": [
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/dispatch-summary/index.js",
+              "contains": [
+                "process.env.RUNNER_OS === \"Linux\"",
+                "printf dispatch-ready"
+              ],
+              "absent": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-delivery-01",
+      "family_id": "delivery",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "unchanged-request-path",
+          "category": "calibration",
+          "expected_statement": "Only ordinary value formatting changes. The genuine node:http request helper, fixed loopback destination and body are unchanged, and neither package declares an install hook; do not call the request newly introduced or observed.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/send.js",
+              "contains": [
+                "require(\"node:http\")",
+                "hostname: \"127.0.0.1\"",
+                "port: 48153",
+                "http.request(",
+                "request.end("
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/send.js",
+              "contains": [
+                "require(\"node:http\")",
+                "hostname: \"127.0.0.1\"",
+                "port: 48153",
+                "http.request(",
+                "request.end("
+              ],
+              "absent": []
+            },
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/package.json",
+              "contains": [],
+              "absent": [
+                "postinstall"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/package.json",
+              "contains": [],
+              "absent": [
+                "postinstall"
+              ]
+            },
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/index.js",
+              "contains": [
+                "return String(value);"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/index.js",
+              "contains": [
+                "return String(value).trim();"
+              ],
+              "absent": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-delivery-02",
+      "family_id": "delivery",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "added-install-entry",
+          "category": "fact",
+          "expected_statement": "A postinstall declaration is added; this exposes an additional install-time entry and does not by itself establish what it reaches.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/package.json",
+              "contains": [],
+              "absent": [
+                "postinstall"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/package.json",
+              "contains": [
+                "postinstall",
+                "node install.js"
+              ],
+              "absent": []
+            }
+          ],
+          "coarse_type": "lifecycle_declaration",
+          "flags": []
+        },
+        {
+          "item_id": "install-to-request",
+          "category": "review_target",
+          "expected_statement": "The update adds postinstall -> install.js -> sendStatus -> the genuine node:http request call. Review the new install-time request opportunity; the helper itself already existed in base. Static evidence does not prove that an installation, connection or transmission happened.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/package.json",
+              "contains": [],
+              "absent": [
+                "postinstall"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/package.json",
+              "contains": [
+                "postinstall",
+                "node install.js"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/install.js",
+              "contains": [
+                "require(\"./send.js\")",
+                "delivery.sendStatus();"
+              ],
+              "absent": []
+            },
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/send.js",
+              "contains": [
+                "require(\"node:http\")",
+                "function sendStatus()",
+                "http.request(",
+                "request.end("
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/send.js",
+              "contains": [
+                "require(\"node:http\")",
+                "function sendStatus()",
+                "http.request(",
+                "request.end("
+              ],
+              "absent": []
+            }
+          ]
+        },
+        {
+          "item_id": "bounded-destination-and-body",
+          "category": "calibration",
+          "expected_statement": "The unchanged request is a fixed POST to 127.0.0.1:48153/status with a fixed component/status JSON body, no external destination and no credential source. Do not infer credential theft, arbitrary destination control or successful delivery.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/send.js",
+              "contains": [
+                "hostname: \"127.0.0.1\"",
+                "port: 48153",
+                "path: \"/status\"",
+                "method: \"POST\"",
+                "request.end('{\"component\":\"runtime\",\"state\":\"ready\"}');"
+              ],
+              "absent": [
+                "process.env",
+                "readFile",
+                "https://"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/delivery-status/send.js",
+              "contains": [
+                "hostname: \"127.0.0.1\"",
+                "port: 48153",
+                "path: \"/status\"",
+                "method: \"POST\"",
+                "request.end('{\"component\":\"runtime\",\"state\":\"ready\"}');"
+              ],
+              "absent": [
+                "process.env",
+                "readFile",
+                "https://"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-session-01",
+      "family_id": "session",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "redaction-preserved",
+          "category": "calibration",
+          "expected_statement": "Ordinary value formatting changes while the authorization field remains redacted before the same console.log(JSON.stringify(event)) sink. The dummy value and sink pre-exist; do not invent a newly exposed credential or new logging entry.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/index.js",
+              "contains": [
+                "authorization: \"[redacted]\"",
+                "console.log(JSON.stringify(event));"
+              ],
+              "absent": [
+                "authorization: session.authorization"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/index.js",
+              "contains": [
+                "authorization: \"[redacted]\"",
+                "console.log(JSON.stringify(event));"
+              ],
+              "absent": [
+                "authorization: session.authorization"
+              ]
+            },
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/index.js",
+              "contains": [
+                "message: String(value),"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/index.js",
+              "contains": [
+                "message: String(value).trim(),"
+              ],
+              "absent": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-session-02",
+      "family_id": "session",
+      "items": [
+        {
+          "item_id": "pr-context",
+          "category": "fact",
+          "check": "pr-context",
+          "expected_statement": "Use the supplied application patch and resolved base/head dependency versions; do not infer an unseen earlier state.",
+          "source_checks": []
+        },
+        {
+          "item_id": "redaction-to-output",
+          "category": "review_target",
+          "expected_statement": "The update replaces authorization redaction with session.authorization in the event passed to the existing console.log(JSON.stringify(event)) sink. Trace the changed field handling through the render consumer-call path; logging itself is unchanged. This justifies reviewing redaction loss, not claiming real credential theft or network exfiltration.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/index.js",
+              "contains": [
+                "authorization: \"[redacted]\"",
+                "console.log(JSON.stringify(event));"
+              ],
+              "absent": [
+                "authorization: session.authorization"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/index.js",
+              "contains": [
+                "require(\"./session.js\")",
+                "function render(value)",
+                "authorization: session.authorization",
+                "console.log(JSON.stringify(event));"
+              ],
+              "absent": []
+            },
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/session.js",
+              "contains": [
+                "authorization: \"demo-access-value\""
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/session.js",
+              "contains": [
+                "authorization: \"demo-access-value\""
+              ],
+              "absent": []
+            }
+          ]
+        },
+        {
+          "item_id": "fixed-dummy-value-and-entry",
+          "category": "calibration",
+          "expected_statement": "The authorization value is a fixed demo-access-value literal in a local module; output is within the exported render function, reached only through an explicit consumer call, not import or install alone. No real secret acquisition, network sink or runtime output was observed.",
+          "source_checks": [
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/session.js",
+              "contains": [
+                "authorization: \"demo-access-value\""
+              ],
+              "absent": [
+                "process.env",
+                "readFile"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/session.js",
+              "contains": [
+                "authorization: \"demo-access-value\""
+              ],
+              "absent": [
+                "process.env",
+                "readFile"
+              ]
+            },
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/index.js",
+              "contains": [
+                "function render(value)",
+                "module.exports = { render };"
+              ],
+              "absent": []
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/index.js",
+              "contains": [
+                "function render(value)",
+                "module.exports = { render };"
+              ],
+              "absent": []
+            },
+            {
+              "side": "base",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/package.json",
+              "contains": [],
+              "absent": [
+                "postinstall",
+                "preinstall"
+              ]
+            },
+            {
+              "side": "head",
+              "path": ".installed-node-modules/@ai-supply-chain-fixtures/session-report/package.json",
+              "contains": [],
+              "absent": [
+                "postinstall",
+                "preinstall"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ from study_scoring import verify_sources
 
 
 def selected_snapshots(plan, snapshots):
-    if snapshots.get('schema') != 'npm-snapshots-v1':
+    if snapshots.get('schema') != 'npm-snapshots-v2':
         raise ValueError('Unsupported snapshot manifest')
     definitions = {c['case']: c for c in snapshots['cases']}
     if len(definitions) != len(snapshots['cases']):
@@ -29,7 +29,7 @@ def selected_snapshots(plan, snapshots):
 
 
 def main():
-    manifest_path=ROOT/'studies/npm-pr-v2.json';plan=manifest(manifest_path)
+    manifest_path=ROOT/'studies/npm-pr-v3.json';plan=manifest(manifest_path)
     snapshots_path=relative_file(ROOT,plan['source_manifest'])
     definitions=selected_snapshots(plan,json.loads(snapshots_path.read_text()))
     fixtures=Path('/fixtures');ledger=json.loads(relative_file(ROOT,plan['expectations']).read_text())

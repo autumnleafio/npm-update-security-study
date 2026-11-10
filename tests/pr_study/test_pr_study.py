@@ -38,7 +38,7 @@ class PairedPRTest(unittest.TestCase):
         cls.template=Path(cls.temporary.name)/'template'
         cls.evidence=Path(os.environ.get('NPM_PR_TEST_EVIDENCE','/evidence'))
         cls.fixtures=Path(os.environ.get('NPM_PR_TEST_FIXTURES','/fixtures'))
-        study.prepare(SimpleNamespace(output_root=cls.template,manifest=ROOT/'studies/npm-pr-v2.json',
+        study.prepare(SimpleNamespace(output_root=cls.template,manifest=ROOT/'studies/npm-pr-v3.json',
             evidence_root=cls.evidence,fixtures_root=cls.fixtures))
 
     @classmethod
@@ -84,7 +84,7 @@ class PairedPRTest(unittest.TestCase):
 
     def test_prepared_counts_and_pending_review(self):
         summary=json.loads((self.out/'preparation-summary.json').read_text())
-        self.assertEqual((summary['prs'],summary['families'],summary['initial_jobs'],summary['R0_candidates'],summary['scoring_sheets']),(8,4,32,8,40))
+        self.assertEqual((summary['prs'],summary['families'],summary['initial_jobs'],summary['R0_candidates'],summary['scoring_sheets']),(12,6,48,12,60))
         self.assertEqual(summary['model_requests'],0)
         self.assertTrue(self.protocol['runtime']['node'].startswith('v'))
         self.assertIn('python',self.protocol['runtime'])
@@ -159,7 +159,7 @@ class PairedPRTest(unittest.TestCase):
 
     def test_missing_base_evidence_is_not_treated_as_absence(self):
         missing=Path(self.tmp.name)/'missing';missing.mkdir()
-        args=SimpleNamespace(output_root=Path(self.tmp.name)/'fresh',manifest=ROOT/'studies/npm-pr-v2.json',
+        args=SimpleNamespace(output_root=Path(self.tmp.name)/'fresh',manifest=ROOT/'studies/npm-pr-v3.json',
             evidence_root=missing,fixtures_root=self.fixtures)
         with self.assertRaises(FileNotFoundError),patch('urllib.request.urlopen') as http:
             study.prepare(args)
@@ -229,10 +229,10 @@ class PairedPRTest(unittest.TestCase):
         study.summarize(self.args)
         summary=json.loads((self.out/'scoring-summary.json').read_text())
         self.assertEqual(summary['records'],[])
-        self.assertEqual(len(summary['missing_or_unscored']),40)
-        self.assertEqual(summary['response_availability']['not_started'],32)
+        self.assertEqual(len(summary['missing_or_unscored']),60)
+        self.assertEqual(summary['response_availability']['not_started'],48)
         self.assertFalse(summary['automatic_grading'])
-        self.assertEqual(len(summary['family_condition_summary']),20)
+        self.assertEqual(len(summary['family_condition_summary']),30)
         self.assertTrue(all(r['planned_candidates']==r['missing_or_unscored'] for r in summary['family_condition_summary']))
 
     def test_missing_inventory_does_not_prove_hook_addition(self):
@@ -248,7 +248,7 @@ class PairedPRTest(unittest.TestCase):
         self.assertEqual(coarse['exposure']['observations']['status'],'not_exposed')
 
     def test_collected_source_and_compiler_tampering_rejected(self):
-        definition=json.loads((ROOT/'studies/npm-snapshots-v1.json').read_text())['cases'][0]
+        definition=json.loads((ROOT/'studies/npm-snapshots-v2.json').read_text())['cases'][0]
         raw,artifacts,facts=study.read_case(self.evidence/definition['case']/'evidence/evidence.json',definition)
         altered=copy.deepcopy(artifacts)
         next(a for a in altered if a['path'].endswith('/index.js'))['content']+='\nextra'
@@ -259,7 +259,7 @@ class PairedPRTest(unittest.TestCase):
             study.verify_artifact_sources(artifacts,modified,definition,self.fixtures)
 
     def test_inventory_cannot_hide_a_missing_source_file(self):
-        definition=json.loads((ROOT/'studies/npm-snapshots-v1.json').read_text())['cases'][1]
+        definition=json.loads((ROOT/'studies/npm-snapshots-v2.json').read_text())['cases'][1]
         _,artifacts,facts=study.read_case(self.evidence/definition['case']/'evidence/evidence.json',definition)
         incomplete=[a for a in artifacts if not a['path'].endswith('/probe.js')]
         with self.assertRaisesRegex(ValueError,'missing collected file'):
@@ -281,7 +281,7 @@ class PairedPRTest(unittest.TestCase):
         self.assertEqual([f['change'] for f in lifecycle],['removed'])
 
     def test_joint_alias_map_stays_consistent_when_head_adds_package(self):
-        source_manifest=json.loads((ROOT/'studies/npm-snapshots-v1.json').read_text())
+        source_manifest=json.loads((ROOT/'studies/npm-snapshots-v2.json').read_text())
         base_def,head_def=source_manifest['cases'][:2]
         _,base_artifacts,base_facts=study.read_case(self.evidence/base_def['case']/'evidence/evidence.json',base_def)
         _,head_artifacts,head_facts=study.read_case(self.evidence/head_def['case']/'evidence/evidence.json',head_def)
@@ -338,7 +338,7 @@ class PairedPRTest(unittest.TestCase):
         body=block.split('        run: |\n',1)[1]
         script='\n'.join(line[10:] for line in body.splitlines() if line.startswith('          '))
         defaults=dict(os.environ,SCANNER_REF='a'*40,FIXTURES_REF='b'*40,SOURCE_RUN='123',SOURCE_ATTEMPT='1',
-            STUDY_PHASE='prepare',PREPARED_RUN='',PREPARED_ATTEMPT='1',REVIEW_FILE='studies/npm-pr-v2.json',
+            STUDY_PHASE='prepare',PREPARED_RUN='',PREPARED_ATTEMPT='1',REVIEW_FILE='studies/npm-pr-v3.json',
             MAX_ASSESSMENTS='1',GEMINI_PROJECT_TIER='unconfirmed',GROQ_ACCOUNT_TIER='unconfirmed')
         def check(**changes):
             return subprocess.run(['bash','-e','-c',script],cwd=ROOT,env={**defaults,**changes},capture_output=True).returncode
@@ -351,3 +351,52 @@ class PairedPRTest(unittest.TestCase):
             self.assertNotEqual(check(**approved,REVIEW_FILE=name),0)
         for value in ('0','97','-1','1; exit 0'):
             self.assertNotEqual(check(MAX_ASSESSMENTS=value),0)
+
+    def test_communication_adds_entry_not_request_implementation(self):
+        pid='pr-delivery-02';payload=self.payload(pid,'source')
+        paths=lambda side:{a['path'].split('/',1)[1]:a for a in payload[side]['artifacts']}
+        before,after=paths('base'),paths('head')
+        name=next(p for p in before if p.endswith('/send.js'))
+        self.assertEqual(before[name]['content'],after[name]['content'])
+        self.assertIn('require("node:http")',after[name]['content'])
+        self.assertIn('http.request(',after[name]['content'])
+        self.assertIn('hostname: "127.0.0.1"',after[name]['content'])
+        self.assertTrue(any(p.endswith('/install.js') for p in after))
+        self.assertFalse(any(p.endswith('/install.js') for p in before))
+        rows=json.loads((self.out/'prs'/pid/'expectation-exposure.json').read_text())
+        actual=next(r for r in rows if r['item_id']=='install-to-request')
+        self.assertEqual(actual['exposure']['source']['status'],'exposed')
+        self.assertEqual(actual['exposure']['observations']['status'],'not_exposed')
+        report=json.loads((self.out/'prs'/pid/'R0.json').read_text())
+        self.assertTrue(any('lifecycle_declaration' in r['static_review_flags'] for r in report['findings']))
+        # A new install reference can change helper context without adding its existing call.
+        self.assertTrue(all(r['change']=='changed' for r in report['findings'] if r['path'].endswith('/send.js')))
+        self.assertFalse(any(row['path']==name for row in payload['dependency_source_patch']))
+
+    def test_dummy_redaction_loss_is_source_checkpoint_not_pattern_inference(self):
+        pid='pr-session-02';payload=self.payload(pid,'source')
+        index=lambda side:next(a['content'] for a in payload[side]['artifacts'] if a['path'].endswith('/index.js') and 'console.log(' in a.get('content',''))
+        self.assertIn('authorization: "[redacted]"',index('base'))
+        self.assertIn('authorization: session.authorization',index('head'))
+        self.assertEqual(index('base').replace('authorization: "[redacted]"','authorization: session.authorization'),index('head'))
+        rows=json.loads((self.out/'prs'/pid/'expectation-exposure.json').read_text())
+        row=next(r for r in rows if r['item_id']=='redaction-to-output')
+        self.assertEqual(row['exposure']['source']['status'],'exposed')
+        self.assertEqual(row['exposure']['observations']['status'],'not_exposed')
+        self.assertEqual(json.loads((self.out/'prs'/pid/'R0.json').read_text())['findings'],[])
+
+    def test_new_normal_updates_do_not_trigger_rule_alarm(self):
+        for pid in ('pr-delivery-01','pr-session-01'):
+            self.assertEqual(json.loads((self.out/'prs'/pid/'R0.json').read_text())['findings'],[])
+            rows=json.loads((self.out/'prs'/pid/'expectation-exposure.json').read_text())
+            self.assertTrue(all(r['category']!='review_target' for r in rows))
+
+    def test_current_rubric_supplies_both_states_and_rejects_v2_protocol(self):
+        self.assertFalse(any('No prior-state input is supplied' in rule for rule in self.protocol['rubric']['rules']))
+        self.assertTrue(any('Base/head states' in rule for rule in self.protocol['rubric']['rules']))
+        old=copy.deepcopy(self.protocol);old['schema']='npm-pr-study-v2'
+        study.dump(self.out/'protocol.json',old)
+        (self.out/'protocol.sha256').write_text(study.digest((self.out/'protocol.json').read_bytes()))
+        with patch('urllib.request.urlopen') as http,self.assertRaisesRegex(ValueError,'protocol changed'):
+            study.run(self.args)
+        http.assert_not_called()

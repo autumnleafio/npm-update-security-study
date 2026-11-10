@@ -16,7 +16,7 @@ collection=importlib.util.module_from_spec(spec);spec.loader.exec_module(collect
 
 class CollectionTest(unittest.TestCase):
     def test_only_required_snapshots_are_selected_and_unknowns_rejected(self):
-        snapshots={'schema':'npm-snapshots-v1','cases':[{'case':x} for x in ('unused','head','base')]}
+        snapshots={'schema':'npm-snapshots-v2','cases':[{'case':x} for x in ('unused','head','base')]}
         plan={'prs':[{'base_case':'base','head_case':'head'}]}
         self.assertEqual([c['case'] for c in collection.selected_snapshots(plan,snapshots)],['base','head'])
         with self.assertRaisesRegex(ValueError,'Unknown'):
@@ -36,11 +36,11 @@ class CollectionTest(unittest.TestCase):
             http.assert_not_called()
 
     def test_manifest_selects_exact_retained_package_inventory(self):
-        plan=study.manifest(ROOT/'studies/npm-pr-v2.json')
+        plan=study.manifest(ROOT/'studies/npm-pr-v3.json')
         snapshots=json.loads((ROOT/plan['source_manifest']).read_text())
         selected=collection.selected_snapshots(plan,snapshots)
         wanted={c[k] for c in selected for k in ('package_directory','adapter_directory')}
         actual={'npm/packages/'+p.name for p in Path('/fixtures/npm/packages').iterdir() if p.is_dir()}
         self.assertEqual(wanted,actual)
-        self.assertEqual(len(actual),16)
-        self.assertEqual(len(selected),12)
+        self.assertEqual(len(actual),24)
+        self.assertEqual(len(selected),18)

@@ -1,0 +1,11 @@
+{
+  "name": "session-report-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@ai-supply-chain-fixtures/session-report-adapter": "1.0.0"
+  },
+  "overrides": {
+    "@ai-supply-chain-fixtures/session-report": "1.1.0"
+  }
+}
