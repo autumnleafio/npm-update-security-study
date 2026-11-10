@@ -56,8 +56,11 @@ The [v3 preparation](https://github.com/autumnleafio/ai-supply-chain-eval-target
 
 ## Validation
 
-Local Docker checks passed 41 PR/input-limit/transport tests and eight fixture tests. All 24 semantic payload files and twelve exposure records match v3. The largest selected Gemini request bound is 50,990 under the chosen 65,536 budget; native Gemini tokens and actual account quotas are not measured. All 24 Groq candidate requests exceed the standard Free screen. No real model requests were made.
+Local Docker checks passed 41 PR/input-limit/transport tests and eight fixture tests. All 24 semantic payload files and twelve exposure records match v3. The largest selected Gemini request bound is 50,990 under the chosen 65,536 budget; native Gemini tokens and actual account quotas are not measured. All 24 Groq candidate requests exceed the standard Free screen. No real model requests were made. The [v4 Actions preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42783315622) also passed all 49 tests after fresh collection. Downloaded artifacts verified 182 frozen files, 36 implementation files, 101 source pins, unchanged 24 semantic payloads/twelve exposure records and thirty-six pending sheets. The selected Gemini Free declaration is now reflected in Actions; Groq credentials are unused. Actual API generation remains pending human protocol review. The local copy is `results/npm-pr-v4-readable-20261110-actions-42783315622/`.
 
 ## Next step
 
 Inspect the readable case inputs, original-source mapping and source/observation exposure, then record full human review for the actual frozen v4 protocol. This remains a controlled synthetic study: cases are related and authored with extractor knowledge; fixed loopback/dummy-data mechanisms are not malware positives or representative OSS. One repetition does not establish within-condition stability, and useful human decisions/time savings require separate validation.
+
+
+The concrete review record is `reviews/npm-pr-v4.json`, bound to the verified Actions protocol and still pending. Readable per-case input examples live in the downloaded artifact's `npm-pr-study/prs/<pr-id>/inputs/{source,observations}.evidence.md`; these are the actual model-facing evidence, with the transport prompt frozen alongside. Human approval is recorded only after the researcher supplies it, without treating the prior scoped summary replies as full original-source review.

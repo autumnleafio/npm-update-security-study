@@ -1,0 +1,11 @@
+{
+  "schema": "npm-study-review-v1",
+  "status": "pending",
+  "reviewer": null,
+  "reviewer_type": null,
+  "reviewed_at": null,
+  "protocol_sha256": "9d7af8565f7a7bc78a11e8a46b6e9c1e7f1dbc3c71c5a66e7cb4c7552e672855",
+  "rubric_checked": false,
+  "expectations_checked_against_source": false,
+  "policy_and_case_selection_checked": false
+}
