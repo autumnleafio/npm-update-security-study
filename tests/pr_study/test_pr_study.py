@@ -48,20 +48,12 @@ class PairedPRTest(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory(prefix='pr-test-')
         self.addCleanup(self.tmp.cleanup)
         self.out=Path(self.tmp.name)/'study';shutil.copytree(self.template,self.out)
-        self.args=SimpleNamespace(output_root=self.out,review_file=None,max_assessments=1)
+        self.args=SimpleNamespace(output_root=self.out,max_assessments=1)
         self.protocol=json.loads((self.out/'protocol.json').read_text())
         self.key=json.loads((self.out/'candidate-key.json').read_text())
 
     def payload(self,pid,mode='observations'):
         return json.loads((self.out/'prs'/pid/'inputs'/(mode+'.payload.json')).read_text())
-
-    def synthetic_review(self):
-        # Test-only declaration. The real prepared artifact always stays pending.
-        review=json.loads((self.out/'review.json').read_text())
-        review.update(status='approved',reviewer_type='human',reviewer='synthetic-unit-test-entry',
-            reviewed_at='2026-11-02T00:00:00+00:00',rubric_checked=True,
-            expectations_checked_against_source=True,policy_and_case_selection_checked=True)
-        study.dump(self.out/'review.json',review)
 
     def free(self):
         return patch.dict(os.environ,{'GEMINI_API_KEY':'unit-gemini-key','GROQ_API_KEY':'unit-groq-key',
@@ -165,19 +157,39 @@ class PairedPRTest(unittest.TestCase):
             study.prepare(args)
         http.assert_not_called()
 
-    def test_human_gate_before_http(self):
-        with patch('urllib.request.urlopen') as http,self.free(),self.assertRaisesRegex(ValueError,'Human review'):
+    def test_collection_keeps_human_review_and_scoring_pending(self):
+        before = (self.out/'review.json').read_bytes()
+        self.execute(1)
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual((self.out/'review.json').read_bytes(), before)
+        self.assertFalse((self.out/'review-used.json').exists())
+        context = json.loads((self.out/'collection-context.json').read_text())
+        self.assertEqual(context['human_adjudication'], 'pending')
+        self.assertEqual(context['human_review_policy'], study.HUMAN_REVIEW_POLICY)
+        self.assertTrue(all(json.loads(p.read_text())['status']=='pending'
+                            for p in (self.out/'scoring').glob('*.json')))
+
+    def test_collection_does_not_require_a_human_attestation_file(self):
+        (self.out/'review.json').unlink()
+        self.execute(1)
+        self.assertEqual(len(self.requests), 1)
+
+    def test_review_timing_must_match_frozen_collection_policy(self):
+        protocol = copy.deepcopy(self.protocol)
+        protocol['human_review_policy']['timing'] = 'before_collection'
+        study.dump(self.out/'protocol.json', protocol)
+        (self.out/'protocol.sha256').write_text(study.digest((self.out/'protocol.json').read_bytes()))
+        with patch('urllib.request.urlopen') as http, self.assertRaisesRegex(ValueError, 'review timing'):
             study.run(self.args)
         http.assert_not_called()
 
     def test_selected_account_checked_before_first_request(self):
-        self.synthetic_review()
         with self.free(),patch.dict(os.environ,{'GEMINI_PROJECT_TIER':'unconfirmed'}),patch('urllib.request.urlopen') as http:
             with self.assertRaisesRegex(ValueError,'Every selected provider'):study.run(self.args)
         http.assert_not_called()
 
     def test_gemini_input_conditions_share_frozen_wire_messages(self):
-        self.synthetic_review();self.execute(2)
+        self.execute(2)
         results=[json.loads(p.read_text()) for p in (self.out/'samples').glob('*/result.json')]
         self.assertEqual(len(results),2)
         self.assertTrue(all(r['status']=='recorded' and r['completion_attempts']==1 for r in results))
@@ -199,7 +211,6 @@ class PairedPRTest(unittest.TestCase):
                 self.assertFalse(body['include_reasoning'])
 
     def test_413_terminal_and_failed_attempt_consumes_cap(self):
-        self.synthetic_review()
         def fail(request,timeout=None):
             raise urllib.error.HTTPError(request.full_url,413,'Payload Too Large',{},io.BytesIO(b'unit-gemini-key unit-groq-key TPM'))
         with self.free(),patch('urllib.request.urlopen',side_effect=fail) as http,patch('time.sleep'):
@@ -220,7 +231,7 @@ class PairedPRTest(unittest.TestCase):
         http.assert_not_called()
 
     def test_recorded_initial_response_cannot_be_rewritten(self):
-        self.synthetic_review();self.execute(1)
+        self.execute(1)
         entry=next(e for e in self.key if e.get('job_id')==self.protocol['jobs'][0]['id'])
         (self.out/'blind-candidates'/entry['candidate_id']/'initial.md').write_text('changed')
         with self.assertRaisesRegex(ValueError,'durable response receipt'):study.verify_frozen(self.out)
@@ -322,7 +333,7 @@ class PairedPRTest(unittest.TestCase):
         workflow=(ROOT/'.github/workflows/npm-pr-study.yml').read_text()
         self.assertIn('workflow_dispatch:',workflow)
         self.assertNotIn('pull_request:',workflow)
-        preparation=workflow.split('      - name: Run bounded reviewed PR assessments',1)[0]
+        preparation=workflow.split('      - name: Run bounded PR assessments',1)[0]
         self.assertNotIn('secrets.GEMINI_API_KEY',preparation)
         self.assertNotIn('secrets.GROQ_API_KEY',preparation)
         self.assertIn("if: inputs.phase == 'evaluate'",workflow)
@@ -332,7 +343,7 @@ class PairedPRTest(unittest.TestCase):
         self.assertEqual(compose.count('network_mode: none'),3)
         self.assertIn('profiles: [api-pr]',compose)
 
-    def test_actual_workflow_preflight_checks_accounts_refs_and_paths(self):
+    def test_actual_workflow_preflight_checks_accounts_refs_and_caps(self):
         workflow=(ROOT/'.github/workflows/npm-pr-study.yml').read_text()
         block=workflow.split('      - name: Validate pinned source selection\n',1)[1].split('\n      - ',1)[0]
         body=block.split('        run: |\n',1)[1]
@@ -348,8 +359,8 @@ class PairedPRTest(unittest.TestCase):
         approved={'STUDY_PHASE':'evaluate','PREPARED_RUN':'123','GEMINI_PROJECT_TIER':'free','GROQ_ACCOUNT_TIER':'free'}
         self.assertEqual(check(**approved),0)
         self.assertEqual(check(**{**approved,'GROQ_ACCOUNT_TIER':'unconfirmed'}),0)
-        for name in ('../escape.json','/tmp/review.json','missing.json'):
-            self.assertNotEqual(check(**approved,REVIEW_FILE=name),0)
+        self.assertNotIn('review_file:', workflow)
+        self.assertNotIn('--review-file', workflow)
         for value in ('0','97','-1','1; exit 0'):
             self.assertNotEqual(check(MAX_ASSESSMENTS=value),0)
 
@@ -403,7 +414,7 @@ class PairedPRTest(unittest.TestCase):
         http.assert_not_called()
 
     def test_unselected_groq_account_does_not_block_gemini(self):
-        self.synthetic_review();self.requests=[]
+        self.requests=[]
         with self.free(),patch.dict(os.environ,{'GROQ_API_KEY':'','GROQ_ACCOUNT_TIER':'unconfirmed'}),patch('urllib.request.urlopen',side_effect=self.fake_http) as http,patch('time.sleep'):
             study.run(self.args)
         self.assertEqual(http.call_count,1)
@@ -433,7 +444,6 @@ class PairedPRTest(unittest.TestCase):
         self.assertEqual(report['generation_requests'],0)
 
     def test_budget_gate_blocks_http_before_submission(self):
-        self.synthetic_review()
         with self.free(),patch('npm_pr_study.require_fit',side_effect=ValueError('Input/output budget exceeded')),patch('urllib.request.urlopen') as http:
             with self.assertRaisesRegex(ValueError,'budget exceeded'):study.run(self.args)
         http.assert_not_called()

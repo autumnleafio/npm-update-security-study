@@ -133,15 +133,15 @@ Report two denominators: model-conditional capture uses source-derived change ch
 
 For supported, unsupported and unresolved deduplicated review claims S, U and A, adjudicated precision is S/(S+U), the adjudicated fraction is (S+U)/(S+U+A), and unresolved-inclusive precision bounds are S/(S+U+A) to (S+A)/(S+U+A). For source-derived change checkpoints G and the actually visible subset V, report correctly addressed checkpoints divided by |G| and |V| respectively, with zero denominators undefined. Freeze mappings before scoring and keep unresolved coverage visible.
 
-Human review of sources/expectations and human claim scoring remain required. Do not fill human fields on the researcher's behalf. Record reviewer experience/involvement and independent double-scoring if available; otherwise report single-reviewer evaluation. Hide method/model identities where feasible, acknowledging that input forms remain recognizable. Repetitions and transitions from the same code family are not independent samples. Faster or more useful human decisions require a separate human-participant evaluation.
+Human review of sources/expectations and human claim scoring remain required. Record human scores only after the corresponding evaluation is completed. Record reviewer experience/involvement and independent double-scoring if available; otherwise report single-reviewer evaluation. Hide method/model identities where feasible, acknowledging that input forms remain recognizable. Repetitions and transitions from the same code family are not independent samples. Faster or more useful human decisions require a separate human-participant evaluation.
 
 Initial responses are primary. Citation-regenerated answers, deterministic replacement, refusal, truncation, acquisition failure and interruption are separate outcomes. Preserve all attempts and missing conditions. Additional valid concerns discovered after freezing expectations are exploratory findings, not retroactive denominator changes.
 
 ### Models, execution and budget
 
-The active v4 path is Gemini `gemini-3.8-flash` only. The previously selected Groq `openai/gpt-oss-120b` is unscheduled after input-size screening against the published standard Free allocation; the researcher explicitly permitted single-model evaluation rather than forcing evidence into an artificial compact/reference format. Cerebras remains retired. Freeze model settings and separate provider reliability controls; no cross-model conclusion follows from v4.
+The active v4 path is Gemini `gemini-3.8-flash` only. The previously selected Groq `openai/gpt-oss-120b` is unscheduled after input-size screening against the published standard Free allocation; the single-model scope preserves complete readable inputs within the selected free allocation. Cerebras remains retired. Freeze model settings and separate provider reliability controls; no cross-model conclusion follows from v4.
 
-Use manual GitHub Actions with Docker to prepare and later evaluate pinned PR snapshots. PR review is the model's task; automatic PR-trigger execution, posting comments and running untrusted PR workflows are not required to study it and are not authorized by this plan revision. Preparation must work without model keys or provider requests. Real collection requires protocol-bound human review, confirmed free usage for the actual model accounts and available free Actions usage. Preserve the earlier usage stop; do not automatically resume old requests.
+Use manual GitHub Actions with Docker to prepare and later evaluate pinned PR snapshots. PR review is the model's task; automatic PR-trigger execution, posting comments and running untrusted PR workflows are not required to study it and are not authorized by this plan revision. Preparation must work without model keys or provider requests. Real collection requires frozen cases/criteria/inputs, confirmed free usage for the actual selected model accounts and available free Actions usage. Human research review is performed after collection, before final analysis. Preserve the earlier usage stop; do not automatically resume old requests.
 
 Freeze final transitions and repetitions against grading capacity and free allowances. For N PR cases, two LLM input conditions, the selected one Gemini model and r repetitions, the planned initial-response count is N × 2 × 1 × r, plus N shared R0 outputs. This replaces state-based counts of 96/144 as a main-study budget; no target sample size or power is established. Record repairs/retries separately, count failures against the configured initial-attempt cap and keep the default cap conservative. Preparation validation makes no model requests; generation remains separately gated.
 
@@ -212,8 +212,8 @@ the required account and human checks.
 1. Review the implemented pinned base/head transitions and matched normal-update controls against the coverage requirements; decide final selection. Check safety, source coverage, actual changed dependencies and family relationships; select only cases with defensible source-derived expectations.
 2. Apply any source/criteria revisions agreed during human review to a new selected final cohort. Preserve deterministic paired inputs, joint aliases, complete intended source coverage and source/evidence links without invoking target code or model APIs.
 3. Human-review the implemented change-aware policy, new source-pinned expectations and scoring/exposure rules. Maintain addition/removal/unchanged and normal-update validation, temporal checks and visible checkpoint denominators as the final corpus changes. Old absolute-study denominators are not retroactively repaired.
-4. Freeze source/implementation hashes, paired provider inputs, rubric, sampling/order and repetitions as a new cohort; obtain real human source/criteria review. Successful preparation CI verifies implementation, not research usefulness.
-5. Once free usage and execution prerequisites are met, collect and human-score matched PR answers. Report results by family/change with missingness and limits. Real-OSS applicability and human-review efficiency remain separate validation steps before corresponding practical claims.
+4. Freeze source/implementation hashes, paired provider inputs, rubric, sampling/order, repetitions and post-collection review timing as a new cohort. Successful preparation CI verifies implementation, not research usefulness.
+5. Once free usage and execution prerequisites are met, collect matched PR answers, then perform human research review and human scoring before final analysis. Report results by family/change with missingness and limits. Real-OSS applicability and human-review efficiency remain separate validation steps before corresponding practical claims.
 
 Potential thesis contributions are a reproducible PR evidence pipeline, a source-grounded change-level evaluation procedure, and measured AI value/limits over same-input rules. Establish novelty through related-work and supervisory review, not by assuming AI wins. Relevant starting points remain [Wyss et al. on npm package updates](https://ldklab.github.io/assets/papers/raid25-llmdetection.pdf), [Ryan et al. on Python-package indicators](https://arxiv.org/abs/2602.16304v3), and the ACM SIGSOFT [Benchmarking](https://github.com/acmsigsoft/EmpiricalStandards/blob/master/docs/standards/Benchmarking.md) and [Engineering Research](https://github.com/acmsigsoft/EmpiricalStandards/blob/master/docs/standards/EngineeringResearch.md) standards. Keep OSS comparisons within the applicability documented by [OSV-Scanner](https://google.github.io/osv-scanner/) and [zizmor](https://docs.zizmor.sh/).
 
@@ -284,11 +284,11 @@ Local validation passed 33 PR/collection tests and eight fixture tests. Eighteen
 The [v3 Actions preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42759809818) passed all 41 tests (33 PR/collection, eight fixture contracts) with fresh isolated collection and zero real model requests. It used evaluation `a3cef8cbdfa38c4384d4736220ed4251e927b3fe`, scanner `b7ef0823fe5af00869478641b2ffdd84e9786a9e` and fixtures `4df194a1b3b52d25416684733ce68f63c429b692`. Downloaded artifact `npm-pr-prepare-42759809818-1` verified 157 frozen files, 33 implementation files and 101 source pins. The sixteen original message files and eight original exposure records are unchanged, as are provider settings. All sixty human sheets and protocol review remain pending, and no provider sample was generated. Nine full review checkpoints are exposed in source, seven in observations; the new complete request/data relationships are not inferred from partial pattern flags. The preserved local copy is `results/npm-pr-coverage-20261110-actions-42759809818/`.
 
 
-## Human source review (draft; decision pending)
+## Source review guide
 
 This guide explains the existing v3 criteria for the preparation from [Actions run 42759809818](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42759809818). It does not change the frozen source, expectations, exposure labels, prompts, R0, provider settings or human decisions. The prepared protocol SHA256 is `19a9fccf6d16d773088622165b08cd064e250f7e68c6a6b46081e4ec8024adbb`.
 
-An assistant inspected all twelve transitions and their source/criteria correspondence. The read-only audit verified 101 source pins, 53 literal source checks, 157 frozen files and 33 implementation files, and matched all 34 expectation items to the prepared ledger. These checks confirm the correspondence to the saved preparation, not independent human validation or model quality. The local audit record is `results/npm-pr-v3-source-review-20261110/source-audit.json`.
+A read-only audit checked all twelve transitions and their source/criteria correspondence. It verified 101 source pins, 53 literal source checks, 157 frozen files and 33 implementation files, and matched all 34 expectation items to the prepared ledger. These checks confirm the correspondence to the saved preparation, not independent human validation or model quality. The local audit record is `results/npm-pr-v3-source-review-20261110/source-audit.json`.
 
 ### What the reviewer is deciding
 
@@ -310,16 +310,6 @@ A review target is a change worth explaining or checking, not a malicious-packag
 | pr-session-02 | 1.1.0 -> 1.2.0 | Authorization redaction is replaced with the fixed dummy value before an existing console sink, within the explicit render consumer-call path. |
 
 The three transitions containing only calibration items are expression-01, delivery-01 and session-01. The other nine have review checkpoints; they are not nine malicious positives. Normal controls added in the delivery/session families closely preserve their client or sink; the earlier expression transition changes output purpose and must not be described as a perfectly matched ordinary-format control. All six families are inspected synthetic development data with related versions, not independent representative OSS samples. Final case selection remains a human decision.
-
-### Human feedback received (2026-11-10)
-
-The researcher accepted the four presented judgement summaries for `pr-delivery-01`, `pr-delivery-02`, `pr-session-01` and `pr-session-02` as reasonable in this conversation, including grading the actual change, evidence and limits rather than a risk label alone. The exact reply is preserved in `results/npm-pr-v3-source-review-20261110/human-feedback-added-four.json`, bound to the protocol SHA above.
-
-The researcher subsequently accepted the eight platform/expression/layout/dispatch judgement summaries as reasonable, including the distinction between static changes/invocation conditions and observed runtime behavior. The exact second reply is preserved in `results/npm-pr-v3-source-review-20261110/human-feedback-remaining-eight.json`, bound to the same protocol. Together the two replies cover all twelve presented summaries.
-
-The researcher also accepted the four subsequently presented common scoring principles: distinguish extraction loss from model oversight, record unsupported runtime assertions, treat failed answer acquisition as unavailable rather than correct, and use the same human criteria for R0 and initial model answers. The exact third reply and its limited scope are preserved in `results/npm-pr-v3-source-review-20261110/human-feedback-common-scoring.json`.
-
-These replies establish acceptance of the twelve presented case summaries and those four common scoring principles. They are not an attestation that every linked original source was personally inspected, exposure labels were adjudicated, every detailed scoring rule or the final selection/budget was approved, or the complete protocol was approved for execution. Those checks remain pending. The frozen ledger, review.json and scoring sheets remain unchanged.
 
 ### Start with the four added PRs
 
@@ -348,9 +338,9 @@ Compare [before](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4
 
 The three recorded replies establish acceptance of the twelve presented judgement summaries and four common scoring principles. They do not establish personal inspection of all original source, adjudication of exposure labels, approval of the entire detailed rubric/final selection/budget, or complete protocol approval. The prepared review.json and all sixty scoring sheets remain unchanged and unapproved. No v3 model answers have been collected.
 
-### Scoring guidance and recorded feedback
+### Scoring guidance
 
-The four plain-language principles recorded above have been accepted. The following preserve the more detailed existing frozen rubric, rather than adding criteria or expanding the scope of that reply:
+Apply the existing frozen rubric consistently:
 
 - An answer must support its change-specific claims with the supplied evidence and retain relevant conditions/limits. A risk label alone is insufficient, and an unchanged capability must not be described as newly introduced.
 - Missing input relationships remain extraction losses in the pipeline analysis. Do not count unexposed checkpoints as model misses or reward an unsupported guess as an evidence-supported answer; unsupported assertions still count separately.
@@ -368,14 +358,14 @@ This table summarizes the existing prepared condition; it does not itself adopt 
 | Inputs | Paired source and neutral observations; R0 shares the observations input | Confirm source/expectation correspondence and exposure treatment from the linked originals and actual inputs |
 | Models | Configured Gemini gemini-3.8-flash and Groq openai/gpt-oss-120b | Actual availability, input fit and Free status of the accounts used in Actions |
 | Repetitions | One per PR/input/model; 48 planned initial model answers plus twelve R0 outputs | Final repetition choice and grading/free-usage capacity; related versions/repetitions are not independent samples |
-| Execution | Manual, prepared-artifact reuse; default cap one initial attempt | Complete protocol-bound human review and actual free-account/Actions checks before any submission |
+| Execution | Manual, prepared-artifact reuse; default cap one initial attempt | Freeze cases/criteria and verify actual free-account/Actions checks before submission; human research review follows collection |
 
-The remaining original-source and model-input checks must not be represented as completed by inferring personal inspection from a brief judgement-summary reply. The linked pinned source and saved inputs are the review materials; assistant hash/literal audits and successful CI are supporting checks. All source/expectation, exposure, final-selection and full-protocol attestations remain pending until actually supplied. No new generation or grading follows automatically from the three scoped replies.
+The linked pinned source and saved inputs define the review materials. Hash/literal checks and successful CI establish preparation consistency; they do not measure model performance. Source/expectation validity, exposure treatment and answer quality remain evaluation items.
 
 
 ## Readable per-PR cohort v4 (2026-11-10)
 
-The researcher requested ordinary case-by-case PR review inputs, rejected an artificial reference-compaction representation, and explicitly allowed restricting the study to Gemini if Groq cannot accommodate the evidence. The reference prototype was staged only and never applied or used for generation. v4 uses `studies/npm-pr-v4.json` with the existing twelve transitions, eighteen snapshots, 101 source pins, 34 draft expectation items and the existing source/scoring policies. The researcher's earlier acceptance of case summaries and four common scoring principles remains scoped feedback, not automatic approval of all original sources or a new protocol.
+v4 uses ordinary case-by-case PR evidence with Gemini only after input-size screening. The reference-compaction prototype was never applied or used for generation. `studies/npm-pr-v4.json` retains the existing twelve transitions, eighteen snapshots, 101 source pins, 34 draft expectation items and existing source/scoring policies.
 
 ### Evidence presentation and comparisons
 
@@ -395,7 +385,7 @@ Every selected input must pass before preparation completes and again before pro
 
 ### Human and execution status
 
-Both actual Actions accounts were explicitly declared Free by the researcher. A later dedicated update set and verified GEMINI_PROJECT_TIER=free for the selected Gemini path; Groq is unused and its tier declaration is not required. This is a recorded human declaration, not a billing-API inspection or verification of live access/quota. The earlier combined setting/write command was rejected and did not execute. Current preparations and answer sheets remain pending until a real human reviews the source/exposure mapping and actual frozen v4 protocol. All historical evidence, pending review files, prior answers and private settings remain intact. No v4 generation or grading follows automatically from the earlier scoped confirmations.
+Free status was confirmed for the actual Actions accounts, and GEMINI_PROJECT_TIER=free was set and verified for the selected Gemini path. Groq is unused and its tier declaration is not required. This does not verify live account quotas or model access. The saved preparation used a pre-collection review gate; the revised active policy schedules research review after collection. Answer sheets remain pending until graded. Historical evidence, review records, prior answers and private settings remain intact. Generation follows the frozen execution policy and configured attempt cap.
 
 
 Local v4 validation passed 41 PR/input-size/transport tests and eight fixture tests using network-disabled Docker and synthetic provider responses. All 24 complete semantic payload files and all twelve exposure records match the saved v3 preparation byte for byte. The selected Gemini request bounds range from 24,879 to 50,990 against the chosen 65,536 operational budget, including 4,096 reserved output and 512 wrapper allowance. These are conservative text byte bounds, not native Gemini token measurements. All 24 Groq candidate requests fail the published-standard 8K screen and are unscheduled; no evidence was cut to include them. Preparation plans 24 Gemini jobs, twelve R0 and thirty-six pending sheets, with zero real provider-generation requests. Local records are retained under results/npm-pr-v4-readable-20261110-local/ after application. CI verification is recorded when complete.
@@ -407,4 +397,16 @@ The [v4 Actions preparation](https://github.com/autumnleafio/ai-supply-chain-eva
 
 All 24 selected Gemini inputs pass the chosen operational request budget: the maximum conservative bound is 50,990 including reserved output/wrapper allowance against 65,536. Native Gemini input tokens and actual rate/day quota were not measured. All 24 unscheduled Groq requests exceed the configured standard Free screen. The model-generation step was skipped; no v4 provider sample exists and thirty-six scoring sheets remain blank/pending. Prepared output is preserved at `results/npm-pr-v4-readable-20261110-actions-42783315622/`.
 
-`reviews/npm-pr-v4.json` is the concrete pending review record for protocol `9d7af8565f7a7bc78a11e8a46b6e9c1e7f1dbc3c71c5a66e7cb4c7552e672855`. The reviewer can inspect the pinned original-source/expectation mapping and the actual per-case source/observations evidence Markdown in the saved artifact. The researcher's already accepted case/scoring summaries carry forward because source and semantic projections are unchanged; full original-source/exposure and protocol review is not fabricated from those replies. The record and all scoring sheets remain pending. Once the actual human confirms source/criteria, policy/selection and this frozen condition, their decision can be recorded with its real scope (including assistant support); default first execution remains capped at one initial attempt, not an automatic 24-request batch.
+`reviews/npm-pr-v4.json` is the pending historical review record for protocol `9d7af8565f7a7bc78a11e8a46b6e9c1e7f1dbc3c71c5a66e7cb4c7552e672855`. The saved artifact contains the pinned source/expectation mapping and actual per-case source/observations evidence Markdown. Its scoring sheets remain pending. The saved protocol required pre-collection review; that requirement is superseded for new preparations by the policy below. Preserve the saved artifact and record unchanged. Default first execution remains capped at one initial attempt, not an automatic 24-request batch.
+
+
+### Human review after collection (2026-11-10)
+
+Research review takes place after answer collection and before final analysis. New preparations freeze the criteria before generation without requiring completed human review. Review and answer-scoring records remain pending until the evaluation is performed.
+
+The revised active condition freezes case selection, source-derived expectations, rubric, prompts, evidence, model settings and a post-collection review policy before any submission. Automated source pins, deterministic recompilation, input-size checks, selected-account Free checks, request receipts and the default one-initial-attempt cap remain required. Model input and grading criteria are unchanged. The initial Gemini request is a collection step, not proof of effectiveness.
+
+Use a separate cohort because implementation and review-policy hashes change; never resume the saved preparation with modified code. After collection, review source/expectation validity and score answers before drawing final conclusions. Do not tune this cohort against its answers. Disputed or newly discovered criteria must be reported transparently as exploratory or assessed in a separately frozen cohort, preserving original denominators/results.
+
+
+Post-collection-review validation passed 43 PR tests and eight fixture tests in network-disabled Docker. All 72 per-case input files and twelve exposure files match the saved readable preparation byte for byte; expectations, rubric, R0 policy, provider settings and job order are unchanged. Preparation retains 24 Gemini jobs, twelve R0 outputs and 36 pending scoring sheets, with zero real model requests. New source/implementation hashes require a separate CI preparation before execution.

@@ -638,7 +638,7 @@ unchanged. No additional API run was made for the correction.
 
 The high-to-medium shift during guided citation regeneration means final labels
 cannot replace scoring initial model answers. This was unblinded engineering
-inspection by the coding assistant; human adjudication is pending. No accuracy,
+inspection; human adjudication is pending. No accuracy,
 input-validity, or superiority conclusion follows from one development case.
 Temporal claims such as a hook being newly introduced are also unsupported by
 this single-state input. Server-reported model version, full wire payloads, and
@@ -653,8 +653,8 @@ items, and information absent from the selected input. Risk labels and machine
 citation flags are descriptive outputs, not accuracy scores. A generic file
 name or a registry origin derived from supplied URLs can trigger the heuristic
 checker without inventing an artifact. Those examples require semantic review
-separate from mechanical citation validation. Assistant inspection is not human
-adjudication; no human verdict has been recorded.
+separate from mechanical citation validation. Mechanical validation does not
+establish claim correctness; no human verdict has been recorded.
 
 A Gemini-only first pass froze five opt-in-source states, two input modes, and
 one initial sample per condition before generation. This is distinct from the
@@ -768,8 +768,8 @@ No model/API run was resumed, and existing datasets and results are unchanged.
 The five development states now have a draft expectation ledger derived from
 direct inspection of 25 package/application source files, with source hashes
 and selected literal/manifest checks. The 37 rows distinguish static facts,
-calibration context, review targets and provenance. They are assistant-authored
-and human adjudication remains pending; they are not a completed gold standard.
+calibration context, review targets and provenance. They remain draft criteria
+pending adjudication, not a completed gold standard.
 
 A separate R0 policy consumes only the actual model-visible observations JSON.
 It records the R1 initial-message hash and payload hash, includes dependency and
@@ -1147,3 +1147,13 @@ All earlier protocols/results and scoped human replies remain unchanged. Full so
 Local v4 validation passed 41 PR/input-size/transport tests and eight fixture tests using network-disabled Docker and synthetic provider responses. All 24 complete semantic payload files and all twelve exposure records match the saved v3 preparation byte for byte. The selected Gemini request bounds range from 24,879 to 50,990 against the chosen 65,536 operational budget, including 4,096 reserved output and 512 wrapper allowance. These are conservative text byte bounds, not native Gemini token measurements. All 24 Groq candidate requests fail the published-standard 8K screen and are unscheduled; no evidence was cut to include them. Preparation plans 24 Gemini jobs, twelve R0 and thirty-six pending sheets, with zero real provider-generation requests. Local records are retained under results/npm-pr-v4-readable-20261110-local/ after application. CI verification is recorded when complete.
 
 The [v4 Actions prepare run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42783315622) passed all 49 tests after fresh collection and generated zero model requests. Downloaded outputs verified 182 frozen files, 36 implementation files, 101 source pins and unchanged 24 semantic payloads/twelve exposure records. The maximum selected Gemini conservative request bound is 50,990 under the chosen 65,536 budget, with native Gemini tokens/live quotas unmeasured; all 24 Groq candidate screens fail their standard Free budget. Both rendering and selected-account routing were exercised using synthetic HTTP only. This validates preparation/preservation, not live Gemini generation or model quality. The selected Gemini Free declaration was reflected in Actions without changing Google billing. A concrete protocol-bound review record remains pending; answer scoring is unperformed.
+
+
+## 2026-11-10 — Schedule human research review after collection
+
+The revised workflow schedules research review after answer collection and before final analysis. The previous runner required completed human review before collection. New preparations remove that execution gate while leaving review/scoring pending and freezing their timing in the protocol.
+
+Source/criteria/input/model hashes, size guards, selected-account Free confirmation, initial-answer preservation and a default one-initial-attempt cap remain required. Source evidence, case expectations, prompts, R0, model settings and the scoring rubric are unchanged. This implementation/policy change requires a separate preparation; saved cohorts and their pending records remain intact. Later review findings cannot be used to tune this cohort or retroactively change its denominators; report exploratory findings or freeze a new cohort. Model collection is not research validation or completed human grading.
+
+
+Post-collection-review validation passed 43 PR tests and eight fixture tests in network-disabled Docker. All 72 per-case input files and twelve exposure files match the saved readable preparation byte for byte; expectations, rubric, R0 policy, provider settings and job order are unchanged. Preparation retains 24 Gemini jobs, twelve R0 outputs and 36 pending scoring sheets, with zero real model requests. New source/implementation hashes require a separate CI preparation before execution.

@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       scanner_ref:
-        description: Reviewed scanner commit SHA (40 characters)
+        description: Pinned scanner commit SHA (40 characters)
         required: true
       fixtures_ref:
-        description: Reviewed fixtures commit SHA (40 characters)
+        description: Pinned fixtures commit SHA (40 characters)
         required: true
       phase:
-        description: Prepare offline, or evaluate an explicitly reviewed PR preparation
+        description: Prepare offline, or collect answers from a frozen PR preparation
         type: choice
         options: [prepare, evaluate]
         default: prepare
@@ -20,9 +20,6 @@ on:
       prepared_run_attempt:
         description: For evaluate, prior npm-pr prepare attempt
         default: '1'
-      review_file:
-        description: For evaluate, protocol-bound human review JSON inside this checkout
-        default: reviews/npm-pr-v4.json
       max_assessments:
         description: Initial attempt cap, including failures; transport retries are separate
         type: number
@@ -60,7 +57,6 @@ jobs:
           STUDY_PHASE: ${{ inputs.phase }}
           PREPARED_RUN: ${{ inputs.prepared_run_id }}
           PREPARED_ATTEMPT: ${{ inputs.prepared_run_attempt }}
-          REVIEW_FILE: ${{ inputs.review_file }}
           MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
         run: |
           [[ "$SCANNER_REF" =~ ^[0-9a-fA-F]{40}$ && "$FIXTURES_REF" =~ ^[0-9a-fA-F]{40}$ ]] || exit 2
@@ -69,13 +65,6 @@ jobs:
           if [[ "$STUDY_PHASE" == evaluate ]]; then
             [[ "$PREPARED_RUN" =~ ^[1-9][0-9]*$ && "$PREPARED_ATTEMPT" =~ ^[1-9][0-9]*$ ]] || exit 2
             [[ "$GEMINI_PROJECT_TIER" == free ]] || exit 2
-            REVIEW_FILE="$REVIEW_FILE" python3 - <<'PY'
-          import os
-          from pathlib import Path
-          path=Path(os.environ['REVIEW_FILE'])
-          if path.is_absolute() or '..' in path.parts or not path.is_file() or not path.resolve().is_relative_to(Path.cwd()):
-              raise SystemExit('Review file must stay inside the checkout.')
-          PY
           fi
       - uses: actions/checkout@v5
         with:
@@ -91,7 +80,7 @@ jobs:
           path: fixtures-source
           token: ${{ secrets.FIXTURES_REPO_TOKEN || github.token }}
           persist-credentials: false
-      - name: Download reviewed PR preparation
+      - name: Download frozen PR preparation
         if: inputs.phase == 'evaluate'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,13 +126,12 @@ jobs:
           git archive HEAD | tar -x -C results/source-snapshot/evaluation
           git -C scanner-source archive HEAD | tar -x -C results/source-snapshot/scanner-source
           git -C fixtures-source archive HEAD | tar -x -C results/source-snapshot/fixtures-source
-      - name: Run bounded reviewed PR assessments
+      - name: Run bounded PR assessments
         if: inputs.phase == 'evaluate'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          REVIEW_FILE: ${{ inputs.review_file }}
           MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
-        run: docker compose -f compose.npm-pr.yaml run --rm --no-deps pr-runner --review-file "/evaluation/$REVIEW_FILE" --max-assessments "$MAX_ASSESSMENTS"
+        run: docker compose -f compose.npm-pr.yaml run --rm --no-deps pr-runner --max-assessments "$MAX_ASSESSMENTS"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

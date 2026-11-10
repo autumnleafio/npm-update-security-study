@@ -1,7 +1,7 @@
 {
   "schema": "npm-pr-study-v4",
-  "study_id": "npm-pr-v4-readable-gemini",
-  "status": "draft_pending_human_review",
+  "study_id": "npm-pr-v4-readable-gemini-post-collection-review",
+  "status": "development_collection_planned",
   "providers": [
     "gemini"
   ],
@@ -98,7 +98,7 @@
     "Six inspected synthetic families and twelve related PR transitions, not representative OSS or independent held-out samples.",
     "Two bounded communication/data-handling mechanisms extend coverage; loopback HTTP and fixed dummy values do not model real exfiltration or prove malware.",
     "Some source-derived call/data-flow checkpoints may be absent from neutral observations; retain pipeline losses and undefined conditional denominators.",
-    "No target-code invocation or runtime observation. Human source/criteria review, final selection, account Free validation and model collection remain pending.",
+    "No target-code invocation or runtime observation. Human research review and answer scoring follow collection; final corpus validation remains pending. Actual selected-account Free confirmation remains required before generation.",
     "Gemini-only controlled study; no cross-model comparison or generalization to other LLMs.",
     "Readable rendering removes only repeated or deterministically generated presentations. Source/fact projection and human criteria remain unchanged; it is a new presentation condition, not identical prompts to v3.",
     "Gemini size uses a conservative UTF-8 text byte bound, not native token measurement; live account rate/day quotas and access can still prevent generation.",
@@ -125,5 +125,11 @@
     ],
     "decision": "User permits Gemini-only evaluation when readable per-PR evidence does not fit Groq standard Free limits. Do not shrink evidence for provider inclusion.",
     "conditions": "One PR per request; unchanged source and semantic observations; direct readable rendering; 4096 output tokens and 512 wrapper reserve. Groq candidate screen is informational and never submitted."
+  },
+  "human_review_policy": {
+    "timing": "after_collection_before_final_analysis",
+    "criteria_frozen_before_generation": true,
+    "pre_execution_human_attestation_required": false,
+    "human_scoring_required_for_final_metrics": true
   }
 }

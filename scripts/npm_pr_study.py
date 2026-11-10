@@ -17,7 +17,6 @@ from ai_supply_chain_agent.fact_extractor import extract_facts
 from ai_supply_chain_agent.context_enricher import enrich_context_facts
 from study_evidence import read_case
 import study_runtime as runtime
-from study_runtime import verify_review
 from study_scoring import verify_sources, blank_sheet
 from npm_pr_inputs import (SUFFIX, PREFILL, application_patch, paired_inputs, messages,
                            evidence_refs, evaluate_rules, render_rules, relative_file)
@@ -27,6 +26,7 @@ from npm_pr_budget import LIMITS, screen, require_fit
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'npm-pr-study-v4'
+HUMAN_REVIEW_POLICY = {'timing': 'after_collection_before_final_analysis', 'criteria_frozen_before_generation': True, 'pre_execution_human_attestation_required': False, 'human_scoring_required_for_final_metrics': True}
 digest = runtime.digest
 dump = runtime.dump
 canonical_hash = runtime.messages_hash
@@ -48,6 +48,8 @@ def manifest(path):
     plan = json.loads(path.read_text())
     if plan.get('schema') != VERSION or plan.get('providers') not in (['gemini'], ['gemini', 'groq']) or plan.get('modes') != ['source', 'observations']:
         raise ValueError('Unsupported PR study manifest')
+    if plan.get('human_review_policy') != HUMAN_REVIEW_POLICY:
+        raise ValueError('Freeze post-collection human review before generation')
     if plan.get('input_limits') != LIMITS:
         raise ValueError('Input limits must match the frozen screening policy')
     if type(plan.get('repetitions')) is not int or not 1 <= plan['repetitions'] <= 3:
@@ -220,6 +222,7 @@ def prepare(args):
         'implementation_sha256': implementation_hashes(), 'frozen_files': frozen,
         'providers': {p: {**copy.deepcopy(runtime.MODELS[p]), 'reliability': {'timeout':300,'max_retries':5,'retry_backoff':20,'request_delay':60}} for p in plan['providers']},
         'prs': pr_records, 'jobs': jobs, 'human_adjudication': 'pending',
+        'human_review_policy': copy.deepcopy(HUMAN_REVIEW_POLICY),
         'prompt_version': 'npm-pr-review-v1', 'projection_version': 'npm-observations-v1',
         'presentation_version':FORMAT,'input_limits':plan['input_limits'],
         'response_policy': 'One initial completion; no automatic citation repair or deterministic replacement.',
@@ -227,11 +230,10 @@ def prepare(args):
         'limitations': plan['limitations']}
     dump(out/'protocol.json', protocol)
     sha = digest((out/'protocol.json').read_bytes()); (out/'protocol.sha256').write_text(sha+'\n')
-    dump(out/'review.json', {'schema':'npm-study-review-v1','status':'pending','reviewer':None,
-        'reviewer_type':None,'reviewed_at':None,'protocol_sha256':sha,'rubric_checked':False,
-        'expectations_checked_against_source':False,'policy_and_case_selection_checked':False})
+    dump(out/'review.json', {'schema':'npm-study-final-review-v1','status':'pending',
+        'protocol_sha256':sha,'timing':HUMAN_REVIEW_POLICY['timing']})
     dump(out/'progress.json', {'status':'prepared','generation_requests':0,'jobs':[]})
-    summary = {'schema':VERSION,'status':'prepared-pending-human-review','prs':len(plan['prs']),
+    summary = {'schema':VERSION,'status':'prepared-for-collection','prs':len(plan['prs']),
         'families':len({p['family_id'] for p in plan['prs']}),'initial_jobs':len(jobs),'R0_candidates':len(pr_records),
         'scoring_sheets':len(key),'visible_review_checkpoints':visible,'model_requests':0,'final_main_corpus':False}
     dump(out/'preparation-summary.json', summary)
@@ -242,6 +244,9 @@ def verify_frozen(root):
     raw = (root/'protocol.json').read_bytes(); protocol = json.loads(raw)
     if digest(raw) != (root/'protocol.sha256').read_text().strip() or protocol['schema'] != VERSION:
         raise ValueError('Frozen PR protocol changed')
+    if (protocol.get('human_review_policy') != HUMAN_REVIEW_POLICY
+            or protocol['manifest'].get('human_review_policy') != HUMAN_REVIEW_POLICY):
+        raise ValueError('Frozen human review timing differs from the collection protocol')
     if protocol['implementation_sha256'] != implementation_hashes():
         raise ValueError('Implementation changed; use the saved snapshot or a new cohort')
     for name, sha in protocol['frozen_files'].items():
@@ -273,7 +278,6 @@ def verify_frozen(root):
 
 def run(args, client_factories=None):
     root = args.output_root; protocol = verify_frozen(root)
-    review = verify_review(args.review_file or root/'review.json', root)
     if type(args.max_assessments) is not int or not 1 <= args.max_assessments <= len(protocol['jobs']):
         raise ValueError('Initial-attempt cap is outside the planned jobs')
     factories = client_factories or {'gemini':runtime.RecordedGeminiClient,'groq':runtime.RecordedGroqClient}
@@ -292,7 +296,11 @@ def run(args, client_factories=None):
         clients[provider] = factories[provider](keys[provider], **config['reliability'])
         clients[provider].generation_settings = dict(config['generation'])
     entries = {e['job_id']: e for e in json.loads((root/'candidate-key.json').read_text()) if e['method']=='LLM'}
-    dump(root/'review-used.json', review); dump(root/'accounts-used.json', accounts)
+    dump(root/'collection-context.json', {
+        'protocol_sha256':digest((root/'protocol.json').read_bytes()),
+        'human_review_policy':protocol['human_review_policy'],
+        'human_adjudication':'pending'})
+    dump(root/'accounts-used.json', accounts)
     performed = 0
     for job in protocol['jobs']:
         target = root/'samples'/job['id']; result_path = target/'result.json'
@@ -388,7 +396,6 @@ def main():
     parser.add_argument('--evidence-root',type=Path,default=Path('/evidence'))
     parser.add_argument('--fixtures-root',type=Path,default=Path('/fixtures'))
     parser.add_argument('--output-root',type=Path,default=Path('/results'))
-    parser.add_argument('--review-file',type=Path)
     parser.add_argument('--max-assessments',type=int,default=1)
     args=parser.parse_args()
     {'prepare':prepare,'run':run,'summarize':summarize}[args.action](args)

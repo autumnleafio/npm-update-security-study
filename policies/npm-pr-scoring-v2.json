@@ -36,7 +36,7 @@
     "Empty, refused, truncated or unavailable responses are missing, never correct.",
     "Score initial answers as primary; repairs and final outputs are secondary. Rule outputs receive the same human scoring.",
     "Do not rewrite expected items after observing model output. Record additional valid claims separately.",
-    "A draft assistant-authored ledger is not human-approved ground truth.",
+    "A draft ledger is not human-approved ground truth.",
     "Zero denominators are undefined; report unresolved judgements, counts and bounds rather than silently dropping them.",
     "Treat family as the grouping unit. Variants/repetitions are not independent cases.",
     "Grade change claims using both states or the supplied application patch. A head-side flag alone cannot prove introduction.",

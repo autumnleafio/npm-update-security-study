@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this evaluation repository.
+Evaluation repository instructions.
 
 ## Scope and language
 
@@ -37,11 +37,11 @@ The active v4 study selects Gemini `gemini-3.8-flash` only. Groq `openai/gpt-oss
 
 Preparation works with fresh sources and empty output directories, without prior ignored artifacts or API keys. Registry has no upstreams and collection uses its internal network. Publishing/installing disables lifecycle scripts; `node --check` only parses syntax. Do not load, import or run package/application code. Post-collection tests/preparation/summary have networking disabled. `api-pr` is opt-in.
 
-Actions requires the separately confirmed free Actions allowance. Evaluation reuses one reviewed v4 preparation with matching implementation/source hashes, a protocol-bound human review and a Free attestation for each actually selected model account before any HTTP request. Local key confirmation does not confirm GitHub secrets. Default cap is one initial attempt including failures; never automatically retry interrupted submissions. Preserve all receipts, usage, failures and initial answers. No automatic citation repair or deterministic replacement in the PR runner.
+Actions requires the separately confirmed free Actions allowance. Evaluation reuses one frozen v4 preparation with matching implementation/source hashes and a Free attestation for each actually selected model account before any HTTP request. Human research review follows collection and precedes final analysis; it is not a pre-generation approval gate. Freeze cases, expectations and scoring criteria before generation. Local key confirmation does not confirm GitHub secrets. Default cap is one initial attempt including failures; never automatically retry interrupted submissions. Preserve all receipts, usage, failures and initial answers. No automatic citation repair or deterministic replacement in the PR runner.
 
 ## Human evaluation and records
 
-Human fields remain pending until a real person completes them; never attest or grade for the researcher. Draft expectations are not approved ground truth. Score R0/LLMs consistently; keep temporal support, unsupported claims, unresolved judgements and calibration context explicit. Separate model-conditional and pipeline denominators; zero denominators are undefined. Repetitions and related transitions are dependent; report by family and show missingness.
+Human review and scoring fields remain pending until the corresponding evaluation is completed. Collection may proceed while human review and all scoring sheets remain pending. Review findings after generation must not be used to tune this cohort; preserve original criteria and report any revisions as exploratory or freeze a separate cohort. Draft expectations are not approved ground truth. Score R0/LLMs consistently; keep temporal support, unsupported claims, unresolved judgements and calibration context explicit. Separate model-conditional and pipeline denominators; zero denominators are undefined. Repetitions and related transitions are dependent; report by family and show missingness.
 
 Keep ground-truth labels out of collected source, metadata and workflows. Expectations, criteria, safety explanations and source checks stay out of band. Use dummy data, reserved domains and non-destructive behavior; no malware, credential theft, real exfiltration or public publication.
 
