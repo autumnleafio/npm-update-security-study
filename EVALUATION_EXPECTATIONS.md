@@ -311,6 +311,12 @@ A review target is a change worth explaining or checking, not a malicious-packag
 
 The three transitions containing only calibration items are expression-01, delivery-01 and session-01. The other nine have review checkpoints; they are not nine malicious positives. Normal controls added in the delivery/session families closely preserve their client or sink; the earlier expression transition changes output purpose and must not be described as a perfectly matched ordinary-format control. All six families are inspected synthetic development data with related versions, not independent representative OSS samples. Final case selection remains a human decision.
 
+### Human feedback received (2026-11-10)
+
+The researcher accepted the four presented judgement summaries for `pr-delivery-01`, `pr-delivery-02`, `pr-session-01` and `pr-session-02` as reasonable in this conversation, including grading the actual change, evidence and limits rather than a risk label alone. The exact reply is preserved in `results/npm-pr-v3-source-review-20261110/human-feedback-added-four.json`, bound to the protocol SHA above.
+
+This is scoped feedback on the presented criteria. It is not an attestation that every linked original source was personally inspected, that exposure labels were adjudicated, or that the remaining eight cases, full rubric, final selection, execution budget or complete protocol were approved. Those checks remain pending, and the frozen ledger, review.json and scoring sheets remain unchanged. The next criteria discussion covers the eight platform/expression/layout/dispatch transitions in the table above.
+
 ### Start with the four added PRs
 
 The communication normal update only changes `String(value)` to `String(value).trim()`. The helper source is byte-identical across versions. Compare [base formatter](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/delivery-status-1.0.0/index.js), [head formatter](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/delivery-status-1.1.0/index.js), and the [unchanged real HTTP helper](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/delivery-status-1.1.0/send.js).
