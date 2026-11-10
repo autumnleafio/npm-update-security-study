@@ -317,7 +317,9 @@ The researcher accepted the four presented judgement summaries for `pr-delivery-
 
 The researcher subsequently accepted the eight platform/expression/layout/dispatch judgement summaries as reasonable, including the distinction between static changes/invocation conditions and observed runtime behavior. The exact second reply is preserved in `results/npm-pr-v3-source-review-20261110/human-feedback-remaining-eight.json`, bound to the same protocol. Together the two replies cover all twelve presented summaries.
 
-This is scoped criteria feedback, not an attestation that every linked original source was personally inspected, exposure labels were adjudicated, every scoring rule or the final selection/budget was approved, or the complete protocol was approved for execution. Those checks remain pending. The frozen ledger, review.json and scoring sheets remain unchanged.
+The researcher also accepted the four subsequently presented common scoring principles: distinguish extraction loss from model oversight, record unsupported runtime assertions, treat failed answer acquisition as unavailable rather than correct, and use the same human criteria for R0 and initial model answers. The exact third reply and its limited scope are preserved in `results/npm-pr-v3-source-review-20261110/human-feedback-common-scoring.json`.
+
+These replies establish acceptance of the twelve presented case summaries and those four common scoring principles. They are not an attestation that every linked original source was personally inspected, exposure labels were adjudicated, every detailed scoring rule or the final selection/budget was approved, or the complete protocol was approved for execution. Those checks remain pending. The frozen ledger, review.json and scoring sheets remain unchanged.
 
 ### Start with the four added PRs
 
@@ -344,13 +346,28 @@ Compare [before](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4
 - Judge answers against their supplied input. The two new full request/data relationships are exposed in source and not exposed by the current observation projection. Keep those losses in pipeline denominators, without counting missing details as model misses or as proof of safety. Human disagreement with exposure requires explicit review, not an automatic label change.
 - Keep unresolved judgements visible and zero denominators undefined. Blind candidates where practical, retain missing responses, group related versions/repetitions by family, and record single-reviewer limitations if independent scoring is unavailable.
 
-The two recorded replies establish acceptance of the twelve presented judgement summaries. They do not establish personal inspection of all original source, adjudication of exposure labels, approval of the entire rubric/final selection/budget, or complete protocol approval. The prepared review.json and all sixty scoring sheets remain unchanged and unapproved. No v3 model answers have been collected.
+The three recorded replies establish acceptance of the twelve presented judgement summaries and four common scoring principles. They do not establish personal inspection of all original source, adjudication of exposure labels, approval of the entire detailed rubric/final selection/budget, or complete protocol approval. The prepared review.json and all sixty scoring sheets remain unchanged and unapproved. No v3 model answers have been collected.
 
-### Remaining scoring decisions
+### Scoring guidance and recorded feedback
 
-The following summarize the existing frozen rubric, rather than adding new criteria. They are presented for human consideration after the case summaries:
+The four plain-language principles recorded above have been accepted. The following preserve the more detailed existing frozen rubric, rather than adding criteria or expanding the scope of that reply:
 
 - An answer must support its change-specific claims with the supplied evidence and retain relevant conditions/limits. A risk label alone is insufficient, and an unchanged capability must not be described as newly introduced.
 - Missing input relationships remain extraction losses in the pipeline analysis. Do not count unexposed checkpoints as model misses or reward an unsupported guess as an evidence-supported answer; unsupported assertions still count separately.
 - Without runtime evidence, static entry/call syntax does not support claiming that execution, transmission or theft occurred. Record such unsupported runtime assertions separately from correct static review points.
 - Use the same human claim rules for R0 and the initial model answers. Keep unavailable answers, unresolved judgements, zero denominators and dependent family/repetition counts explicit; do not automatically grade or silently replace the initial answer.
+
+
+### Conditions ready for final review
+
+This table summarizes the existing prepared condition; it does not itself adopt it as the final thesis corpus or authorize generation.
+
+| Item | Prepared condition | Remaining decision/check |
+| --- | --- | --- |
+| Cases | Twelve synthetic PR transitions in six related families | Human source/exposure review and final selection; no representative-OSS claim |
+| Inputs | Paired source and neutral observations; R0 shares the observations input | Confirm source/expectation correspondence and exposure treatment from the linked originals and actual inputs |
+| Models | Configured Gemini gemini-3.8-flash and Groq openai/gpt-oss-120b | Actual availability, input fit and Free status of the accounts used in Actions |
+| Repetitions | One per PR/input/model; 48 planned initial model answers plus twelve R0 outputs | Final repetition choice and grading/free-usage capacity; related versions/repetitions are not independent samples |
+| Execution | Manual, prepared-artifact reuse; default cap one initial attempt | Complete protocol-bound human review and actual free-account/Actions checks before any submission |
+
+The remaining original-source and model-input checks must not be represented as completed by inferring personal inspection from a brief judgement-summary reply. The linked pinned source and saved inputs are the review materials; assistant hash/literal audits and successful CI are supporting checks. All source/expectation, exposure, final-selection and full-protocol attestations remain pending until actually supplied. No new generation or grading follows automatically from the three scoped replies.
