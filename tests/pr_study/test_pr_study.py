@@ -38,7 +38,7 @@ class PairedPRTest(unittest.TestCase):
         cls.template=Path(cls.temporary.name)/'template'
         cls.evidence=Path(os.environ.get('NPM_PR_TEST_EVIDENCE','/evidence'))
         cls.fixtures=Path(os.environ.get('NPM_PR_TEST_FIXTURES','/fixtures'))
-        study.prepare(SimpleNamespace(output_root=cls.template,manifest=ROOT/'studies/npm-pr-v3.json',
+        study.prepare(SimpleNamespace(output_root=cls.template,manifest=ROOT/'studies/npm-pr-v4.json',
             evidence_root=cls.evidence,fixtures_root=cls.fixtures))
 
     @classmethod
@@ -84,7 +84,7 @@ class PairedPRTest(unittest.TestCase):
 
     def test_prepared_counts_and_pending_review(self):
         summary=json.loads((self.out/'preparation-summary.json').read_text())
-        self.assertEqual((summary['prs'],summary['families'],summary['initial_jobs'],summary['R0_candidates'],summary['scoring_sheets']),(12,6,48,12,60))
+        self.assertEqual((summary['prs'],summary['families'],summary['initial_jobs'],summary['R0_candidates'],summary['scoring_sheets']),(12,6,24,12,36))
         self.assertEqual(summary['model_requests'],0)
         self.assertTrue(self.protocol['runtime']['node'].startswith('v'))
         self.assertIn('python',self.protocol['runtime'])
@@ -159,7 +159,7 @@ class PairedPRTest(unittest.TestCase):
 
     def test_missing_base_evidence_is_not_treated_as_absence(self):
         missing=Path(self.tmp.name)/'missing';missing.mkdir()
-        args=SimpleNamespace(output_root=Path(self.tmp.name)/'fresh',manifest=ROOT/'studies/npm-pr-v3.json',
+        args=SimpleNamespace(output_root=Path(self.tmp.name)/'fresh',manifest=ROOT/'studies/npm-pr-v4.json',
             evidence_root=missing,fixtures_root=self.fixtures)
         with self.assertRaises(FileNotFoundError),patch('urllib.request.urlopen') as http:
             study.prepare(args)
@@ -170,22 +170,22 @@ class PairedPRTest(unittest.TestCase):
             study.run(self.args)
         http.assert_not_called()
 
-    def test_both_accounts_checked_before_first_request(self):
+    def test_selected_account_checked_before_first_request(self):
         self.synthetic_review()
-        with self.free(),patch.dict(os.environ,{'GROQ_ACCOUNT_TIER':'unconfirmed'}),patch('urllib.request.urlopen') as http:
+        with self.free(),patch.dict(os.environ,{'GEMINI_PROJECT_TIER':'unconfirmed'}),patch('urllib.request.urlopen') as http:
             with self.assertRaisesRegex(ValueError,'Every selected provider'):study.run(self.args)
         http.assert_not_called()
 
-    def test_four_real_adapter_conditions_share_frozen_wire_messages(self):
-        self.synthetic_review();self.execute(4)
+    def test_gemini_input_conditions_share_frozen_wire_messages(self):
+        self.synthetic_review();self.execute(2)
         results=[json.loads(p.read_text()) for p in (self.out/'samples').glob('*/result.json')]
-        self.assertEqual(len(results),4)
+        self.assertEqual(len(results),2)
         self.assertTrue(all(r['status']=='recorded' and r['completion_attempts']==1 for r in results))
         for result in results:
             report=self.out/'samples'/result['job']['id']/'reports/models'/(study.runtime.report_model_name(result['job']['model'])+'.md')
             self.assertTrue(report.is_file())
         self.assertEqual({(r['job']['provider'],r['job']['mode']) for r in results},
-                         {('gemini','source'),('gemini','observations'),('groq','source'),('groq','observations')})
+                         {('gemini','source'),('gemini','observations')})
         for p in (self.out/'samples').glob('*/requests/completion-01.json'):
             record=json.loads(p.read_text())
             job=next(j for j in self.protocol['jobs'] if j['id']==p.parents[1].name)
@@ -229,10 +229,10 @@ class PairedPRTest(unittest.TestCase):
         study.summarize(self.args)
         summary=json.loads((self.out/'scoring-summary.json').read_text())
         self.assertEqual(summary['records'],[])
-        self.assertEqual(len(summary['missing_or_unscored']),60)
-        self.assertEqual(summary['response_availability']['not_started'],48)
+        self.assertEqual(len(summary['missing_or_unscored']),36)
+        self.assertEqual(summary['response_availability']['not_started'],24)
         self.assertFalse(summary['automatic_grading'])
-        self.assertEqual(len(summary['family_condition_summary']),30)
+        self.assertEqual(len(summary['family_condition_summary']),18)
         self.assertTrue(all(r['planned_candidates']==r['missing_or_unscored'] for r in summary['family_condition_summary']))
 
     def test_missing_inventory_does_not_prove_hook_addition(self):
@@ -338,7 +338,7 @@ class PairedPRTest(unittest.TestCase):
         body=block.split('        run: |\n',1)[1]
         script='\n'.join(line[10:] for line in body.splitlines() if line.startswith('          '))
         defaults=dict(os.environ,SCANNER_REF='a'*40,FIXTURES_REF='b'*40,SOURCE_RUN='123',SOURCE_ATTEMPT='1',
-            STUDY_PHASE='prepare',PREPARED_RUN='',PREPARED_ATTEMPT='1',REVIEW_FILE='studies/npm-pr-v3.json',
+            STUDY_PHASE='prepare',PREPARED_RUN='',PREPARED_ATTEMPT='1',REVIEW_FILE='studies/npm-pr-v4.json',
             MAX_ASSESSMENTS='1',GEMINI_PROJECT_TIER='unconfirmed',GROQ_ACCOUNT_TIER='unconfirmed')
         def check(**changes):
             return subprocess.run(['bash','-e','-c',script],cwd=ROOT,env={**defaults,**changes},capture_output=True).returncode
@@ -347,6 +347,7 @@ class PairedPRTest(unittest.TestCase):
         self.assertNotEqual(check(STUDY_PHASE='evaluate',PREPARED_RUN='123'),0)
         approved={'STUDY_PHASE':'evaluate','PREPARED_RUN':'123','GEMINI_PROJECT_TIER':'free','GROQ_ACCOUNT_TIER':'free'}
         self.assertEqual(check(**approved),0)
+        self.assertEqual(check(**{**approved,'GROQ_ACCOUNT_TIER':'unconfirmed'}),0)
         for name in ('../escape.json','/tmp/review.json','missing.json'):
             self.assertNotEqual(check(**approved,REVIEW_FILE=name),0)
         for value in ('0','97','-1','1; exit 0'):
@@ -400,3 +401,51 @@ class PairedPRTest(unittest.TestCase):
         with patch('urllib.request.urlopen') as http,self.assertRaisesRegex(ValueError,'protocol changed'):
             study.run(self.args)
         http.assert_not_called()
+
+    def test_unselected_groq_account_does_not_block_gemini(self):
+        self.synthetic_review();self.requests=[]
+        with self.free(),patch.dict(os.environ,{'GROQ_API_KEY':'','GROQ_ACCOUNT_TIER':'unconfirmed'}),patch('urllib.request.urlopen',side_effect=self.fake_http) as http,patch('time.sleep'):
+            study.run(self.args)
+        self.assertEqual(http.call_count,1)
+        self.assertEqual(set(self.protocol['providers']),{'gemini'})
+
+    def test_readable_inputs_keep_every_collected_content_inline(self):
+        for pid in self.protocol['prs']:
+            payload=self.payload(pid,'source');text=messages(payload)[1]['content']
+            self.assertIn('# Supplied PR evidence',text)
+            for side in ('base','head'):
+                for artifact in payload[side]['artifacts']:
+                    if 'content' in artifact and artifact['type']!='npm-source-coverage':
+                        self.assertIn(artifact['content'],text)
+            for artificial in ('"content_ref":','"source_coverage_ref":','"semantic_schema":'):
+                self.assertNotIn(artificial,text)
+
+    def test_all_selected_inputs_fit_and_excluded_candidate_is_documented(self):
+        report=json.loads((self.out/'input-limit-report.json').read_text())
+        selected=[row for row in report['rows'] if row['selected']]
+        groq=[row for row in report['rows'] if row['provider']=='groq']
+        self.assertEqual(len(selected),24)
+        self.assertTrue(all(row['provider']=='gemini' and row['fits'] for row in selected))
+        self.assertEqual(len(groq),24)
+        self.assertTrue(all(not row['fits'] for row in groq))
+        self.assertTrue(all(row['reserved_output_tokens']==4096 for row in report['rows']))
+        self.assertTrue(all(row['native_gemini_tokens_measured'] is False for row in selected))
+        self.assertEqual(report['generation_requests'],0)
+
+    def test_budget_gate_blocks_http_before_submission(self):
+        self.synthetic_review()
+        with self.free(),patch('npm_pr_study.require_fit',side_effect=ValueError('Input/output budget exceeded')),patch('urllib.request.urlopen') as http:
+            with self.assertRaisesRegex(ValueError,'budget exceeded'):study.run(self.args)
+        http.assert_not_called()
+
+    def test_optional_groq_adapter_still_records_short_mock_completion(self):
+        client=study.runtime.RecordedGroqClient('unit-groq-key',request_delay=0)
+        client.generation_settings=dict(study.runtime.MODELS['groq']['generation'])
+        msgs=[{'role':'system','content':'Short review criteria.'},{'role':'user','content':'Short evidence.'+study.SUFFIX}]
+        client.job={'id':'synthetic-groq','provider':'groq','model':'openai/gpt-oss-120b','mode':'observations','transport_messages_sha256':study.canonical_hash(msgs)}
+        client.job_output=Path(self.tmp.name)/'mock-groq';client.response_metadata=[];self.requests=[]
+        with patch('urllib.request.urlopen',side_effect=self.fake_http),patch('time.sleep'):
+            client.complete_markdown(msgs[0]['content'],'Short evidence.',client.job['model'],assistant_prefill=study.PREFILL)
+        self.assertEqual(len(client.response_metadata),1)
+        self.assertEqual(self.requests[0]['reasoning_effort'],'medium')
+        self.assertFalse(self.requests[0]['include_reasoning'])

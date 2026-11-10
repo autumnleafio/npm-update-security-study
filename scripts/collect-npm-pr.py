@@ -29,7 +29,7 @@ def selected_snapshots(plan, snapshots):
 
 
 def main():
-    manifest_path=ROOT/'studies/npm-pr-v3.json';plan=manifest(manifest_path)
+    manifest_path=ROOT/'studies/npm-pr-v4.json';plan=manifest(manifest_path)
     snapshots_path=relative_file(ROOT,plan['source_manifest'])
     definitions=selected_snapshots(plan,json.loads(snapshots_path.read_text()))
     fixtures=Path('/fixtures');ledger=json.loads(relative_file(ROOT,plan['expectations']).read_text())

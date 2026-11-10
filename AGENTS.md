@@ -10,7 +10,7 @@ The research task is evidence-grounded AI assistance for npm dependency-update P
 
 ## Active architecture
 
-- `studies/npm-pr-v3.json`: paired PR selection, order, models, inputs and repetitions.
+- `studies/npm-pr-v4.json`: paired PR selection, order, models, inputs and repetitions.
 - `studies/npm-snapshots-v2.json`: eighteen source/resolution snapshots, not another experiment.
 - `expectations/npm-pr-v3.json`: draft source-pinned change expectations; never model input.
 - `policies/npm-pr-*.json`: fixed R0 policy and human scoring rubric.
@@ -33,11 +33,11 @@ Preserve source inventories, dependency paths, raw artifacts, omitted/truncated 
 
 Use Docker and manual GitHub-hosted Actions with explicit full scanner/fixture SHAs. No host package installs or virtual environments. No automatic PR-trigger runs, comments or generated-output commits.
 
-Configured research models are Gemini `gemini-3.8-flash` and Groq `openai/gpt-oss-120b`. Cerebras is retired; Qwen is not a selected model. Freeze generation settings and separate provider reliability controls (delay 60, backoff 20, retries 5). Token-size errors are input/tier failures, not transient retries. Configuration does not establish model availability or free input fit.
+The active v4 study selects Gemini `gemini-3.8-flash` only. Groq `openai/gpt-oss-120b` is screened but unscheduled because the readable evidence plus reserved output does not fit its published standard Free allocation; the user explicitly authorized Gemini-only evaluation. Do not distort evidence to retain a second model. Cerebras is retired; Qwen is not a selected model. Freeze generation settings and separate provider reliability controls (delay 60, backoff 20, retries 5). Token-size errors are input/tier failures, not transient retries. Configuration does not establish model availability or free input fit.
 
 Preparation works with fresh sources and empty output directories, without prior ignored artifacts or API keys. Registry has no upstreams and collection uses its internal network. Publishing/installing disables lifecycle scripts; `node --check` only parses syntax. Do not load, import or run package/application code. Post-collection tests/preparation/summary have networking disabled. `api-pr` is opt-in.
 
-Actions requires the separately confirmed free Actions allowance. Evaluation reuses one reviewed v3 preparation with matching implementation/source hashes, a protocol-bound human review and Free attestations for both actual model accounts before any HTTP request. Local key confirmation does not confirm GitHub secrets. Default cap is one initial attempt including failures; never automatically retry interrupted submissions. Preserve all receipts, usage, failures and initial answers. No automatic citation repair or deterministic replacement in the PR runner.
+Actions requires the separately confirmed free Actions allowance. Evaluation reuses one reviewed v4 preparation with matching implementation/source hashes, a protocol-bound human review and a Free attestation for each actually selected model account before any HTTP request. Local key confirmation does not confirm GitHub secrets. Default cap is one initial attempt including failures; never automatically retry interrupted submissions. Preserve all receipts, usage, failures and initial answers. No automatic citation repair or deterministic replacement in the PR runner.
 
 ## Human evaluation and records
 
@@ -54,3 +54,11 @@ Run paired tests and fixture tests through Docker after selected snapshot collec
 The original v2 manifests, expectations, scoring policy and results remain unchanged. v3 adds delivery-status and session-report: two normal formatting updates plus an install-entry-to-loopback-request change and a dummy authorization-redaction-loss change. The fixtures safety policy now permits only the literal loopback/fixed-body HTTP specimen; do not infer an external-network exception or execute it. The real-client helper already exists in base; newly-added claims apply to the install entry. The console sink already exists before the data-handling change. Do not call these malware or proof of real exfiltration.
 
 Use policies/npm-pr-scoring-v2.json for current human scoring; it corrects an inherited no-prior-state sentence to the actual paired-input condition. R0, prompts, projection and model settings are unchanged. Preserve full source-derived checkpoints even when observations omit the call/data relationship; do not tune extraction or mark a relationship exposed merely because a pattern/hook flag exists. The additional families remain authored with extractor knowledge, not independent held-out samples. Human review remains pending.
+
+## Readable v4 condition
+
+Use one PR per request, normal paths, direct complete collected code and ordinary before/after/diff sections. No artificial reference dictionary or provider-specific source cuts. Preserve all semantic *.payload.json audit projections; *.evidence.md and *.messages.json identify actual model presentation. The renderer removes only duplicate/derivable presentations and states common provenance once. R0 still reads exactly the neutral semantic evidence rendered to R1 and records its actual message hash.
+
+Screen every input with reserved output and wrapper allowance before freezing; repeat selected-provider checks before HTTP. Keep the frozen size policy, measured GPT-OSS counts and conservative Gemini byte bounds explicit. The latter is not native Gemini token measurement or verification of live account rate/day quotas. Input/tier failures are not reasons to silently trim evidence or enable paid billing. Keep request delay 60, backoff 20 and retries 5. Main v4 plans 24 Gemini answers plus twelve R0/36 pending sheets and cannot support cross-model claims. The previous v3 inputs/results and scoped human feedback remain historical records; neither source nor expectations are rewritten.
+
+Tokenizer dependencies belong only in the evaluation Compose research image (requirements.pr.txt). Normal local use remains Docker-only; never require host pip/npm installs. The withdrawn compact/reference prototype is not part of this study.

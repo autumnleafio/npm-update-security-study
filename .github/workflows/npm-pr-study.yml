@@ -22,7 +22,7 @@ on:
         default: '1'
       review_file:
         description: For evaluate, protocol-bound human review JSON inside this checkout
-        default: reviews/npm-pr-v3.json
+        default: reviews/npm-pr-v4.json
       max_assessments:
         description: Initial attempt cap, including failures; transport retries are separate
         type: number
@@ -49,7 +49,6 @@ jobs:
       NPM_PR_EVIDENCE_DIR: ./results/collection/corpus
       NPM_PR_RESULTS_DIR: ./results/npm-pr-study
       GEMINI_PROJECT_TIER: ${{ vars.GEMINI_PROJECT_TIER || 'unconfirmed' }}
-      GROQ_ACCOUNT_TIER: ${{ vars.GROQ_ACCOUNT_TIER || 'unconfirmed' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -69,7 +68,7 @@ jobs:
           [[ "$MAX_ASSESSMENTS" =~ ^([1-9]|[1-8][0-9]|9[0-6])$ ]] || exit 2
           if [[ "$STUDY_PHASE" == evaluate ]]; then
             [[ "$PREPARED_RUN" =~ ^[1-9][0-9]*$ && "$PREPARED_ATTEMPT" =~ ^[1-9][0-9]*$ ]] || exit 2
-            [[ "$GEMINI_PROJECT_TIER" == free && "$GROQ_ACCOUNT_TIER" == free ]] || exit 2
+            [[ "$GEMINI_PROJECT_TIER" == free ]] || exit 2
             REVIEW_FILE="$REVIEW_FILE" python3 - <<'PY'
           import os
           from pathlib import Path
@@ -111,10 +110,10 @@ jobs:
           current={'evaluation_sha':head('.'),'scanner_sha':head('scanner-source'),'fixtures_sha':head('fixtures-source')}
           if os.environ['STUDY_PHASE']=='prepare':
               Path('results').mkdir(exist_ok=True)
-              Path('results/experiment-config.json').write_text(json.dumps({'task':'paired npm PR preparation','protocol':'npm-pr-study-v3','sources':current,'model_requests':0},indent=2)+'\n')
+              Path('results/experiment-config.json').write_text(json.dumps({'task':'paired npm PR preparation','protocol':'npm-pr-study-v4','sources':current,'model_requests':0},indent=2)+'\n')
           else:
               original=json.loads(Path('results/experiment-config.json').read_text())
-              if original.get('protocol')!='npm-pr-study-v3' or any(current[k]!=original['sources'][k] for k in ('scanner_sha','fixtures_sha')):
+              if original.get('protocol')!='npm-pr-study-v4' or any(current[k]!=original['sources'][k] for k in ('scanner_sha','fixtures_sha')):
                   raise SystemExit('Requested sources differ from reviewed PR preparation.')
               Path('results/execution-config-'+os.environ['GITHUB_RUN_ID']+'.json').write_text(json.dumps({'sources':current,'prepared_run_id':os.environ['PREPARED_RUN']},indent=2)+'\n')
           PY
@@ -142,7 +141,6 @@ jobs:
         if: inputs.phase == 'evaluate'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           REVIEW_FILE: ${{ inputs.review_file }}
           MAX_ASSESSMENTS: ${{ inputs.max_assessments }}
         run: docker compose -f compose.npm-pr.yaml run --rm --no-deps pr-runner --review-file "/evaluation/$REVIEW_FILE" --max-assessments "$MAX_ASSESSMENTS"

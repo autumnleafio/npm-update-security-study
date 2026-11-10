@@ -8,8 +8,8 @@ from ai_supply_chain_agent.openai_compatible_client import OpenAICompatibleClien
 
 MODELS = {
     'gemini': {'model': 'gemini-3.8-flash',
-               'generation': {'temperature': 0, 'maxOutputTokens': 4096},
-               'thinking_settings': 'provider default; not pinned'},
+               'generation': {'maxOutputTokens': 4096},
+               'thinking_settings': 'provider default; not pinned; deprecated sampling controls omitted'},
     'groq': {'model': 'openai/gpt-oss-120b',
              'generation': {'temperature': 0, 'max_completion_tokens': 4096,
                             'reasoning_effort': 'medium', 'include_reasoning': False},

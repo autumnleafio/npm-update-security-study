@@ -9,6 +9,7 @@ from pathlib import Path
 from ai_supply_chain_agent.model_input_blinding import blind_model_group
 from ai_supply_chain_agent.research_evidence import research_artifacts, observation_facts, observation_payload
 from study_runtime import messages_hash as canonical_hash
+from npm_pr_render import render_evidence
 
 SCHEMA = 'npm-pr-input-v1'
 PROMPT = '''Review the supplied npm dependency-update pull request before merge.
@@ -144,7 +145,7 @@ def paired_inputs(base_case, head_case, base_artifacts, head_artifacts, base_fac
 
 
 def messages(payload):
-    user = 'Review only the following supplied PR evidence.\n```json\n' + json.dumps(payload, sort_keys=True, ensure_ascii=False) + '\n```'
+    user = render_evidence(payload)
     return [{'role': 'system', 'content': PROMPT}, {'role': 'user', 'content': user + SUFFIX}]
 
 

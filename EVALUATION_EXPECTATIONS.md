@@ -20,7 +20,7 @@ to the model. They are separate experiments with separate claims.
 
 The interrupted October pass retains eight completed assessments, a ninth initial answer and an unstarted tenth condition. All saved records remain unchanged. Its five-state and twelve-state runners and criteria are preserved in the [pre-cleanup archive](https://github.com/autumnleafio/ai-supply-chain-eval-targets/tree/archive-before-pr-cleanup-20261102), together with their original instructions. Historical prepare CI validates those implementations, not the current PR protocol or model performance.
 
-The earlier v2 PR path separated reusable helpers from archived runners and freshly collects selected snapshots without an old workflow or artifact. It preserves the v1 review prompt, projection, R0 policy, source bytes, criteria and configured model settings; implementation/protocol hashes change. Old cohorts require their saved source snapshot and are never resumed with changed code. The active v3 coverage extension is specified below; original v2 data remains unchanged.
+The earlier v2 PR path separated reusable helpers from archived runners and freshly collects selected snapshots without an old workflow or artifact. It preserves the v1 review prompt, projection, R0 policy, source bytes, criteria and configured model settings; implementation/protocol hashes change. Old cohorts require their saved source snapshot and are never resumed with changed code. The v3 coverage extension is retained below. Active v4 uses readable per-PR evidence and Gemini only; historical v2/v3 source, expectations and outputs remain unchanged.
 
 ## Master's thesis research design (revised 2026-11-02)
 
@@ -139,11 +139,11 @@ Initial responses are primary. Citation-regenerated answers, deterministic repla
 
 ### Models, execution and budget
 
-Keep the selected paths unchanged: Gemini `gemini-3.8-flash` and Groq `openai/gpt-oss-120b`. These are configured research choices, not a new claim of availability or Free-tier fit. Cerebras remains retired. Freeze provider-specific request/reasoning settings and separate delay/backoff/retries; do not trim evidence for only one provider.
+The active v4 path is Gemini `gemini-3.8-flash` only. The previously selected Groq `openai/gpt-oss-120b` is unscheduled after input-size screening against the published standard Free allocation; the researcher explicitly permitted single-model evaluation rather than forcing evidence into an artificial compact/reference format. Cerebras remains retired. Freeze model settings and separate provider reliability controls; no cross-model conclusion follows from v4.
 
 Use manual GitHub Actions with Docker to prepare and later evaluate pinned PR snapshots. PR review is the model's task; automatic PR-trigger execution, posting comments and running untrusted PR workflows are not required to study it and are not authorized by this plan revision. Preparation must work without model keys or provider requests. Real collection requires protocol-bound human review, confirmed free usage for the actual model accounts and available free Actions usage. Preserve the earlier usage stop; do not automatically resume old requests.
 
-Freeze final transitions and repetitions against grading capacity and free allowances. For N PR cases, two LLM input conditions, two models and r repetitions, the planned initial-response count is N × 2 × 2 × r, plus N shared R0 outputs. This replaces state-based counts of 96/144 as a main-study budget; no target sample size or power is established. Record repairs/retries separately, count failures against the configured initial-attempt cap and keep the default cap conservative. Preparation validation makes no model requests; generation remains separately gated.
+Freeze final transitions and repetitions against grading capacity and free allowances. For N PR cases, two LLM input conditions, the selected one Gemini model and r repetitions, the planned initial-response count is N × 2 × 1 × r, plus N shared R0 outputs. This replaces state-based counts of 96/144 as a main-study budget; no target sample size or power is established. Record repairs/retries separately, count failures against the configured initial-attempt cap and keep the default cap conservative. Preparation validation makes no model requests; generation remains separately gated.
 
 ### Existing work and implementation status
 
@@ -155,7 +155,7 @@ Freeze final transitions and repetitions against grading capacity and free allow
 | Earlier CMD/NET/DATA/DYN normal-versus-review specifications | Candidate mechanisms to turn into explicit transitions and normal control PRs | Their single-state prompt, live-network admission requirement and state-based counts are superseded |
 | Tool `compare` / `review-diff` | Existing audit comparison/advice capabilities | New paired PR inputs, R0 and scoring are implemented in the evaluation repository, not added to these generic tool commands |
 
-Do not relabel, overwrite or resume frozen protocols. Historical manifests, criteria and implementations are preserved by the archive tag and saved source snapshots. Active support uses `studies/npm-pr-v3.json`, `expectations/npm-pr-v3.json`, `studies/npm-snapshots-v2.json`, shared `study_*`/registry helpers and the PR runner/Compose/workflow. It checks pinned sources and deterministic fact recompilation, creates neutral paired inputs with a shared alias map, and freezes prompts, hashes, R0 and draft human-scoring sheets. Existing results are not rewritten.
+Do not relabel, overwrite or resume frozen protocols. Historical manifests, criteria and implementations are preserved by the archive tag and saved source snapshots. Active support uses `studies/npm-pr-v4.json`, `expectations/npm-pr-v3.json`, `studies/npm-snapshots-v2.json`, shared `study_*`/registry helpers and the PR runner/Compose/workflow. It checks pinned sources and deterministic fact recompilation, creates neutral paired inputs with a shared alias map, and freezes prompts, hashes, R0 and draft human-scoring sheets. Existing results are not rewritten.
 
 ### Implemented PR development cohort and validation (2026-11-02)
 
@@ -371,3 +371,31 @@ This table summarizes the existing prepared condition; it does not itself adopt 
 | Execution | Manual, prepared-artifact reuse; default cap one initial attempt | Complete protocol-bound human review and actual free-account/Actions checks before any submission |
 
 The remaining original-source and model-input checks must not be represented as completed by inferring personal inspection from a brief judgement-summary reply. The linked pinned source and saved inputs are the review materials; assistant hash/literal audits and successful CI are supporting checks. All source/expectation, exposure, final-selection and full-protocol attestations remain pending until actually supplied. No new generation or grading follows automatically from the three scoped replies.
+
+
+## Readable per-PR cohort v4 (2026-11-10)
+
+The researcher requested ordinary case-by-case PR review inputs, rejected an artificial reference-compaction representation, and explicitly allowed restricting the study to Gemini if Groq cannot accommodate the evidence. The reference prototype was staged only and never applied or used for generation. v4 uses `studies/npm-pr-v4.json` with the existing twelve transitions, eighteen snapshots, 101 source pins, 34 draft expectation items and the existing source/scoring policies. The researcher's earlier acceptance of case summaries and four common scoring principles remains scoped feedback, not automatic approval of all original sources or a new protocol.
+
+### Evidence presentation and comparisons
+
+Each request contains one PR. The application patch, resolved dependency context, complete collected code before/after, concrete paths, collection provenance and scope remain directly readable. Repeated provenance appears once with explicit scope. Generated coverage content identical to structured coverage is not repeated, neutral observation bodies appear once with deterministic change summaries, and generated inventory/tree diffs remain in audit with both state values supplied. There is no node/reference dictionary, excerpt cutoff, hidden source selection or provider-specific trimming.
+
+The complete semantic source/observations payloads remain frozen as audit projections. Actual readable evidence and messages are saved separately. R0 uses the same neutral semantic evidence rendered to R1, with its actual message hash; R2 retains the same PR context with collected source. The 34 expected statements/exposure decisions are unchanged. This is a new presentation condition, not byte-identical v3 prompts or a format-only causal experiment.
+
+The main questions remain AI value over same-evidence fixed rules and extraction-pipeline effects. v4 has one selected model, two inputs and one repetition: 24 planned initial Gemini answers plus twelve R0 candidates and thirty-six pending scoring sheets. It cannot establish cross-model superiority or within-condition stability. Synthetic-family dependence, inspected selection and bounded loopback/dummy-data limits remain.
+
+### Input limits and model selection
+
+Official [OpenAI Harmony documentation](https://developers.openai.com/cookbook/articles/openai-harmony) identifies o200k_harmony for GPT-OSS. Offline tiktoken content counts are recorded with a 512-token server-wrapper allowance; they are not observed Groq billing counts. Groq's [rate-limit documentation](https://console.groq.com/docs/rate-limits) lists a standard Free 8K TPM GPT-OSS 120B allocation, with account-specific exceptions possible. Readable per-PR evidence plus 4,096 reserved output tokens does not fit that screen. Groq is excluded before generation, rather than after examining model quality or by shrinking its evidence.
+
+The [Gemini model documentation](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) gives its model input limit, and the [pricing page](https://ai.google.dev/gemini-api/docs/pricing) documents its Standard free tier. The selected path uses a conservative UTF-8 text-byte input bound plus reserved output/wrapper allowance under a chosen 65,536 request budget, comfortably below the model context. This is not a native Gemini token count or a guarantee about an account's current rate/day quota. Requests remain paced 60 seconds apart; unavailable results are retained without paid-tier upgrades.
+
+Every selected input must pass before preparation completes and again before provider access. The frozen report records both selected Gemini and unscheduled Groq screens, actual message hashes and bounds. No automatic evidence cutting or model fallback is permitted. Gemini's deprecated temperature parameter is omitted according to the [migration guide](https://ai.google.dev/gemini-api/docs/latest-model); default sampling/thinking is not claimed deterministic. A changed provider, quota policy, presentation or generation setting requires a newly frozen condition.
+
+### Human and execution status
+
+Both actual Actions accounts were explicitly declared Free by the researcher. That declaration does not mean a repository variable has been updated or that live access/quota was tested: the earlier combined setting/write command was rejected and did not execute. Current preparations and answer sheets remain pending until a real human reviews the source/exposure mapping and actual frozen v4 protocol. All historical evidence, pending review files, prior answers and private settings remain intact. No v4 generation or grading follows automatically from the earlier scoped confirmations.
+
+
+Local v4 validation passed 41 PR/input-size/transport tests and eight fixture tests using network-disabled Docker and synthetic provider responses. All 24 complete semantic payload files and all twelve exposure records match the saved v3 preparation byte for byte. The selected Gemini request bounds range from 24,879 to 50,990 against the chosen 65,536 operational budget, including 4,096 reserved output and 512 wrapper allowance. These are conservative text byte bounds, not native Gemini token measurements. All 24 Groq candidate requests fail the published-standard 8K screen and are unscheduled; no evidence was cut to include them. Preparation plans 24 Gemini jobs, twelve R0 and thirty-six pending sheets, with zero real provider-generation requests. Local records are retained under results/npm-pr-v4-readable-20261110-local/ after application. CI verification is recorded when complete.

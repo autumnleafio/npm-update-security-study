@@ -22,9 +22,11 @@ from study_scoring import verify_sources, blank_sheet
 from npm_pr_inputs import (SUFFIX, PREFILL, application_patch, paired_inputs, messages,
                            evidence_refs, evaluate_rules, render_rules, relative_file)
 from npm_pr_scoring import expectation_rows, grade
+from npm_pr_render import FORMAT
+from npm_pr_budget import LIMITS, screen, require_fit
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = 'npm-pr-study-v3'
+VERSION = 'npm-pr-study-v4'
 digest = runtime.digest
 dump = runtime.dump
 canonical_hash = runtime.messages_hash
@@ -34,17 +36,20 @@ def implementation_hashes():
     package = Path(ai_supply_chain_agent.__file__).parent
     files = {f'scanner/{p.relative_to(package)}': digest(p.read_bytes()) for p in sorted(package.rglob('*.py'))}
     for name in ('npm_pr_study.py', 'npm_pr_inputs.py', 'npm_pr_scoring.py', 'run-npm-pr-study.py',
-                 'study_runtime.py', 'study_evidence.py', 'study_scoring.py', 'collect-npm-pr.py', 'npm_registry.py'):
+                 'study_runtime.py', 'study_evidence.py', 'study_scoring.py', 'collect-npm-pr.py', 'npm_registry.py',
+                 'npm_pr_render.py', 'npm_pr_budget.py'):
         files['evaluation/scripts/' + name] = digest((ROOT/'scripts'/name).read_bytes())
-    for name in ('compose.npm-pr.yaml', '.github/workflows/npm-pr-study.yml'):
+    for name in ('compose.npm-pr.yaml', '.github/workflows/npm-pr-study.yml', 'requirements.pr.txt'):
         files['evaluation/' + name] = digest((ROOT/name).read_bytes())
     return files
 
 
 def manifest(path):
     plan = json.loads(path.read_text())
-    if plan.get('schema') != VERSION or plan.get('providers') != ['gemini', 'groq'] or plan.get('modes') != ['source', 'observations']:
+    if plan.get('schema') != VERSION or plan.get('providers') not in (['gemini'], ['gemini', 'groq']) or plan.get('modes') != ['source', 'observations']:
         raise ValueError('Unsupported PR study manifest')
+    if plan.get('input_limits') != LIMITS:
+        raise ValueError('Input limits must match the frozen screening policy')
     if type(plan.get('repetitions')) is not int or not 1 <= plan['repetitions'] <= 3:
         raise ValueError('Freeze one to three repetitions')
     ids = [p['id'] for p in plan['prs']]
@@ -154,12 +159,25 @@ def prepare(args):
                 raise ValueError('Research labels leaked into PR model input')
             freeze(out/'prs'/pid/'inputs'/(mode + '.payload.json'), payload)
             freeze(out/'prs'/pid/'inputs'/(mode + '.messages.json'), messages(payload))
+            freeze(out/'prs'/pid/'inputs'/(mode + '.evidence.md'), text=messages(payload)[1]['content'][:-len(SUFFIX)])
         report = evaluate_rules(inputs['observations'], policy)
         report['input_messages_sha256'] = canonical_hash(messages(inputs['observations']))
         freeze(out/'prs'/pid/'R0.json', report)
         freeze(out/'prs'/pid/'R0.md', text=render_rules(report))
         pr_records[pid] = {'definition': definition, 'application_snapshot_hashes': {k: v for k, v in pr.items() if k.endswith('_sha256')}}
         candidates.append({'method': 'R0', 'pr': pid, 'family_id': definition['family_id'], 'mode': 'observations', 'job_id': None})
+    screening=[]
+    for definition in plan['prs']:
+        for mode in plan['modes']:
+            msgs=json.loads((out/'prs'/definition['id']/'inputs'/(mode+'.messages.json')).read_text())
+            for provider in ('gemini','groq'):
+                checked=screen(msgs,provider,runtime.MODELS[provider]['generation'],plan['input_limits'])
+                if provider in plan['providers'] and not checked['fits']:
+                    raise ValueError('Selected provider input budget failed: '+provider+'/'+definition['id']+'/'+mode)
+                screening.append({'pr':definition['id'],'mode':mode,'selected':provider in plan['providers'],
+                    'messages_sha256':canonical_hash(msgs),**checked})
+    freeze(out/'input-limit-report.json',{'schema':'npm-pr-input-limits-v1','limits':plan['input_limits'],
+        'selected_providers':plan['providers'],'generation_requests':0,'rows':screening})
     visible = sum(row['category'] == 'review_target' and row['exposure']['observations']['status'] == 'exposed'
                   for p in plan['prs'] for row in json.loads((out/'prs'/p['id']/'expectation-exposure.json').read_text()))
     if not visible:
@@ -176,7 +194,8 @@ def prepare(args):
                     'provider': provider, 'model': runtime.MODELS[provider]['model'], 'mode': mode,
                     'repetition': repetition, 'messages_sha256': canonical_hash(msgs),
                     'transport_messages_sha256': canonical_hash(msgs),
-                    'input_utf8_bytes': sum(len(m['content'].encode()) for m in msgs), 'input_token_count': None}
+                    'input_utf8_bytes': sum(len(m['content'].encode()) for m in msgs),
+                    'input_token_count': None, 'input_screening':require_fit(msgs,provider,runtime.MODELS[provider]['generation'],plan['input_limits'])}
                 jobs.append(job)
                 candidates.append({'method': 'LLM', **{k: job[k] for k in ('pr','family_id','provider','mode','repetition')}, 'job_id': job['id']})
     random.Random(plan['order_seed']+1).shuffle(candidates)
@@ -202,6 +221,7 @@ def prepare(args):
         'providers': {p: {**copy.deepcopy(runtime.MODELS[p]), 'reliability': {'timeout':300,'max_retries':5,'retry_backoff':20,'request_delay':60}} for p in plan['providers']},
         'prs': pr_records, 'jobs': jobs, 'human_adjudication': 'pending',
         'prompt_version': 'npm-pr-review-v1', 'projection_version': 'npm-observations-v1',
+        'presentation_version':FORMAT,'input_limits':plan['input_limits'],
         'response_policy': 'One initial completion; no automatic citation repair or deterministic replacement.',
         'analysis_unit': 'PR transition grouped by code family; repetitions are dependent',
         'limitations': plan['limitations']}
@@ -231,6 +251,9 @@ def verify_frozen(root):
         msgs = json.loads((root/'prs'/job['pr']/'inputs'/(job['mode']+'.messages.json')).read_text())
         if canonical_hash(msgs) != job['messages_sha256'] or canonical_hash(msgs) != job['transport_messages_sha256']:
             raise ValueError('Prepared messages differ from the protocol')
+        checked=require_fit(msgs,job['provider'],protocol['providers'][job['provider']]['generation'],protocol['input_limits'])
+        if checked != job['input_screening']:
+            raise ValueError('Input screening differs from the frozen job')
         target = root/'samples'/job['id']
         if (target/'in-progress.json').exists() and not (target/'result.json').exists():
             raise ValueError('Interrupted submission requires inspection; do not automatically resend')
@@ -255,6 +278,7 @@ def run(args, client_factories=None):
         raise ValueError('Initial-attempt cap is outside the planned jobs')
     factories = client_factories or {'gemini':runtime.RecordedGeminiClient,'groq':runtime.RecordedGroqClient}
     keys, accounts = {}, {}
+    protected_keys=[os.environ.get(name,'') for name in ('GEMINI_API_KEY','GROQ_API_KEY')]
     for provider in protocol['providers']:
         variable, tier = ('GEMINI_API_KEY','GEMINI_PROJECT_TIER') if provider=='gemini' else ('GROQ_API_KEY','GROQ_ACCOUNT_TIER')
         keys[provider] = os.environ.get(variable, '')
@@ -296,7 +320,7 @@ def run(args, client_factories=None):
             if not candidate.strip():
                 raise ValueError('Empty initial output is unavailable')
         except Exception as error:
-            value.update(status='unavailable', error_type=type(error).__name__, error=runtime.redact_error(error, keys.values()))
+            value.update(status='unavailable', error_type=type(error).__name__, error=runtime.redact_error(error, protected_keys))
         else:
             cid = entries[job['id']]['candidate_id']
             text = candidate+'\n'; path = root/'blind-candidates'/cid/'initial.md'
@@ -360,7 +384,7 @@ def summarize(args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['prepare','run','summarize'])
-    parser.add_argument('--manifest',type=Path,default=ROOT/'studies/npm-pr-v3.json')
+    parser.add_argument('--manifest',type=Path,default=ROOT/'studies/npm-pr-v4.json')
     parser.add_argument('--evidence-root',type=Path,default=Path('/evidence'))
     parser.add_argument('--fixtures-root',type=Path,default=Path('/fixtures'))
     parser.add_argument('--output-root',type=Path,default=Path('/results'))

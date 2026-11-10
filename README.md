@@ -1,33 +1,41 @@
 # ai-supply-chain-eval-targets
 
-Evaluation repository for **evidence-grounded AI assistance for reviewing npm dependency-update pull requests**. The scanner lives in `ai-supply-chain-agent`; dependency implementations live in `ai-supply-chain-fixtures`.
+Evaluation repository for **evidence-grounded AI assistance for reviewing npm dependency-update pull requests**. The scanner lives in `ai-supply-chain-agent`; dependency implementations live in `ai-supply-chain-fixtures`. The [research plan](EVALUATION_EXPECTATIONS.md) owns scope, source expectations and human scoring.
 
-The research plan, npm scope rationale and draft human criteria are in [EVALUATION_EXPECTATIONS.md](EVALUATION_EXPECTATIONS.md). Criteria remain pending human review. Successful preparation does not establish useful AI advice.
+## Active condition: readable PR evidence, Gemini only
 
-## Current implementation
+`studies/npm-pr-v4.json` selects twelve synthetic PR transitions in six related families, two input forms and one repetition. Preparation plans **24 Gemini initial answers, twelve shared R0 outputs and thirty-six pending human-scoring sheets**. Model output is advisory; human source/protocol review and answer scoring are distinct from preparation.
 
-The active path is `npm-pr-study-v3`: twelve proposed changes, six synthetic package families, two input conditions, two configured models and one repetition. Preparation creates 48 planned initial-answer jobs, twelve shared R0 outputs and sixty blank human-scoring sheets. It uses eighteen application snapshots and twenty-four external package directories. The original twelve snapshots and sixteen package directories remain unchanged.
-
-| Condition | Input | Purpose |
+| Condition | Evidence | Comparison |
 | --- | --- | --- |
-| R0 | Common PR context, neutral base/head observations and their delta | Fixed rules comparator |
-| R1 | Exactly the same input as R0 | AI contribution for the same evidence |
-| R2 | Same PR context with collected base/head source, metadata and source patch | Extraction-pipeline effects |
+| R0 | Common PR context and neutral base/head observations/comparison | Fixed-rule comparator |
+| R1 | The same evidence as R0 | Gemini value over the same-input rules |
+| R2 | Same PR context with complete collected source/metadata before and after the change | Extraction-pipeline effects |
 
-One case is a proposed change, not an isolated version. Versions and repetitions within one family are dependent. Seven coarse development review checkpoints are visible in observations. Detailed source context can be lost and is measured separately. These are inspected synthetic development cases, not a final held-out corpus or malicious positives. The added delivery/session families represent a genuine fixed-loopback HTTP call/entry and a fixed dummy authorization-to-console relationship. Their full relationships may be missing from observations; source-only exposure remains pipeline loss. External exfiltration, real credentials and representative OSS are outside this bounded corpus.
+Every model request contains **one PR**. Readable evidence gives the application patch, resolved dependencies, original paths, complete collected source and collection/coverage information. It uses ordinary before/after sections and code/diff blocks. There is no artificial reference dictionary, source excerpt truncation or provider-specific trimming. The rejected reference-compaction prototype was never applied to this repository or any frozen cohort.
 
-Configured paths are Gemini `gemini-3.8-flash` and Groq `openai/gpt-oss-120b`. Availability, actual account Free status and input fit are not established by configuration. Cerebras is retired. Initial answers are primary; the PR runner performs no automatic citation repair, deterministic replacement or AI grading.
+Repeated provenance is stated once; generated coverage JSON already represented by identical structured metadata is not printed twice; observation bodies appear once with a comparison summary; generated inventory/tree diffs stay in audit alongside their supplied state values. `*.payload.json` retains the original full semantic projection, `*.evidence.md` is the readable model evidence and `*.messages.json` freezes the exact transport messages. Both input forms retain all 34 source-derived expectations/exposure decisions from v3. Nine review targets are exposed in source and seven in observations; the two full added relationships remain extraction losses.
+
+Gemini `gemini-3.8-flash` is the sole selected model. Groq `openai/gpt-oss-120b` remains an **unscheduled candidate**, screened against its published standard Free 8K TPM budget. Full inline evidence plus the reserved 4,096 output tokens and 512 wrapper allowance does not fit that budget. The researcher explicitly permitted Gemini-only evaluation rather than distorting the evidence. Results cannot establish differences between models or generalize across LLMs.
+
+## Size checks and cost
+
+`input-limit-report.json` records every PR/input pair, hashes, content-token measurements, reserved output, wrapper allowance and provider-fit result. GPT-OSS counts use pinned tiktoken/o200k_harmony. Gemini uses a conservative UTF-8 text-byte bound with a chosen 65,536 request budget, below the documented model input limit; it is **not a native Gemini token measurement or an account-specific quota guarantee**. Exact rate/day quotas and live model access can still cause unavailability. Requests are paced at least 60 seconds apart.
+
+Preparation rejects any selected-provider input that fails the frozen screen. Execution checks the frozen messages and their size again before any provider access. It never silently cuts evidence, buys a higher tier or falls back to another model. Generation requires the actual selected account's Free confirmation and a protocol-bound human review; an unselected Groq key/tier is unnecessary. Initial execution defaults to one attempt including failure.
+
+No v4 model answers have been collected. The researcher's earlier scoped confirmations cover the twelve judgement summaries, four common scoring principles and Free status declarations; they are not automatically full original-source/exposure review or approval of a newly prepared protocol. Source/criteria, final selection and full protocol review remain explicit human decisions.
 
 ## Docker preparation
 
-Use fresh output directories; existing evidence and interrupted answers must not be overwritten. No host package installation is required.
+Use fresh output directories. Research tokenizer packages are installed and cached **inside Docker**, not on the host or in the generic tool image.
 
 ```bash
 export SCANNER_SOURCE_PATH=../ai-supply-chain-agent
 export FIXTURES_SOURCE_PATH=../ai-supply-chain-fixtures
-export NPM_PR_COLLECTION_DIR=./results/npm-pr-v3-collection
-export NPM_PR_EVIDENCE_DIR=./results/npm-pr-v3-collection/corpus
-export NPM_PR_RESULTS_DIR=./results/npm-pr-v3
+export NPM_PR_COLLECTION_DIR=./results/npm-pr-v4-collection
+export NPM_PR_EVIDENCE_DIR=./results/npm-pr-v4-collection/corpus
+export NPM_PR_RESULTS_DIR=./results/npm-pr-v4
 
 docker compose -f compose.npm-pr.yaml build pr-collector pr-tests pr-preparer pr-summary
 docker compose -f compose.npm-pr.yaml run --rm pr-collector
@@ -38,34 +46,18 @@ docker compose -f compose.npm-pr.yaml run --rm --no-deps pr-summary
 docker compose -f compose.npm-pr.yaml down --volumes
 ```
 
-Collection publishes only selected packages into an isolated Verdaccio registry with no upstream registry. Installation/publishing disable lifecycle scripts; JavaScript is syntax-checked only. The collector does not run application or package code. Post-collection tests, preparation and summary have networking disabled. Model credentials are absent from these services.
+Collection uses isolated Verdaccio without upstreams and disables lifecycle scripts. JavaScript is syntax-checked only. Tests, preparation and summary have networking disabled and receive no model keys. The optional api-pr runner is the only model-access path.
 
-`studies/npm-snapshots-v2.json` describes resolution/source snapshots, not a second experiment. `studies/npm-pr-v3.json` selects the transitions. Common provider/receipt handling, evidence checks and human-scoring helpers live in `scripts/study_runtime.py`, `study_evidence.py`, `study_scoring.py` and `npm_registry.py`. The PR runner does not import archived runners.
+## Manual Actions and reproduction
 
-## Manual GitHub Actions
+`npm-pr-study.yml` is manual and defaults to preparation without model requests. Supply full scanner/fixture SHAs. Evaluation reuses a particular v4 preparation with matching implementation/source hashes and human review. It receives only the selected Gemini Secret and preserves initial answers, receipts, metadata and failures without automatic citation repair, deterministic replacement or AI grading. Artifacts include source snapshots (including hidden files), paired audit evidence, actual messages, input screens, R0 and pending human sheets.
 
-`.github/workflows/npm-pr-study.yml` is the sole active evaluation workflow. Supply full reviewed scanner/fixture commit SHAs. Default `phase=prepare` freshly collects both states, tests and freezes inputs without model keys or requests. `ACTIONS_FREE_USAGE_CONFIRMED=true` is required; Actions usage is separate from model account billing.
+The [v3 preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42759809818) passed 41 tests with zero model requests; it validates the previous JSON/two-model preparation only. Historical v2/v3 manifests, expectations, saved outputs, findings, baselines, private configuration and interrupted answers remain intact. Old code is preserved in `archive-before-pr-cleanup-20261102` across the three repositories; see [experiments/README.md](experiments/README.md). Do not resume an old cohort with changed implementation hashes.
 
-`phase=evaluate` downloads a selected **v3** preparation, checks implementation/source hashes, requires a protocol-bound human review file inside the checkout and Free attestations for both actual provider accounts, and defaults to one initial attempt including failures. It does not recollect or regenerate completed/interrupted samples. Keep the recorded preparation snapshot when reproducing a frozen run; changed implementation hashes require a new cohort. The optional `api-pr` Compose profile is the only service receiving model keys.
+## Validation
 
-Artifacts retain `collection/`, `experiment-config.json`, `source-snapshot/` (including hidden workflow files), and `npm-pr-study/` with paired audit evidence, inputs/hashes, R0, protocol, review status and human-scoring sheets. Human review/scoring fields must remain pending until a human completes them.
+Local Docker checks passed 41 PR/input-limit/transport tests and eight fixture tests. All 24 semantic payload files and twelve exposure records match v3. The largest selected Gemini request bound is 50,990 under the chosen 65,536 budget; native Gemini tokens and actual account quotas are not measured. All 24 Groq candidate requests exceed the standard Free screen. No real model requests were made.
 
-The earlier [v1 preparation run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/41442565761) passed 26 PR tests with zero model requests. It validates the archived v1 implementation; it must not be resumed with current code. Cleanup validation passed **29 paired PR/collection tests and four fixture tests** in Docker. Fresh collection resolved sixteen package directories across twelve states; preparation produced eight transitions, 32 planned model jobs, eight R0 candidates and forty pending scoring sheets. All sixteen model-message files, 32 job records, provider settings, sixty source pins and expectation-exposure records matched the archived v1 preparation byte for byte or structurally as appropriate. No model requests were made. Local evidence is retained at `results/npm-pr-cleanup-20261102-local/`. The [v2 Actions preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/41458078876) also passed all 33 tests with fresh collection and zero model requests. Downloaded artifacts verified 105 frozen files, 33 implementation files, sixty source pins, the same sixteen v1 messages and forty blank pending scoring sheets. The saved copy is `results/npm-pr-cleanup-20261102-actions-41458078876/`.
+## Next step
 
-## Preserved research and retired code
-
-The historical experiments, findings, manually promoted baselines, evolution record and all ignored result directories remain intact. In particular, interrupted October model answers are retained, including the saved ninth initial response. Generated output is not automatically disposable research data.
-
-Old absolute-study runners/workflows, five-state and multi-ecosystem cases, unused initial package samples and their instructions are preserved in the `archive-before-pr-cleanup-20261102` tag in all three repositories, then removed from the active tree. PyPI/Actions fixture implementations are archived; generic scanner collectors remain supported in the tool repository. No historical Action tag is removed.
-
-See [experiments/README.md](experiments/README.md) for archive locations and reproduction boundaries. Repository-local npm caches and generated PyPI wheel/index output are removed; private configuration and saved reports are preserved.
-
-## Coverage extension (2026-11-10)
-
-Two added families each compare a normal formatting update with a review-oriented update. delivery-status 1.1.0 -> 1.2.0 adds postinstall -> install.js -> sendStatus -> node:http.request; the helper is unchanged and its only destination/body are fixed loopback/status values. session-report 1.1.0 -> 1.2.0 replaces authorization redaction with a fixed local dummy value in an existing console sink. Neither collection nor tests invoke target code or observe runtime behavior.
-
-The v3 corpus retains source-derived entry/data-flow checkpoints even when neutral observations do not expose them. A hook/pattern flag cannot prove a complete relationship. R0, prompt/projection and configured models remain unchanged. A new scoring policy corrects one stale single-state sentence; v2 files/results stay untouched. Local Docker validation passed 33 PR/collection tests and eight fixture tests. All eighteen snapshots collected with complete configured source coverage; 101 source pins verified. Preparation produced 48 planned initial jobs, twelve R0 and sixty pending sheets with zero real model requests. The sixteen original message files, eight original exposure records and provider settings are unchanged. Nine review checkpoints are visible in source and seven in observations; the two new full relationships remain extraction losses. The [v3 Actions preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42759809818) passed the same 41 tests with fresh collection and zero model requests. Downloaded artifacts verified 157 frozen files, 33 implementation files, 101 source pins, original input/exposure identity and sixty pending sheets. Results are retained at `results/npm-pr-coverage-20261110-local/` and `results/npm-pr-coverage-20261110-actions-42759809818/`. This extension does not complete human source adjudication or establish a final representative corpus.
-
-## Next research step
-
-Use the [human source review guide](EVALUATION_EXPECTATIONS.md#human-source-review-draft-decision-pending) to check the twelve source transitions, the four added changes and the scoring decisions against the saved v3 preparation. A read-only assistant audit verified the 101 source pins and 53 source checks. The researcher accepted all twelve presented judgement summaries and the four common scoring principles in three scoped replies. Full original-source/model-input and exposure review, the detailed rubric, final case/repetition selection and protocol approval remain pending; the prepared conditions are summarized in the guide. Then freeze the human-selected final corpus and repetitions. Model generation and human scoring follow when actual free accounts and usage permit. Current preparation is development evidence; no model performance or review-efficiency result is established.
+Inspect the readable case inputs, original-source mapping and source/observation exposure, then record full human review for the actual frozen v4 protocol. This remains a controlled synthetic study: cases are related and authored with extractor knowledge; fixed loopback/dummy-data mechanisms are not malware positives or representative OSS. One repetition does not establish within-condition stability, and useful human decisions/time savings require separate validation.

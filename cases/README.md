@@ -1,6 +1,6 @@
 # Application Snapshots
 
-`cases/main/` contains eighteen application snapshots used as base/head states for the twelve development transitions in `studies/npm-pr-v3.json`. Snapshot paths keep their original names so source pins and audit evidence remain reproducible. Transitions within a family remain dependent.
+`cases/main/` contains eighteen application snapshots used as base/head states for the twelve development transitions in `studies/npm-pr-v4.json`. Snapshot paths keep their original names so source pins and audit evidence remain reproducible. Transitions within a family remain dependent.
 
 Each application resolves one fixed adapter and an overridden transitive version from the isolated local npm registry. The external package implementations belong in `ai-supply-chain-fixtures`. `studies/npm-snapshots-v2.json` records identities, dependency paths and lifecycle declarations; it does not define a separate model experiment.
 

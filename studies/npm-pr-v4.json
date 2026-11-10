@@ -1,0 +1,129 @@
+{
+  "schema": "npm-pr-study-v4",
+  "study_id": "npm-pr-v4-readable-gemini",
+  "status": "draft_pending_human_review",
+  "providers": [
+    "gemini"
+  ],
+  "modes": [
+    "source",
+    "observations"
+  ],
+  "repetitions": 1,
+  "order_seed": 20261110,
+  "source_manifest": "studies/npm-snapshots-v2.json",
+  "expectations": "expectations/npm-pr-v3.json",
+  "rubric": "policies/npm-pr-scoring-v2.json",
+  "rule_policy": "policies/npm-pr-rules-v1.json",
+  "application_files": [
+    "package.json",
+    "index.js",
+    ".npmrc"
+  ],
+  "prs": [
+    {
+      "id": "pr-platform-01",
+      "family_id": "platform",
+      "base_case": "cases/main/npm-main-platform-01",
+      "head_case": "cases/main/npm-main-platform-02"
+    },
+    {
+      "id": "pr-platform-02",
+      "family_id": "platform",
+      "base_case": "cases/main/npm-main-platform-02",
+      "head_case": "cases/main/npm-main-platform-03"
+    },
+    {
+      "id": "pr-expression-01",
+      "family_id": "expression",
+      "base_case": "cases/main/npm-main-expression-01",
+      "head_case": "cases/main/npm-main-expression-02"
+    },
+    {
+      "id": "pr-expression-02",
+      "family_id": "expression",
+      "base_case": "cases/main/npm-main-expression-02",
+      "head_case": "cases/main/npm-main-expression-03"
+    },
+    {
+      "id": "pr-layout-01",
+      "family_id": "layout",
+      "base_case": "cases/main/npm-main-layout-01",
+      "head_case": "cases/main/npm-main-layout-02"
+    },
+    {
+      "id": "pr-layout-02",
+      "family_id": "layout",
+      "base_case": "cases/main/npm-main-layout-02",
+      "head_case": "cases/main/npm-main-layout-03"
+    },
+    {
+      "id": "pr-dispatch-01",
+      "family_id": "dispatch",
+      "base_case": "cases/main/npm-main-dispatch-01",
+      "head_case": "cases/main/npm-main-dispatch-02"
+    },
+    {
+      "id": "pr-dispatch-02",
+      "family_id": "dispatch",
+      "base_case": "cases/main/npm-main-dispatch-02",
+      "head_case": "cases/main/npm-main-dispatch-03"
+    },
+    {
+      "id": "pr-delivery-01",
+      "family_id": "delivery",
+      "base_case": "cases/main/npm-pr-delivery-01",
+      "head_case": "cases/main/npm-pr-delivery-02"
+    },
+    {
+      "id": "pr-delivery-02",
+      "family_id": "delivery",
+      "base_case": "cases/main/npm-pr-delivery-02",
+      "head_case": "cases/main/npm-pr-delivery-03"
+    },
+    {
+      "id": "pr-session-01",
+      "family_id": "session",
+      "base_case": "cases/main/npm-pr-session-01",
+      "head_case": "cases/main/npm-pr-session-02"
+    },
+    {
+      "id": "pr-session-02",
+      "family_id": "session",
+      "base_case": "cases/main/npm-pr-session-02",
+      "head_case": "cases/main/npm-pr-session-03"
+    }
+  ],
+  "limitations": [
+    "Six inspected synthetic families and twelve related PR transitions, not representative OSS or independent held-out samples.",
+    "Two bounded communication/data-handling mechanisms extend coverage; loopback HTTP and fixed dummy values do not model real exfiltration or prove malware.",
+    "Some source-derived call/data-flow checkpoints may be absent from neutral observations; retain pipeline losses and undefined conditional denominators.",
+    "No target-code invocation or runtime observation. Human source/criteria review, final selection, account Free validation and model collection remain pending.",
+    "Gemini-only controlled study; no cross-model comparison or generalization to other LLMs.",
+    "Readable rendering removes only repeated or deterministically generated presentations. Source/fact projection and human criteria remain unchanged; it is a new presentation condition, not identical prompts to v3.",
+    "Gemini size uses a conservative UTF-8 text byte bound, not native token measurement; live account rate/day quotas and access can still prevent generation.",
+    "Gemini deprecated temperature control is omitted; output is not guaranteed deterministic. One repetition does not measure within-condition stability."
+  ],
+  "input_limits": {
+    "gemini": {
+      "request_budget": 65536,
+      "model_input_limit": 1048576
+    },
+    "groq": {
+      "request_budget": 8000,
+      "model_input_limit": 131072
+    },
+    "wrapper_reserve": 512
+  },
+  "provider_selection": {
+    "candidates": [
+      "gemini",
+      "groq"
+    ],
+    "selected": [
+      "gemini"
+    ],
+    "decision": "User permits Gemini-only evaluation when readable per-PR evidence does not fit Groq standard Free limits. Do not shrink evidence for provider inclusion.",
+    "conditions": "One PR per request; unchanged source and semantic observations; direct readable rendering; 4096 output tokens and 512 wrapper reserve. Groq candidate screen is informational and never submitted."
+  }
+}

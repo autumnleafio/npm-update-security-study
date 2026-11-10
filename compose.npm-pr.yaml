@@ -1,3 +1,20 @@
+x-pr-build: &pr-build
+  context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+  additional_contexts:
+    research: .
+  dockerfile_inline: |
+    FROM python:3.11-slim
+    RUN apt-get update && apt-get install -y --no-install-recommends nodejs npm && rm -rf /var/lib/apt/lists/*
+    COPY --from=research requirements.pr.txt /tmp/requirements.pr.txt
+    RUN pip install --no-cache-dir -r /tmp/requirements.pr.txt
+    ENV TIKTOKEN_CACHE_DIR=/opt/pr-token-cache
+    RUN python -c 'import tiktoken; tiktoken.get_encoding("o200k_harmony")'
+    WORKDIR /app
+    COPY pyproject.toml README.md ./
+    COPY ai_supply_chain_agent ./ai_supply_chain_agent
+    ENV PYTHONPATH=/app
+    WORKDIR /workspace
+
 services:
   verdaccio:
     image: verdaccio/verdaccio:6.1.6
@@ -6,8 +23,7 @@ services:
       - pr-registry-data:/verdaccio/storage
     networks: [collection]
   pr-collector:
-    build:
-      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    build: *pr-build
     depends_on: [verdaccio]
     entrypoint: [python, /evaluation/scripts/collect-npm-pr.py]
     volumes:
@@ -16,31 +32,27 @@ services:
       - ${NPM_PR_COLLECTION_DIR:-./results/npm-pr-collection}:/collection
     networks: [collection]
   pr-preparer:
-    build:
-      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    build: *pr-build
     entrypoint: [python, /evaluation/scripts/run-npm-pr-study.py, prepare]
     network_mode: none
     volumes: &pr-volumes
       - .:/evaluation:ro
       - ${FIXTURES_SOURCE_PATH:-../ai-supply-chain-fixtures}:/fixtures:ro
       - ${NPM_PR_EVIDENCE_DIR:-./results/npm-pr-collection/corpus}:/evidence:ro
-      - ${NPM_PR_RESULTS_DIR:-./results/npm-pr-v3}:/results
+      - ${NPM_PR_RESULTS_DIR:-./results/npm-pr-v4}:/results
   pr-tests:
-    build:
-      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    build: *pr-build
     entrypoint: [python, -m, unittest, discover, -s, /evaluation/tests/pr_study]
     network_mode: none
     volumes: *pr-volumes
   pr-summary:
-    build:
-      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    build: *pr-build
     entrypoint: [python, /evaluation/scripts/run-npm-pr-study.py, summarize]
     network_mode: none
     volumes: *pr-volumes
   pr-runner:
     profiles: [api-pr]
-    build:
-      context: ${SCANNER_SOURCE_PATH:-../ai-supply-chain-agent}
+    build: *pr-build
     entrypoint: [python, /evaluation/scripts/run-npm-pr-study.py, run]
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

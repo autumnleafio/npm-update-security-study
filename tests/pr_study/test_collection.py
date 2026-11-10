@@ -36,7 +36,7 @@ class CollectionTest(unittest.TestCase):
             http.assert_not_called()
 
     def test_manifest_selects_exact_retained_package_inventory(self):
-        plan=study.manifest(ROOT/'studies/npm-pr-v3.json')
+        plan=study.manifest(ROOT/'studies/npm-pr-v4.json')
         snapshots=json.loads((ROOT/plan['source_manifest']).read_text())
         selected=collection.selected_snapshots(plan,snapshots)
         wanted={c[k] for c in selected for k in ('package_directory','adapter_directory')}
