@@ -62,3 +62,12 @@ Use one PR per request, normal paths, direct complete collected code and ordinar
 Screen every input with reserved output and wrapper allowance before freezing; repeat selected-provider checks before HTTP. Keep the frozen size policy, measured GPT-OSS counts and conservative Gemini byte bounds explicit. The latter is not native Gemini token measurement or verification of live account rate/day quotas. Input/tier failures are not reasons to silently trim evidence or enable paid billing. Keep request delay 60, backoff 20 and retries 5. Main v4 plans 24 Gemini answers plus twelve R0/36 pending sheets and cannot support cross-model claims. The previous v3 inputs/results and scoped human feedback remain historical records; neither source nor expectations are rewritten.
 
 Tokenizer dependencies belong only in the evaluation Compose research image (requirements.pr.txt). Normal local use remains Docker-only; never require host pip/npm installs. The withdrawn compact/reference prototype is not part of this study.
+
+
+## Current execution sequence
+
+Complete the existing twelve-case, two-input Gemini comparison before changing the corpus. It plans 24 initial model conditions plus twelve shared R0 outputs. Additional real-OSS cases, models, extractor redesign and runtime experiments are optional later work, not new prerequisites. README owns the latest execution artifact and counts.
+
+Resume from the latest execution artifact in frozen order, preserving recorded/unavailable results. Use a cap of one new initial attempt until provider availability is established; do not restart from an empty preparation to erase a failure. Do not automatically resend completed or interrupted jobs. If provider unavailability persists, preserve it and do not launch a broad batch. Actions success alone is not successful model-answer acquisition.
+
+The sequence is fixed evidence/criteria, bounded answer collection, consistent human evaluation, both planned comparisons, then conclusions and limitations. Human evaluation is not a pre-collection approval gate. Keep previous studies separate and preserve their records. Do not tune this cohort after viewing its answers or introduce new approval requirements.

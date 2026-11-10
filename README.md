@@ -24,7 +24,7 @@ Gemini `gemini-3.8-flash` is the sole selected model. Groq `openai/gpt-oss-120b`
 
 Preparation rejects any selected-provider input that fails the frozen screen. Execution checks the frozen messages and their size again before any provider access. It never silently cuts evidence, buys a higher tier or falls back to another model. Generation requires the actual selected account's Free confirmation; an unselected Groq key/tier is unnecessary. Human research review is scheduled after collection and is not an execution prerequisite. Initial execution defaults to one attempt including failure.
 
-No v4 model answers have been collected. Research review and answer scoring follow collection. Draft expectations remain provisional until validated.
+Current collection: **0 successful model answers, 1 unavailable condition and 23 unstarted conditions** out of 24 planned Gemini jobs. The twelve R0 outputs are prepared. Research review and all 36 scoring sheets remain pending. The current twelve-case comparison remains the next research task; additional cases are optional follow-up validation.
 
 ## Docker preparation
 
@@ -54,17 +54,23 @@ Collection uses isolated Verdaccio without upstreams and disables lifecycle scri
 
 The [v3 preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42759809818) passed 41 tests with zero model requests; it validates the previous JSON/two-model preparation only. Historical v2/v3 manifests, expectations, saved outputs, findings, baselines, private configuration and interrupted answers remain intact. Old code is preserved in `archive-before-pr-cleanup-20261102` across the three repositories; see [experiments/README.md](experiments/README.md). Do not resume an old cohort with changed implementation hashes.
 
-## Validation
+## Validation and current execution
 
-Local Docker checks passed 41 PR/input-limit/transport tests and eight fixture tests. All 24 semantic payload files and twelve exposure records match v3. The largest selected Gemini request bound is 50,990 under the chosen 65,536 budget; native Gemini tokens and actual account quotas are not measured. All 24 Groq candidate requests exceed the standard Free screen. No real model requests were made. The [v4 Actions preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42783315622) also passed all 49 tests after fresh collection. Downloaded artifacts verified 182 frozen files, 36 implementation files, 101 source pins, unchanged 24 semantic payloads/twelve exposure records and thirty-six pending sheets. The selected Gemini Free declaration is now reflected in Actions; Groq credentials are unused. That saved preparation used the previous pre-collection review gate; preserve it unchanged. The revised review timing requires a separate preparation with current implementation hashes. The local copy is `results/npm-pr-v4-readable-20261110-actions-42783315622/`.
+The [current preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42816867347) passed 43 PR tests and eight fixture tests after fresh collection of eighteen snapshots/twenty-four package directories. The saved protocol is `f707626028bb7fef5930f83803273a7ea9ece6735d19083018dcb84c984faa61`. Audit verified 182 frozen files, 36 implementation files and 101 source pins. All 72 input files and twelve exposure records match the previous readable preparation. The maximum selected Gemini conservative request bound remains 50,990 under the chosen 65,536 budget; native Gemini tokens and live quotas were not measured.
 
-## Next step
+The [first collection run](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42817567041) completed one initial attempt for `pr-expression-02`/`source`. After six transport attempts under the frozen retry policy, the saved failure was Gemini HTTP 503 UNAVAILABLE with a high-demand message. The result is unavailable, with no answer or usage metadata. Actions completed successfully because the acquisition failure was preserved; workflow success is not answer acquisition success.
 
-Prepare a separate cohort with the frozen post-collection review policy, then collect the first Gemini answer with an initial-attempt cap of one, including failure. Keep the existing Free/account and request-size guards. Review and score the collected answers before final research analysis. Do not change expectations, prompts, extraction or R0 after seeing answers; preserve original results and document any later revisions separately.
+Preparation and execution artifacts, including verification records, are retained under `results/npm-pr-v4-actions-42816867347/` and `results/npm-pr-v4-actions-42817567041/`. Historical experiments/results remain intact. Continue from the latest execution artifact so the unavailable result is retained.
 
-Human review remains pending until performed. The old `reviews/npm-pr-v4.json` belongs to the previous protocol and is retained as a historical record; it is not used as an execution gate.
+## Agreed execution sequence
 
-These are related synthetic development cases authored with extractor knowledge, not representative OSS or malware positives. One repetition does not establish stability. Human time savings and practical decision improvement require separate validation.
+1. Complete the existing twelve-case controlled comparison: 24 planned Gemini conditions (source and observations) plus twelve shared R0 outputs. These are related synthetic development cases; describe their limits explicitly.
+2. Resume the latest execution artifact in frozen order, with one new initial attempt per run until provider availability is established. Skip completed recorded/unavailable jobs and preserve failures. The next unstarted job is `job-0002`, `pr-expression-02`/`observations`.
+3. Once requests work, collect the remaining planned conditions in bounded runs within confirmed Free usage. Do not launch a broad batch while provider unavailability persists, silently trim inputs or substitute a model.
+4. Apply the frozen claim-level criteria consistently to R0 and initial model answers. Separate extraction loss, model oversight, unsupported claims, unresolved judgements and unavailable outputs.
+5. Analyze R0 versus R1 for same-evidence AI value and R1 versus R2 for extraction-pipeline effects; then discuss prior work, limitations and conclusions. Do not alter criteria or inputs after inspecting answers.
+6. Consider additional OSS cases, new models, extractor redesign or runtime observation only as separately scoped follow-up work. They are not prerequisites for completing this twelve-case comparison.
 
+Cases/criteria/inputs are fixed before collection. Research review and answer scoring follow collection and precede final analysis; completed human review is not an execution prerequisite. No human scores have been entered.
 
-Post-collection-review validation passed 43 PR tests and eight fixture tests in network-disabled Docker. All 72 per-case input files and twelve exposure files match the saved readable preparation byte for byte; expectations, rubric, R0 policy, provider settings and job order are unchanged. Preparation retains 24 Gemini jobs, twelve R0 outputs and 36 pending scoring sheets, with zero real model requests. New source/implementation hashes require a separate CI preparation before execution.
+The old `reviews/npm-pr-v4.json` belongs to a previous protocol and remains a historical record. The current synthetic cases are not representative OSS or malware positives. One repetition does not establish stability, and no practical time-saving or improved-merge-decision claim is established.

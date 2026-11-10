@@ -1157,3 +1157,10 @@ Source/criteria/input/model hashes, size guards, selected-account Free confirmat
 
 
 Post-collection-review validation passed 43 PR tests and eight fixture tests in network-disabled Docker. All 72 per-case input files and twelve exposure files match the saved readable preparation byte for byte; expectations, rubric, R0 policy, provider settings and job order are unchanged. Preparation retains 24 Gemini jobs, twelve R0 outputs and 36 pending scoring sheets, with zero real model requests. New source/implementation hashes require a separate CI preparation before execution.
+
+
+## 2026-11-10 — Preserve the twelve-case comparison and resume recorded progress
+
+The existing twelve cases remain the current controlled comparison. An independent OSS corpus can strengthen later validation but does not replace these cases or block their evaluation. The sequence remains fixed evidence/criteria, collection of 24 Gemini conditions alongside twelve R0 outputs, human evaluation, same-input AI-value and extraction-pipeline analyses, then conclusions and limitations.
+
+Preparation 42816867347 passed all 51 tests. First execution 42817567041 preserved one unavailable source condition after six transport attempts ending in provider HTTP 503 high demand. No answer or usage metadata was returned. Zero answers are successful and 23 jobs remain unstarted. Continuing from the execution artifact retains the failed job and selects the next frozen observations condition; it does not silently repeat or discard the failure. All human sheets remain pending. This is an acquisition outcome, not evidence of model accuracy or an input-size error.

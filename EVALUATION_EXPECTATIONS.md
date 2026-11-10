@@ -410,3 +410,16 @@ Use a separate cohort because implementation and review-policy hashes change; ne
 
 
 Post-collection-review validation passed 43 PR tests and eight fixture tests in network-disabled Docker. All 72 per-case input files and twelve exposure files match the saved readable preparation byte for byte; expectations, rubric, R0 policy, provider settings and job order are unchanged. Preparation retains 24 Gemini jobs, twelve R0 outputs and 36 pending scoring sheets, with zero real model requests. New source/implementation hashes require a separate CI preparation before execution.
+
+
+### Current progress and execution sequence (2026-11-10)
+
+Complete the existing twelve-case comparison before expanding or replacing the corpus. The current scope is 24 planned Gemini initial conditions, using source and observations inputs, plus twelve shared R0 outputs. Related synthetic cases remain valid controlled study material, with limited independence and external validity. Additional OSS cases and more models are possible later validation, not prerequisites to this comparison.
+
+Preparation [42816867347](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42816867347) passed all 51 tests using evaluation `0f9dcabaf9cdd8b236b60110d86b8e4383dcc4a2`, scanner `8b927b79d6817c0e58ddc9d47aced343c877a0a7` and fixtures `f9e8b4c43f02339510c591d30e26f728ace90c0f`. Protocol `f707626028bb7fef5930f83803273a7ea9ece6735d19083018dcb84c984faa61` freezes review after collection. The input files, source checkpoints, exposure records, provider settings and job order are preserved.
+
+Execution [42817567041](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42817567041) attempted the first source condition for `pr-expression-02`. The saved result is unavailable after six transport attempts, ending in HTTP 503 UNAVAILABLE with a provider high-demand message. No answer or usage metadata was returned. Current totals are zero successful answers, one unavailable condition and 23 unstarted conditions. All 36 human sheets remain pending. Copies and verification records are saved in `results/npm-pr-v4-actions-<run-id>/`.
+
+Resume from the latest execution artifact rather than a fresh preparation, preserving completed failures. First submit the next frozen unstarted condition with a cap of one new initial attempt. If availability is established, continue the remaining conditions within confirmed free usage; otherwise retain the acquisition failure without broad extra submission. Then evaluate initial answers and R0 under the frozen rubric, analyze both comparisons and report prior-work differences and limitations. The failure does not justify changing inputs, the model or the rubric.
+
+The current extraction implementation has measurable limitations: the complete request-entry and authorization-to-output relationships are not exposed in observations, and readable observations are larger than source inputs. These are pipeline findings, not demonstrated model-performance results. Keep extraction validity, AI review quality and acquisition reliability separate.
