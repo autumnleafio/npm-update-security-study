@@ -93,7 +93,7 @@ The current general evidence comparison can contain compiler interpretations and
 
 ### PR cases and coverage
 
-Specify transitions and expected review points before collection, including normal-update controls. The following are design requirements, not implemented or human-approved cases:
+Specify transitions and expected review points before collection, including normal-update controls. The table states coverage requirements. The v3 extension below implements bounded communication and dummy-data variants with normal-update controls; final case selection and human approval remain pending.
 
 | Area | Review-oriented change to examine | Matched control change | Evidence and acceptable review |
 | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ Specify transitions and expected review points before collection, including norm
 
 Retain stable application purpose and dependency structure within each transition where possible. Match normal changes by family/purpose and document residual differences; do not treat unrelated normal examples as perfectly matched controls. Cover installation, module-load and explicit consumer-call entries without mechanically multiplying every combination. Include unchanged behavior in the comparison to test temporal overclaiming. These controlled mechanisms do not cover all attacks, arbitrary external code, deep real-world graphs or production-scale repositories.
 
-The existing platform-info 1.1.0 → 1.2.0 transition is a possible calibration case: an install hook is added, but its helper performs a fixed Node version query. A good review can identify the new execution opportunity and explain its ordinary purpose; merely assigning a high label is not success. This candidate needs paired inputs and human checking before inclusion.
+The implemented development platform-info 1.1.0 → 1.2.0 transition is a calibration case: an install hook is added, but its helper performs a fixed Node version query. A good review can identify the new execution opportunity and explain its ordinary purpose; merely assigning a high label is not success. Its paired inputs are implemented; human source/criteria review remains pending.
 
 #### Communication is a static-review question
 
@@ -155,7 +155,7 @@ Freeze final transitions and repetitions against grading capacity and free allow
 | Earlier CMD/NET/DATA/DYN normal-versus-review specifications | Candidate mechanisms to turn into explicit transitions and normal control PRs | Their single-state prompt, live-network admission requirement and state-based counts are superseded |
 | Tool `compare` / `review-diff` | Existing audit comparison/advice capabilities | New paired PR inputs, R0 and scoring are implemented in the evaluation repository, not added to these generic tool commands |
 
-Do not relabel, overwrite or resume frozen protocols. Historical manifests, criteria and implementations are preserved by the archive tag and saved source snapshots. Active support uses `studies/npm-pr-v2.json`, `expectations/npm-pr-v2.json`, `studies/npm-snapshots-v1.json`, shared `study_*`/registry helpers and the PR runner/Compose/workflow. It checks pinned sources and deterministic fact recompilation, creates neutral paired inputs with a shared alias map, and freezes prompts, hashes, R0 and draft human-scoring sheets. Existing results are not rewritten.
+Do not relabel, overwrite or resume frozen protocols. Historical manifests, criteria and implementations are preserved by the archive tag and saved source snapshots. Active support uses `studies/npm-pr-v3.json`, `expectations/npm-pr-v3.json`, `studies/npm-snapshots-v2.json`, shared `study_*`/registry helpers and the PR runner/Compose/workflow. It checks pinned sources and deterministic fact recompilation, creates neutral paired inputs with a shared alias map, and freezes prompts, hashes, R0 and draft human-scoring sheets. Existing results are not rewritten.
 
 ### Implemented PR development cohort and validation (2026-11-02)
 
@@ -166,10 +166,10 @@ human-scoring sheets. Seven coarse source-derived review checkpoints are exposed
 in observations. Detailed helper/argument/binding conditions remain separate
 calibration items, with unexposed details retained as extraction loss.
 
-This is development data from already inspected synthetic source, not a final
-held-out corpus or completed model evaluation. Genuine communication and
-sensitive-data-flow coverage remain missing; local fetch/request shapes remain
-controls. Bounded process/arithmetic examples are not malicious positives.
+At the November 2 milestone, these were development data from inspected synthetic source,
+not a final held-out corpus or completed model evaluation. Genuine communication and
+sensitive-data-flow coverage were still missing; the November 10 extension below adds
+bounded variants while preserving local fetch/request shapes as controls. Bounded process/arithmetic examples are not malicious positives.
 
 Before cleanup, network-disabled Docker validation passed 26 PR tests and 20 preserved
 absolute-study tests (46 total), using synthetic HTTP responses only. Checks
@@ -209,8 +209,8 @@ the required account and human checks.
 
 ### Next steps and readiness criteria
 
-1. Specify pinned base/head transitions and matched normal-update controls in the existing four operation areas. Check safety, source coverage, actual changed dependencies and family relationships; select only cases with defensible source-derived expectations.
-2. Extend the implemented PR development manifest/preparer to the selected final transitions. Preserve deterministic paired inputs, joint aliases, complete intended source coverage and source/evidence links without invoking target code or model APIs.
+1. Review the implemented pinned base/head transitions and matched normal-update controls against the coverage requirements; decide final selection. Check safety, source coverage, actual changed dependencies and family relationships; select only cases with defensible source-derived expectations.
+2. Apply any source/criteria revisions agreed during human review to a new selected final cohort. Preserve deterministic paired inputs, joint aliases, complete intended source coverage and source/evidence links without invoking target code or model APIs.
 3. Human-review the implemented change-aware policy, new source-pinned expectations and scoring/exposure rules. Maintain addition/removal/unchanged and normal-update validation, temporal checks and visible checkpoint denominators as the final corpus changes. Old absolute-study denominators are not retroactively repaired.
 4. Freeze source/implementation hashes, paired provider inputs, rubric, sampling/order and repetitions as a new cohort; obtain real human source/criteria review. Successful preparation CI verifies implementation, not research usefulness.
 5. Once free usage and execution prerequisites are met, collect and human-score matched PR answers. Report results by family/change with missingness and limits. Real-OSS applicability and human-review efficiency remain separate validation steps before corresponding practical claims.
@@ -280,3 +280,5 @@ The scoring-v2 policy corrects an inherited rule saying no prior state is suppli
 Validation will record source hashes, collection completeness, alias consistency, true-client versus descriptor distinction, control updates, source-only exposure and unchanged original-cohort inputs. Preparation success does not substitute for human source review, final selection or model evaluation.
 
 Local validation passed 33 PR/collection tests and eight fixture tests. Eighteen snapshots from twenty-four package directories collected with complete configured coverage; preparation verified 101 source pins and produced 48 planned initial jobs, twelve R0 candidates and sixty pending human sheets, with zero real model requests. Nine source-derived review checkpoints are exposed in source and seven in observations; the two added full relationships remain unexposed in observations. A new install reference changes helper context even while its source bytes remain identical; R0 can record changed observations without claiming a newly added HTTP implementation. All sixteen original message files, eight original exposure records and provider settings remain unchanged. Human source/criteria review and model evaluation remain pending.
+
+The [v3 Actions preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42759809818) passed all 41 tests (33 PR/collection, eight fixture contracts) with fresh isolated collection and zero real model requests. It used evaluation `a3cef8cbdfa38c4384d4736220ed4251e927b3fe`, scanner `b7ef0823fe5af00869478641b2ffdd84e9786a9e` and fixtures `4df194a1b3b52d25416684733ce68f63c429b692`. Downloaded artifact `npm-pr-prepare-42759809818-1` verified 157 frozen files, 33 implementation files and 101 source pins. The sixteen original message files and eight original exposure records are unchanged, as are provider settings. All sixty human sheets and protocol review remain pending, and no provider sample was generated. Nine full review checkpoints are exposed in source, seven in observations; the new complete request/data relationships are not inferred from partial pattern flags. The preserved local copy is `results/npm-pr-coverage-20261110-actions-42759809818/`.
