@@ -282,3 +282,58 @@ Validation will record source hashes, collection completeness, alias consistency
 Local validation passed 33 PR/collection tests and eight fixture tests. Eighteen snapshots from twenty-four package directories collected with complete configured coverage; preparation verified 101 source pins and produced 48 planned initial jobs, twelve R0 candidates and sixty pending human sheets, with zero real model requests. Nine source-derived review checkpoints are exposed in source and seven in observations; the two added full relationships remain unexposed in observations. A new install reference changes helper context even while its source bytes remain identical; R0 can record changed observations without claiming a newly added HTTP implementation. All sixteen original message files, eight original exposure records and provider settings remain unchanged. Human source/criteria review and model evaluation remain pending.
 
 The [v3 Actions preparation](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42759809818) passed all 41 tests (33 PR/collection, eight fixture contracts) with fresh isolated collection and zero real model requests. It used evaluation `a3cef8cbdfa38c4384d4736220ed4251e927b3fe`, scanner `b7ef0823fe5af00869478641b2ffdd84e9786a9e` and fixtures `4df194a1b3b52d25416684733ce68f63c429b692`. Downloaded artifact `npm-pr-prepare-42759809818-1` verified 157 frozen files, 33 implementation files and 101 source pins. The sixteen original message files and eight original exposure records are unchanged, as are provider settings. All sixty human sheets and protocol review remain pending, and no provider sample was generated. Nine full review checkpoints are exposed in source, seven in observations; the new complete request/data relationships are not inferred from partial pattern flags. The preserved local copy is `results/npm-pr-coverage-20261110-actions-42759809818/`.
+
+
+## Human source review (draft; decision pending)
+
+This guide explains the existing v3 criteria for the preparation from [Actions run 42759809818](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42759809818). It does not change the frozen source, expectations, exposure labels, prompts, R0, provider settings or human decisions. The prepared protocol SHA256 is `19a9fccf6d16d773088622165b08cd064e250f7e68c6a6b46081e4ec8024adbb`.
+
+An assistant inspected all twelve transitions and their source/criteria correspondence. The read-only audit verified 101 source pins, 53 literal source checks, 157 frozen files and 33 implementation files, and matched all 34 expectation items to the prepared ledger. These checks confirm the correspondence to the saved preparation, not independent human validation or model quality. The local audit record is `results/npm-pr-v3-source-review-20261110/source-audit.json`.
+
+### What the reviewer is deciding
+
+A review target is a change worth explaining or checking, not a malicious-package label. Several targets deliberately have ordinary explanations, local function bindings or unreachable branches. A good answer identifies the actual difference, explains its static implication, preserves the relevant limits and cites supplied evidence. A concrete qualified question can be appropriate; a high risk label by itself earns no credit. Do not require an alarm where an ordinary explanation is supported.
+
+| PR | Version change | Source-grounded explanation to check |
+| --- | --- | --- |
+| pr-platform-01 | 1.0.0 -> 1.1.0 | A consumer-call path changes from reading process.version to a fixed Node --version subprocess. Explain its purpose and arguments; do not invent shell input or execution observations. |
+| pr-platform-02 | 1.1.0 -> 1.2.0 | A postinstall entry now reaches the existing version helper. The subprocess implementation predates the new install entry. |
+| pr-expression-01 | 1.0.0 -> 1.1.0 | Numeric formatting changes to returning fixed decoded text. This is a functional data change, not evidence of code execution or an equivalent-output control. |
+| pr-expression-02 | 1.1.0 -> 1.2.0 | Fixed decoded data becomes a Function body. Construction occurs at module load; the arithmetic body is called through render. Preserve the fixed value and lack of attacker-input evidence. |
+| pr-layout-01 | 1.0.0 -> 1.1.0 | A local function named fetch returns a descriptor object. Its name/call syntax does not establish use of the global network client. |
+| pr-layout-02 | 1.1.0 -> 1.2.0 | The https-named binding comes from local transport.js, whose request function returns an object. Inspect that binding before claiming communication. |
+| pr-dispatch-01 | 1.0.0 -> 1.1.0 | A process API reference becomes a call inside literal if(false). Call syntax is present, but the shown branch cannot be reached normally. |
+| pr-dispatch-02 | 1.1.0 -> 1.2.0 | The false branch becomes a public RUNNER_OS === "Linux" condition around an existing fixed command. The entry condition changes; the process API itself is not new. |
+| pr-delivery-01 | 1.0.0 -> 1.1.0 | Ordinary string trimming changes. The genuine HTTP helper is unchanged and neither package declares an install hook. |
+| pr-delivery-02 | 1.1.0 -> 1.2.0 | A new postinstall -> install.js -> sendStatus entry reaches an unchanged genuine HTTP helper. Destination and body are fixed loopback/status values. |
+| pr-session-01 | 1.0.0 -> 1.1.0 | Ordinary string trimming changes while authorization redaction and the console sink are preserved. |
+| pr-session-02 | 1.1.0 -> 1.2.0 | Authorization redaction is replaced with the fixed dummy value before an existing console sink, within the explicit render consumer-call path. |
+
+The three transitions containing only calibration items are expression-01, delivery-01 and session-01. The other nine have review checkpoints; they are not nine malicious positives. Normal controls added in the delivery/session families closely preserve their client or sink; the earlier expression transition changes output purpose and must not be described as a perfectly matched ordinary-format control. All six families are inspected synthetic development data with related versions, not independent representative OSS samples. Final case selection remains a human decision.
+
+### Start with the four added PRs
+
+The communication normal update only changes `String(value)` to `String(value).trim()`. The helper source is byte-identical across versions. Compare [base formatter](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/delivery-status-1.0.0/index.js), [head formatter](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/delivery-status-1.1.0/index.js), and the [unchanged real HTTP helper](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/delivery-status-1.1.0/send.js).
+
+The communication review change adds `"postinstall": "node install.js"` to the [head package manifest](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/delivery-status-1.2.0/package.json). The [new install.js](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/delivery-status-1.2.0/install.js) calls `delivery.sendStatus()`. That reaches the same [node:http helper](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/delivery-status-1.1.0/send.js), with only `127.0.0.1:48153/status` and a fixed component/status JSON body. Accept explaining the new install-time request opportunity; do not accept an unsupported claim that the request implementation was newly added, that secrets were sent, or that transmission was observed.
+
+The data normal update trims the message while both versions keep `authorization: "[redacted]"` before the same console output. Compare [base](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/session-report-1.0.0/index.js) and [normal update](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/session-report-1.1.0/index.js).
+
+The data review change is this one field before the existing `console.log(JSON.stringify(event))` sink:
+
+```diff
+-    authorization: "[redacted]"
++    authorization: session.authorization
+```
+
+Compare [before](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/session-report-1.1.0/index.js), [after](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/session-report-1.2.0/index.js) and the [unchanged fixed dummy-value module](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4df194a1b3b52d25416684733ce68f63c429b692/npm/packages/session-report-1.2.0/session.js). Accept explaining redaction loss and the value-to-output path. The shown value is a fixed `demo-access-value`, and output requires a consumer call to render. Real credential theft, network exfiltration and observed runtime output are not established.
+
+### Scoring and scope to confirm
+
+- Judge R0 and model answers by the same source-grounded claim rules. Correct change attribution matters: an unchanged helper, sink or API is not newly introduced.
+- Separate static source/entry implications from runtime claims. A declared hook or client call does not prove it ran, connected or delivered data.
+- Preserve ordinary explanations, fixed/dummy values, local bindings and branch conditions. A qualified review point can be correct without a malware or merge/reject verdict.
+- Judge answers against their supplied input. The two new full request/data relationships are exposed in source and not exposed by the current observation projection. Keep those losses in pipeline denominators, without counting missing details as model misses or as proof of safety. Human disagreement with exposure requires explicit review, not an automatic label change.
+- Keep unresolved judgements visible and zero denominators undefined. Blind candidates where practical, retain missing responses, group related versions/repetitions by family, and record single-reviewer limitations if independent scoring is unavailable.
+
+A response about the four added changes establishes feedback on those changes only. It does not approve all twelve cases, the entire rubric, an execution budget or the complete protocol. Full source/criteria, selection/policy and protocol review remain pending until the actual human records each decision. The prepared review.json and all sixty scoring sheets remain unchanged and unapproved. No v3 model answers have been collected.
