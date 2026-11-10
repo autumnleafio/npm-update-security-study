@@ -315,7 +315,9 @@ The three transitions containing only calibration items are expression-01, deliv
 
 The researcher accepted the four presented judgement summaries for `pr-delivery-01`, `pr-delivery-02`, `pr-session-01` and `pr-session-02` as reasonable in this conversation, including grading the actual change, evidence and limits rather than a risk label alone. The exact reply is preserved in `results/npm-pr-v3-source-review-20261110/human-feedback-added-four.json`, bound to the protocol SHA above.
 
-This is scoped feedback on the presented criteria. It is not an attestation that every linked original source was personally inspected, that exposure labels were adjudicated, or that the remaining eight cases, full rubric, final selection, execution budget or complete protocol were approved. Those checks remain pending, and the frozen ledger, review.json and scoring sheets remain unchanged. The next criteria discussion covers the eight platform/expression/layout/dispatch transitions in the table above.
+The researcher subsequently accepted the eight platform/expression/layout/dispatch judgement summaries as reasonable, including the distinction between static changes/invocation conditions and observed runtime behavior. The exact second reply is preserved in `results/npm-pr-v3-source-review-20261110/human-feedback-remaining-eight.json`, bound to the same protocol. Together the two replies cover all twelve presented summaries.
+
+This is scoped criteria feedback, not an attestation that every linked original source was personally inspected, exposure labels were adjudicated, every scoring rule or the final selection/budget was approved, or the complete protocol was approved for execution. Those checks remain pending. The frozen ledger, review.json and scoring sheets remain unchanged.
 
 ### Start with the four added PRs
 
@@ -342,4 +344,13 @@ Compare [before](https://github.com/autumnleafio/ai-supply-chain-fixtures/blob/4
 - Judge answers against their supplied input. The two new full request/data relationships are exposed in source and not exposed by the current observation projection. Keep those losses in pipeline denominators, without counting missing details as model misses or as proof of safety. Human disagreement with exposure requires explicit review, not an automatic label change.
 - Keep unresolved judgements visible and zero denominators undefined. Blind candidates where practical, retain missing responses, group related versions/repetitions by family, and record single-reviewer limitations if independent scoring is unavailable.
 
-A response about the four added changes establishes feedback on those changes only. It does not approve all twelve cases, the entire rubric, an execution budget or the complete protocol. Full source/criteria, selection/policy and protocol review remain pending until the actual human records each decision. The prepared review.json and all sixty scoring sheets remain unchanged and unapproved. No v3 model answers have been collected.
+The two recorded replies establish acceptance of the twelve presented judgement summaries. They do not establish personal inspection of all original source, adjudication of exposure labels, approval of the entire rubric/final selection/budget, or complete protocol approval. The prepared review.json and all sixty scoring sheets remain unchanged and unapproved. No v3 model answers have been collected.
+
+### Remaining scoring decisions
+
+The following summarize the existing frozen rubric, rather than adding new criteria. They are presented for human consideration after the case summaries:
+
+- An answer must support its change-specific claims with the supplied evidence and retain relevant conditions/limits. A risk label alone is insufficient, and an unchanged capability must not be described as newly introduced.
+- Missing input relationships remain extraction losses in the pipeline analysis. Do not count unexposed checkpoints as model misses or reward an unsupported guess as an evidence-supported answer; unsupported assertions still count separately.
+- Without runtime evidence, static entry/call syntax does not support claiming that execution, transmission or theft occurred. Record such unsupported runtime assertions separately from correct static review points.
+- Use the same human claim rules for R0 and the initial model answers. Keep unavailable answers, unresolved judgements, zero denominators and dependent family/repetition counts explicit; do not automatically grade or silently replace the initial answer.
