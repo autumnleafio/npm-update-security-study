@@ -205,7 +205,7 @@ class PairedPRTest(unittest.TestCase):
         for p in (self.out/'samples').glob('*/received/completion-01.json'):
             self.assertNotIn('hidden',p.read_text())
         for body in self.requests:
-            if 'generationConfig' in body:self.assertEqual(body['generationConfig']['maxOutputTokens'],4096)
+            if 'generationConfig' in body:self.assertEqual(body['generationConfig']['maxOutputTokens'],16384)
             else:
                 self.assertEqual(body['reasoning_effort'],'medium')
                 self.assertFalse(body['include_reasoning'])
@@ -439,7 +439,8 @@ class PairedPRTest(unittest.TestCase):
         self.assertTrue(all(row['provider']=='gemini' and row['fits'] for row in selected))
         self.assertEqual(len(groq),24)
         self.assertTrue(all(not row['fits'] for row in groq))
-        self.assertTrue(all(row['reserved_output_tokens']==4096 for row in report['rows']))
+        self.assertTrue(all(row['reserved_output_tokens']==16384 for row in selected))
+        self.assertTrue(all(row['reserved_output_tokens']==4096 for row in groq))
         self.assertTrue(all(row['native_gemini_tokens_measured'] is False for row in selected))
         self.assertEqual(report['generation_requests'],0)
 
@@ -447,6 +448,26 @@ class PairedPRTest(unittest.TestCase):
         with self.free(),patch('npm_pr_study.require_fit',side_effect=ValueError('Input/output budget exceeded')),patch('urllib.request.urlopen') as http:
             with self.assertRaisesRegex(ValueError,'budget exceeded'):study.run(self.args)
         http.assert_not_called()
+
+    def test_incomplete_gemini_text_is_discarded_before_persistence(self):
+        for reason in ('MAX_TOKENS', 'SAFETY'):
+            with self.subTest(reason=reason):
+                client=study.runtime.RecordedGeminiClient('unit-key',request_delay=0)
+                client.generation_settings={'maxOutputTokens':16384}
+                msgs=[{'role':'system','content':'Review.'},{'role':'user','content':'Evidence.'+study.SUFFIX}]
+                client.job={'id':'unit-'+reason,'provider':'gemini','model':'gemini-3.8-flash','mode':'source','transport_messages_sha256':study.canonical_hash(msgs)}
+                client.job_output=Path(self.tmp.name)/reason;client.response_metadata=[]
+                body={'usageMetadata':{'totalTokenCount':20},'candidates':[{'finishReason':reason,'content':{'parts':[{'text':'INCOMPLETE_TEXT_MUST_NOT_BE_SAVED'}]}}]}
+                with patch('urllib.request.urlopen',return_value=Response(body)) as http:
+                    with self.assertRaisesRegex(ValueError,'text discarded'):
+                        client.complete_markdown('Review.','Evidence.','gemini-3.8-flash',assistant_prefill=study.PREFILL)
+                self.assertEqual(http.call_count,1)
+                receipt=json.loads((client.job_output/'received/completion-01.json').read_text())
+                self.assertTrue(receipt['text_discarded'])
+                self.assertNotIn('visible_provider_text',receipt)
+                self.assertEqual(receipt['metadata']['candidates'][0]['finishReason'],reason)
+                for file in client.job_output.rglob('*.json'):
+                    self.assertNotIn('INCOMPLETE_TEXT_MUST_NOT_BE_SAVED',file.read_text())
 
     def test_optional_groq_adapter_still_records_short_mock_completion(self):
         client=study.runtime.RecordedGroqClient('unit-groq-key',request_delay=0)

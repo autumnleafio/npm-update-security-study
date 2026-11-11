@@ -8,7 +8,7 @@ from ai_supply_chain_agent.openai_compatible_client import OpenAICompatibleClien
 
 MODELS = {
     'gemini': {'model': 'gemini-3.8-flash',
-               'generation': {'maxOutputTokens': 4096},
+               'generation': {'maxOutputTokens': 16384},
                'thinking_settings': 'provider default; not pinned; deprecated sampling controls omitted'},
     'groq': {'model': 'openai/gpt-oss-120b',
              'generation': {'temperature': 0, 'max_completion_tokens': 4096,
@@ -50,14 +50,17 @@ def completion_started(client, payload, wire_messages):
                       'provider': client.job['provider'], 'mode': client.job['mode']}), flush=True)
 
 
-def completion_received(client, text, metadata):
+def completion_received(client, text, metadata, complete=True):
     client.response_metadata.append(metadata)
     dump(client.job_output/'received'/f'completion-{len(client.response_metadata):02}.json', {
          'received_at': datetime.now(timezone.utc).isoformat(),
-         'visible_provider_text': text, 'metadata': metadata})
+         'metadata': metadata,
+         **({'visible_provider_text': text} if complete else {'text_discarded': True})})
     dump(client.job_output/'response-metadata.json', client.response_metadata)
     print(json.dumps({'event': 'completion_returned', 'job': client.job['id'],
                       'provider': client.job['provider']}), flush=True)
+    if not complete:
+        raise ValueError('Provider response incomplete or blocked; text discarded; inspect saved finish reason')
     if not text.strip():
         raise ValueError('Empty provider response; not a successful assessment')
 
@@ -74,9 +77,8 @@ class RecordedGeminiClient(GeminiClient):
                                   for c in body.get('candidates', [])]
         visible = ''.join(p.get('text', '') for c in body.get('candidates', [])
                           for p in c.get('content', {}).get('parts', []) if not p.get('thought'))
-        completion_received(self, visible, metadata)
-        if any(c.get('finishReason') not in (None, 'STOP') for c in body.get('candidates', [])):
-            raise ValueError('Provider response incomplete or blocked; inspect saved finish reason')
+        complete = bool(body.get('candidates')) and all(c.get('finishReason') == 'STOP' for c in body['candidates'])
+        completion_received(self, visible, metadata, complete=complete)
         body = json.loads(json.dumps(body))
         for candidate in body.get('candidates', []):
             content = candidate.get('content', {})
@@ -96,9 +98,8 @@ class RecordedGroqClient(OpenAICompatibleClient):
         metadata['choices'] = [{k: c[k] for k in ('finish_reason', 'index') if k in c}
                                for c in body.get('choices', [])]
         visible = ''.join(str(c.get('message', {}).get('content') or '') for c in body.get('choices', [])[:1])
-        completion_received(self, visible, metadata)
-        if any(c.get('finish_reason') not in (None, 'stop') for c in body.get('choices', [])):
-            raise ValueError('Provider response incomplete or blocked; inspect saved finish reason')
+        complete = bool(body.get('choices')) and all(c.get('finish_reason') == 'stop' for c in body['choices'])
+        completion_received(self, visible, metadata, complete=complete)
         return body
 
 

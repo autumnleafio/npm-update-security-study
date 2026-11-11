@@ -37,7 +37,7 @@ def implementation_hashes():
     files = {f'scanner/{p.relative_to(package)}': digest(p.read_bytes()) for p in sorted(package.rglob('*.py'))}
     for name in ('npm_pr_study.py', 'npm_pr_inputs.py', 'npm_pr_scoring.py', 'run-npm-pr-study.py',
                  'study_runtime.py', 'study_evidence.py', 'study_scoring.py', 'collect-npm-pr.py', 'npm_registry.py',
-                 'npm_pr_render.py', 'npm_pr_budget.py'):
+                 'npm_pr_render.py', 'npm_pr_budget.py', 'npm_pr_output_recovery.py'):
         files['evaluation/scripts/' + name] = digest((ROOT/'scripts'/name).read_bytes())
     for name in ('compose.npm-pr.yaml', '.github/workflows/npm-pr-study.yml', 'requirements.pr.txt'):
         files['evaluation/' + name] = digest((ROOT/name).read_bytes())
@@ -225,7 +225,7 @@ def prepare(args):
         'human_review_policy': copy.deepcopy(HUMAN_REVIEW_POLICY),
         'prompt_version': 'npm-pr-review-v1', 'projection_version': 'npm-observations-v1',
         'presentation_version':FORMAT,'input_limits':plan['input_limits'],
-        'response_policy': 'One initial completion; no automatic citation repair or deterministic replacement.',
+        'response_policy': 'Retain only complete provider responses; discard incomplete text and keep failure metadata. No automatic citation repair or deterministic replacement.',
         'analysis_unit': 'PR transition grouped by code family; repetitions are dependent',
         'limitations': plan['limitations']}
     dump(out/'protocol.json', protocol)
@@ -240,23 +240,26 @@ def prepare(args):
     print(json.dumps(summary), flush=True)
 
 
-def verify_frozen(root):
+def verify_frozen(root, *, expected_implementation=None):
     raw = (root/'protocol.json').read_bytes(); protocol = json.loads(raw)
     if digest(raw) != (root/'protocol.sha256').read_text().strip() or protocol['schema'] != VERSION:
         raise ValueError('Frozen PR protocol changed')
     if (protocol.get('human_review_policy') != HUMAN_REVIEW_POLICY
             or protocol['manifest'].get('human_review_policy') != HUMAN_REVIEW_POLICY):
         raise ValueError('Frozen human review timing differs from the collection protocol')
-    if protocol['implementation_sha256'] != implementation_hashes():
+    if protocol['implementation_sha256'] != (implementation_hashes() if expected_implementation is None else expected_implementation):
         raise ValueError('Implementation changed; use the saved snapshot or a new cohort')
     for name, sha in protocol['frozen_files'].items():
         if digest(relative_file(root, name).read_bytes()) != sha:
             raise ValueError('Frozen PR input/candidate changed: '+name)
+    from npm_pr_output_recovery import validate_amendment
+    carried = validate_amendment(root, protocol)
     for job in protocol['jobs']:
         msgs = json.loads((root/'prs'/job['pr']/'inputs'/(job['mode']+'.messages.json')).read_text())
         if canonical_hash(msgs) != job['messages_sha256'] or canonical_hash(msgs) != job['transport_messages_sha256']:
             raise ValueError('Prepared messages differ from the protocol')
-        checked=require_fit(msgs,job['provider'],protocol['providers'][job['provider']]['generation'],protocol['input_limits'])
+        generation = carried.get(job['id'], protocol['providers'][job['provider']]['generation'])
+        checked=require_fit(msgs,job['provider'],generation,protocol['input_limits'])
         if checked != job['input_screening']:
             raise ValueError('Input screening differs from the frozen job')
         target = root/'samples'/job['id']
@@ -271,6 +274,9 @@ def verify_frozen(root):
                 entry=next(e for e in entries if e.get('job_id')==job['id'])
                 candidate=(root/'blind-candidates'/entry['candidate_id']/'initial.md').read_bytes()
                 receipt=json.loads((target/'received/completion-01.json').read_text())
+                request=json.loads((target/'requests/completion-01.json').read_text())
+                if request['generation'] != generation or request['transport_messages_sha256'] != job['transport_messages_sha256']:
+                    raise ValueError('Saved request settings differ from the recorded condition')
                 if digest(candidate)!=result['candidate_sha256'] or candidate.decode()!=receipt['visible_provider_text']+'\n':
                     raise ValueError('Initial candidate differs from its durable response receipt')
     return protocol
@@ -320,7 +326,7 @@ def run(args, client_factories=None):
         dump(target/'in-progress.json', {'job':job,'started_at':datetime.now(timezone.utc).isoformat()})
         msgs = json.loads((root/'prs'/job['pr']/'inputs'/(job['mode']+'.messages.json')).read_text())
         before = client._transport_attempts
-        value = {'job':job, 'completion_attempts':1}
+        value = {'job':job, 'completion_attempts':1, 'generation_config':dict(client.generation_settings)}
         try:
             client.complete_markdown(msgs[0]['content'], msgs[1]['content'][:-len(SUFFIX)], job['model'], assistant_prefill=PREFILL)
             receipt = json.loads((target/'received/completion-01.json').read_text())
@@ -391,11 +397,14 @@ def summarize(args):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['prepare','run','summarize'])
+    parser.add_argument('action',choices=['prepare','run','summarize','amend-output'])
     parser.add_argument('--manifest',type=Path,default=ROOT/'studies/npm-pr-v4.json')
     parser.add_argument('--evidence-root',type=Path,default=Path('/evidence'))
     parser.add_argument('--fixtures-root',type=Path,default=Path('/fixtures'))
     parser.add_argument('--output-root',type=Path,default=Path('/results'))
     parser.add_argument('--max-assessments',type=int,default=1)
+    parser.add_argument('--parent-run-id')
+    parser.add_argument('--discarded-run-id')
     args=parser.parse_args()
-    {'prepare':prepare,'run':run,'summarize':summarize}[args.action](args)
+    from npm_pr_output_recovery import amend_output
+    {'prepare':prepare,'run':run,'summarize':summarize,'amend-output':amend_output}[args.action](args)
