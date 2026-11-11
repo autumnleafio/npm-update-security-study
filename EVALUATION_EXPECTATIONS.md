@@ -8,7 +8,7 @@ The primary task is reviewing an npm dependency-update PR using supplied base,
 head and change evidence. The current design below supersedes the single-state
 main-study proposals. Paired PR development preparation, change-aware R0 and
 human-scoring support are implemented and validated offline. The current task is the existing twelve-case comparison. Selected Free accounts
-are confirmed, two complete answers are retained, and collection and human
+are confirmed, three complete answers are retained, and collection and human
 evaluation remain in progress. README owns the latest run status.
 Existing frozen single-state protocols and results remain unchanged.
 
@@ -441,3 +441,7 @@ The `recover-output` phase reuses successful artifact `42937565744`, which conta
 The first completed PR pair used a 4,096-token cap; subsequent pairs use 16,384. The amendment records the original protocol hash and per-condition settings. Report the two budget groups explicitly and retain paired comparisons within each PR; do not claim a uniform generation budget or silently merge provenance. Existing complete pairs are not resubmitted. Human scoring remains pending.
 
 Only provider responses with normal completion are accepted. For incomplete/blocked responses, save finish reason and usage metadata without the generated text. The recovery starts again at `job-0003`, with one initial assessment per run. Do not proceed to `job-0004` until the requested retry has been inspected. Offline Docker verification passed 47 tests, including preserved-answer continuation, tampered-input rejection and incomplete-text suppression, with no live provider requests.
+
+Recovery [43002865464](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43002865464) completed `job-0003` (`pr-delivery-01`/`observations`) normally in one transport attempt, with finish reason `STOP` and an explicit 16,384 output-token cap. The provider reported 14,603 prompt tokens, 1,634 visible output tokens and 1,411 thinking tokens. The two earlier complete answers remain byte-identical. Audit verified 183 frozen files, 37 implementation files and all 72 unchanged input files. The amended protocol is `d0b5eaf4dfcbfc77132f49cc6fd81447391b8aacd22f9ce8ca0b2699da964e68`, linked to original protocol `f707626028bb7fef5930f83803273a7ea9ece6735d19083018dcb84c984faa61`.
+
+Current totals are three complete answers and 21 unstarted conditions. All 36 scoring sheets remain pending. Artifact and verification are saved under `results/npm-pr-v4-actions-43002865464/`. The rejected partial-body artifact from `42963100464` was deleted at the user's request; only its failure/usage metadata is retained in `results/npm-pr-v4-failure-metadata-42963100464.json`. Its local downloaded receipt also no longer contains the partial text. The failed preparation run `42966001235` made no provider request. Resume successful amended execution `43002865464` using `phase=evaluate`, starting at `job-0004` (`pr-delivery-01`/`source`); do not rerun the three complete conditions or apply the amendment twice. Keep the original 4,096 cap for the retained first pair and the 16,384 cap for later pairs explicit in analysis.
