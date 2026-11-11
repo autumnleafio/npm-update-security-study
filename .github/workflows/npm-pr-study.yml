@@ -142,7 +142,7 @@ jobs:
           PREPARED_RUN: ${{ inputs.prepared_run_id }}
           DISCARDED_RUN: ${{ inputs.discarded_run_id }}
         run: |
-          docker compose -f compose.npm-pr.yaml run --rm --no-deps --entrypoint python pr-preparer /evaluation/scripts/run-npm-pr-study.py amend-output --parent-run-id "$PREPARED_RUN" --discarded-run-id "$DISCARDED_RUN"
+          docker compose -f compose.npm-pr.yaml run --rm --no-deps -v "$PWD/results/source-snapshot:/source-snapshot:ro" --entrypoint python pr-preparer /evaluation/scripts/run-npm-pr-study.py amend-output --parent-run-id "$PREPARED_RUN" --discarded-run-id "$DISCARDED_RUN"
           mkdir -p results/source-revision/evaluation
           git archive HEAD | tar -x -C results/source-revision/evaluation
       - name: Run bounded PR assessments

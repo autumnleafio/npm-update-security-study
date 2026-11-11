@@ -78,6 +78,8 @@ The first completed PR pair used a 4,096-token cap; subsequent pairs use 16,384.
 
 Only provider responses with normal completion are accepted. For incomplete/blocked responses, save finish reason and usage metadata without the generated text. The recovery starts again at `job-0003`, with one initial assessment per run. Do not proceed to `job-0004` until the requested retry has been inspected. Offline Docker verification passed 47 tests, including preserved-answer continuation, tampered-input rejection and incomplete-text suppression, with no live provider requests.
 
+Recovery run [42966001235](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42966001235) passed all 47 offline tests but failed before generation because the amendment container lacked its `/source-snapshot` mount. The model step was skipped, so no new provider request occurred. The workflow now mounts the saved source snapshot read-only. A network-disabled check using the actual `/results` and `/source-snapshot` container layout passed, preserving both complete answers. Retry from complete parent `42937565744`, not the failed preparation run.
+
 ## Agreed execution sequence
 
 1. Complete the existing twelve-case controlled comparison: 24 planned Gemini conditions (source and observations) plus twelve shared R0 outputs. These are related synthetic development cases; describe their limits explicitly.
