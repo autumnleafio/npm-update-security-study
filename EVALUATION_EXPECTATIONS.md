@@ -12,6 +12,13 @@ are confirmed and eleven complete answers are retained. One condition remains
 unavailable after repeated HTTP 503 responses and twelve conditions are unstarted.
 The requested twelve-answer halfway target is one answer short; new submissions
 have stopped after the persistent provider failure. Human evaluation remains pending. README owns the latest run status.
+On 2026-11-12 the user reported reaching the Gemini account limit and requested
+interim scoring of the available answers. Provider submissions remain on hold.
+The available subset supports five source/observations pairs and six same-evidence
+R0/observations pairs. Use the frozen criteria, report missingness, and reserve
+full-cohort conclusions until collection and evaluation are complete. Provisional claim-level assessments and interim counts are now available in the
+local scoring workspace; original human score sheets remain pending. Interim
+findings must not be used to tune the remaining cohort.
 Existing frozen single-state protocols and results remain unchanged.
 
 The README is the current implementation entry point. This document defines
