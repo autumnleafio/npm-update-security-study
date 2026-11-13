@@ -47,6 +47,24 @@ transport attempts in reliability summaries. README owns subsequent run IDs.
 
 ## Explicit continuation after the provider failure (2026-11-13)
 
+Recovery [43370676125](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43370676125)
+retried only job-0012 from parent `43363934926`. It finished unavailable after
+six transport attempts; the final error was HTTP 503 UNAVAILABLE/high demand.
+No answer or usage receipt was returned. Broader submissions stopped. The latest
+verified artifact is `results/npm-pr-v4-actions-43370676125/`; a later recovery
+must use this parent and target job-0012, preserving all earlier failed attempts.
+All eleven complete answers, 183 frozen files, 37 implementation files and 36
+pending sheets are unchanged. Active transport records total 22 attempts, plus
+twelve archived attempts (34 for this chain, excluding older separate failures). Source/observations conditions,
+model, generation settings and all successful answers are unchanged. The test
+setup adjustment passed seven tests on each of the original and latest failed
+artifacts with networking disabled.
+
+Available analysis can now be inspected through the [case table](results/npm-pr-v4-completion-analysis-20261113/CASE_RESULTS.md)
+and [exact-quote judgment list](results/npm-pr-v4-completion-analysis-20261113/JUDGMENT_REVIEW.md).
+These views preserve existing provisional judgments and pending formal sheets.
+
+
 The user requested continuation after reviewing the failed recovery. Retry only
 job-0012 from the latest verified artifact `43363934926`, retaining both failed
 acquisitions and eleven complete answers. If recovery succeeds, verify it before

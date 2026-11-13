@@ -151,3 +151,24 @@ acquisitions; ordinary evaluate would skip the missing answer. The analysis
 workspace now refers to this run and contains 23 provisional proposals (eleven
 Gemini, twelve R0), 130 claims and 65 coverage rows. Collection and final human
 adjudication remain incomplete. Do not repeat successes or tune the frozen cohort.
+
+Explicit continuation (2026-11-13): the user requested progress after the latest
+failed recovery. Run 43370676125 now retries only job-0012 from 43363934926.
+Inspect its artifact before another submission; preserve both earlier failures
+and all eleven successful responses. The recovery test setup now supports
+accumulated history (seven offline tests passed against each of two parents).
+No frozen implementation, input, generation setting or criterion changed. Case
+results and exact-quote review views were added to the existing provisional
+analysis workspace without altering judgments. README owns subsequent status.
+
+Latest continuation result (2026-11-13): run 43370676125 retried job-0012 from
+43363934926 and again remained unavailable after six transport attempts, ending
+with Gemini HTTP 503 UNAVAILABLE/high demand. No answer/usage receipt returned;
+no broader dispatch followed. Current counts remain 11 complete, 1 unavailable,
+12 unstarted. Preserve all three failed acquisitions for this condition and all
+complete answers. The latest verified artifact is npm-pr-v4-actions-43370676125
+in the evaluation results directory; a later recovery must use it and target
+job-0012 rather than allowing ordinary evaluate to skip the gap. Free account
+authorization remains confirmed. Input/criteria and all pending sheets are
+unchanged. The existing analysis now links to this artifact and includes case
+and exact-quote inspection views; its 23 provisional judgments are unchanged.

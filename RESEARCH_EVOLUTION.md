@@ -1323,3 +1323,25 @@ compression benefit or pure representation effect follows. Observation deltas
 can also arise from collection context while source bytes and call flags remain
 unchanged, producing ambiguous R0 headings. These are post-interim diagnostics;
 the evidence, rule policy, scoring rubric and prompts are not modified.
+
+## 2026-11-13 — Explicit continuation with accumulated failure history
+
+The user requested continuation. Recovery 43370676125 used latest parent
+43363934926 and retried only job-0012. The test fixture setup was updated to
+allocate a fresh test history ID and count prior archived attempts, replacing
+hard-coded first-parent assumptions. Seven network-disabled tests passed against
+each of the original and latest failed artifacts. The recovery helper and all
+frozen implementation/input/generation hashes are unchanged.
+
+The acquisition remained unavailable after six transport attempts, ending with
+HTTP 503/high demand. No answer or usage receipt was returned; broader dispatch
+stopped. Independent verification retained eleven answers, 183 frozen files,
+37 implementation files, all 36 pending sheets and both prior failed acquisitions.
+The latest chain contains 22 active and twelve archived transport attempts; older
+separately saved failures remain additional history. A later recovery must start
+from 43370676125 and target job-0012, not skip it through ordinary evaluate.
+
+The existing analysis gained a twelve-case result table and an exact-quote view
+of the eighteen provisionally unsupported/unresolved entries. These are readable
+views of existing judgments, not new outcomes, changed scores or completed human
+adjudication. All 23 candidate proposals remain byte-identical.
