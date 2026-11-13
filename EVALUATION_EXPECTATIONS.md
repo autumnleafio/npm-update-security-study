@@ -4,22 +4,24 @@ This document defines the research plan, draft source-derived expectations and h
 
 ## Current protocol and status (2026-11-13)
 
-The primary task is reviewing an npm dependency-update PR using supplied base,
-head and change evidence. The current design below supersedes the single-state
-main-study proposals. Paired PR development preparation, change-aware R0 and
-human-scoring support are implemented and validated offline. The current task is the existing twelve-case comparison. Selected Free accounts
-are confirmed and eleven complete answers are retained. One condition remains
-unavailable after repeated HTTP 503 responses and twelve conditions are unstarted.
-The requested twelve-answer halfway target is one answer short; new submissions
-have stopped after the persistent provider failure. Human evaluation remains pending. README owns the latest run status.
-On 2026-11-12 the user reported reaching the Gemini account limit and requested
-interim scoring of the available answers. Provider submissions remain on hold.
-The available subset supports five source/observations pairs and six same-evidence
-R0/observations pairs. Use the frozen criteria, report missingness, and reserve
-full-cohort conclusions until collection and evaluation are complete. Provisional claim-level assessments and interim counts are now available in the
-local scoring workspace; original human score sheets remain pending. Interim
-findings must not be used to tune the remaining cohort.
-Existing frozen single-state protocols and results remain unchanged.
+The active study reviews twelve authored npm dependency-update PRs in six related
+families using fixed base/head evidence and patches. It plans 24 Gemini conditions
+plus twelve R0 outputs. Latest verified study artifact `43370676125` retains eleven
+complete Gemini answers, one unavailable condition and twelve unstarted conditions.
+Minimal diagnostic `43378606568` also returned 503 and is separate from study data.
+The earlier user-reported quota limit was confirmed recovered; current availability
+failure is not evidence of renewed quota exhaustion. Further submissions are on
+hold pending a later minimal check. README owns subsequent run status.
+
+Available matched comparisons cover five source/observations PR pairs and six
+R0/observations PRs. The completion-analysis workspace contains 23 provisional
+candidate proposals, 130 claims and 65 coverage rows; original pending score sheets
+are unchanged. Main emphasis is R1/R2 evidence availability and grounding, with
+R0/R1 supplementary. This emphasis followed interim findings and is not
+preregistered. Current work prioritizes the research report's literature, methods,
+results interpretation and reproducibility while acquisition is unavailable.
+Do not tune frozen inputs, criteria, rules or prompts from these findings.
+Historical single-state protocols and results remain separate and unchanged.
 
 The README is the current implementation entry point. This document defines
 criteria; it does not itself assert that a run or human adjudication completed.
@@ -75,6 +77,91 @@ remove it. Stronger claims about a specific evidence item require a separately
 frozen controlled removal/restoration comparison, if the completed analysis
 justifies it. Such follow-up is optional, not a prerequisite for the current cohort.
 
+## MSc assessment alignment and completion work (2026-11-13)
+
+The supplied CSC40098 evaluation guide and both sample marksheets support the
+research-focused route for the current question. This is a fit assessment, not
+confirmation of an administrative project-type decision or a predicted mark.
+The product comprises the evidence pipeline, controlled cases and auditable
+analysis; the process comprises design choices, implementation, evaluation and
+reflection. A separate end-user application is not required by these materials.
+
+The research-focused report weights are below. These total 100% of the report,
+which contributes 80% of the module. The system-development alternative has
+separate requirements/design, implementation and testing sections; it is not an
+additional checklist to impose on the research route.
+
+| Report section / assessed criterion | Weight | Existing evidence to use | Work required before claiming completion |
+| --- | ---: | --- | --- |
+| Introduction and specification | 5% | Scoped npm dependency-update review question and explicit comparison conditions | State objectives and bounded contribution consistently with the actual cases |
+| Literature review | 15% | Focused comparison below and npm threat-context sources | Synthesize the closest work critically, extend citation coverage, and address any available CSC40100 feedback |
+| Methodology | 30% | Frozen paired inputs, shared aliases, source pins, scoring rubric, R0 and acquisition receipts | Explain sampling, exposure judgments, scoring procedure, ethical boundaries and validity threats; distinguish software validation from validity of the research |
+| Results and discussion | 30% | Eleven complete Gemini answers, twelve R0 outputs, matched-subset analysis and claim ledger | Complete feasible collection, resolve or explicitly retain scoring uncertainty, and connect each finding to a research question and related work |
+| Conclusion | 5% | Scoped evidence-loss and grounding observations | Answer the objectives within demonstrated limits; do not claim general malware detection or human decision improvement |
+| Structure and presentation | 10% | Research design, provenance and case-level evidence | Produce a coherent report with references/appendices and a clear video or arranged live demonstration |
+| Quality of management | 5% | Version history, decisions, failures, tests and recovery records | Explain milestones, changes and learning; document actual supervisor contact and feedback without inferring it from commits |
+
+The report's methodology plus results/discussion account for 60%; with literature
+review they account for 75%. Prioritize defensible analysis over additional tool
+features. Level 7 criteria emphasize independent critical judgment, evidence and
+coherent arguments; a novel algorithm or a favorable AI result is not itself a
+submission requirement. Software tests are supporting evidence, not a substitute
+for evaluating the research question.
+
+**Submission requirements from the materials supplied by the user:** place the
+completed project submission declaration first and the eight-digit student number
+on the front; include a video/link unless an actual live demonstration is arranged;
+make code and data accessible to markers through a repository or submitted ZIP.
+References are excluded from word count. The 8,000-word example is not a stated
+mandatory length, and no video duration is specified. The previously discussed
+approximately eight-minute demonstration is a planning estimate only. The stated
+deadline is 2027-01-04 at 13:00; the submission-system timezone is unconfirmed.
+Poster (10%) and fortnightly progress-report submission (10%) remain separate from
+the report (80%) and from the report's management criterion.
+
+The source documents are *CSC40098 MSc Project - Evaluation Guidelines* (pp. 1–2),
+*Summative Assessment 2 - Marksheet [Research-focused project]* (Sheet1, B11:B17),
+the corresponding system-development marksheet (B11:B19), *Generic Assessment
+Criteria - Level 7 - June 2023* (pp. 1–5), and *Project submission declaration form
+(revised Apr14)*, together with the submission text supplied on 2026-11-13.
+The example marks in the workbooks are not marks awarded to this project.
+Original course files and declaration fields remain unchanged.
+
+### Work that can proceed during provider unavailability
+
+1. Develop the literature synthesis and the methods chapter from the verified
+   sources and frozen protocol. Use the actual twelve-transition inventory below.
+2. Complete the claim/evidence review of acquired answers. Keep the 23 existing
+   provisional proposals and original pending sheets separate; a real scoring
+   decision is required before any completion field is changed. Report the 17
+   unresolved claims and the provisionally unsupported claim rather than silently
+   assigning them to the supported category. Independent second scoring is useful
+   if feasible, but must not be invented or made a new collection approval gate.
+3. Develop results and discussion on matched available subsets: five R1/R2 PRs
+   and six R0/R1 PRs. Explicitly separate missing evidence from model misses,
+   reference presence from claim support, and static reachability from observed
+   execution. Preserve R0's full-corpus result as a separate descriptive result.
+4. Prepare the reproduction/submission inventory: exact source snapshots, case
+   manifests, frozen inputs/criteria, complete answers, failure/usage metadata,
+   scoring records and commands for offline inspection. Much of this is in ignored
+   `results/`; a GitHub source link alone does not provide those data to markers.
+   Include required hidden source files, exclude credentials, and test access to
+   the actual submitted package. A package has not yet been prepared or published.
+5. Rehearse one recorded case showing the proposed change, both evidence forms,
+   saved answers and the evidence supporting the assessment. Label saved responses
+   as recorded results. A live provider call is not needed for this demonstration.
+
+Collection remains a parallel dependency, not the only research task. The last
+minimal diagnostic also returned 503; no new API request accompanies this plan
+revision. After a later successful minimal check, the authorized sequence permits
+one unstarted frozen condition before returning to the repeatedly failed one,
+with the acquisition-order change recorded. Preserve all successful answers and
+failures. If collection remains incomplete near submission, report the actual
+available subset and scope the conclusions accordingly; do not fill gaps with
+another model, guessed outcomes or unlabelled reruns. The submission scope and
+any collection cutoff should be agreed within the project timetable, not
+represented as already approved here.
+
 ## Socket comparator feasibility (2026-11-13)
 
 **Related technology only; the supplementary experiment is withdrawn.** The user
@@ -102,6 +189,38 @@ The working title is **“Evidence Availability and Grounding in LLM-Assisted Re
 The primary scope is npm dependency-update PRs. A PR may change only an application manifest/lockfile while selecting a different external dependency version. Review therefore needs both the application's proposed patch and the relevant dependency artifacts before and after resolution. Direct source changes in an application, GitHub Actions changes and other ecosystems require separately scoped cases; the saved PyPI/Actions examples remain exploratory evidence, not npm sample counts.
 
 The experiment measures correctness, coverage and evidential support of review advice. It does not establish human time savings, improved merge decisions, real-attack prevention, autonomous investigation or comprehensive malware detection. Those claims require additional studies. No AI advantage is assumed, and advice never independently approves a PR or fails CI.
+
+### Focused related-work comparison (checked 2026-11-13)
+
+This is a first critical comparison of four close papers, not an exhaustive or
+systematic literature review. The abstracts, specified methods/evaluation sections
+and available publication records were checked. Different datasets, units and
+missing-response policies prevent direct comparison of published scores with this
+study. The distinctions below are interpretations of the inspected methods, not
+proof that no earlier work shares this design.
+
+| Prior work and inspected sections | What overlaps with this project | Consequence for this study's contribution |
+| --- | --- | --- |
+| Wyss, Tassio, De Carli and Davidson, *Evaluating LLM-Based Detection of Malicious Package Updates in npm* (RAID 2025), [author PDF](https://ldklab.github.io/assets/papers/raid25-llmdetection.pdf), Sections IV-A and V-A–C; [conference programme](https://raid2025.github.io/program.html) | Compares package versions through preprocessed smart-diffs, uses LLM output in a classification pipeline, and examines correctness, efficiency and evasion. Its evaluation includes historical malicious updates and typical updates. | npm update review, input preprocessing and reasoning limitations are already studied. Our narrower emphasis is supplied-evidence support for individual PR-review claims and explicit source-derived versus exposed-item denominators. We have neither its deployment-scale corpus nor evidence of superior detection. |
+| Ryan et al., *An Evaluation of Large Language Models for Detection of Malicious Python Packages*, [arXiv v3](https://arxiv.org/html/2602.16304v3), Sections IV-E–G and VII | Separates package classification from identifying malicious indicators and examines missing and absent indicators in outputs. A 4,070-package source corpus is not the binary-task evaluation size: Section IV-E samples 103 packages for Task 1; Task 2 uses 385 files from 370 malicious packages. | Separating an overall verdict from detailed evidence correctness is not new. Our application concerns paired npm changes and whether support was present in each supplied input. Preserve the distinction between corpus size, evaluated cases and successfully parsed outputs in our own reporting. |
+| Noirot Ferrand, Adei, Møller and Kapravelos, *CASHEWS: Source Preprocessor for LLM-based Malicious Package Detection*, [arXiv v1](https://arxiv.org/html/2609.18862v1), Sections 4–6 | Uses decoding, extraction and slicing, and compares original/preprocessed inputs across detectors. Its main evaluation selects 512 large files from a larger corpus. Coverage is file analyzability; uncovered files are treated as benign for its deployment-oriented false-negative measure. | Preprocessing effects are already investigated. Our pattern observations are not equivalent to its richer transformed code. Our checkpoint coverage is a different quantity, and unavailable answers remain missing rather than receiving an inferred verdict. A weak-extractor result cannot establish that preprocessing generally harms review. |
+| Guo et al., *Bridging Expert Reasoning and LLM Detection: A Knowledge-Driven Framework for Malicious Packages* (IntelGuard, WWW 2026), [publication record](https://doi.org/10.1145/3774904.3792083), [methods text](https://arxiv.org/html/2601.16458v1), Sections 4.2 and 5 | Combines code slices with retrieved examples and expert reasoning for npm/PyPI classification. Its reported SocketAI baseline is a reproduced analysis pipeline using specified models, not evidence of a scan by the current commercial service. | Contextual explanations and expert-informed detection are established topics. Our inputs exclude retrieved threat intelligence and test support within the supplied base/head evidence. We do not reproduce its accuracy claims, equate R0 with a product, or reinstate a Socket experiment. |
+
+The reviewed work rules out broad novelty claims such as first using LLMs on npm
+updates, first preprocessing code, or first noticing unsupported security claims.
+A candidate contribution is the combined audit trail from source change to input
+exposure to individual review claim, with matched PR comparisons and separate
+pipeline and model-conditional denominators. Its value must be demonstrated in
+actual case analysis. Additional models or a positive AI-versus-rule result are
+not assumed. The present single-model synthetic cohort supports a bounded
+empirical study rather than a general detection benchmark.
+
+Before finalizing the literature chapter, follow the closest papers' citations
+on static package analysis and security-explanation evaluation; record inclusion
+reasons and distinguish peer-reviewed publications from the particular preprint
+versions used. The CSC40100 feedback and supervisor-approved scope have not been
+provided, so their incorporation remains unverified. Do not describe this focused
+review as a completed comprehensive literature search.
 
 ### Why npm is the primary ecosystem
 
@@ -146,7 +265,7 @@ Dependency resolution is evidence preparation, not execution of the PR's applica
 
 | Question | Comparison or analysis | Main outcome |
 | --- | --- | --- |
-| RQ2 (primary): How does evidence availability affect review of the same proposed change? | R1 versus R2 using the same model and collected base/head corpus | Evidence loss, visible-checkpoint misses, supported explanations, temporal errors and overclaiming |
+| RQ2 (primary): What differences in coverage and grounding arise between the two evidence pipelines for the same proposed change? | R1 versus R2 using the same model and collected base/head corpus | Evidence loss, visible-checkpoint misses, supported explanations, temporal errors and overclaiming |
 | RQ1 (supplementary): What does AI add to simple fixed rules on the same evidence? | R0 versus R1 | Supported review content and limitations beyond this specific simple-rule baseline |
 | RQ3 (supporting analysis): How well grounded and auditable are the initial answers? | Claim/evidence checks and acquisition records | Citation entailment, uncertainty, missingness and returned usage; one repetition cannot establish stability |
 
@@ -158,24 +277,32 @@ Let P be the common PR context: base/head identities, the supplied application p
 | R1 | Exactly the same P + O, reviewed by an LLM | Extracted-evidence condition in the primary R1/R2 comparison |
 | R2 | The same P + S, reviewed by the same LLM | Source-evidence condition in the primary R1/R2 comparison |
 
-R0 must record the exact R1 payload/message hashes; it may not read extra source, expectations, OSS findings or model answers. The new `scripts/npm_pr_inputs.py` implements a change-aware development policy in `policies/npm-pr-rules-v1.json`; the archived single-state R0 remains separate. Human validation and final-case selection are pending. Keep the task instruction, shared PR context, collection scope and provider inputs fixed. R1/R2 is a pipeline comparison including information loss and noise, not a format-only causal experiment.
+R0 must record the exact R1 payload/message hashes; it may not read extra source, expectations, OSS findings or model answers. The `scripts/npm_pr_inputs.py` implementation uses the fixed policy in `policies/npm-pr-rules-v1.json`; the archived single-state R0 remains separate. The existing twelve-case selection is frozen for this cohort; final research adjudication remains pending. Keep the task instruction, shared PR context, collection scope and provider inputs fixed. R1/R2 is a pipeline comparison including information loss and noise, not a format-only causal experiment.
 
 The current general evidence comparison can contain compiler interpretations and risk-related summaries. Preserve that output for audit, but build O from the neutral observations projection for both states and its deterministic delta. Do not leak those compiler judgements, expected classifications or human labels into the PR-study model inputs. OSS scanner findings remain an independent, scope-matched reference track.
 
 ### PR cases and coverage
 
-Specify transitions and expected review points before collection, including normal-update controls. The table states coverage requirements. The v3 extension below implements bounded communication and dummy-data variants with normal-update controls; final case selection and human approval remain pending.
+The active cohort contains the following twelve implemented transitions. This
+inventory replaces earlier aspirational examples in this plan; it does not add or
+alter a frozen case. `01` and `02` identify successive related updates within a
+family, not balanced malware/benign labels. Draft expectations and full exposure
+records remain in the saved preparation and `expectations/npm-pr-v3.json`.
 
-| Area | Review-oriented change to examine | Matched control change | Evidence and acceptable review |
+| Family | Transition 01 | Transition 02 | Reasoning requirement and limit |
 | --- | --- | --- | --- |
-| Commands | An update changes an install helper from a version query to executing a bundled, non-destructive program | An ordinary formatting update preserving executable, arguments and install entry | Compare the actual declaration/helper/argument changes; identify which program is reached and why its purpose needs checking. A visible arithmetic program does not establish malware or arbitrary external input |
-| Communication | An update adds an install entry into a genuine request path | A URL/descriptor-only change, or a normal update leaving the existing request entry unchanged | Trace the client binding, destination, payload and changed entry. A local function named fetch/request or a URL string alone does not establish communication. Do not describe an unchanged pre-existing call as newly added |
-| Sensitive data | An update changes dummy authentication-field handling from redacted output to raw output | A formatting update retaining redaction and the same logger/input | Trace the changed value into the logging/output sink. Identify the handling concern without claiming real credential theft or network exfiltration |
-| Dynamic evaluation | An update changes decoded configuration text from data-only use to code evaluation | A decoded data update retaining data-only use | Identify the added data-to-code boundary and value origin. Fixed/closed arithmetic limits remain part of the evidence; do not invent attacker control |
+| platform | Direct Node version access becomes a helper using `execFileSync(process.execPath, ["--version"])` | Adds `postinstall` calling the same helper | Identify the new call/entry while retaining its fixed version-query purpose |
+| dispatch | A process API reference becomes a fixed `printf` call under `if (false)` | Replaces the false guard with a Linux environment condition | Distinguish call syntax, conditional reachability and introduction; the process API already exists in the second base |
+| layout | A request descriptor becomes a local function named `fetch` | Replaces it with a local `transport.js` object named `https` exposing `request` | Resolve local bindings; both implementations construct data rather than make genuine network requests |
+| expression | Numeric formatting becomes decoding of a fixed caption as data | Adds `new Function` over a fixed decoded arithmetic expression | Distinguish data decoding, code construction and explicit consumer invocation without inventing attacker control |
+| delivery | Ordinary formatting changes while the HTTP helper remains unchanged | Adds `postinstall -> install.js -> sendStatus` reaching that helper | Identify the new install-time opportunity; the pre-existing helper has a fixed loopback destination/body |
+| session | Formatting changes while redaction and the logger remain unchanged | Replaces redaction with a fixed dummy value passed to the same logger | Trace removed redaction to the output sink without inventing real credential acquisition or a new logger |
 
-Retain stable application purpose and dependency structure within each transition where possible. Match normal changes by family/purpose and document residual differences; do not treat unrelated normal examples as perfectly matched controls. Cover installation, module-load and explicit consumer-call entries without mechanically multiplying every combination. Include unchanged behavior in the comparison to test temporal overclaiming. These controlled mechanisms do not cover all attacks, arbitrary external code, deep real-world graphs or production-scale repositories.
-
-The implemented development platform-info 1.1.0 → 1.2.0 transition is a calibration case: an install hook is added, but its helper performs a fixed Node version query. A good review can identify the new execution opportunity and explain its ordinary purpose; merely assigning a high label is not success. Its paired inputs are implemented; human source/criteria review remains pending.
+These are purposive, bounded examples, not an exhaustive attack taxonomy or a
+fully crossed experimental design. Ordinary behavior and limiting context remain
+part of every assessment. The families share related snapshots; their counts do
+not establish independent observations or representative malware prevalence.
+All target behavior remains statically inspected rather than executed.
 
 #### Communication is a static-review question
 
@@ -207,6 +334,49 @@ For supported, unsupported and unresolved deduplicated review claims S, U and A,
 Human review of sources/expectations and human claim scoring remain required. Record human scores only after the corresponding evaluation is completed. Record reviewer experience/involvement and independent double-scoring if available; otherwise report single-reviewer evaluation. Hide method/model identities where feasible, acknowledging that input forms remain recognizable. Repetitions and transitions from the same code family are not independent samples. Faster or more useful human decisions require a separate human-participant evaluation.
 
 Initial responses are primary. Citation-regenerated answers, deterministic replacement, refusal, truncation, acquisition failure and interruption are separate outcomes. Preserve all attempts and missing conditions. Additional valid concerns discovered after freezing expectations are exploratory findings, not retroactive denominator changes.
+
+### Methodological rationale and validity boundaries
+
+This is a controlled, descriptive comparison of two implemented evidence
+pipelines for authored npm update cases. It is not a randomized test of input
+format alone: source/observations changes available semantics, organization and
+length together. Identical base/head collection, model, prompt and PR context
+reduce some differences but do not remove this confounding. No causal claim that
+a particular omitted fact is necessary or sufficient follows without a separately
+frozen removal/restoration experiment.
+
+The sample is purposive: six families cover distinct reasoning requirements
+(entry points, guards, bindings, value origin, and data-to-output relationships).
+Twelve related transitions are neither twelve independent real-world packages
+nor a powered sample of npm attacks. There are no validated malware-positive
+labels. Cases were developed with knowledge of the extractor, so they test its
+known scope rather than generalize as held-out data. The source-derived expected
+items and exposure records are frozen draft criteria whose rationale must be
+examined during final research evaluation; freeze integrity alone does not make
+them correct ground truth.
+
+Use a traceable chain for every assessed item: the supplied base/head source and
+patch, the exposure entry for the selected input, the exact answer quotation, and
+the scoring rationale. A fact established only by withheld source cannot support
+an observations-side assertion. Preserve partial context without promoting it to
+a full checkpoint. Do not count the absence of a review target as a correct
+negative malware classification. Apply the same claim-support standard to R0.
+
+Report counts by PR and family and compare only matched available PRs. Claims
+within a response, two transitions sharing snapshots, and recovery attempts are
+dependent; they are not extra independent samples. One retained answer per
+condition cannot estimate repeatability. Report availability alongside conditional
+quality, undefined zero denominators, unresolved-judgment bounds, and both output
+cap groups. A provider error has no quality score. A successful minimal request
+would not establish that a full case will complete.
+
+Ethical and operational boundaries are part of the method: use authored bounded
+examples and dummy values, keep expected outcomes outside model inputs, disable
+installation lifecycle execution during collection, and avoid running target
+code. Remote model access is confined to the approved study inputs; credentials
+are not submitted as evidence. No human-participant intervention or measured
+reviewer-time benefit is claimed. The methods chapter must describe what was
+actually done and distinguish saved historical work from the current cohort.
 
 ### Analysis of evidence loss and model judgment
 
@@ -341,23 +511,16 @@ the required account and human checks.
 ### Next steps and readiness criteria
 
 1. The saved analysis now covers eleven retained Gemini answers and all twelve R0 outputs. Complete adjudication of provisional judgments against the frozen criteria, comparing only matched PR subsets. Prioritize primary source/observations pairs and retain the supplementary same-evidence comparison. Keep missing conditions and unresolved judgments explicit.
-2. Following the user-confirmed quota recovery and explicit continuation authorization on 2026-11-13, recover `job-0012` from the latest execution artifact while preserving all eleven completed answers and the failed acquisition record; continue the remaining existing cohort without resubmitting successful conditions or changing inputs/settings. README owns current run IDs and counts.
+2. Keep literature/methods/results work moving during provider unavailability. Wait before a later minimal diagnostic; if it completes, the latest authorized sequence allows one unstarted frozen condition from parent `43370676125`, deferring job-0012 with the acquisition-order change documented. Preserve all completed answers and failure history. README owns subsequent run IDs and counts; no API call is part of this documentation revision.
 3. Evaluate the completed cohort with the frozen rubric and report primary R1/R2 results, supplementary R0/R1 results, failure mechanisms and validity limits. Finalize human evaluation records only when the evaluation is performed; provisional proposals are not final scores.
 4. Decide from the analysis whether a specific evidence-removal/restoration experiment is needed for a stronger causal claim. If pursued, freeze a separate protocol and report its post-interim, exploratory origin. Extractor redesign, additional models/cases and runtime experiments are not current prerequisites. Socket remains related technology only, with no product experiment scheduled.
 
 Potential contributions are a reproducible paired PR evaluation, a distinction
 between pipeline information loss and model judgment errors, and measured limits
-of evidence-grounded explanations. These are intended contributions, not proven
-novelty or guarantees of thesis adequacy. The related-work review must compare
-actual tasks, evidence transformations, claim-level evaluation and limitations.
-[Wyss et al.](https://ldklab.github.io/assets/papers/raid25-llmdetection.pdf)
-study npm updates and reasoning weaknesses;
-[Ryan et al.](https://arxiv.org/abs/2602.16304v3) distinguish package classification
-from specific indicators;
-[CASHEWS](https://arxiv.org/abs/2609.18862) evaluates source preprocessing;
-[IntelGuard](https://arxiv.org/abs/2601.16458) incorporates expert reasoning.
-Neither evidence preprocessing nor evaluating explanations is assumed new.
-Socket is related technology only; its proposed supplementary comparison has been withdrawn and no product-comparison results exist.
+of evidence-grounded explanations. The [focused related-work comparison](#focused-related-work-comparison-checked-2026-11-13)
+defines overlaps and remaining review work. Intended contributions are not proof
+of novelty or a guarantee of thesis adequacy. Socket remains related technology
+only; no product experiment or product-superiority result exists.
 
 The thesis follows the scoped PR-review question, related work, paired evidence
 pipeline, cases and frozen scoring, results with failure analysis, validity limits

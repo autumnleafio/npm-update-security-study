@@ -19,12 +19,20 @@ evidence or improved human decisions. See the
 [current research priority](EVALUATION_EXPECTATIONS.md#current-research-priority-2026-11-13)
 and [analysis plan](EVALUATION_EXPECTATIONS.md#analysis-of-evidence-loss-and-model-judgment).
 
-Next, complete analysis of retained answers under the frozen criteria. On
-2026-11-13 the user confirmed Gemini Free quota recovery and authorized remaining
-collection. Recover `job-0012`, then finish the existing cohort without repeating
-successful conditions. Consider
-controlled evidence removal/restoration only if the analysis justifies a separate
-follow-up. Additional cases/models, extractor redesign and runtime experiments are not prerequisites. The weak-extractor limitation remains an explicit analysis item.
+Current work follows the supplied MSc research-focused marking criteria:
+[literature comparison](EVALUATION_EXPECTATIONS.md#focused-related-work-comparison-checked-2026-11-13),
+[methods and validity](EVALUATION_EXPECTATIONS.md#methodological-rationale-and-validity-boundaries),
+and [assessment/submission alignment](EVALUATION_EXPECTATIONS.md#msc-assessment-alignment-and-completion-work-2026-11-13).
+The plan now describes all six implemented families rather than aspirational case
+examples. No frozen input, criterion or score changes accompany these edits.
+
+Study parent `43370676125` retains eleven answers; diagnostic `43378606568` also
+failed with 503. Work on the report continues without new provider calls. A later
+successful minimal check may be followed by one unstarted condition under the
+latest authorized sequence; preserve job-0012 and its failure history for recovery.
+Additional cases/models, extractor redesign and runtime experiments remain
+optional follow-up, not prerequisites. Report data in ignored `results/` still
+need an accessible submission package; code links alone are insufficient.
 
 ## Collection resumed (2026-11-13)
 

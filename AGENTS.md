@@ -192,3 +192,13 @@ unchanged. Pause further submissions and wait before a later minimal check. Do
 not infer a global outage or quota exhaustion, trim study evidence, change the
 model, or treat this diagnostic as a scored answer. Existing Free authorization
 remains confirmed. README owns the diagnostic and subsequent execution status.
+
+Latest research-writing checkpoint (2026-11-13): proceed with literature, methods
+and interpretation during the provider-availability hold. The evaluation plan
+maps the supplied CSC40098 research-focused marking weights and submission rules,
+compares four close papers with primary-source links, and records the actual six
+families/twelve transitions. Do not claim the focused review is comprehensive,
+that project type/supervisor feedback is approved, or that provisional scoring is
+complete. No input, criterion, model, frozen implementation or scoring record was
+changed; no provider call accompanies this work. README and the evaluation plan
+own current completion work. Additional models/cases/products are not prerequisites.

@@ -1365,3 +1365,31 @@ a global outage, quota exhaustion or the exact cause of earlier failures. Study
 parent 43370676125 and the frozen evidence, answers and scores are unchanged.
 Wait before another minimal availability check instead of repeated full-case
 submissions. The diagnostic is not a scored answer or independent repetition.
+
+## 2026-11-13 — MSc assessment alignment and critical related-work comparison
+
+The user supplied the CSC40098 report brief, evaluation guide, research/system
+marksheets, Level 7 criteria and declaration form, then requested continuation of
+the research. The existing plan now maps the research-focused weights to current
+evidence and outstanding work, records submission requirements without inventing
+a word/video-length requirement, and prioritizes literature, methodology and
+results/discussion during provider unavailability. Formal project-type approval,
+CSC40100 feedback and supervisor contacts are not inferred from the repository.
+
+Four close papers were compared using their primary texts and available venue
+records. The review identifies overlap in npm update analysis, preprocessing,
+indicator correctness and knowledge-grounded explanations. Ryan et al.'s v3
+methods distinguish a 4,070-package source corpus from the smaller binary-task
+sample; CASHEWS uses a different coverage definition and missing-file treatment;
+IntelGuard's SocketAI baseline is a reproduced pipeline rather than a current
+commercial-service measurement. Published performance figures are not imported
+as measurements of this study. This is a focused first comparison, not a completed
+systematic review or proof of an unoccupied research gap.
+
+The plan's aspirational coverage table was replaced with the actual six-family,
+twelve-transition inventory checked against frozen source payloads. RQ identifiers
+are retained; RQ2 wording now describes differences between pipelines without
+implying an isolated causal effect of format. The changes clarify documentation,
+not cases, expected items, exposure decisions, scores or model-facing prompts.
+All 23 provisional proposals and frozen records remain unchanged. No API request,
+new model, Socket experiment, publication or completed human evaluation occurs.
