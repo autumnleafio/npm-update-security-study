@@ -237,3 +237,13 @@ influence/scenario checks, not statistical confidence intervals or missing-answe
 scores. No acquisition, score or frozen input changed. The prior ZIP predates
 this supplement and remains preserved. Keep the report renderer outside frozen
 study implementation; later data need narrative review before regeneration.
+
+Latest missing-case request (2026-11-13): user explicitly requested acquisition
+of uncollected conditions. Diagnostic 43421556902 sent one minimal request and
+returned HTTP 503 after 5.555 seconds, without completion/usage. No full case was
+sent. All 183 frozen files and eleven complete answers were verified unchanged;
+parent 43370676125 and counts 11 complete / 1 unavailable / 12 unstarted remain.
+After a later successful minimal check, the next authorized unstarted trial is
+job-0013/pr-delivery-02/observations, preserving deferred job-0012 and its history.
+Do not call the diagnostic an acquired study answer or infer renewed quota
+exhaustion. No successful condition should be resubmitted. README owns status.

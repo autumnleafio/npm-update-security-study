@@ -27,7 +27,7 @@ The plan now describes all six implemented families rather than aspirational cas
 examples. No frozen input, criterion or score changes accompany these edits.
 
 Study parent `43370676125` retains eleven answers. The later minimal diagnostic
-`43397507136` also failed with 503 after 53.314 seconds; no full study input was
+`43421556902` also failed with 503 after 5.555 seconds; no full study input was
 resent. Continue offline analysis and checkpoint preparation. A later
 successful minimal check may be followed by one unstarted condition under the
 latest authorized sequence; preserve job-0012 and its failure history for recovery.
@@ -123,18 +123,24 @@ transport attempts in reliability summaries. README owns subsequent run IDs.
 
 ## Minimal availability diagnostic (2026-11-13)
 
-**Latest result:** [diagnostic 43397507136](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43397507136)
-started at 17:59 JST and returned HTTP 503 after 53.314 seconds on its only
-request. The earlier diagnostic `43378606568` also returned 503. No completion
-or usage receipt was returned, no full-case request followed, and study counts
-remain 11 complete / 1 unavailable / 12 unstarted. Parent `43370676125` is unchanged.
-This establishes failure on the current model/account/route at those times, not
-a diagnosis of global outage, renewed quota exhaustion or excessive study size.
+**Latest result:** [diagnostic 43421556902](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43421556902)
+sent one minimal request at 21:00 JST after the user's explicit request to proceed
+with missing cases. It returned HTTP 503 after 5.555 seconds. Earlier diagnostics
+`43378606568` and `43397507136` also returned 503; all remain separate records.
+No completion/usage receipt was returned and no full-case request followed.
 
-The separate metadata is saved in `results/gemini-availability-43397507136/`.
-Further study submissions remain paused until a later successful minimal check;
-do not repeatedly resend full cases or change the frozen model/evidence to hide
-these failures. The existing Free authorization remains confirmed.
+The separate metadata is in `results/gemini-availability-43421556902/`, including
+a read-only retention check of all 183 frozen files and eleven complete answers.
+Study counts remain 11 complete / 1 unavailable / 12 unstarted, with parent
+`43370676125` unchanged. The next authorized unstarted trial remains job-0013
+(`pr-delivery-02`/observations), after a later successful minimal check. Job-0012
+and its failed-acquisition history remain deferred rather than removed.
+
+Stop further submissions after this failed check. It does not establish global
+outage, renewed quota exhaustion or excessive study-input size. Existing Free
+authorization remains confirmed; no model/evidence change or resubmission of a
+successful condition was made. The earlier local ZIP and report supplement
+remain preserved checkpoints and do not include this later diagnostic.
 
 
 The user authorized a short request to the same selected Gemini model to separate

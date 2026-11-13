@@ -1474,3 +1474,15 @@ The report includes limiting-context distinctions and unresolved judgments,
 without asserting independent scoring reliability. Original artifacts and the
 previous local ZIP are unchanged; the report supplement is saved separately in
 the completion-analysis workspace. No provider or target-code execution occurred.
+
+## 2026-11-13 — Missing-case continuation attempt blocked by availability
+
+The user explicitly requested progression of unacquired cases. Minimal diagnostic
+43421556902 sent one request at 21:00 JST and returned HTTP 503 after 5.555 seconds,
+without completion or usage. No full study condition followed the failed check.
+The next authorized unstarted trial is still job-0013/pr-delivery-02/observations
+after a later successful minimal check, retaining deferred job-0012 and its history.
+All 183 frozen files and eleven complete answers were verified unchanged; counts
+remain 11 complete / 1 unavailable / 12 unstarted and parent 43370676125 is current.
+The result does not establish renewed quota exhaustion or a global outage.
+No scores, inputs, model settings or prior archive/report artifacts changed.

@@ -8,8 +8,8 @@ The active study reviews twelve authored npm dependency-update PRs in six relate
 families using fixed base/head evidence and patches. It plans 24 Gemini conditions
 plus twelve R0 outputs. Latest verified study artifact `43370676125` retains eleven
 complete Gemini answers, one unavailable condition and twelve unstarted conditions.
-Latest minimal diagnostic `43397507136` returned 503 after 53.314 seconds; it
-and earlier diagnostic `43378606568` are separate from study data.
+Latest minimal diagnostic `43421556902` returned 503 after 5.555 seconds; it
+and earlier diagnostics `43378606568`/`43397507136` are separate from study data.
 The earlier user-reported quota limit was confirmed recovered; current availability
 failure is not evidence of renewed quota exhaustion. Further submissions are on
 hold pending a later minimal check. README owns subsequent run status.
@@ -417,8 +417,9 @@ cross-model reliability, general necessity of evidence, or product superiority.
 
 ### Portable checkpoint and acquisition hold (2026-11-13)
 
-The later one-request diagnostic `43397507136` again returned HTTP 503, after
-53.314 seconds. No full study condition was submitted. Acquisition remains at
+The latest one-request diagnostic `43421556902` again returned HTTP 503, after
+5.555 seconds. No full study condition was submitted. Earlier diagnostic
+`43397507136` remains a separate preserved record. Acquisition remains at
 eleven complete answers, one unavailable condition and twelve unstarted. Preserve
 parent `43370676125`; availability checks are not scored responses or repetitions.
 
