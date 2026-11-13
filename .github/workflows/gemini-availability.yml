@@ -1,0 +1,67 @@
+name: Check Gemini availability once
+
+on:
+  workflow_dispatch:
+    inputs:
+      prepared_run_id:
+        description: Frozen study artifact for selected-model verification only
+        default: '43370676125'
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: npm-pr-study-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  availability:
+    if: ${{ vars.ACTIONS_FREE_USAGE_CONFIRMED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GEMINI_PROJECT_TIER: ${{ vars.GEMINI_PROJECT_TIER || 'unconfirmed' }}
+      PREPARED_RUN: ${{ inputs.prepared_run_id }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Validate diagnostic scope
+        run: |
+          [[ "$PREPARED_RUN" =~ ^[1-9][0-9]*$ && "$GEMINI_PROJECT_TIER" == free ]] || exit 2
+      - uses: actions/checkout@v5
+        with:
+          repository: autumnleafio/ai-supply-chain-agent
+          ref: 8b927b79d6817c0e58ddc9d47aced343c877a0a7
+          path: scanner-source
+          token: ${{ secrets.SCANNER_REPO_TOKEN || github.token }}
+          persist-credentials: false
+      - name: Download protocol for read-only verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$PREPARED_RUN" --repo "$GITHUB_REPOSITORY" --name "npm-pr-prepare-$PREPARED_RUN-1" --dir parent
+      - name: Record diagnostic implementation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,shutil,subprocess
+          out=Path('diagnostic');out.mkdir()
+          names=['scripts/check_gemini_availability.py','tests/availability/test_gemini_availability.py','.github/workflows/gemini-availability.yml']
+          for name in names:
+              dest=out/'implementation'/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(name,dest)
+          record={'purpose':'availability_only_not_study_performance','run_id':os.environ['GITHUB_RUN_ID'],'parent_run_id':os.environ['PREPARED_RUN'],'evaluation_sha':os.environ['GITHUB_SHA'],'scanner_sha':subprocess.check_output(['git','-C','scanner-source','rev-parse','HEAD'],text=True).strip(),'implementation_sha256':{n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in names}}
+          (out/'execution.json').write_text(json.dumps(record,indent=2)+'\n')
+          PY
+      - name: Test single-request and data-handling guards offline
+        run: docker run --rm --network none --entrypoint python -e PYTHONPATH=/scanner -v "$PWD:/evaluation:ro" -v "$PWD/parent:/parent:ro" -v "$PWD/scanner-source:/scanner:ro" python:3.11-slim -m unittest discover -s /evaluation/tests/availability
+      - name: Send one minimal request without retries
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: docker run --rm --entrypoint python -e GEMINI_API_KEY -e GEMINI_PROJECT_TIER -e PYTHONPATH=/scanner -v "$PWD:/evaluation:ro" -v "$PWD/parent:/parent:ro" -v "$PWD/scanner-source:/scanner:ro" -v "$PWD/diagnostic:/diagnostic" python:3.11-slim /evaluation/scripts/check_gemini_availability.py --protocol /parent/npm-pr-study/protocol.json --parent-run-id "$PREPARED_RUN" --output /diagnostic/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gemini-availability-${{ github.run_id }}-${{ github.run_attempt }}
+          path: diagnostic/

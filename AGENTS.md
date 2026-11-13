@@ -172,3 +172,13 @@ job-0012 rather than allowing ordinary evaluate to skip the gap. Free account
 authorization remains confirmed. Input/criteria and all pending sheets are
 unchanged. The existing analysis now links to this artifact and includes case
 and exact-quote inspection views; its 23 provisional judgments are unchanged.
+
+Latest diagnostic direction (2026-11-13): the user authorized a minimal request
+outside the study using the same selected model and Free Actions key. Use the
+separate manual gemini-availability.yml workflow: one short request, timeout 60,
+zero retries, cap 1024, metadata only and no study writes. This does not replace
+frozen study settings. If it fails, stop further submissions; if it completes,
+one unstarted case may be tried under unchanged frozen conditions, explicitly
+documenting that job-0012 is deferred. This authorized sequence supersedes the
+earlier recover-job-0012-first rule without changing cases, inputs or scores.
+Do not infer that a small successful request proves full-case availability.

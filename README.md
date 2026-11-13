@@ -45,6 +45,29 @@ artifact passed with mocked transport and networking disabled. Acquisition
 retries remain separate from independent repetitions; include archived failed
 transport attempts in reliability summaries. README owns subsequent run IDs.
 
+## Minimal availability diagnostic (2026-11-13)
+
+The user authorized a short request to the same selected Gemini model to separate
+basic availability from failure of the full study request. The manual
+`gemini-availability.yml` workflow checks the frozen protocol/model, existing Free
+attestation and shared study concurrency. It sends only `Reply with exactly OK.`,
+with a 1,024 output-token cap, a 60-second timeout and zero retries. These are
+explicitly diagnostic settings, not a change to study generation settings.
+
+The diagnostic uses the pinned study scanner client and the same Actions API key,
+and saves status, finish reasons, usage and implementation provenance in a
+separate `gemini-availability-<run>-<attempt>` artifact. It saves no provider text
+or raw error body and does not write study answers or scoring records. Six
+network-disabled tests passed, covering exactly one request, errors, timeouts,
+incomplete text suppression, Free/key checks and frozen-protocol rejection.
+
+If even this request fails, stop additional study submissions. If it completes,
+a single unstarted study condition may be tried with unchanged frozen evidence
+and settings, temporarily deferring job-0012 and documenting the acquisition-order
+change. The user authorized this diagnostic progression; it supersedes the earlier
+requirement to recover job-0012 before any later condition. Such success would
+show availability at that time, not prove the cause of the earlier failure.
+
 ## Explicit continuation after the provider failure (2026-11-13)
 
 Recovery [43370676125](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43370676125)
