@@ -66,6 +66,11 @@ Tokenizer dependencies belong only in the evaluation Compose research image (req
 
 ## Current execution sequence
 
+The latest task direction below and README take precedence over dated acquisition
+checkpoints. Primary R1/R2 analysis proceeds during the Gemini quota hold;
+supplementary R0/R1 remains in scope. Socket is related technology only; its
+proposed supplementary experiment and public-package pilot are withdrawn.
+
 Complete the existing twelve-case, two-input Gemini comparison before changing the corpus. It plans 24 initial model conditions plus twelve shared R0 outputs. Additional real-OSS cases, models, extractor redesign and runtime experiments are optional later work, not new prerequisites. README owns the latest execution artifact and counts.
 
 The explicitly requested recovery succeeded in run `42930205407`; do not repeat it. Resume this successful artifact (or its verified continuation named in README). The recovery procedure was to retry `job-0001` (`pr-expression-02`/`source`) using original frozen preparation `42816867347` with a cap of one assessment. Keep failed run `42817567041` and the retry as separate linked acquisition records; never overwrite the failure or count recovery as an independent repetition. After successful recovery, resume that execution artifact in frozen order. Ordinary resume skips recorded/unavailable jobs; it does not retry them, so do not use it when the requested next action is retrying the failed condition. Do not automatically resend successful or interrupted jobs, or retry based on answer content. If provider unavailability persists, preserve it and do not launch a broad batch. Actions success alone is not successful model-answer acquisition.
@@ -83,3 +88,41 @@ Current halfway collection: the requested target is twelve complete answers (six
 Current task: interim scoring of the eleven complete Gemini answers and six corresponding R0 outputs from `43129527972`, as requested on 2026-11-12. The user reports that the Gemini account limit has been reached; keep provider submissions on hold and make no further API requests during this task. The recorded HTTP 503/high-demand failure and this later user-reported quota condition are separate facts. Use the unchanged frozen rubric, supplied evidence and expectation/exposure records. Five PRs support source/observations comparison and six support same-evidence R0/observations comparison. Treat unavailable/unstarted answers as missing, not zero or correct. The workspace is `results/npm-pr-v4-interim-scoring-20261112/`; it contains seventeen unchanged candidates and pending working score sheets. Do not mark scores or reviews complete before evaluation. Preserve execution artifacts and all acquired answers. Interim findings must not be used to tune the remaining cohort. Collection recovery is deferred; its outstanding target remains `job-0012`, without resending successful answers.
 
 Interim assessment checkpoint (2026-11-12): seventeen candidate-level proposals are available under `results/npm-pr-v4-interim-scoring-20261112/assessment/`, covering eleven complete Gemini answers, six corresponding R0 outputs, 115 deduplicated claims and all 48 frozen coverage rows. These are provisional judgments; original execution/working human score sheets remain pending and unchanged. On the same five paired PRs, proposed source checkpoint capture is 4/4 and observations pipeline capture is 3/4 (3/3 of exposed checkpoints); the missing redaction-to-output relationship is an extraction loss. On the same six PRs, R0 and observations both capture 4/4 exposed checkpoints and 4/5 source-derived checkpoints. One claim is proposed unsupported and fourteen remain unresolved; retain their exact quotes and rationales. Do not treat these partial, unadjudicated counts as final performance or tune the remaining cohort. No API requests were made. Keep Gemini collection on hold until the user reports the limit has been relaxed; then recover `job-0012` without repeating any complete answer and continue the remaining existing cohort. This later user direction supersedes the earlier halfway-only stopping scope once the quota condition is resolved.
+
+Latest task direction (2026-11-13, withdrawing the Socket experiment): center the
+thesis on source/observations evidence availability and grounded npm PR review.
+R1/R2 is primary; retain R0/R1 as a supplementary simple-rule comparison. Socket
+is related technology only. Do not prepare its former public-package pilot, set up
+integration/accounts, run product scans or replace Gemini with Socket under the
+current plan. No Socket experiment has run; no product superiority is established.
+The research plan owns the revised scope and analysis.
+
+Complete analysis of retained answers, separating pipeline evidence loss, visible
+information missed by the model, unsupported assertions and justified uncertainty.
+Preserve frozen scores/criteria; new diagnostic annotations are exploratory and
+separate. This reprioritization followed interim results and must not be described
+as preregistered. Keep Gemini on the existing quota hold; after user-reported relief,
+recover job-0012 without resubmitting completed answers and finish the existing
+cohort. Only then consider whether controlled evidence removal/restoration is
+needed as a separately frozen follow-up. Do not tune extraction/prompts/cases to
+current answers. Withdrawal of Socket does not resolve the weak-extractor
+limitation. Do not add models, runtime experiments or further cases as prerequisites.
+
+## Collection resumed (2026-11-13)
+
+The user confirmed that the Gemini Free quota has recovered and explicitly
+authorized completing the remaining existing cohort. This supersedes the earlier
+quota hold and halfway-only stopping scope. Recover job-0012 from artifact
+43129527972 while retaining all eleven complete answers; then collect remaining
+conditions in bounded batches. Stop after persistent new provider failures and
+preserve their records. Do not repeat successful conditions or change frozen
+inputs, criteria, prompts, model or generation settings.
+
+The separate manual npm-pr-recover-acquisition.yml workflow archives the selected
+failed sample and its progress record, uses the unchanged frozen runner with a
+one-assessment cap, and verifies retained bytes afterward. Recovery helper and
+workflow provenance are saved separately; the frozen implementation and protocol
+hashes do not change. Seven offline tests against copies of the real parent
+artifact passed with mocked transport and networking disabled. Acquisition
+retries remain separate from independent repetitions; include archived failed
+transport attempts in reliability summaries. README owns subsequent run IDs.

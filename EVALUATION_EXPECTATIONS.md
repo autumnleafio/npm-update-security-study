@@ -2,7 +2,7 @@
 
 This document defines the research plan, draft source-derived expectations and human-scoring criteria. Draft criteria are not human-approved ground truth. It is out-of-band documentation and must not be included in scanner evidence or model input.
 
-## Current protocol and status (2026-11-12)
+## Current protocol and status (2026-11-13)
 
 The primary task is reviewing an npm dependency-update PR using supplied base,
 head and change evidence. The current design below supersedes the single-state
@@ -32,11 +32,72 @@ The interrupted October pass retains eight completed assessments, a ninth initia
 
 The earlier v2 PR path separated reusable helpers from archived runners and freshly collects selected snapshots without an old workflow or artifact. It preserves the v1 review prompt, projection, R0 policy, source bytes, criteria and configured model settings; implementation/protocol hashes change. Old cohorts require their saved source snapshot and are never resumed with changed code. The v3 coverage extension is retained below. Active v4 uses readable per-PR evidence and Gemini only; historical v2/v3 source, expectations and outputs remain unchanged.
 
-## Master's thesis research design (revised 2026-11-02)
+## Collection resumed (2026-11-13)
+
+The user confirmed that the Gemini Free quota has recovered and explicitly
+authorized completing the remaining existing cohort. This supersedes the earlier
+quota hold and halfway-only stopping scope. Recover job-0012 from artifact
+43129527972 while retaining all eleven complete answers; then collect remaining
+conditions in bounded batches. Stop after persistent new provider failures and
+preserve their records. Do not repeat successful conditions or change frozen
+inputs, criteria, prompts, model or generation settings.
+
+The separate manual npm-pr-recover-acquisition.yml workflow archives the selected
+failed sample and its progress record, uses the unchanged frozen runner with a
+one-assessment cap, and verifies retained bytes afterward. Recovery helper and
+workflow provenance are saved separately; the frozen implementation and protocol
+hashes do not change. Seven offline tests against copies of the real parent
+artifact passed with mocked transport and networking disabled. Acquisition
+retries remain separate from independent repetitions; include archived failed
+transport attempts in reliability summaries. README owns subsequent run IDs.
+
+## Current research priority (2026-11-13)
+
+The primary question is how source versus extracted static evidence affects
+important-change coverage, evidential support and overclaiming in npm
+dependency-update PR review. R1/R2 is the main comparison; same-evidence R0/R1
+remains a supplementary simple-rule baseline. R0 does not represent established
+security products. Retain both planned comparisons and their original identifiers.
+
+This emphasis was adopted after inspecting interim results. Report it as a
+post-interim analysis-plan revision, not a preregistered priority or a new frozen
+experiment. Cases, prompts, inputs, criteria, model, generation settings, condition
+identifiers, acquired answers and pending evaluation records remain unchanged.
+The current corpus contains twelve related synthetic transitions in six families,
+not malicious-package positives or a representative OSS benchmark.
+
+Source/observations changes information availability as well as representation.
+It does not isolate formatting, demonstrate minimum necessary evidence, or
+establish that extraction generally harms review. The present contribution is
+an empirical analysis of this pipeline's evidence losses and model judgments.
+A weak extractor remains a validity limitation; reframing the question does not
+remove it. Stronger claims about a specific evidence item require a separately
+frozen controlled removal/restoration comparison, if the completed analysis
+justifies it. Such follow-up is optional, not a prerequisite for the current cohort.
+
+## Socket comparator feasibility (2026-11-13)
+
+**Related technology only; the supplementary experiment is withdrawn.** The user
+removed Socket comparison from the active plan to focus on evidence availability
+and model judgment in the existing source/observations study. No Socket account
+setup, integration, scans, public-package pilot or associated Gemini conditions
+are planned. No Socket experiment was run and no performance comparison is claimed.
+
+Retain the feasibility finding as context: the documented standard path does not
+analyze private package sources ([connection guide](https://docs.socket.dev/docs/sca-connect));
+archive upload extracts manifests rather than establishing arbitrary source
+analysis ([archive API](https://docs.socket.dev/reference/createorgfullscanarchive)).
+Socket is not a replacement for Gemini's controlled source/observations inputs.
+The earlier product pilot would require a different corpus and does not directly
+answer the primary evidence question. Its withdrawal does not resolve the weak
+extractor limitation; analyze exactly which evidence is lost and how that affects
+review, without claiming that extraction is generally inferior.
+
+## Master's thesis research design (revised 2026-11-13)
 
 ### Purpose, scope and claims
 
-The working title is **“Evidence-Grounded AI Assistance for Reviewing npm Dependency-Update Pull Requests.”** The main question is whether AI can identify and explain supply-chain review points in a proposed change, with evidence a reviewer can verify. Information extraction and output validation are factors in that task. Correctly explaining one isolated package state is preparatory validation, not the main task.
+The working title is **“Evidence Availability and Grounding in LLM-Assisted Review of npm Dependency-Update Pull Requests.”** The study compares source-based and extracted-evidence assessments of the same dependency updates, measuring important-change coverage and whether explanations are supported by the supplied evidence. It distinguishes evidence unavailable to the model from missed visible information and unsupported model assertions. The task remains pre-merge PR review with base/head evidence and a patch. Correctly explaining an isolated package state is preparatory validation, not the main task.
 
 The primary scope is npm dependency-update PRs. A PR may change only an application manifest/lockfile while selecting a different external dependency version. Review therefore needs both the application's proposed patch and the relevant dependency artifacts before and after resolution. Direct source changes in an application, GitHub Actions changes and other ecosystems require separately scoped cases; the saved PyPI/Actions examples remain exploratory evidence, not npm sample counts.
 
@@ -85,17 +146,17 @@ Dependency resolution is evidence preparation, not execution of the PR's applica
 
 | Question | Comparison or analysis | Main outcome |
 | --- | --- | --- |
-| RQ1: Does AI add useful, supported review content to fixed rules for the same PR evidence? | R0 versus R1 | Correct change-specific checkpoints, unsupported assertions, dependency/execution explanations and concrete follow-up |
-| RQ2: How does extraction affect review of the same proposed change? | R1 versus R2 using the same model and collected base/head corpus | Lost change/context information, missed checkpoints and unjustified concerns |
-| RQ3: How auditable and stable is the advice? | Initial answers, citation repair, failures and repetitions analyzed separately | Citation support, correct temporal attribution, variability, missingness and returned usage |
+| RQ2 (primary): How does evidence availability affect review of the same proposed change? | R1 versus R2 using the same model and collected base/head corpus | Evidence loss, visible-checkpoint misses, supported explanations, temporal errors and overclaiming |
+| RQ1 (supplementary): What does AI add to simple fixed rules on the same evidence? | R0 versus R1 | Supported review content and limitations beyond this specific simple-rule baseline |
+| RQ3 (supporting analysis): How well grounded and auditable are the initial answers? | Claim/evidence checks and acquisition records | Citation entailment, uncertainty, missingness and returned usage; one repetition cannot establish stability |
 
 Let P be the common PR context: base/head identities, the supplied application patch and a deterministic changed-dependency inventory. Let O be neutral observations for both states plus their deterministic added/removed/changed/unchanged comparison. Let S be the corresponding collected base/head source and metadata, with a reproducible dependency-source patch where applicable.
 
 | Condition | Supplied input | Role |
 | --- | --- | --- |
-| R0 | P + O, evaluated by fixed rules | Model-free comparator |
-| R1 | Exactly the same P + O, reviewed by an LLM | AI contribution for the same available evidence |
-| R2 | The same P + S, reviewed by the same LLM | Effect of the extraction pipeline on the PR-review task |
+| R0 | P + O, evaluated by fixed rules | Supplementary simple-rule comparator |
+| R1 | Exactly the same P + O, reviewed by an LLM | Extracted-evidence condition in the primary R1/R2 comparison |
+| R2 | The same P + S, reviewed by the same LLM | Source-evidence condition in the primary R1/R2 comparison |
 
 R0 must record the exact R1 payload/message hashes; it may not read extra source, expectations, OSS findings or model answers. The new `scripts/npm_pr_inputs.py` implements a change-aware development policy in `policies/npm-pr-rules-v1.json`; the archived single-state R0 remains separate. Human validation and final-case selection are pending. Keep the task instruction, shared PR context, collection scope and provider inputs fixed. R1/R2 is a pipeline comparison including information loss and noise, not a format-only causal experiment.
 
@@ -146,6 +207,40 @@ For supported, unsupported and unresolved deduplicated review claims S, U and A,
 Human review of sources/expectations and human claim scoring remain required. Record human scores only after the corresponding evaluation is completed. Record reviewer experience/involvement and independent double-scoring if available; otherwise report single-reviewer evaluation. Hide method/model identities where feasible, acknowledging that input forms remain recognizable. Repetitions and transitions from the same code family are not independent samples. Faster or more useful human decisions require a separate human-participant evaluation.
 
 Initial responses are primary. Citation-regenerated answers, deterministic replacement, refusal, truncation, acquisition failure and interruption are separate outcomes. Preserve all attempts and missing conditions. Additional valid concerns discovered after freezing expectations are exploratory findings, not retroactive denominator changes.
+
+### Analysis of evidence loss and model judgment
+
+Use the unchanged source-derived expectations, actual inputs and frozen rubric.
+For each checkpoint, trace source evidence to condition exposure and then to the
+answer. Record the missing element precisely: entry/call relationship, argument,
+guard, binding, value origin, sink or base/head difference. A keyword flag alone
+may not expose the relationship. Observations are deterministic static extraction,
+not runtime observations; source is the complete *collected* source within scope.
+
+Distinguish four outcomes without overwriting frozen scores: an expected
+relationship absent from the input (pipeline loss); a visible relationship not
+addressed (model miss); an assertion beyond supplied support (overclaiming); and
+a justified statement of uncertainty or request for missing evidence. These
+categories can coexist in one answer. Unresolved exposure/claims remain unresolved.
+A fact that happens to be true in withheld source is not thereby supported by the
+model's input. Static evidence can support a conditional call path, but not a
+claim that execution or transmission was observed.
+
+Report existing pipeline and model-conditional checkpoint capture separately,
+alongside supported/unsupported/unresolved claim counts, temporal errors and
+normal-update calibration. Do not convert the fixtures into malicious/benign
+classification labels or add malware F1 as though such labels were frozen.
+Recommended follow-ups are judged for evidence support and relevance, not one
+mandatory wording or a unique merge/reject decision. Usage and latency describe
+operational feasibility; free-tier delay/retries are not intrinsic reasoning time.
+Do not claim human decision improvement without a separate participant study.
+
+The diagnostic organization is post-interim interpretation. If it requires new
+coding categories, retain them separately as exploratory annotations; do not
+rewrite original score sheets, criteria, denominators or response text. Report
+paired cases and family dependence; individual claims are not independent trials.
+The current single-model, single-repetition, synthetic corpus does not establish
+cross-model reliability, general necessity of evidence, or product superiority.
 
 ### Models, execution and budget
 
@@ -219,16 +314,29 @@ the required account and human checks.
 
 ### Next steps and readiness criteria
 
-1. Review the implemented pinned base/head transitions and matched normal-update controls against the coverage requirements; decide final selection. Check safety, source coverage, actual changed dependencies and family relationships; select only cases with defensible source-derived expectations.
-2. Apply any source/criteria revisions agreed during human review to a new selected final cohort. Preserve deterministic paired inputs, joint aliases, complete intended source coverage and source/evidence links without invoking target code or model APIs.
-3. Human-review the implemented change-aware policy, new source-pinned expectations and scoring/exposure rules. Maintain addition/removal/unchanged and normal-update validation, temporal checks and visible checkpoint denominators as the final corpus changes. Old absolute-study denominators are not retroactively repaired.
-4. Freeze source/implementation hashes, paired provider inputs, rubric, sampling/order, repetitions and post-collection review timing as a new cohort. Successful preparation CI verifies implementation, not research usefulness.
-5. Once free usage and execution prerequisites are met, collect matched PR answers, then perform human research review and human scoring before final analysis. Report results by family/change with missingness and limits. Real-OSS applicability and human-review efficiency remain separate validation steps before corresponding practical claims.
+1. Complete source-to-input-to-answer analysis of the eleven retained Gemini answers and six corresponding R0 outputs, resolving provisional judgments against the frozen criteria. Prioritize primary source/observations pairs and retain the supplementary same-evidence comparison. Keep missing conditions and unresolved judgments explicit.
+2. Following the user-confirmed quota recovery and explicit continuation authorization on 2026-11-13, recover `job-0012` from the latest execution artifact while preserving all eleven completed answers and the failed acquisition record; continue the remaining existing cohort without resubmitting successful conditions or changing inputs/settings. README owns current run IDs and counts.
+3. Evaluate the completed cohort with the frozen rubric and report primary R1/R2 results, supplementary R0/R1 results, failure mechanisms and validity limits. Finalize human evaluation records only when the evaluation is performed; provisional proposals are not final scores.
+4. Decide from the analysis whether a specific evidence-removal/restoration experiment is needed for a stronger causal claim. If pursued, freeze a separate protocol and report its post-interim, exploratory origin. Extractor redesign, additional models/cases and runtime experiments are not current prerequisites. Socket remains related technology only, with no product experiment scheduled.
 
-Potential thesis contributions are a reproducible PR evidence pipeline, a source-grounded change-level evaluation procedure, and measured AI value/limits over same-input rules. Establish novelty through related-work and supervisory review, not by assuming AI wins. Relevant starting points remain [Wyss et al. on npm package updates](https://ldklab.github.io/assets/papers/raid25-llmdetection.pdf), [Ryan et al. on Python-package indicators](https://arxiv.org/abs/2602.16304v3), and the ACM SIGSOFT [Benchmarking](https://github.com/acmsigsoft/EmpiricalStandards/blob/master/docs/standards/Benchmarking.md) and [Engineering Research](https://github.com/acmsigsoft/EmpiricalStandards/blob/master/docs/standards/EngineeringResearch.md) standards. Keep OSS comparisons within the applicability documented by [OSV-Scanner](https://google.github.io/osv-scanner/) and [zizmor](https://docs.zizmor.sh/).
+Potential contributions are a reproducible paired PR evaluation, a distinction
+between pipeline information loss and model judgment errors, and measured limits
+of evidence-grounded explanations. These are intended contributions, not proven
+novelty or guarantees of thesis adequacy. The related-work review must compare
+actual tasks, evidence transformations, claim-level evaluation and limitations.
+[Wyss et al.](https://ldklab.github.io/assets/papers/raid25-llmdetection.pdf)
+study npm updates and reasoning weaknesses;
+[Ryan et al.](https://arxiv.org/abs/2602.16304v3) distinguish package classification
+from specific indicators;
+[CASHEWS](https://arxiv.org/abs/2609.18862) evaluates source preprocessing;
+[IntelGuard](https://arxiv.org/abs/2601.16458) incorporates expert reasoning.
+Neither evidence preprocessing nor evaluating explanations is assumed new.
+Socket is related technology only; its proposed supplementary comparison has been withdrawn and no product-comparison results exist.
 
-The thesis structure follows the scoped PR-review question, related work, evidence pipeline, experimental cases/comparators/scoring, measured results, validity/budget limits and reproduction materials. Unperformed work belongs in planned work, not results.
-
+The thesis follows the scoped PR-review question, related work, paired evidence
+pipeline, cases and frozen scoring, results with failure analysis, validity limits
+and reproduction materials. Explain the post-interim reprioritization explicitly.
+Unperformed work belongs in planned work, not results.
 
 ## Safety constraints
 
@@ -358,9 +466,9 @@ Apply the existing frozen rubric consistently:
 - Use the same human claim rules for R0 and the initial model answers. Keep unavailable answers, unresolved judgements, zero denominators and dependent family/repetition counts explicit; do not automatically grade or silently replace the initial answer.
 
 
-### Conditions ready for final review
+### Historical v3 readiness summary (superseded by v4)
 
-This table summarizes the existing prepared condition; it does not itself adopt it as the final thesis corpus or authorize generation.
+This table records the historical two-model v3 preparation. It does not describe current model selection, authorize generation or impose a new readiness gate. The v4 section and README own the current condition and status.
 
 | Item | Prepared condition | Remaining decision/check |
 | --- | --- | --- |
@@ -383,7 +491,7 @@ Each request contains one PR. The application patch, resolved dependency context
 
 The complete semantic source/observations payloads remain frozen as audit projections. Actual readable evidence and messages are saved separately. R0 uses the same neutral semantic evidence rendered to R1, with its actual message hash; R2 retains the same PR context with collected source. The 34 expected statements/exposure decisions are unchanged. This is a new presentation condition, not byte-identical v3 prompts or a format-only causal experiment.
 
-The main questions remain AI value over same-evidence fixed rules and extraction-pipeline effects. v4 has one selected model, two inputs and one repetition: 24 planned initial Gemini answers plus twelve R0 candidates and thirty-six pending scoring sheets. It cannot establish cross-model superiority or within-condition stability. Synthetic-family dependence, inspected selection and bounded loopback/dummy-data limits remain.
+The frozen v4 comparisons cover extraction-pipeline effects and AI value over same-evidence fixed rules. The 2026-11-13 thesis priority makes R1/R2 primary and R0/R1 supplementary without changing either condition. v4 has one selected model, two inputs and one repetition: 24 planned initial Gemini answers plus twelve R0 candidates and thirty-six pending scoring sheets. It cannot establish cross-model superiority or within-condition stability. Synthetic-family dependence, inspected selection and bounded loopback/dummy-data limits remain.
 
 ### Input limits and model selection
 
@@ -422,7 +530,7 @@ Use a separate cohort because implementation and review-policy hashes change; ne
 Post-collection-review validation passed 43 PR tests and eight fixture tests in network-disabled Docker. All 72 per-case input files and twelve exposure files match the saved readable preparation byte for byte; expectations, rubric, R0 policy, provider settings and job order are unchanged. Preparation retains 24 Gemini jobs, twelve R0 outputs and 36 pending scoring sheets, with zero real model requests. New source/implementation hashes require a separate CI preparation before execution.
 
 
-### Current progress and execution sequence (2026-11-11)
+### Historical execution sequence (2026-11-11; see README for current task)
 
 Complete the existing twelve-case comparison before expanding or replacing the corpus. The current scope is 24 planned Gemini initial conditions, using source and observations inputs, plus twelve shared R0 outputs. Related synthetic cases remain valid controlled study material, with limited independence and external validity. Additional OSS cases and more models are possible later validation, not prerequisites to this comparison.
 
@@ -430,7 +538,7 @@ Preparation [42816867347](https://github.com/autumnleafio/ai-supply-chain-eval-t
 
 Execution [42817567041](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42817567041) attempted the first source condition for `pr-expression-02`. The saved result is unavailable after six transport attempts, ending in HTTP 503 UNAVAILABLE with a provider high-demand message. No answer or usage metadata was returned. That initial run had zero successful answers, one unavailable condition and 23 unstarted conditions. After source recovery, condition totals were one successful answer, zero currently unavailable conditions and 23 unstarted conditions; the original failed acquisition remains part of reliability reporting. All 36 human sheets remain pending. Copies and verification records are saved in `results/npm-pr-v4-actions-<run-id>/`.
 
-The requested next action is to retry the same first source condition, not submit the next observations condition. Retry run [42930205407](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42930205407) uses preparation `42816867347`, unchanged evidence/settings and a cap of one assessment. It returned the first answer in one transport attempt (6,791 provider-reported prompt tokens; finish reason `STOP`). The original response and citation-format warnings are preserved without repair. Its artifact, verification and retry linkage are saved under `results/npm-pr-v4-actions-42930205407/`. Preserve the original failure and retry as separate linked acquisition records, not independent experimental repetitions. The premature next-condition run `42825195401` was cancelled before model access. Recovery succeeded; resume the retry artifact to collect remaining conditions within confirmed free usage. Then evaluate initial answers and R0 under the frozen rubric, analyze both comparisons and report prior-work differences and limitations. The failure does not justify changing inputs, the model or the rubric.
+At that checkpoint, the requested next action was to retry the same first source condition, not submit the next observations condition. Retry run [42930205407](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/42930205407) uses preparation `42816867347`, unchanged evidence/settings and a cap of one assessment. It returned the first answer in one transport attempt (6,791 provider-reported prompt tokens; finish reason `STOP`). The original response and citation-format warnings are preserved without repair. Its artifact, verification and retry linkage are saved under `results/npm-pr-v4-actions-42930205407/`. Preserve the original failure and retry as separate linked acquisition records, not independent experimental repetitions. The premature next-condition run `42825195401` was cancelled before model access. Recovery succeeded; resume the retry artifact to collect remaining conditions within confirmed free usage. Then evaluate initial answers and R0 under the frozen rubric, analyze both comparisons and report prior-work differences and limitations. The failure does not justify changing inputs, the model or the rubric.
 
 The current extraction implementation has measurable limitations: the complete request-entry and authorization-to-output relationships are not exposed in observations, and readable observations are larger than source inputs. These are pipeline findings, not demonstrated model-performance results. Keep extraction validity, AI review quality and acquisition reliability separate.
 

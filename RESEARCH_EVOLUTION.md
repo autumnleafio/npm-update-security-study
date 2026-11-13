@@ -1199,3 +1199,93 @@ The requested halfway collection stopped after [run 43129527972](https://github.
 Each continuation preserved all prior answers byte for byte and verified the unchanged amended protocol, 183 frozen files and 37 implementation files. The first pair retains its original 4,096 output-token cap; subsequent pairs use 16,384. Inputs, prompts, model, criteria, R0 and reliability settings did not change during these batches. Retries are acquisition events, not additional independent repetitions. Artifacts and audits are saved separately under `results/npm-pr-v4-actions-<run>/`; linkage and counts are in `results/npm-pr-v4-halfway-checkpoints.json`. All 36 scoring sheets remain pending.
 
 The twelve-answer target is one complete answer short. A later recovery must explicitly target `job-0012` while retaining all eleven complete answers, including `job-0011`; preserve this failed acquisition as a separately linked record. Ordinary resume from the latest artifact skips unavailable jobs and would incorrectly move to `job-0013` for this recovery task. Resuming the older ten-answer artifact would repeat the successful observations response and is also unsuitable. Do not change inputs or repeat successful answers to address provider availability.
+
+## 2026-11-13 — Assess Socket as an established-product comparator
+
+Historical proposal; its scope is refined by the evidence-focused plan below.
+
+The user requested product comparison and selected Socket as the preferred
+candidate. The scientific motivation is to distinguish practical added review
+value from weaknesses of the self-authored extraction/R0 baseline. Socket's
+standard documented scan analyzes dependencies identified by manifests; private
+package sources are not covered, and archive upload does not establish arbitrary
+source analysis. The isolated fixture cohort is therefore not currently eligible
+for a valid standard-path Socket detector comparison. This is a capability
+assessment, not a measured failure to detect its changes.
+
+The [research plan](EVALUATION_EXPECTATIONS.md#socket-comparator-feasibility-2026-11-13)
+records sources, Free-plan limitations and requirements for a separate, small
+public-package pilot or a verified free private-source route. No new corpus,
+workflow, subscription, public package or external scan was created. Existing
+v4 conditions/results and the Gemini quota hold are unchanged. Any later product
+comparison needs its own frozen protocol, explicit differences in context and
+coverage, and independent criteria; it cannot be presented as non-AI versus AI.
+
+## 2026-11-13 — Prioritize evidence availability; retain Socket as a supplementary pilot
+
+Historical decision; the Socket experiment was subsequently withdrawn below.
+
+The user approved source/observations comparison as the thesis center and asked
+for consistent documentation across repositories. R1/R2 is primary, with unchanged
+same-evidence R0/R1 as a supplementary simple-rule baseline. After considering
+Socket as related technology only, the user explicitly chose to retain a small
+supplementary Socket/source-based Gemini pilot on public npm updates. The proposed
+starting scope is one review-relevant update and one ordinary control; both systems
+must assess the same updates under a separate frozen protocol. Execution requires
+actual free access, package/version coverage and Gemini quota relief. No product
+scan or product-performance result exists; this does not block the main analysis.
+
+This decision followed the provisional eleven-answer assessment. It is a
+post-interim revision of thesis emphasis and analysis organization, not a
+preregistered hypothesis or a new frozen cohort. Preserve all sources, input and
+model settings, expectations, rubric, results and pending human score records.
+Analyze pipeline evidence loss separately from visible-checkpoint misses,
+unsupported assertions and justified uncertainty. Keep any new diagnostic coding
+as exploratory annotations. Source/observations is not a format-only intervention;
+weak extraction remains a validity limitation and does not prove minimum necessary
+evidence or the inferiority of extraction generally.
+
+Next complete the retained-answer analysis. Gemini stays on quota hold until the
+user reports relief; then recover job-0012 without duplicating successful answers
+and complete the existing twelve-case cohort. A controlled evidence-removal or
+restoration study is a possible separately frozen follow-up only if justified by
+the analysis. The bounded product pilot is planned separately; expansion beyond
+it, extra models, extractor redesign and runtime experiments are not prerequisites. The research plan defines the revised questions,
+analysis and limitations; no new API request or experimental result accompanies
+this documentation revision.
+
+## 2026-11-13 — Withdraw Socket experiment; retain related-technology discussion
+
+The user removed the supplementary Socket experiment from the active plan after
+clarifying that its standard interface cannot substitute for controlled Gemini
+source/observations inputs. The public-package pilot and its integration, account
+setup, scans and new model conditions are no longer planned. No Socket experiment
+was performed. Earlier feasibility work and the intermediate decision above remain
+history, not active instructions or comparative performance evidence.
+
+Primary R1/R2 and supplementary same-evidence R0/R1 remain unchanged. Prioritize
+analysis of missing input evidence, visible information missed by the model,
+unsupported assertions and justified uncertainty. The weak-extractor limitation
+remains; withdrawing a product comparison does not resolve it. Any controlled
+evidence-removal/restoration follow-up needs separate frozen conditions and is
+optional. Preserve v4 evidence, criteria, results and the existing Gemini quota
+hold/recovery sequence. No provider requests accompany this documentation change.
+
+## Collection resumed (2026-11-13)
+
+The user confirmed that the Gemini Free quota has recovered and explicitly
+authorized completing the remaining existing cohort. This supersedes the earlier
+quota hold and halfway-only stopping scope. Recover job-0012 from artifact
+43129527972 while retaining all eleven complete answers; then collect remaining
+conditions in bounded batches. Stop after persistent new provider failures and
+preserve their records. Do not repeat successful conditions or change frozen
+inputs, criteria, prompts, model or generation settings.
+
+The separate manual npm-pr-recover-acquisition.yml workflow archives the selected
+failed sample and its progress record, uses the unchanged frozen runner with a
+one-assessment cap, and verifies retained bytes afterward. Recovery helper and
+workflow provenance are saved separately; the frozen implementation and protocol
+hashes do not change. Seven offline tests against copies of the real parent
+artifact passed with mocked transport and networking disabled. Acquisition
+retries remain separate from independent repetitions; include archived failed
+transport attempts in reliability summaries. README owns subsequent run IDs.

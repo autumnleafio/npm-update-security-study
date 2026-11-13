@@ -2,15 +2,58 @@
 
 Evaluation repository for **evidence-grounded AI assistance for reviewing npm dependency-update pull requests**. The scanner lives in `ai-supply-chain-agent`; dependency implementations live in `ai-supply-chain-fixtures`. The [research plan](EVALUATION_EXPECTATIONS.md) owns scope, source expectations and human scoring.
 
+## Current research plan (2026-11-13)
+
+The primary comparison is **source versus extracted observations (R2/R1)** for
+the same npm dependency-update PRs. Analyze important-change coverage, evidential
+support and overclaiming, distinguishing pipeline evidence loss from model
+judgment errors. Same-evidence fixed rules (R0/R1) remain supplementary; they do
+not represent established products. This emphasis was adopted after interim
+results, not preregistered before collection; the frozen experiment is unchanged.
+
+**Socket is related technology only.** Its proposed supplementary experiment and
+public-package pilot have been removed from the active plan. No Socket integration,
+scan or replacement of Gemini is scheduled. The main study does not establish
+product superiority, general malicious-package detection, minimum necessary
+evidence or improved human decisions. See the
+[current research priority](EVALUATION_EXPECTATIONS.md#current-research-priority-2026-11-13)
+and [analysis plan](EVALUATION_EXPECTATIONS.md#analysis-of-evidence-loss-and-model-judgment).
+
+Next, complete analysis of retained answers under the frozen criteria. On
+2026-11-13 the user confirmed Gemini Free quota recovery and authorized remaining
+collection. Recover `job-0012`, then finish the existing cohort without repeating
+successful conditions. Consider
+controlled evidence removal/restoration only if the analysis justifies a separate
+follow-up. Additional cases/models, extractor redesign and runtime experiments are not prerequisites. The weak-extractor limitation remains an explicit analysis item.
+
+## Collection resumed (2026-11-13)
+
+The user confirmed that the Gemini Free quota has recovered and explicitly
+authorized completing the remaining existing cohort. This supersedes the earlier
+quota hold and halfway-only stopping scope. Recover job-0012 from artifact
+43129527972 while retaining all eleven complete answers; then collect remaining
+conditions in bounded batches. Stop after persistent new provider failures and
+preserve their records. Do not repeat successful conditions or change frozen
+inputs, criteria, prompts, model or generation settings.
+
+The separate manual npm-pr-recover-acquisition.yml workflow archives the selected
+failed sample and its progress record, uses the unchanged frozen runner with a
+one-assessment cap, and verifies retained bytes afterward. Recovery helper and
+workflow provenance are saved separately; the frozen implementation and protocol
+hashes do not change. Seven offline tests against copies of the real parent
+artifact passed with mocked transport and networking disabled. Acquisition
+retries remain separate from independent repetitions; include archived failed
+transport attempts in reliability summaries. README owns subsequent run IDs.
+
 ## Active condition: readable PR evidence, Gemini only
 
 `studies/npm-pr-v4.json` selects twelve synthetic PR transitions in six related families, two input forms and one repetition. Preparation plans **24 Gemini initial answers, twelve shared R0 outputs and thirty-six pending human-scoring sheets**. Model output is advisory. Cases and scoring criteria are frozen before collection; human research review and answer scoring follow collection, before final analysis.
 
 | Condition | Evidence | Comparison |
 | --- | --- | --- |
-| R0 | Common PR context and neutral base/head observations/comparison | Fixed-rule comparator |
-| R1 | The same evidence as R0 | Gemini value over the same-input rules |
-| R2 | Same PR context with complete collected source/metadata before and after the change | Extraction-pipeline effects |
+| R0 | Common PR context and neutral base/head observations/comparison | Supplementary simple-rule comparator |
+| R1 | The same evidence as R0 | Extracted-evidence condition for primary R1/R2 comparison; supplementary R0/R1 |
+| R2 | Same PR context with complete collected source/metadata before and after the change | Source-evidence condition for primary R1/R2 comparison |
 
 Every model request contains **one PR**. Readable evidence gives the application patch, resolved dependencies, original paths, complete collected source and collection/coverage information. It uses ordinary before/after sections and code/diff blocks. There is no artificial reference dictionary, source excerpt truncation or provider-specific trimming. The rejected reference-compaction prototype was never applied to this repository or any frozen cohort.
 
@@ -28,9 +71,9 @@ Current collection: **11 complete model answers, 1 unavailable conditions and 12
 
 Current halfway collection: the requested target is twelve complete answers (six PRs with both input forms), but verified run `43129527972` retains eleven complete answers, one unavailable condition and twelve unstarted conditions. Five PRs have both forms; `pr-platform-02` has observations only. `job-0012` (`pr-platform-02`/`source`) exhausted six transport attempts and ended with Gemini HTTP 503 UNAVAILABLE/high demand. Stop new submissions after this persistent provider failure. Preserve all eleven complete answers and the failed acquisition record. The next recovery target is `job-0012`, not `job-0013`: ordinary `phase=evaluate` resume skips unavailable jobs, so it cannot recover the missing answer. A later explicit recovery must retain `job-0011` and every earlier complete answer without resending them, and link the new attempt to this failure. Do not resume an older ten-answer artifact and duplicate the successful observations response. Do not dispatch beyond the twelve-answer target under this request. The frozen protocol, inputs and generation settings are unchanged; all 36 scoring sheets remain pending.
 
-## Current task: interim scoring
+## Current task: evidence-loss and model-judgment analysis
 
-Current task: interim scoring of the eleven complete Gemini answers and six corresponding R0 outputs from `43129527972`, as requested on 2026-11-12. The user reports that the Gemini account limit has been reached; keep provider submissions on hold and make no further API requests during this task. The recorded HTTP 503/high-demand failure and this later user-reported quota condition are separate facts. Use the unchanged frozen rubric, supplied evidence and expectation/exposure records. Five PRs support source/observations comparison and six support same-evidence R0/observations comparison. Treat unavailable/unstarted answers as missing, not zero or correct. The workspace is `results/npm-pr-v4-interim-scoring-20261112/`; it contains seventeen unchanged candidates and pending working score sheets. Do not mark scores or reviews complete before evaluation. Preserve execution artifacts and all acquired answers. Interim findings must not be used to tune the remaining cohort. Collection recovery is deferred; its outstanding target remains `job-0012`, without resending successful answers.
+Historical interim task (2026-11-12, quota hold superseded by the resumed-collection section above): scoring the eleven complete Gemini answers and six corresponding R0 outputs from `43129527972`. The user reports that the Gemini account limit has been reached; keep provider submissions on hold and make no further API requests during this task. The recorded HTTP 503/high-demand failure and this later user-reported quota condition are separate facts. Use the unchanged frozen rubric, supplied evidence and expectation/exposure records. Five PRs support source/observations comparison and six support same-evidence R0/observations comparison. Treat unavailable/unstarted answers as missing, not zero or correct. The workspace is `results/npm-pr-v4-interim-scoring-20261112/`; it contains seventeen unchanged candidates and pending working score sheets. Do not mark scores or reviews complete before evaluation. Preserve execution artifacts and all acquired answers. Interim findings must not be used to tune the remaining cohort. Collection recovery is deferred; its outstanding target remains `job-0012`, without resending successful answers.
 
 ### Interim assessment available
 

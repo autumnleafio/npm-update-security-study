@@ -7,3 +7,10 @@ Each application resolves one fixed adapter and an overridden transitive version
 The original four families concern invocation paths, decoded data/code, local request-shaped bindings and conditional command calls. Local fetch/request lookalikes are controls, not genuine communication. The additional delivery/session families supply a fixed-loopback HTTP request path and a fixed dummy authorization-to-console change with corresponding normal updates. Their bounded static mechanisms are not real exfiltration or observed behavior. Expectations and safety explanations remain out of collected application/package files.
 
 Old `control/` and `realistic/` cases are preserved in the [pre-cleanup archive](https://github.com/autumnleafio/ai-supply-chain-eval-targets/tree/archive-before-pr-cleanup-20261102/cases). Historical baseline evidence and recorded outputs remain in the active repository.
+
+The current thesis prioritizes source/observations evidence comparison, using
+these unchanged snapshots to distinguish extraction losses from model judgment
+errors. The [research plan](../EVALUATION_EXPECTATIONS.md) owns analysis and scope.
+Socket remains related technology only; its proposed public-package experiment
+has been withdrawn. Keep these cases unchanged. Any later controlled evidence
+change requires a separate frozen condition, not edits to saved v4 inputs.
