@@ -45,6 +45,42 @@ artifact passed with mocked transport and networking disabled. Acquisition
 retries remain separate from independent repetitions; include archived failed
 transport attempts in reliability summaries. README owns subsequent run IDs.
 
+## Acquisition recovery and analysis checkpoint (2026-11-13)
+
+[Recovery run 43363934926](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43363934926)
+retried `job-0012` only from `43129527972`. It remained unavailable after six
+transport attempts; the final error was Gemini HTTP 503 UNAVAILABLE/high demand,
+not an established quota exhaustion. No answer or usage receipt was returned.
+Broader submissions stopped after the persistent failure. The previous eleven
+complete answers, all 183 frozen files, 37 implementation files, the prior failed
+sample and all 36 pending sheets were independently verified unchanged.
+
+The latest saved execution is `results/npm-pr-v4-actions-43363934926/`. A later
+recovery must start from this artifact and target `job-0012` again, preserving
+both failures; ordinary evaluate would skip it. Current sample records contain
+22 transport attempts and embedded archived failure history adds six (28 for
+this chain, excluding older separately saved failures). There are still eleven
+complete answers, one unavailable condition and twelve unstarted conditions.
+The user-confirmed Free status remains valid; provider availability is the current
+collection blocker. No successful condition was resubmitted.
+
+The saved [analysis checkpoint](results/npm-pr-v4-completion-analysis-20261113/ANALYSIS.md)
+now covers all twelve R0 outputs and the eleven available Gemini answers: 23
+candidate proposals, 130 deduplicated claims and 65 coverage rows. The original
+seventeen interim proposals are unchanged. One claim is provisionally unsupported
+and seventeen are unresolved across this mixed set; these totals are not a
+matched mode comparison. All formal human sheets remain pending.
+
+The all-case input audit confirms two omitted review relationships and no fully
+exposed limiting-context item in observations (partial details may still be
+present). Observations is 1.92–2.03 times the source input in UTF-8 bytes; provider
+prompt-token counts for the five completed pairs also show approximately twice
+the input. This implementation does not establish a compression benefit. It
+changes information availability, structure and length together, so results do
+not isolate a pure presentation effect. R0 captures 7/9 source-derived review
+items and 7/7 exposed items across twelve PRs, provisionally; compare R0 to
+Gemini only on matched PR subsets. No extractor, rule or prompt is changed.
+
 ## Active condition: readable PR evidence, Gemini only
 
 `studies/npm-pr-v4.json` selects twelve synthetic PR transitions in six related families, two input forms and one repetition. Preparation plans **24 Gemini initial answers, twelve shared R0 outputs and thirty-six pending human-scoring sheets**. Model output is advisory. Cases and scoring criteria are frozen before collection; human research review and answer scoring follow collection, before final analysis.
@@ -67,7 +103,7 @@ Gemini `gemini-3.8-flash` is the sole selected model. Groq `openai/gpt-oss-120b`
 
 Preparation rejects any selected-provider input that fails the frozen screen. Execution checks the frozen messages and their size again before any provider access. It never silently cuts evidence, buys a higher tier or falls back to another model. Generation requires the actual selected account's Free confirmation; an unselected Groq key/tier is unnecessary. Human research review is scheduled after collection and is not an execution prerequisite. Initial execution defaults to one attempt including failure.
 
-Current collection: **11 complete model answers, 1 unavailable conditions and 12 unstarted conditions** out of 24 planned Gemini jobs. The twelve R0 outputs are prepared. Research review and all 36 scoring sheets remain pending. The original failed acquisition is preserved separately; recovery does not add an independent repetition. Complete the current twelve-case comparison; additional cases are outside this execution plan.
+Current collection: **11 complete model answers, 1 unavailable condition and 12 unstarted conditions** out of 24 planned Gemini jobs. The twelve R0 outputs are prepared. Research review and all 36 scoring sheets remain pending. The original failed acquisition is preserved separately; recovery does not add an independent repetition. Complete the current twelve-case comparison; additional cases are outside this execution plan.
 
 Current halfway collection: the requested target is twelve complete answers (six PRs with both input forms), but verified run `43129527972` retains eleven complete answers, one unavailable condition and twelve unstarted conditions. Five PRs have both forms; `pr-platform-02` has observations only. `job-0012` (`pr-platform-02`/`source`) exhausted six transport attempts and ended with Gemini HTTP 503 UNAVAILABLE/high demand. Stop new submissions after this persistent provider failure. Preserve all eleven complete answers and the failed acquisition record. The next recovery target is `job-0012`, not `job-0013`: ordinary `phase=evaluate` resume skips unavailable jobs, so it cannot recover the missing answer. A later explicit recovery must retain `job-0011` and every earlier complete answer without resending them, and link the new attempt to this failure. Do not resume an older ten-answer artifact and duplicate the successful observations response. Do not dispatch beyond the twelve-answer target under this request. The frozen protocol, inputs and generation settings are unchanged; all 36 scoring sheets remain pending.
 

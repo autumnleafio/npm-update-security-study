@@ -17,7 +17,7 @@ The research task is evidence-grounded AI assistance for npm dependency-update P
 - `scripts/collect-npm-pr.py` and `npm_registry.py`: selected-package collection in isolated Verdaccio.
 - `scripts/study_runtime.py`, `study_evidence.py`, `study_scoring.py`: shared provider receipts, evidence validation and human-only scoring helpers; never import archived runners.
 - `scripts/npm_pr_*.py`, `run-npm-pr-study.py`: paired inputs, prepare, bounded execution and summary.
-- `compose.npm-pr.yaml` and `.github/workflows/npm-pr-study.yml`: sole active study orchestration.
+- `compose.npm-pr.yaml` and `.github/workflows/npm-pr-study.yml`: frozen study orchestration. The separate manual `npm-pr-recover-acquisition.yml` archives an explicitly selected failed acquisition and invokes the unchanged runner; it does not introduce a new input condition.
 
 Old studies/cases/fixtures are preserved in `archive-before-pr-cleanup-20261102` in all three repositories. Use the archived source and instructions to reproduce them; never relabel or resume frozen protocols with current code. Historical Action refs must remain intact.
 
@@ -126,3 +126,28 @@ hashes do not change. Seven offline tests against copies of the real parent
 artifact passed with mocked transport and networking disabled. Acquisition
 retries remain separate from independent repetitions; include archived failed
 transport attempts in reliability summaries. README owns subsequent run IDs.
+
+Analysis checkpoint (2026-11-13): `results/npm-pr-v4-completion-analysis-20261113/`
+contains eleven retained Gemini answers and all twelve R0 outputs, with 23
+provisional proposals, 130 claims and 65 coverage rows. The original seventeen
+proposals are byte-identical; formal human sheets remain pending. All-case R0
+capture is provisionally 7/9 source-derived and 7/7 exposed checkpoints; never
+compare that full-corpus count against a partial Gemini subset. Source/observations
+also varies input length: observations is 1.92–2.03 times source UTF-8 bytes.
+Collection-context deltas can occur with unchanged code/call flags. Preserve these
+limits and do not tune the frozen cohort. Recovery run 43363934926 is the current
+acquisition to inspect before any further dispatch; it targets job-0012 only.
+
+Latest acquisition checkpoint (2026-11-13): recovery run `43363934926` completed
+but job-0012 remained unavailable after six transport attempts; the final response
+was Gemini HTTP 503 UNAVAILABLE/high demand. No answer or usage receipt was
+returned. The user confirmed quota recovery and Free authorization; do not recast
+this 503 as quota exhaustion. Broader dispatch stopped after persistent provider
+failure. Eleven complete answers, 183 frozen files, 37 implementation files,
+prior failure history and all 36 pending sheets were verified unchanged. Latest
+artifact: `results/npm-pr-v4-actions-43363934926/` in the evaluation repository.
+A later recovery must use this artifact and target job-0012, retaining both failed
+acquisitions; ordinary evaluate would skip the missing answer. The analysis
+workspace now refers to this run and contains 23 provisional proposals (eleven
+Gemini, twelve R0), 130 claims and 65 coverage rows. Collection and final human
+adjudication remain incomplete. Do not repeat successes or tune the frozen cohort.

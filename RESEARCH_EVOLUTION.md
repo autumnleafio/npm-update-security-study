@@ -1289,3 +1289,37 @@ hashes do not change. Seven offline tests against copies of the real parent
 artifact passed with mocked transport and networking disabled. Acquisition
 retries remain separate from independent repetitions; include archived failed
 transport attempts in reliability summaries. README owns subsequent run IDs.
+
+## 2026-11-13 — Failed acquisition recovery and full-input/R0 audit
+
+The user confirmed recovery of the Free quota and authorized completing the
+existing cohort. Explicit recovery `43363934926` preserved parent `43129527972`
+and retried only job-0012, without changing the frozen runner, input, model or
+generation settings. Six transport attempts ended in HTTP 503/high demand, with
+no answer or usage receipt. This provider-availability outcome is distinct from
+the earlier user-reported quota condition. Broader dispatch stopped. A later
+recovery must retain both failed attempts and all eleven successes; ordinary
+resume would skip the unavailable condition.
+
+Independent checks verified the unchanged protocol, 183 input/criteria files,
+37 implementation files, eleven complete answers and 36 pending sheets. Current
+sample transport counts omit archived failures: report 22 active plus six
+embedded historical attempts, with still older separate failures reported
+separately. No retry is an independent repetition.
+
+The analysis workspace was extended to all twelve R0 candidates alongside the
+eleven retained Gemini answers: 23 provisional proposals, 130 claims and 65
+coverage rows. The original seventeen proposals are unchanged. Full-corpus R0
+capture is provisionally 7/9 source-derived and 7/7 exposed review items; its
+performance comparison with Gemini still uses only the same six available PRs.
+The five source/observations pairs remain the primary paired subset. Formal
+human scoring is not completed by these proposals.
+
+The all-case input audit records two omitted review relationships and twelve
+whole limiting-context items unexposed in observations, despite potentially
+useful partial context. Observations is 1.92–2.03 times source UTF-8 size; returned
+prompt counts on acquired pairs also show approximately twice the input. No
+compression benefit or pure representation effect follows. Observation deltas
+can also arise from collection context while source bytes and call flags remain
+unchanged, producing ambiguous R0 headings. These are post-interim diagnostics;
+the evidence, rule policy, scoring rubric and prompts are not modified.

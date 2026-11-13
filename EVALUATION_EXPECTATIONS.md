@@ -242,6 +242,32 @@ paired cases and family dependence; individual claims are not independent trials
 The current single-model, single-repetition, synthetic corpus does not establish
 cross-model reliability, general necessity of evidence, or product superiority.
 
+### Interpretation checkpoint from the frozen inputs (2026-11-13)
+
+The full twelve-case input audit confirms nine source-derived review items, of
+which seven are fully exposed in observations. The omitted relationships are the
+added install entry reaching an existing request helper and removed redaction
+reaching an existing output sink. None of the twelve complete limiting-context
+items is marked exposed in observations; do not confuse this whole-item criterion
+with absence of all useful partial context.
+
+Observations requests are 1.92–2.03 times the source requests in UTF-8 bytes. The
+five acquired pairs also have approximately twice the provider-reported prompt
+tokens in observations. Extraction is therefore not an established compression or
+cost advantage here. Information availability, structure and length vary together:
+interpret the comparison as two implemented pipelines, not an isolated causal
+effect of representation or proof of necessary/sufficient evidence.
+
+A changed observation object may reflect collection-context metadata instead of
+a new call or changed source bytes. For delivery-02, send.js is byte-identical
+while its source-selection context changes. Dispatch-02 retains both process
+flags while environment-access detection changes; layout-02 retains its request
+flag while literal/context details change. Preserve these distinctions when
+scoring temporal claims and R0 headings; do not repair the frozen rule after
+inspecting model outputs. These are post-interim diagnostics, not new frozen
+outcomes. Current provisional results and missingness belong in README and the
+saved analysis workspace; they are not final human-scored performance.
+
 ### Models, execution and budget
 
 The active v4 path is Gemini `gemini-3.8-flash` only. The previously selected Groq `openai/gpt-oss-120b` is unscheduled after input-size screening against the published standard Free allocation; the single-model scope preserves complete readable inputs within the selected free allocation. Cerebras remains retired. Freeze model settings and separate provider reliability controls; no cross-model conclusion follows from v4.
@@ -314,7 +340,7 @@ the required account and human checks.
 
 ### Next steps and readiness criteria
 
-1. Complete source-to-input-to-answer analysis of the eleven retained Gemini answers and six corresponding R0 outputs, resolving provisional judgments against the frozen criteria. Prioritize primary source/observations pairs and retain the supplementary same-evidence comparison. Keep missing conditions and unresolved judgments explicit.
+1. The saved analysis now covers eleven retained Gemini answers and all twelve R0 outputs. Complete adjudication of provisional judgments against the frozen criteria, comparing only matched PR subsets. Prioritize primary source/observations pairs and retain the supplementary same-evidence comparison. Keep missing conditions and unresolved judgments explicit.
 2. Following the user-confirmed quota recovery and explicit continuation authorization on 2026-11-13, recover `job-0012` from the latest execution artifact while preserving all eleven completed answers and the failed acquisition record; continue the remaining existing cohort without resubmitting successful conditions or changing inputs/settings. README owns current run IDs and counts.
 3. Evaluate the completed cohort with the frozen rubric and report primary R1/R2 results, supplementary R0/R1 results, failure mechanisms and validity limits. Finalize human evaluation records only when the evaluation is performed; provisional proposals are not final scores.
 4. Decide from the analysis whether a specific evidence-removal/restoration experiment is needed for a stronger causal claim. If pursued, freeze a separate protocol and report its post-interim, exploratory origin. Extractor redesign, additional models/cases and runtime experiments are not current prerequisites. Socket remains related technology only, with no product experiment scheduled.
@@ -570,3 +596,14 @@ The requested halfway collection stopped after [run 43129527972](https://github.
 Each continuation preserved all prior answers byte for byte and verified the unchanged amended protocol, 183 frozen files and 37 implementation files. The first pair retains its original 4,096 output-token cap; subsequent pairs use 16,384. Inputs, prompts, model, criteria, R0 and reliability settings did not change during these batches. Retries are acquisition events, not additional independent repetitions. Artifacts and audits are saved separately under `results/npm-pr-v4-actions-<run>/`; linkage and counts are in `results/npm-pr-v4-halfway-checkpoints.json`. All 36 scoring sheets remain pending.
 
 The twelve-answer target is one complete answer short. A later recovery must explicitly target `job-0012` while retaining all eleven complete answers, including `job-0011`; preserve this failed acquisition as a separately linked record. Ordinary resume from the latest artifact skips unavailable jobs and would incorrectly move to `job-0013` for this recovery task. Resuming the older ten-answer artifact would repeat the successful observations response and is also unsuitable. Do not change inputs or repeat successful answers to address provider availability.
+
+### Acquisition availability checkpoint (2026-11-13)
+
+Recovery `43363934926` retained all eleven answers and retried only job-0012 from
+`43129527972`, but ended unavailable after six transport attempts with a final
+Gemini HTTP 503/high-demand response. No answer or usage receipt was returned.
+The confirmed Free quota recovery does not imply provider availability, and this
+error does not prove quota exhaustion. Remaining collection is paused after the
+persistent failure; no broader batch was launched. README owns the latest
+artifact and recovery target. Frozen conditions and pending human scoring are
+unchanged; the complete research and final conclusions remain unfinished.
