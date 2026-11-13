@@ -1345,3 +1345,23 @@ The existing analysis gained a twelve-case result table and an exact-quote view
 of the eighteen provisionally unsupported/unresolved entries. These are readable
 views of existing judgments, not new outcomes, changed scores or completed human
 adjudication. All 23 candidate proposals remain byte-identical.
+
+## 2026-11-13 — Minimal same-model availability diagnostic
+
+After repeated full-case acquisition failures, the user authorized a separate
+minimal request before further study submissions. Workflow gemini-availability.yml
+uses the same pinned scanner client, selected model and confirmed Free Actions
+key; it sends a short request once with cap 1024, timeout 60 and zero retries.
+These diagnostic settings are not study generation settings. Six offline tests
+verified one-request handling, Free/key and protocol checks, errors, timeouts and
+suppression of incomplete text. No study record is modified by the diagnostic.
+
+Run 43378606568 returned HTTP 503 in 0.628 seconds at 15:25 JST. No completion or
+usage metadata was returned. Only diagnostic metadata and implementation hashes
+were retained; raw provider text/error bodies were not saved. No unstarted study
+case was dispatched. A minimal-input failure on this account/model/route means
+full input size is not an established sufficient explanation; it does not prove
+a global outage, quota exhaustion or the exact cause of earlier failures. Study
+parent 43370676125 and the frozen evidence, answers and scores are unchanged.
+Wait before another minimal availability check instead of repeated full-case
+submissions. The diagnostic is not a scored answer or independent repetition.

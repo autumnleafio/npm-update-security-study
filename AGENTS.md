@@ -182,3 +182,13 @@ one unstarted case may be tried under unchanged frozen conditions, explicitly
 documenting that job-0012 is deferred. This authorized sequence supersedes the
 earlier recover-job-0012-first rule without changing cases, inputs or scores.
 Do not infer that a small successful request proves full-case availability.
+
+Latest availability result (2026-11-13): diagnostic 43378606568 sent one minimal
+same-model request through the study Actions account/client and returned HTTP
+503 after 0.628 seconds, with no completion or usage receipt. No unstarted case
+was submitted. The diagnostic artifact is separate from study results; study
+parent 43370676125 and counts 11 complete / 1 unavailable / 12 unstarted remain
+unchanged. Pause further submissions and wait before a later minimal check. Do
+not infer a global outage or quota exhaustion, trim study evidence, change the
+model, or treat this diagnostic as a scored answer. Existing Free authorization
+remains confirmed. README owns the diagnostic and subsequent execution status.

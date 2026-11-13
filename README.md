@@ -47,6 +47,18 @@ transport attempts in reliability summaries. README owns subsequent run IDs.
 
 ## Minimal availability diagnostic (2026-11-13)
 
+**Latest result:** [diagnostic 43378606568](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43378606568)
+returned HTTP 503 on its only request after 0.628 seconds (15:25 JST). Even the
+minimal input did not receive a completion or usage metadata. This supports
+pausing submissions on the current model/account/route, not diagnosing a global
+outage or blaming the study input size. No unstarted study condition was sent.
+The metadata and implementation audit are saved in
+`results/gemini-availability-43378606568/`, separately from study artifacts.
+Study counts remain 11 complete, 1 unavailable, 12 unstarted; the latest study
+parent remains `43370676125`. Wait before a later minimal check; do not repeatedly
+resend full cases or change frozen evidence/model merely to suppress this error.
+
+
 The user authorized a short request to the same selected Gemini model to separate
 basic availability from failure of the full study request. The manual
 `gemini-availability.yml` workflow checks the frozen protocol/model, existing Free
