@@ -26,13 +26,15 @@ and [assessment/submission alignment](EVALUATION_EXPECTATIONS.md#msc-assessment-
 The plan now describes all six implemented families rather than aspirational case
 examples. No frozen input, criterion or score changes accompany these edits.
 
-Study parent `43370676125` retains eleven answers; diagnostic `43378606568` also
-failed with 503. Work on the report continues without new provider calls. A later
+Study parent `43370676125` retains eleven answers. The later minimal diagnostic
+`43397507136` also failed with 503 after 53.314 seconds; no full study input was
+resent. Continue offline analysis and checkpoint preparation. A later
 successful minimal check may be followed by one unstarted condition under the
 latest authorized sequence; preserve job-0012 and its failure history for recovery.
 Additional cases/models, extractor redesign and runtime experiments remain
-optional follow-up, not prerequisites. Report data in ignored `results/` still
-need an accessible submission package; code links alone are insufficient.
+optional follow-up, not prerequisites. A local portable checkpoint now bundles the ignored research data; it has not
+been published or submitted, so a source link alone still does not give markers
+access to these data.
 
 ## Evidence-grounding recheck (2026-11-13)
 
@@ -52,6 +54,32 @@ This ignored workspace is local research data, not yet an accessible submission
 archive. Review-item coverage remains 4/4 versus 3/4 on the five paired PRs, and
 4/5 versus 4/5 on the six same-evidence PRs. No model request, input/rubric change
 or new experimental condition accompanies this recheck.
+
+## Portable local research checkpoint (2026-11-13)
+
+`results/checkpoints/npm-pr-checkpoint-43370676125-20261113.zip` contains the frozen
+study artifact, source snapshots, complete responses, failure records, both
+availability diagnostics, original interim/completion assessments and the later
+evidence recheck. It is a partial, local checkpoint, not a final submission or a
+public release. Formal sheets remain pending and unavailable responses remain
+missing. Historical text inside frozen snapshots is preserved as recorded.
+
+Build a new archive without overwriting an existing one:
+
+```sh
+python3 scripts/export_npm_pr_checkpoint.py . /tmp/npm-pr-checkpoint.zip
+```
+
+After extracting the archive, run `python3 verify_npm_pr_checkpoint.py .` inside
+its root directory. It checks file hashes, 183 frozen files, 37 implementation
+files, complete-answer receipts and pending-sheet status without network access,
+package installation or fixture execution. The archive's README includes a
+portable command to regenerate the revised analysis. The exporter rejects
+private configuration and recognized credential patterns; original source/data
+are not silently redacted. All three frozen code snapshots include hidden files.
+Five guard tests and a fresh-extraction/recheck passed; altered source and a
+missing scanner `__init__.py` are rejected. Code links alone do not expose this ignored ZIP; marker access and the final
+report/declaration/demo still need to be arranged before submission.
 
 ## Collection resumed (2026-11-13)
 
@@ -74,16 +102,18 @@ transport attempts in reliability summaries. README owns subsequent run IDs.
 
 ## Minimal availability diagnostic (2026-11-13)
 
-**Latest result:** [diagnostic 43378606568](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43378606568)
-returned HTTP 503 on its only request after 0.628 seconds (15:25 JST). Even the
-minimal input did not receive a completion or usage metadata. This supports
-pausing submissions on the current model/account/route, not diagnosing a global
-outage or blaming the study input size. No unstarted study condition was sent.
-The metadata and implementation audit are saved in
-`results/gemini-availability-43378606568/`, separately from study artifacts.
-Study counts remain 11 complete, 1 unavailable, 12 unstarted; the latest study
-parent remains `43370676125`. Wait before a later minimal check; do not repeatedly
-resend full cases or change frozen evidence/model merely to suppress this error.
+**Latest result:** [diagnostic 43397507136](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43397507136)
+started at 17:59 JST and returned HTTP 503 after 53.314 seconds on its only
+request. The earlier diagnostic `43378606568` also returned 503. No completion
+or usage receipt was returned, no full-case request followed, and study counts
+remain 11 complete / 1 unavailable / 12 unstarted. Parent `43370676125` is unchanged.
+This establishes failure on the current model/account/route at those times, not
+a diagnosis of global outage, renewed quota exhaustion or excessive study size.
+
+The separate metadata is saved in `results/gemini-availability-43397507136/`.
+Further study submissions remain paused until a later successful minimal check;
+do not repeatedly resend full cases or change the frozen model/evidence to hide
+these failures. The existing Free authorization remains confirmed.
 
 
 The user authorized a short request to the same selected Gemini model to separate

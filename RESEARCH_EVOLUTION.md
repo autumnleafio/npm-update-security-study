@@ -1425,3 +1425,27 @@ reproduction script are saved in the existing completion-analysis workspace's
 frozen implementation are unchanged. No provider API request or target-code
 execution occurred. Collection remains subject to the latest availability-check
 sequence in README; no new human approval gate was added.
+
+## 2026-11-13 — Second availability check and portable local checkpoint
+
+Following the user's request for further progress, diagnostic `43397507136`
+sent one minimal request with the same selected model and confirmed Free Actions
+account. It returned HTTP 503 after 53.314 seconds. No study request followed;
+parent `43370676125` and all acquisition/scoring counts remain unchanged. This
+failure is recorded independently of quota assertions and study performance.
+
+A separate offline exporter/verifier packages the frozen acquisition, three source
+snapshots, original and revised provisional analysis, diagnostics and selected
+earlier failure metadata. It retains hidden source files, rejects private config,
+symlinks and recognized credential patterns, and refuses archive overwrite. These
+helpers are outside the frozen collector/prompt/runner implementation. They do
+not change the protocol or require new model generation. The local checkpoint
+is not a public release, final report or submitted assessment. Portable integrity
+and recheck commands support inspection without target execution or API access.
+
+Checkpoint validation: five export/path/config guard tests passed. A fresh ZIP
+extraction verified 183 frozen inputs, 37 implementation files, eleven complete
+receipts, 36 pending formal sheets and 23 analysis candidates. The portable recheck
+reproduced all four saved judgment/report outputs byte-for-byte. Deliberate source
+corruption and a missing scanner __init__.py were both rejected by the verifier.
+These checks establish preservation and portability, not completed adjudication.

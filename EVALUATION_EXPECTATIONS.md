@@ -8,7 +8,8 @@ The active study reviews twelve authored npm dependency-update PRs in six relate
 families using fixed base/head evidence and patches. It plans 24 Gemini conditions
 plus twelve R0 outputs. Latest verified study artifact `43370676125` retains eleven
 complete Gemini answers, one unavailable condition and twelve unstarted conditions.
-Minimal diagnostic `43378606568` also returned 503 and is separate from study data.
+Latest minimal diagnostic `43397507136` returned 503 after 53.314 seconds; it
+and earlier diagnostic `43378606568` are separate from study data.
 The earlier user-reported quota limit was confirmed recovered; current availability
 failure is not evidence of renewed quota exhaustion. Further submissions are on
 hold pending a later minimal check. README owns subsequent run status.
@@ -147,7 +148,8 @@ Original course files and declaration fields remain unchanged.
    scoring records and commands for offline inspection. Much of this is in ignored
    `results/`; a GitHub source link alone does not provide those data to markers.
    Include required hidden source files, exclude credentials, and test access to
-   the actual submitted package. A package has not yet been prepared or published.
+   the actual submitted package. A partial local checkpoint ZIP is now prepared; it has not been published or
+   submitted and must be refreshed as the study progresses.
 5. Rehearse one recorded case showing the proposed change, both evidence forms,
    saved answers and the evidence supporting the assessment. Label saved responses
    as recorded results. A live provider call is not needed for this demonstration.
@@ -412,6 +414,30 @@ rewrite original score sheets, criteria, denominators or response text. Report
 paired cases and family dependence; individual claims are not independent trials.
 The current single-model, single-repetition, synthetic corpus does not establish
 cross-model reliability, general necessity of evidence, or product superiority.
+
+### Portable checkpoint and acquisition hold (2026-11-13)
+
+The later one-request diagnostic `43397507136` again returned HTTP 503, after
+53.314 seconds. No full study condition was submitted. Acquisition remains at
+eleven complete answers, one unavailable condition and twelve unstarted. Preserve
+parent `43370676125`; availability checks are not scored responses or repetitions.
+
+The local ZIP `results/checkpoints/npm-pr-checkpoint-43370676125-20261113.zip`
+packages the current frozen sources/data and provisional analysis. Its inventory
+and offline verifier check the 183 frozen files, 37 implementation files,
+completed receipts and all 36 pending formal sheets. A fresh extraction can
+reproduce the revised claim tables without APIs or running target code. This
+verifies integrity and portability, not scoring validity or model repeatability.
+The bundle also contains prior failure metadata and both minimal diagnostics;
+the discarded truncated response body remains absent. Historical absolute paths
+are preserved in original records, while the root inventory and supported
+inspection/recheck commands are portable.
+
+This is a partial checkpoint and is not yet uploaded or submitted. Final packaging
+must reflect later acquisition/scoring and provide actual marker access. The
+final report, declaration/student number and video or arranged live demonstration
+remain separate deliverables. Existing archived non-v4 studies are outside this
+checkpoint; the bundle explains its scope and the role of source snapshots.
 
 ### Evidence-grounding recheck and discussion (2026-11-13)
 

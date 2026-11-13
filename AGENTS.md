@@ -215,3 +215,14 @@ identity. README and EVALUATION_EXPECTATIONS.md record results/discussion and
 interpretive sensitivity. No new model call, criterion/input change or collection
 approval gate accompanies this work. Continue acquisition only under the latest
 availability diagnostic sequence, preserving completed answers.
+
+Latest checkpoint-export direction (2026-11-13): minimal diagnostic 43397507136
+returned HTTP 503 after 53.314 seconds on one request. No full case followed;
+parent 43370676125 remains current with 11 complete / 1 unavailable / 12 unstarted.
+A partial local ZIP under evaluation results/checkpoints packages frozen sources,
+answers, failure records and provisional analyses; it is not uploaded/submitted.
+Offline export/verification helpers are separate from the frozen implementation.
+Use the latest evidence-recheck overlay for provisional interpretation while
+preserving original proposals and pending sheets. Verify the bundle and reproduce
+its recheck without API calls or fixture execution. A later successful minimal
+check is still required before the authorized one-unstarted-condition trial.
