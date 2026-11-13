@@ -45,6 +45,16 @@ artifact passed with mocked transport and networking disabled. Acquisition
 retries remain separate from independent repetitions; include archived failed
 transport attempts in reliability summaries. README owns subsequent run IDs.
 
+## Explicit continuation after the provider failure (2026-11-13)
+
+The user requested continuation after reviewing the failed recovery. Retry only
+job-0012 from the latest verified artifact `43363934926`, retaining both failed
+acquisitions and eleven complete answers. If recovery succeeds, verify it before
+continuing the remaining frozen conditions. Existing Free authorization applies.
+The recovery tests now support accumulated failure history instead of hard-coding
+the first parent ID; seven offline tests passed against the latest artifact.
+Only test setup changed; the frozen runner, settings, evidence and rubric did not.
+
 ## Acquisition recovery and analysis checkpoint (2026-11-13)
 
 [Recovery run 43363934926](https://github.com/autumnleafio/ai-supply-chain-eval-targets/actions/runs/43363934926)
