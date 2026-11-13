@@ -16,7 +16,8 @@ hold pending a later minimal check. README owns subsequent run status.
 Available matched comparisons cover five source/observations PR pairs and six
 R0/observations PRs. The completion-analysis workspace contains 23 provisional
 candidate proposals, 130 claims and 65 coverage rows; original pending score sheets
-are unchanged. Main emphasis is R1/R2 evidence availability and grounding, with
+are unchanged. The later evidence-grounding recheck revises eight provisional
+claim judgments in a separate overlay; see the recheck section below. Main emphasis is R1/R2 evidence availability and grounding, with
 R0/R1 supplementary. This emphasis followed interim findings and is not
 preregistered. Current work prioritizes the research report's literature, methods,
 results interpretation and reproducibility while acquisition is unavailable.
@@ -133,9 +134,9 @@ Original course files and declaration fields remain unchanged.
    sources and frozen protocol. Use the actual twelve-transition inventory below.
 2. Complete the claim/evidence review of acquired answers. Keep the 23 existing
    provisional proposals and original pending sheets separate; a real scoring
-   decision is required before any completion field is changed. Report the 17
-   unresolved claims and the provisionally unsupported claim rather than silently
-   assigning them to the supported category. Independent second scoring is useful
+   decision is required before any completion field is changed. The original ledger has 17 unresolved claims and one unsupported claim; the
+   subsequent contextual recheck proposes nine unresolved and five unsupported.
+   Keep both versions and their rationales rather than silently replacing them. Independent second scoring is useful
    if feasible, but must not be invented or made a new collection approval gate.
 3. Develop results and discussion on matched available subsets: five R1/R2 PRs
    and six R0/R1 PRs. Explicitly separate missing evidence from model misses,
@@ -411,6 +412,53 @@ rewrite original score sheets, criteria, denominators or response text. Report
 paired cases and family dependence; individual claims are not independent trials.
 The current single-model, single-repetition, synthetic corpus does not establish
 cross-model reliability, general necessity of evidence, or product superiority.
+
+### Evidence-grounding recheck and discussion (2026-11-13)
+
+A contextual recheck examines the seventeen previously unresolved claims and the
+one previously unsupported claim, using the frozen rubric, complete answer
+paragraphs and actual supplied inputs. Four unresolved claims are now proposed
+supported and four unsupported; nine remain unresolved. The existing unsupported
+claim is retained. Across the inherited-and-rechecked ledger this gives 116
+supported, five unsupported and nine unresolved claims. These pooled counts cover
+23 candidates and are not a comparison of methods; 112 other claim judgments are
+inherited, not independently re-evaluated. Formal scoring sheets remain pending.
+
+The separate, reproducible analysis is saved under
+`results/npm-pr-v4-completion-analysis-20261113/evidence-recheck-20261113/`.
+It retains exact quotes, surrounding context, supplied evidence exhibits,
+original/revised decisions and hashes. Original proposals, the 65 coverage rows,
+answers and criteria are unchanged. These local data still need inclusion in the
+accessible submission package.
+
+Two corrections concern the earlier assessment itself: the common application
+patch includes `index.js` in its declared scope and shows no change to that file,
+so two root-source equality statements are supported. This basis does not extend
+to installed dependency files outside the application patch. Equality of pattern
+flags/version fields alone does not prove source identity. The recheck also
+separates a claim supported elsewhere in the supplied input from an immediate
+citation that is insufficient by itself.
+
+On five matched PRs, source still captures 4/4 source-derived review items;
+observations captures 3/4 and 3/3 actually exposed items. The redaction-to-console
+relationship is the missing item. Source answers nevertheless contain unsupported
+claims about bypassing static analysis, significant performance impact and a
+non-standard implementation. Observations overstates evidence in a no-network-call
+assertion and an installed-source-identity assertion. Checkpoint capture and
+explanation grounding therefore need separate discussion. Revised source
+review-claim support is 7/9; that is a different denominator from 4/4 expected-item
+capture. One whole source calibration item remains unresolved.
+
+The six-PR same-evidence comparison still gives both R0 and observations 4/5
+source-derived and 4/4 exposed items. This does not establish AI superiority or
+method equivalence. Counts of claims depend on response length/decomposition;
+related claims and family variants are dependent. Nine ambiguous claims remain
+explicitly unresolved, including four R0 changed-row statements. Reading two
+qualified model statements more strictly would move them back to unresolved or
+unsupported; the analysis records those sensitivity scenarios without changing
+checkpoint coverage. No scoring reliability or independent agreement estimate is
+claimed. The findings concern a partial, authored, single-model cohort and two
+particular evidence pipelines, not general malware-detection performance.
 
 ### Interpretation checkpoint from the frozen inputs (2026-11-13)
 

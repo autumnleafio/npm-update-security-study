@@ -1393,3 +1393,35 @@ implying an isolated causal effect of format. The changes clarify documentation,
 not cases, expected items, exposure decisions, scores or model-facing prompts.
 All 23 provisional proposals and frozen records remain unchanged. No API request,
 new model, Socket experiment, publication or completed human evaluation occurs.
+
+## 2026-11-13 — Contextual evidence recheck and results interpretation
+
+The user requested continuation of claim/evidence assessment. The seventeen
+unresolved and one unsupported claim were rechecked against complete relevant
+answer paragraphs and supplied evidence. Eight provisional statuses change:
+four to supported and four to unsupported. The revised overlay has 116 supported,
+five unsupported and nine unresolved claims, with 112 other judgments inherited.
+Original proposals, all 65 coverage rows, expectations, answers and formal pending
+sheets are preserved. The recheck is not independent human validation.
+
+Two earlier assessment doubts overlooked the common application patch's declared
+scope, which supports unchanged root index.js text. This does not establish
+identity of installed dependency source. Other decisions distinguish qualified
+hypotheses/static-call language from runtime assertions, and unsupported
+performance/convention/absence claims from justified follow-up requests. Nine
+ambiguous statements remain unresolved; contextual-reading sensitivity scenarios
+are recorded separately. No exposure denominator or checkpoint was changed.
+
+The matched five-PR result remains source 4/4 versus observations 3/4 source-derived
+items (observations 3/3 exposed). The matched six-PR rule/model result remains
+4/5 source-derived and 4/4 exposed for both. Source review-claim support becomes
+7/9 after resolving the significant-overhead assertion as unsupported. These are
+different measures, not a general ranking of source versus extraction or AI versus
+rules. The existing plan includes the results/discussion interpretation and limits.
+
+Evidence exhibits, exact quotes, hashes, overlay claims, summaries and an offline
+reproduction script are saved in the existing completion-analysis workspace's
+`evidence-recheck-20261113/` directory. Original acquisition/scoring records and
+frozen implementation are unchanged. No provider API request or target-code
+execution occurred. Collection remains subject to the latest availability-check
+sequence in README; no new human approval gate was added.

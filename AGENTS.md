@@ -202,3 +202,16 @@ that project type/supervisor feedback is approved, or that provisional scoring i
 complete. No input, criterion, model, frozen implementation or scoring record was
 changed; no provider call accompanies this work. README and the evaluation plan
 own current completion work. Additional models/cases/products are not prerequisites.
+
+Latest evidence-recheck checkpoint (2026-11-13): eighteen disputed claims were
+rechecked in the existing completion-analysis workspace. A separate
+`evidence-recheck-20261113/` overlay revises eight provisional judgments (four
+supported, four unsupported); pooled inherited/rechecked counts are 116 supported,
+five unsupported, nine unresolved. Do not overwrite original proposals or formal
+pending sheets, or claim independent human validation. All 65 coverage rows and
+matched checkpoint counts remain unchanged. Two previous doubts overlooked the
+common application's patch scope; this basis cannot prove installed-source
+identity. README and EVALUATION_EXPECTATIONS.md record results/discussion and
+interpretive sensitivity. No new model call, criterion/input change or collection
+approval gate accompanies this work. Continue acquisition only under the latest
+availability diagnostic sequence, preserving completed answers.

@@ -34,6 +34,25 @@ Additional cases/models, extractor redesign and runtime experiments remain
 optional follow-up, not prerequisites. Report data in ignored `results/` still
 need an accessible submission package; code links alone are insufficient.
 
+## Evidence-grounding recheck (2026-11-13)
+
+The eighteen disputed claims were checked against full answer context and supplied
+inputs. Eight provisional judgments change: four unresolved claims become
+supported and four unsupported. The existing unsupported claim is retained; nine
+claims remain unresolved. Across all 23 candidates the revised ledger has 116
+supported / 5 unsupported / 9 unresolved claims. This is not a mode-comparison
+aggregate or completed independent human evaluation. Original proposals and
+formal sheets remain unchanged.
+
+The [research plan's results/discussion checkpoint](EVALUATION_EXPECTATIONS.md#evidence-grounding-recheck-and-discussion-2026-11-13)
+explains the findings and limits. Exact excerpts, input exhibits, revised judgments,
+sensitivity scenarios and reproducible counts are in
+`results/npm-pr-v4-completion-analysis-20261113/evidence-recheck-20261113/REVIEW.md`.
+This ignored workspace is local research data, not yet an accessible submission
+archive. Review-item coverage remains 4/4 versus 3/4 on the five paired PRs, and
+4/5 versus 4/5 on the six same-evidence PRs. No model request, input/rubric change
+or new experimental condition accompanies this recheck.
+
 ## Collection resumed (2026-11-13)
 
 The user confirmed that the Gemini Free quota has recovered and explicitly
