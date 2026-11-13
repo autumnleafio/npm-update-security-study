@@ -1449,3 +1449,28 @@ receipts, 36 pending formal sheets and 23 analysis candidates. The portable rech
 reproduced all four saved judgment/report outputs byte-for-byte. Deliberate source
 corruption and a missing scanner __init__.py were both rejected by the verifier.
 These checks establish preservation and portability, not completed adjudication.
+
+## 2026-11-13 — Report tables, family influence and completion scenarios
+
+The user requested further progress. Five report tables and three source/input/
+answer case explanations were derived from the existing coverage ledger and
+rechecked provisional claims, with explicit answers to RQ1–RQ3. No response,
+score, criterion or exposure decision changed. The work adds post-interim
+descriptive analyses, not preregistered tests or new experimental repetitions.
+
+The five-pair 4/4 versus 3/4 capture result differs only on the omitted session
+redaction-to-output relationship. Both modes capture the three jointly exposed
+items; removing the session family gives 3/3 versus 3/3. This identifies
+concentration in one case rather than a stable aggregate effect. Assuming current
+judgments/exposures remain fixed and remaining answers are acquired, full-cohort
+capture can range from 4 to 9 of 9 items for source and 4 to 7 for observations.
+These conditional extrema are not confidence intervals, predictions or missing
+answer scores. The full-cohort ordering is not fixed by the available subset.
+
+The renderer preserves missing conditions as null, zero-denominator outcomes as
+undefined and unmatched cases outside paired aggregates. Saved receipt hashes
+and prompt-token counts were checked against all eleven complete response records.
+The report includes limiting-context distinctions and unresolved judgments,
+without asserting independent scoring reliability. Original artifacts and the
+previous local ZIP are unchanged; the report supplement is saved separately in
+the completion-analysis workspace. No provider or target-code execution occurred.

@@ -226,3 +226,14 @@ Use the latest evidence-recheck overlay for provisional interpretation while
 preserving original proposals and pending sheets. Verify the bundle and reproduce
 its recheck without API calls or fixture execution. A later successful minimal
 check is still required before the authorized one-unstarted-condition trial.
+
+Latest report-material checkpoint (2026-11-13): five derived tables, three case
+explanations and bounded RQ answers are saved under the existing analysis
+workspace's report-materials-20261113 directory. The only current paired capture
+difference is session redaction loss; removing that family gives 3/3 in both
+modes. Conditional full-cohort ranges overlap (source 4–9/9; observations 4–7/9)
+under fixed provisional scores/exposures. These are descriptive post-interim
+influence/scenario checks, not statistical confidence intervals or missing-answer
+scores. No acquisition, score or frozen input changed. The prior ZIP predates
+this supplement and remains preserved. Keep the report renderer outside frozen
+study implementation; later data need narrative review before regeneration.

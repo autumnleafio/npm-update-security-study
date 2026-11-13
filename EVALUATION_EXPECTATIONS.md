@@ -486,6 +486,47 @@ checkpoint coverage. No scoring reliability or independent agreement estimate is
 claimed. The findings concern a partial, authored, single-model cohort and two
 particular evidence pipelines, not general malware-detection performance.
 
+### Report tables and influence checks (2026-11-13)
+
+The existing completion-analysis workspace now contains
+`report-materials-20261113/RESULTS_AND_DISCUSSION.md` and `tables.json`, derived
+from the unchanged coverage ledger and revised provisional claim ledger. Five
+tables cover case availability, grounding/limiting context, family influence,
+conditional completion scenarios and paired prompt tokens. Three case narratives
+trace redaction loss, an unreachable process call and an unsupported static-analysis
+claim to exact saved answer quotations. RQ1–RQ3 have explicit bounded answers.
+This is report material, not completed final scoring or a submitted thesis.
+
+The extra influence/scenario checks are post-interim descriptive analyses; they
+do not change the experiment or add statistical repetitions:
+
+| Available paired subset | Source capture | Observations capture |
+| --- | --- | --- |
+| Five PRs, four expected review items | 4/4 | 3/4 |
+| Jointly exposed review items only | 3/3 | 3/3 |
+| Excluding the session family | 3/3 | 3/3 |
+
+Thus the current capture gap is concentrated in one authored case. It should not
+be presented as a stable 25-percentage-point population effect. Equal coarse
+capture can still hide different limiting-context reasoning, as the dispatch
+example illustrates. Source's additional context does not prevent unsupported
+claims. The methods also vary in length and structure, so these observations do
+not establish an isolated causal effect of input format.
+
+If existing provisional judgments/exposure decisions remain fixed and all missing
+answers are acquired, source could capture 4–9 of the nine full-cohort review
+items, while observations could capture 4–7. These are logical completion extrema,
+not confidence intervals, forecasts or scores assigned to missing answers.
+The possible ordering can reverse. Observations' 7/9 ceiling reflects two
+unexposed relationships under the frozen rubric, not a model-skill ceiling.
+
+The report renderer is independent of frozen study implementation and refuses a
+later acquisition/judgment snapshot without narrative review. Its tables preserve
+13 missing conditions as null, use undefined zero denominators, and retain
+family dependence. The existing local ZIP predates this report supplement and
+remains unchanged; include the supplement when preparing a later submission
+bundle. No provider request or target-code execution accompanies this work.
+
 ### Interpretation checkpoint from the frozen inputs (2026-11-13)
 
 The full twelve-case input audit confirms nine source-derived review items, of

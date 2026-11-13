@@ -55,6 +55,27 @@ archive. Review-item coverage remains 4/4 versus 3/4 on the five paired PRs, and
 4/5 versus 4/5 on the six same-evidence PRs. No model request, input/rubric change
 or new experimental condition accompanies this recheck.
 
+## Results and discussion material (2026-11-13)
+
+The [report-table checkpoint](EVALUATION_EXPECTATIONS.md#report-tables-and-influence-checks-2026-11-13)
+adds five tables, three traced case explanations and explicit RQ answers in
+`results/npm-pr-v4-completion-analysis-20261113/report-materials-20261113/`.
+The renderer uses saved judgments; it does not score new answers or call a model.
+Removing the session family eliminates the current capture gap (3/3 in both
+modes). Conditional full-cohort ranges overlap, so remaining answers can change
+the ordering. These post-interim influence/scenario checks are descriptive, not
+significance tests or imputed missing scores.
+
+Reproduce into a new directory:
+
+```sh
+python3 scripts/render_npm_pr_results.py results/npm-pr-v4-completion-analysis-20261113 /tmp/npm-pr-report-materials
+```
+
+This material uses the current eleven-answer snapshot and provisional judgments.
+Original input/answer/scoring files are unchanged. The earlier local ZIP remains
+a preserved checkpoint and does not yet contain this later report supplement.
+
 ## Portable local research checkpoint (2026-11-13)
 
 `results/checkpoints/npm-pr-checkpoint-43370676125-20261113.zip` contains the frozen
