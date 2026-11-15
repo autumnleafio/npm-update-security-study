@@ -1,0 +1,4657 @@
+{
+  "schema_version": 1,
+  "study_id": "npm-review-v5-draft",
+  "status": "source_assurance_and_case_validation_in_progress_no_deadline_cutoff",
+  "checked_date": "2026-11-15",
+  "main_cases_selected": 0,
+  "main_model_answers": 0,
+  "main_guarddog_runs": 0,
+  "additional_spend": null,
+  "artifact_directory": "results/npm-review-v5-corpus-20261113/",
+  "normal_frame": {
+    "source_url": "https://github.com/tristan-f-r/npm-rank/releases/download/latest/raw.json",
+    "asset_id": 209403661,
+    "asset_updated_at": "2024-11-27T12:09:48Z",
+    "ranking_sha256": "43ed84309d9b6c5284bfc0ebe461cee4e73ab65d66ba1ea214f68ed0294ea104",
+    "frame_sha256": "1e5d3f63545055265320293b5c8fc717ae03fbcae23570bcc53a0e0ca588f1af",
+    "packages": 200,
+    "registry_metadata_complete": 200,
+    "release_pairs": 89,
+    "source_pairs_verified": 88,
+    "screened_out": 111,
+    "reasons": {
+      "latest_stable_head_outside_window": 82,
+      "adjacent_base_outside_window": 29
+    },
+    "not_a_current_popularity_ranking": true,
+    "pair_policy": "latest_chronological_stable_head_prior_lower_semver_predecessor_both_in_window",
+    "ledger_sha256": "0da4c542504c954fd7392dbec161fa9625c4c48f1e5e054dd7954ee69173a159"
+  },
+  "openssf_frame": {
+    "commit": "5c309cf52570f6dba9adfff9e98c5ad07c617546",
+    "archive_sha256": "decfc5a7575889c894ad17f91ac92c7f479bdbce088b52daa6a703b35646032d",
+    "report_count": 223300,
+    "index_sha256": "291188fc7414dfaf5bbc6630a955bd40cafc67e47b7dc6537bd04a3d06e5a51b",
+    "availability_probe_reports": 148,
+    "probe_metadata_available": 147,
+    "probe_reports_with_named_versions_still_listed": 5,
+    "probe_is_not_a_random_or_exhaustive_incident_sample": true
+  },
+  "raid2025_frame": {
+    "paper_url": "https://ldklab.github.io/assets/papers/raid25-llmdetection.pdf",
+    "osf_project": "92w4e",
+    "osf_file_id": "680a7f117bea228ff7b7d3d8",
+    "source_archive_member": "data/malicious_updates.zip",
+    "member_sha256": "c7735e185603fd90b8ed3298988a90734d012805cca0c425bfdac159a9e433a1",
+    "member_crc32_verified": true,
+    "full_outer_archive_sha256_verified": true,
+    "pair_list_sha256": "bfd560ae57dffa5d9f3b02492d99f34bc209ec53a3d91954fd4843d3e0f62e95",
+    "listed_pairs": 46,
+    "both_states_present": 45,
+    "identities_match_paths": 44,
+    "malicious_clone_pairs_included": 0,
+    "source_inventory_sha256": "692ba9194e122ff12746eae44e9452d92e04bb129fb0be51b1f5790a6ca51a83",
+    "known_public_benchmark_overlap": true,
+    "full_outer_archive_verification": "results/npm-review-v5-corpus-20261113/archive-verification-20261114/verification.json"
+  },
+  "validation": {
+    "corpus_unit_tests_passed": 68,
+    "network_disabled_archive_inspection": true,
+    "target_code_executed": false,
+    "verified_source_files": 35061,
+    "retained_suite_tests": {
+      "corpus": 68,
+      "guarddog": 8,
+      "openai_runner": 49
+    }
+  },
+  "remaining": [
+    "All 137 acquired pairs have bounded source criteria. Resolve original-release and incident/predecessor consistency, including nine incomplete-outbound cases and the missing getcookies base harness; this is not final eligibility.",
+    "Resolve remaining original-release provenance and campaign/predecessor checks within the fixed frames; preserve 45 historical holds and new alternative-route limitations.",
+    "Complete prospective per-checkpoint scope/output mapping, group/access closure and suitability for newly reviewed criteria; the prior 299 assessments and six pending date-fns pairs are preserved.",
+    "Private key mounting and a minimal API diagnostic passed; 49 offline tests pass. Integrate the source-pair API path with frozen criteria and measure native fit for actual proposed inputs; main scoring/protocol freeze and optional Actions validation remain pending.",
+    "Freeze case IDs, criteria, prompt, model/settings, input scope and execution policy before main outcomes; final G/C/R/N remain unset."
+  ],
+  "popular_candidates": [
+    {
+      "package": "chalk",
+      "original_rank": 1,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "6.0.0",
+      "head_version": "6.0.1",
+      "selection_key": "b8834e663e47dd840b0059a902bef10105f59cbcdbb1e39d4c3432ff29fb1bc9",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/c886ff11f6a51b611a867475-6.0.0.inventory.json",
+          "inventory_sha256": "2b865e2a9e7ae94bce35f9a7de3d96074ca1e82f8fcb6ada0b7406732e3e9c4c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/c886ff11f6a51b611a867475-6.0.1.inventory.json",
+          "inventory_sha256": "9d86efdd197377d9bcecc5d366bc2109a48ecea18a1304cf397501444be2de5a"
+        }
+      }
+    },
+    {
+      "package": "commander",
+      "original_rank": 2,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "15.0.0",
+      "head_version": "15.1.0",
+      "selection_key": "a08177858b56a398e61b7b580eac66723feb698ac4fff97f43e16d7bb3aebbc3",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/fc2dff6ac3e4ca52fececa9c-15.0.0.inventory.json",
+          "inventory_sha256": "c2d2c981ded4cbc47836efc98b00ccfac9e9838e81bfce4f37dc6509aeb8fc11"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/fc2dff6ac3e4ca52fececa9c-15.1.0.inventory.json",
+          "inventory_sha256": "8fb723f177c964a7f3476afe73c3506d270cfe7ba118e29307015bcb75f32b6a"
+        }
+      }
+    },
+    {
+      "package": "debug",
+      "original_rank": 3,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "tslib",
+      "original_rank": 4,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "fs-extra",
+      "original_rank": 5,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "11.4.0",
+      "head_version": "11.4.1",
+      "selection_key": "bb93c86f87fd7c4d028751644fb98f31ed5cf45866ae236fdc79f70358915e26",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/baa7356b4f0c2575dee44bd5-11.4.0.inventory.json",
+          "inventory_sha256": "c89db200bd3dd03e233a314242b058ebd4a96695ef7c943c0d3f6c5561a8e24e"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/baa7356b4f0c2575dee44bd5-11.4.1.inventory.json",
+          "inventory_sha256": "41c5a61f8bba7a8e797ff7461b4d0dd26deed3c25d57e3e5c37b98aec8ffe2f1"
+        }
+      }
+    },
+    {
+      "package": "semver",
+      "original_rank": 6,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "glob",
+      "original_rank": 7,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "14.0.5",
+      "head_version": "14.0.6",
+      "selection_key": "1449fe8e515c9e47b8e40ae04e6952859ccc80498d85626ffbd0c801b65724ed",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/28c2dec15a9bd200bf935824-14.0.5.inventory.json",
+          "inventory_sha256": "d4bed9587d8306a293377dd5f957258d2d0e71f1c84f968d136440ba3ea3e1a9"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/28c2dec15a9bd200bf935824-14.0.6.inventory.json",
+          "inventory_sha256": "41fe8ac6a53596687b5bbe4e7c51ddd0dbc185ae437ee1d8046767a4d4bf9514"
+        }
+      }
+    },
+    {
+      "package": "@types/node",
+      "original_rank": 8,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "26.6.5",
+      "head_version": "26.6.6",
+      "selection_key": "dfaef3a6ffeda2fe5162399cc4a8edd07e827df2ace205e7e55f1af882f04223",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspection-recovery/f1e9db9cced25880b164a695-26.6.5.inventory.json",
+          "inventory_sha256": "66dc4bfbe8b0e623d4acfa964c3d4a406fcc2e6e4d64c87a181d7d0b0f39a26c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspection-recovery/f1e9db9cced25880b164a695-26.6.6.inventory.json",
+          "inventory_sha256": "dd4c7d08f57c5dc525fcfa6a3a9514c3cbbfe9d5093c906ab87eb62a8b60cccc"
+        }
+      }
+    },
+    {
+      "package": "typescript",
+      "original_rank": 9,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "6.0.3",
+      "head_version": "7.0.2",
+      "selection_key": "98a8377f65124ece662d15db67440536d3c5afcf9727560bd9cf2a2cc4f0d61f",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/969545dde1584d88227517c6-6.0.3.inventory.json",
+          "inventory_sha256": "6cb0f4af73c4558cb5f55771240ed93e88c37dce8dc1784e6c1d470fc1feb441"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/969545dde1584d88227517c6-7.0.2.inventory.json",
+          "inventory_sha256": "4c8c9d49d9f45f8c9aaedc33ee384c236f928689b91e2327cb110d8a0136d793"
+        }
+      }
+    },
+    {
+      "package": "lodash",
+      "original_rank": 10,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "4.18.0",
+      "head_version": "4.18.1",
+      "selection_key": "146d4d1fb44b25a7c60ad2e03f8e79e56c665cb7e206bdb1861a2bad7c2a809d",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/94a755535d135f12850ccd58-4.18.0.inventory.json",
+          "inventory_sha256": "b98e83407de25add18b1b56cf5947e561ab78adc26bd5714131fa24265d6af60"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/94a755535d135f12850ccd58-4.18.1.inventory.json",
+          "inventory_sha256": "5b885d685f59a51017a6353bb8e3d085ff2376f318ed54daa9cff5481cf1ba13"
+        }
+      }
+    },
+    {
+      "package": "yargs",
+      "original_rank": 11,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "18.1.0",
+      "head_version": "18.2.0",
+      "selection_key": "09b6ee879b883c11b979063025640c2ec7f376d96aaba58035ee9d89f077403b",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/ecd460d0b4d02d8834937d9b-18.1.0.inventory.json",
+          "inventory_sha256": "1ee559fe691186b3614704f53ed9e4108fe3c05af5f95ea7391d3e2cf19c1579"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/ecd460d0b4d02d8834937d9b-18.2.0.inventory.json",
+          "inventory_sha256": "cb4d8d972f47c0399571a9348a17333614e756fa66ef3f471bbceca53f71b4c5"
+        }
+      }
+    },
+    {
+      "package": "axios",
+      "original_rank": 12,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "1.21.0",
+      "head_version": "1.21.1",
+      "selection_key": "245c56ae80ac479fc294f2764b310108eb080d558783b820b3d14ec94eb937d6",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/b45312c3f297dfaa5e2c0bd5-1.21.0.inventory.json",
+          "inventory_sha256": "a35a7bc6c1b3d8058b33e4d8380e36ea474d19d96653cdbe7dbc83519a4ba575"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/b45312c3f297dfaa5e2c0bd5-1.21.1.inventory.json",
+          "inventory_sha256": "622af8061a66b6e6eb3c3bd21a9d4e47976d7ec6937a474fb8bbbf13c6d33bf9"
+        }
+      }
+    },
+    {
+      "package": "uuid",
+      "original_rank": 13,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "14.0.2",
+      "head_version": "14.0.3",
+      "selection_key": "2951814d6e68ca5a4871773cdb6a130db0ceb90e8b8a4510296ac34830f4c156",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/75666699b77db631f576041e-14.0.2.inventory.json",
+          "inventory_sha256": "001bc90ab2478f826ff7a32718123c08bff71d08de1ae1c95f0a403f8f2b1456"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/75666699b77db631f576041e-14.0.3.inventory.json",
+          "inventory_sha256": "4d930e7199eb76d765d207e9fa6cd02776a1d1996b0136d3ecc42f92481e90d2"
+        }
+      }
+    },
+    {
+      "package": "mkdirp",
+      "original_rank": 14,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "js-yaml",
+      "original_rank": 15,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "5.4.3",
+      "head_version": "5.5.0",
+      "selection_key": "9fefa9908b2d15bf888bb9853ca834a982c5204dad2dba78eb5acb1cc7318837",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/e68affe23118fe6e26fb140d-5.4.3.inventory.json",
+          "inventory_sha256": "8d4f5cc6577b2775bea9eb946c8aacaffd2af4c17f8beb890c34d109865e90f8"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/e68affe23118fe6e26fb140d-5.5.0.inventory.json",
+          "inventory_sha256": "80a3e3228d5ee165b388da8b809eb053076a910389c05a2f5b54d2969bb1928a"
+        }
+      }
+    },
+    {
+      "package": "rimraf",
+      "original_rank": 16,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "6.1.3",
+      "head_version": "6.1.4",
+      "selection_key": "07cb12dc8106d4d1861490aadea9d86b33c0f1d8152cc1c2bb15b30004a0fa23",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/9c221ffe4a24f17843194fa2-6.1.3.inventory.json",
+          "inventory_sha256": "beedeb15a81f4eb893dbf97064123d409398b2d73f7999b62c49da9779142150"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/9c221ffe4a24f17843194fa2-6.1.4.inventory.json",
+          "inventory_sha256": "e78a144940b008277e3385d44a46be457dc03177443212f4d851233c4548a199"
+        }
+      }
+    },
+    {
+      "package": "node-fetch",
+      "original_rank": 17,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "minimist",
+      "original_rank": 18,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "dotenv",
+      "original_rank": 19,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "18.0.9",
+      "head_version": "18.0.10",
+      "selection_key": "6a1e0054f68e7bbd907b176596f4f0fe7a296994ae828056f409aa071e58800f",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/0261167f888c18cb662484a7-18.0.9.inventory.json",
+          "inventory_sha256": "faac4904d2fc40f59d430e03f53fa263f9206e5a432ff48eaa8bd04fa6bc3599"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/0261167f888c18cb662484a7-18.0.10.inventory.json",
+          "inventory_sha256": "fa406d0370ad847958a8a3031d6ed5ec2ff59d7712ef996f5706371021e5a863"
+        }
+      }
+    },
+    {
+      "package": "strip-ansi",
+      "original_rank": 20,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "minimatch",
+      "original_rank": 21,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "11.0.7",
+      "head_version": "11.0.8",
+      "selection_key": "99a2807ebea96c34d808ba8e9124f80958b1a5f3390c2e616d2cdb121fb3ceb9",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/97889f239455457e2e12def1-11.0.7.inventory.json",
+          "inventory_sha256": "a11228af3e3a6e30f82bb42d201f1807450b4ae8ef90b20e8b9f74eb40848ed5"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/97889f239455457e2e12def1-11.0.8.inventory.json",
+          "inventory_sha256": "b4a6564da009b6c0f1c951b1412ed21284c44534bf3bb9937757f41f86a26837"
+        }
+      }
+    },
+    {
+      "package": "react",
+      "original_rank": 22,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "19.1.9",
+      "head_version": "19.1.10",
+      "selection_key": "1cdf5f1e20eb944ede97a8485a30b6a90125c4d02c2c0b661242adc762a24ccf",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/275976081ce1abf67779eb3c-19.1.9.inventory.json",
+          "inventory_sha256": "b14a5e95c5d513b7db61909fc9ef401d7c02bdb7f8258f3eda67bdf54392b3f5"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/275976081ce1abf67779eb3c-19.1.10.inventory.json",
+          "inventory_sha256": "9b33da36a8daf832b8681c3d314adfa55fe696971b540e55a1950fea2a7ac563"
+        }
+      }
+    },
+    {
+      "package": "ms",
+      "original_rank": 23,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "execa",
+      "original_rank": 24,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "10.2.0",
+      "head_version": "10.2.1",
+      "selection_key": "908939b7bcae453205ca52fb87e41cf3b34cea37f4bfe99627d241bd90bbfd7c",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/e1d4ca802d959027d79bc2ee-10.2.0.inventory.json",
+          "inventory_sha256": "067804629cab99df2d63d091a6c280bc299014e64ba60a3f7eedb5fb3ca51598"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/e1d4ca802d959027d79bc2ee-10.2.1.inventory.json",
+          "inventory_sha256": "9a8b021541fbce22d16f5bb3f817937784b55e2e31213e7ed8ebe3d536edd681"
+        }
+      }
+    },
+    {
+      "package": "ws",
+      "original_rank": 25,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "7.5.13",
+      "head_version": "7.5.14",
+      "selection_key": "818e80b81751ee49f7035d221aece5358cd2ae2775750805b327db131541b3d9",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/50a66195d31a5bb6afd46c84-7.5.13.inventory.json",
+          "inventory_sha256": "1c16d14e46c0dc012f17391c06b24988ba591c6d2e32bdc9a00190254856f72c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/50a66195d31a5bb6afd46c84-7.5.14.inventory.json",
+          "inventory_sha256": "a0bd6cf77f5ecd0cbc9b8ad664beca4a61a4efe564e7dfa17393bdd5b19acd1b"
+        }
+      }
+    },
+    {
+      "package": "ajv",
+      "original_rank": 26,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.18.0",
+      "head_version": "8.20.0",
+      "selection_key": "b4d95848ecbbee96c94eeb48ed19f9147b06f017f2549f9965dfa60ec1ef042a",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/0e2b5d38f82d809a53269ca4-8.18.0.inventory.json",
+          "inventory_sha256": "9230a1e38f24bd3736627440c82bc32d236b2cd94905e844f073747f592a1711"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/0e2b5d38f82d809a53269ca4-8.20.0.inventory.json",
+          "inventory_sha256": "c8c9a8f441121a7e61089a55352927a1ee0a3e879e595fd90f3eb104d6ffd0ef"
+        }
+      }
+    },
+    {
+      "package": "async",
+      "original_rank": 27,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "@babel/runtime",
+      "original_rank": 28,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.1.0",
+      "head_version": "8.1.2",
+      "selection_key": "eb3c3547548254ce339877e00059cdc2db6d777e5411bf22cb2b22987e47bfda",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/89ac7a1c4f712dd851c51857-8.1.0.inventory.json",
+          "inventory_sha256": "c30cf9ff194aa504cef3f507c0b33216027fd59ee777932aa53b96d45af87ac2"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/89ac7a1c4f712dd851c51857-8.1.2.inventory.json",
+          "inventory_sha256": "c0d07f744421e3abf2aa7abdf12c93fdf96bb2487d5194fd6ebe16d04f190feb"
+        }
+      }
+    },
+    {
+      "package": "@babel/core",
+      "original_rank": 29,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.1.0",
+      "head_version": "8.1.2",
+      "selection_key": "94cde924c4cd5465bb21d27e9757a2b2e2f94b9486b4812f02029d4bcc803afa",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/a37d5ac72bea6c3d43bebde5-8.1.0.inventory.json",
+          "inventory_sha256": "e9496630f410638acbadf97c6de47e11255af0fc61feab9b5c0bf1b958ba6370"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/a37d5ac72bea6c3d43bebde5-8.1.2.inventory.json",
+          "inventory_sha256": "c8e32e6f7e80f743a41495c0ad696396060bf78e8d38c5b0b6059e3af1ada118"
+        }
+      }
+    },
+    {
+      "package": "acorn",
+      "original_rank": 30,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.18.0",
+      "head_version": "8.19.0",
+      "selection_key": "ff12e41617f26acbfc3f5147e4df71e34fd494f47a1aa092392fae2e5556590a",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/84f0ceca5ebebf54c45888a5-8.18.0.inventory.json",
+          "inventory_sha256": "8ffb8f9e8c4fe0a1995e3b771278044cd9fd0ab646c69ac520bcc59b94238733"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/84f0ceca5ebebf54c45888a5-8.19.0.inventory.json",
+          "inventory_sha256": "de927b0c49dc3e583d61840add87093f574cda2931b4ee55fc7a949422299041"
+        }
+      }
+    },
+    {
+      "package": "react-dom",
+      "original_rank": 31,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "19.1.9",
+      "head_version": "19.1.10",
+      "selection_key": "449f944cac4c4ab7dfb962ed8d857d2a167b3ee54429f037db7d030a8b3879b9",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/de7f2df91c095f0cd45d1c0b-19.1.9.inventory.json",
+          "inventory_sha256": "c496bcb69bf4675b407918673057844df923de8c343edad28b3cf5f8797a1fba"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/de7f2df91c095f0cd45d1c0b-19.1.10.inventory.json",
+          "inventory_sha256": "73bda302f1bb4eac04a8f45d86097e021a39a29b8ada8531b3fe2aeb792f5836"
+        }
+      }
+    },
+    {
+      "package": "string-width",
+      "original_rank": 32,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.3.0",
+      "head_version": "9.0.0",
+      "selection_key": "c1298cdcd11a5516dab6fe9e0dca6df8a94d4be1137b5d3b2a8b836ba633ab2a",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/633793695727247fc33ddbe6-8.3.0.inventory.json",
+          "inventory_sha256": "92c5ef73f80f0622e278155d601b844378287bf19bc318e595f3a09e9183ac59"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/633793695727247fc33ddbe6-9.0.0.inventory.json",
+          "inventory_sha256": "057603fe3ae5254f6c5b6e27ea686725f9243b27109cc9a7bca61db7a683e024"
+        }
+      }
+    },
+    {
+      "package": "eslint",
+      "original_rank": 33,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "10.13.0",
+      "head_version": "10.14.0",
+      "selection_key": "feca16b7d54fb753e391d3dce3327dea53f0c47d9bbac19d6438e9a4a86c34ea",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/b4f8e38cc5466435b22dd0c8-10.13.0.inventory.json",
+          "inventory_sha256": "d0b8576000a0ad3f2081e9404a00090f665bf1fbf8088db19a4604209eeae590"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/b4f8e38cc5466435b22dd0c8-10.14.0.inventory.json",
+          "inventory_sha256": "b31c381a176120d9d7063b8e66cf6c9e8918d9a3da6a8d46eaae4acf87e7bbfc"
+        }
+      }
+    },
+    {
+      "package": "core-js",
+      "original_rank": 34,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "3.50.0",
+      "head_version": "3.51.0",
+      "selection_key": "4a3a4abbe3afb29bfb5c376a0a862c95f8e935e88ed642194d911f8377a9aad7",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/a421b0bafc79bc3423c971f0-3.50.0.inventory.json",
+          "inventory_sha256": "55fe165f6c445b6767313f4a698d47956ca6387ac2d6b9aae0eed8841ac28349"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/a421b0bafc79bc3423c971f0-3.51.0.inventory.json",
+          "inventory_sha256": "6697b2d0ccd3a2ab02cf4888a472b81f093af3edf40de80b0329d4b958787525"
+        }
+      }
+    },
+    {
+      "package": "wrap-ansi",
+      "original_rank": 35,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "10.0.1",
+      "head_version": "10.0.2",
+      "selection_key": "dfa65b9383cd2057e4e591ea4fcce95e97b027ca1fb59f8380bb516867a9c782",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/04ed2790ae60f67535218d79-10.0.1.inventory.json",
+          "inventory_sha256": "308c4113e77202a90135bb8729009f4e01c1feef964c160706b58a1ffb486c9f"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/04ed2790ae60f67535218d79-10.0.2.inventory.json",
+          "inventory_sha256": "1da7e36a40abc3fe00ba3c17f5bc0a251caee0548a0ca0d555774ba289a4ddac"
+        }
+      }
+    },
+    {
+      "package": "prop-types",
+      "original_rank": 36,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "qs",
+      "original_rank": 37,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "6.17.0",
+      "head_version": "6.17.1",
+      "selection_key": "861e6271d3eac4eabac5dacc67404f0c41cb8cbeac60a820fe0b7bc94cb24462",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/351573d8d5d08010146c74bb-6.17.0.inventory.json",
+          "inventory_sha256": "f83648e9ad7cd913d64919e2e443ce17c45b2dfcd165e2aad01097e6e3538dc9"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/351573d8d5d08010146c74bb-6.17.1.inventory.json",
+          "inventory_sha256": "1176e126164da9beb0dd5f911b31468d50c13fc0cec388611316cee5cb962b1c"
+        }
+      }
+    },
+    {
+      "package": "prettier",
+      "original_rank": 38,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "3.10.0",
+      "head_version": "3.10.1",
+      "selection_key": "3b368b6ebc2bf07ffa6291f7f1671921b011b7a52dcce0ce15e05da837e63b14",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/3def7343c32c5c7b60dd82fb-3.10.0.inventory.json",
+          "inventory_sha256": "b9f5addc4be2752070de1eeaa3ccd4462fe3036e25649e64a9d47d769b277fe3"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/3def7343c32c5c7b60dd82fb-3.10.1.inventory.json",
+          "inventory_sha256": "a3d33240fec3114547d37dae1e8a60fa936b0a978ec97e21ba111420aaddfd4c"
+        }
+      }
+    },
+    {
+      "package": "ora",
+      "original_rank": 39,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "9.4.1",
+      "head_version": "10.0.0",
+      "selection_key": "450ac05ad747ac707c5334da6c405d13f15416b7ea353f50e2f216f9d30986be",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/1ec63275753fb19a54e664a8-9.4.1.inventory.json",
+          "inventory_sha256": "e4ed9754d730db03386b621d70df5e7b4cefb2f8eeb04cef5cb8c075c7ef80e5"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/1ec63275753fb19a54e664a8-10.0.0.inventory.json",
+          "inventory_sha256": "80d31d2ac56a12747176042fbadc1d7796eae3a33c8714470f6d9c929fe9fd96"
+        }
+      }
+    },
+    {
+      "package": "cross-spawn",
+      "original_rank": 40,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "readable-stream",
+      "original_rank": 41,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "type-fest",
+      "original_rank": 42,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "5.9.0",
+      "head_version": "5.10.0",
+      "selection_key": "7e0f405ab8055ab102b948603a671c47f621aa877deeb0d82621a2b1d157a6d0",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/f8bc6415e9cefc291a016872-5.9.0.inventory.json",
+          "inventory_sha256": "4ae43cab1923a6e4f9b6565168b91e47d028407d2a964b184c6b0e9e3ba494e5"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/f8bc6415e9cefc291a016872-5.10.0.inventory.json",
+          "inventory_sha256": "438097bc66eda3524e935aa158a00c1480adb6a65ae7bb445fc12145334246cd"
+        }
+      }
+    },
+    {
+      "package": "source-map",
+      "original_rank": 43,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "escape-string-regexp",
+      "original_rank": 44,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "find-up",
+      "original_rank": 45,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "rxjs",
+      "original_rank": 46,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "form-data",
+      "original_rank": 47,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "camelcase",
+      "original_rank": 48,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "iconv-lite",
+      "original_rank": 49,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "0.7.2",
+      "head_version": "0.7.3",
+      "selection_key": "ab71c548ff9a5d5a2d605cd0d0a3f2177fe3e2fbf60ed9fafc6043f6915a480e",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/2e27a62bdab3ec83ed474cca-0.7.2.inventory.json",
+          "inventory_sha256": "1b43661841675bc08f8619fa98a822cd4066fa2c8afcdbb3b60c9def2cfadc81"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/2e27a62bdab3ec83ed474cca-0.7.3.inventory.json",
+          "inventory_sha256": "a7c74192fa4f5338658ae8d10f18b0a6382ca7f11d8de6d611ab95b9472e685b"
+        }
+      }
+    },
+    {
+      "package": "buffer",
+      "original_rank": 50,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "which",
+      "original_rank": 51,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "6.0.1",
+      "head_version": "7.0.0",
+      "selection_key": "e8123ce54e6f5b827b11a28a960e761a939f2efbf47423c69f10beeae2c4e157",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/77bc06c55d29ee3cfa295b45-6.0.1.inventory.json",
+          "inventory_sha256": "9d4ecc16e54a314abd280401ad1e99446aacf169442f3a778e68fdfacd67ad5e"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/77bc06c55d29ee3cfa295b45-7.0.0.inventory.json",
+          "inventory_sha256": "cd0650f864c8c08c6f76158d465bc802eed7629e39cfa12387bd8452dda8b1bf"
+        }
+      }
+    },
+    {
+      "package": "ansi-regex",
+      "original_rank": 52,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "6.5.0",
+      "head_version": "6.6.0",
+      "selection_key": "9c9ed6318e25b71ae1ba271ff455567bae8411390204e3178d734ab0396cc7f5",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/4c9cee91c1d490cd813be8b3-6.5.0.inventory.json",
+          "inventory_sha256": "0ebbdf7b10a99f6f4fde9e9462ccf3d2e7c699d1d57e78ebb0d508b9c0afc012"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/4c9cee91c1d490cd813be8b3-6.6.0.inventory.json",
+          "inventory_sha256": "b99cb71ee2d9b136483f56f90b9110d26a8116ee78cfa66e4fd91392eb8491b8"
+        }
+      }
+    },
+    {
+      "package": "globby",
+      "original_rank": 53,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "16.2.3",
+      "head_version": "16.2.4",
+      "selection_key": "16a3b61bcdf1b995caba0168acf0be27b2b811c115c92eff8716007c91ca25c9",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/aee62905a3c2e4ceb41390f3-16.2.3.inventory.json",
+          "inventory_sha256": "a4031ed539dd73bb7dd03654daa20e3859a74e38631ed4333132134da4eaecda"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/aee62905a3c2e4ceb41390f3-16.2.4.inventory.json",
+          "inventory_sha256": "f459ae047bb840e797ebc7d50aad1c19e71149985fa3c48b23270ec443f4d98d"
+        }
+      }
+    },
+    {
+      "package": "@typescript-eslint/parser",
+      "original_rank": 54,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.72.1",
+      "head_version": "8.72.2",
+      "selection_key": "5ea4d6d09b20815bf9d3d262864d513480071eacf92183f05b2eba8dca0658bf",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/dead4ab3d0d6cec8d911d351-8.72.1.inventory.json",
+          "inventory_sha256": "c16131d7557168f1261e9d32ca6fb9d5756495e55aaf5125f7a278a03ac266a4"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/dead4ab3d0d6cec8d911d351-8.72.2.inventory.json",
+          "inventory_sha256": "d50044e72653d0eedd7f016c4f578c682305e4a065523f900d927fb845062d7c"
+        }
+      }
+    },
+    {
+      "package": "has-flag",
+      "original_rank": 55,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "safe-buffer",
+      "original_rank": 56,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "ts-node",
+      "original_rank": 57,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "object-assign",
+      "original_rank": 58,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "moment",
+      "original_rank": 59,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "webpack",
+      "original_rank": 60,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "5.112.1",
+      "head_version": "5.112.2",
+      "selection_key": "9fe42ac73a8a0c7bf74e9a23d0502916a38752fd053ed90b28faeff216e36a8f",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/2575ee3a445c57834e5b37c1-5.112.1.inventory.json",
+          "inventory_sha256": "e7c6998e4fca635eac9b219bd0ec4a19e20b65e785a4e34026c73b8bab226dcb"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/2575ee3a445c57834e5b37c1-5.112.2.inventory.json",
+          "inventory_sha256": "711aa2c3d8a63f213ffe7c2523c759a582f0a6bcd6e54f930eb72b5e09744f3c"
+        }
+      }
+    },
+    {
+      "package": "inherits",
+      "original_rank": 61,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "lru-cache",
+      "original_rank": 62,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "11.5.2",
+      "head_version": "11.5.3",
+      "selection_key": "9cfd0c1f935bd010dabb9bdcfb7e4caa5651a786ba098a42d8b4b0a02b1b9037",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/9872a5bb267f9a3a0a194693-11.5.2.inventory.json",
+          "inventory_sha256": "bdc7e7ecca41ca231a35f928c9f046194b53181789b7e0c264da20d4a7a29241"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/9872a5bb267f9a3a0a194693-11.5.3.inventory.json",
+          "inventory_sha256": "7273b829e49b983ebf5fd874854d4613cd1fa543559a8d6d96e5f412ad688073"
+        }
+      }
+    },
+    {
+      "package": "path-exists",
+      "original_rank": 63,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "@typescript-eslint/eslint-plugin",
+      "original_rank": 64,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.72.1",
+      "head_version": "8.72.2",
+      "selection_key": "fb070873ef5d499b40192f4f91f1e4af64ffff9ea4b035d1e91d500dbcc7b5dd",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/dba73fc92af816aeb9e1967e-8.72.1.inventory.json",
+          "inventory_sha256": "76186fd8e5741364d4757a7f31c063fc4eb10e78a758cbb7c82a209f07525851"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/dba73fc92af816aeb9e1967e-8.72.2.inventory.json",
+          "inventory_sha256": "e3a79e7f15feaf677f41f8ef396d6abf7cc1af441948a46f31a81d40669f9ccf"
+        }
+      }
+    },
+    {
+      "package": "diff",
+      "original_rank": 65,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.0.4",
+      "head_version": "9.0.0",
+      "selection_key": "5fa4a2fe695ae859f1945c25d0b2f9731fef29f1560a8a86ee46903404d56036",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/df087996d45b03e7eb8c133c-8.0.4.inventory.json",
+          "inventory_sha256": "b82aa56cb1a82c0175be1a19663a72257af34752bd0be7a7279321eb92618a48"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/df087996d45b03e7eb8c133c-9.0.0.inventory.json",
+          "inventory_sha256": "3d245c9535ea7bb882f38665e62d73e30731d8391c41a6c63a3172697a5c787c"
+        }
+      }
+    },
+    {
+      "package": "resolve",
+      "original_rank": 66,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "1.22.13",
+      "head_version": "1.22.14",
+      "selection_key": "1efa3ff9419ee55d41744689d8ac81f17b8068ac76e5f5c7d627b30731b5ba89",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/fdf09cdfc26cccf610edccd7-1.22.13.inventory.json",
+          "inventory_sha256": "8512430e7f9b5ad5d654a33aea7784f0f87ea4d4b2934e6adc8ef6f055216fb3"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/fdf09cdfc26cccf610edccd7-1.22.14.inventory.json",
+          "inventory_sha256": "19072804e2c0a06a16143b3416cfea2c0a349e5ad9cbdaa526f4440a1464d5c2"
+        }
+      }
+    },
+    {
+      "package": "yaml",
+      "original_rank": 67,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "2.9.0",
+      "head_version": "2.9.1",
+      "selection_key": "2c2aa8c2afe35b7d62768d642ec900506465292db0283c4a8bcba90a106a9b72",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/9831daaaa0a94144fc3378fd-2.9.0.inventory.json",
+          "inventory_sha256": "f519c9c9e52b834a65a4a3be1e789eae65886ea9d67dfa8e500a403c74cf081b"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/9831daaaa0a94144fc3378fd-2.9.1.inventory.json",
+          "inventory_sha256": "26ef1fb5de99b4bb54fdb3a4e730c6ddd30b63cbf3893fcf77dd56ca50f90dea"
+        }
+      }
+    },
+    {
+      "package": "source-map-support",
+      "original_rank": 68,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "brace-expansion",
+      "original_rank": 69,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "1.1.21",
+      "head_version": "1.1.22",
+      "selection_key": "1ee1fdeec68c87a3610d24ce4e7f8acbff71397e0778580f00dc1b13d4d87d56",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/a1638f39545ab4c4cb847a9b-1.1.21.inventory.json",
+          "inventory_sha256": "edeb6d759084b4a0bd494b257cab623f5208c2357a6eee2ac53c6fb8696a8521"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/a1638f39545ab4c4cb847a9b-1.1.22.inventory.json",
+          "inventory_sha256": "c7a5708da472549f97fe307c8dec652347461890291c7a25843f6715d96cdc69"
+        }
+      }
+    },
+    {
+      "package": "path-to-regexp",
+      "original_rank": 70,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.4.2",
+      "head_version": "9.0.0",
+      "selection_key": "d1a2cee368b99a002f4c02d6f1fb50ca7a8504213f09bf9336694a41073d93c7",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/d1e6ffd9880a4f280188d1b9-8.4.2.inventory.json",
+          "inventory_sha256": "fd2ccefd81e1b8089e89a3b19725b16cfff19d64f4e561ce9222fcfaf8a66221"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/d1e6ffd9880a4f280188d1b9-9.0.0.inventory.json",
+          "inventory_sha256": "9380fb81d50c409b6dd9df9a9adc207e9186878f27af380e073400480bbba7cf"
+        }
+      }
+    },
+    {
+      "package": "yargs-parser",
+      "original_rank": 71,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "undici-types",
+      "original_rank": 72,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "7.30.1",
+      "head_version": "7.30.2",
+      "selection_key": "17310e23ab6544b084e2aac7d35d2d19f6e1f44fd1f5d178c90d58968dd84212",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/f7845572639d991ad0e94d5e-7.30.1.inventory.json",
+          "inventory_sha256": "0bed01454843ac58c93cc926f9a83ea0d48c0f7280bf6bd6c8082da3328b6b4c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/f7845572639d991ad0e94d5e-7.30.2.inventory.json",
+          "inventory_sha256": "13057ac2f4e32db3d9cfe1c9d395ba3dba6475cf20d2d92a1990004c1385b748"
+        }
+      }
+    },
+    {
+      "package": "react-is",
+      "original_rank": 73,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "19.1.9",
+      "head_version": "19.1.10",
+      "selection_key": "41d36d220d2b6d20e75e914a4498f27f0cf670bc917b7ff215d7833f930f6cd9",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/0b932ba1a82710538aa4f2bc-19.1.9.inventory.json",
+          "inventory_sha256": "03dc3e17c06aadf81072a1b114b0fcebe008966edaac0f8a1aa0435b1b6eac26"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/0b932ba1a82710538aa4f2bc-19.1.10.inventory.json",
+          "inventory_sha256": "d4cfc89710451c05c9869d4ef5ee22f7d69493f5042f3f3378bd6fce072145eb"
+        }
+      }
+    },
+    {
+      "package": "arg",
+      "original_rank": 74,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "nanoid",
+      "original_rank": 75,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "6.0.1",
+      "head_version": "6.0.2",
+      "selection_key": "3073291cbe484421b8d7b58cba26d378d61ba17ebbd92e70f171afeebd631a97",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/d27f3b89e7cea28f25c24091-6.0.1.inventory.json",
+          "inventory_sha256": "49c57402f0148dacd736ff9c1540aa74bd4da7d388a0fa01d7c6e25497f47abd"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/d27f3b89e7cea28f25c24091-6.0.2.inventory.json",
+          "inventory_sha256": "88ead5d52e86aaa2bc65e244260a0cd07d528ecd6e0bca10077203617225f6e4"
+        }
+      }
+    },
+    {
+      "package": "json5",
+      "original_rank": 76,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "emoji-regex",
+      "original_rank": 77,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "eslint-plugin-import",
+      "original_rank": 78,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "color-name",
+      "original_rank": 79,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "js-tokens",
+      "original_rank": 80,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "fast-glob",
+      "original_rank": 81,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "argparse",
+      "original_rank": 82,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "3.0.3",
+      "head_version": "3.0.4",
+      "selection_key": "6c7b4510346bba12f8fb23030e5a478e11ebe096719c16df64628a7f2ce98fc1",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/ab25a67072b917611b3765a8-3.0.3.inventory.json",
+          "inventory_sha256": "01fc31ef0eb833be1a9dfaddbd4685173c7883d61e0243d09632c3282de2999f"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/ab25a67072b917611b3765a8-3.0.4.inventory.json",
+          "inventory_sha256": "019ad3ea45a3147331cf363321c8364c2f976fe313833e03b8f4d7fc0ba21c91"
+        }
+      }
+    },
+    {
+      "package": "signal-exit",
+      "original_rank": 83,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "slash",
+      "original_rank": 84,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "mime-types",
+      "original_rank": 85,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "string_decoder",
+      "original_rank": 86,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "through2",
+      "original_rank": 87,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "5.0.11",
+      "head_version": "5.0.12",
+      "selection_key": "e4a67de37baa3044fcebd897084c57a3327e4d404ee86c9ccaba7e99001b0fea",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/562e404b9771bde81d651da5-5.0.11.inventory.json",
+          "inventory_sha256": "9c2a9c1437374c850875670391ba289d824c8a46a44c637549297246c76f7396"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/562e404b9771bde81d651da5-5.0.12.inventory.json",
+          "inventory_sha256": "21c833cc771d799bf066b0e14c941cee80eb3cd83c98ce402ecf1d96af8e26db"
+        }
+      }
+    },
+    {
+      "package": "body-parser",
+      "original_rank": 88,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "2.3.0",
+      "head_version": "2.4.0",
+      "selection_key": "17a457d740f0a44d15533ec1e21b2b00a3d1cc125e8533ecede4c36400a6fe94",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/5b5f7a2a6a13a185fca48f6f-2.3.0.inventory.json",
+          "inventory_sha256": "2bd110a7da83391b545ca4acd1d59e0e1dc3f15b2e3ea2190d315b2a65bc2297"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/5b5f7a2a6a13a185fca48f6f-2.4.0.inventory.json",
+          "inventory_sha256": "66dc49aff3475155587c7f063668a658601342571f93884fa48af8d3c203e1ef"
+        }
+      }
+    },
+    {
+      "package": "acorn-walk",
+      "original_rank": 89,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "mime",
+      "original_rank": 90,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "4.1.1",
+      "head_version": "4.1.2",
+      "selection_key": "c6da04b0d701015dd38cfa47d07dc0d95bff805d974960065defbc895d3f0b66",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/caadff608748403a24ec0378-4.1.1.inventory.json",
+          "inventory_sha256": "308be29c01d7bdbcd451919d7385489748d4c5a4889ee92fe7514951d133a3df"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/caadff608748403a24ec0378-4.1.2.inventory.json",
+          "inventory_sha256": "25eaabeff298ae67e1a9d5f1561503f5392719aa54f57c3dfdfb2ebbc37caf2d"
+        }
+      }
+    },
+    {
+      "package": "locate-path",
+      "original_rank": 91,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "jsonwebtoken",
+      "original_rank": 92,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "is-fullwidth-code-point",
+      "original_rank": 93,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "globals",
+      "original_rank": 94,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "17.13.0",
+      "head_version": "17.14.0",
+      "selection_key": "d545d1deb8a93086738371bf9cd548efda14bbee23467573cd7aabead93eaf42",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/274f2e9a4b40fb846cba14b3-17.13.0.inventory.json",
+          "inventory_sha256": "d60a69cdea555647d3a2732694c8d3e5b75e0ec7a05326ad57d42920361eabc3"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/274f2e9a4b40fb846cba14b3-17.14.0.inventory.json",
+          "inventory_sha256": "dc2d652045afd31b5f0ed4687fa0f37a6c3ab42d1f2d5ccf1e047d2256c67e35"
+        }
+      }
+    },
+    {
+      "package": "graceful-fs",
+      "original_rank": 95,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "@babel/parser",
+      "original_rank": 96,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.1.0",
+      "head_version": "8.1.2",
+      "selection_key": "e92598a831fe756de10186bf8b3feb4b7e8ba4e3489b957f2b0e695fe8bf3e87",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/c6027707701290e3534cb6f6-8.1.0.inventory.json",
+          "inventory_sha256": "846653a82716bbb4dd41830ded71a00534a9008e20b4a2e073a0eee53a88998c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/c6027707701290e3534cb6f6-8.1.2.inventory.json",
+          "inventory_sha256": "05af9fccc3345a50fa3cd0dae32b7aabddfa76e27aaa4027971c5fc287d59449"
+        }
+      }
+    },
+    {
+      "package": "micromatch",
+      "original_rank": 97,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "get-stream",
+      "original_rank": 98,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "pify",
+      "original_rank": 99,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "isarray",
+      "original_rank": 100,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "kind-of",
+      "original_rank": 101,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "https-proxy-agent",
+      "original_rank": 102,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "9.0.0",
+      "head_version": "9.1.0",
+      "selection_key": "c0444c6c62a17a697e34fce8d5005eb111dbf750cd53669dc721105e153efe47",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/6e246a6825971c010672e1a2-9.0.0.inventory.json",
+          "inventory_sha256": "0da19c262b4d116fc16a7f4d16bdc9acf1f5dd7dd1e571935d4c07b44b1d369a"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/6e246a6825971c010672e1a2-9.1.0.inventory.json",
+          "inventory_sha256": "d590ec74e4c81f7bb12fb1494b7b8eccbc3f6d3acd9dd8ca7c98fb92d82a8b9e"
+        }
+      }
+    },
+    {
+      "package": "cookie",
+      "original_rank": 103,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "2.0.1",
+      "head_version": "2.0.2",
+      "selection_key": "0c93b6d4eaeb56288302cf7049f59606530c1e1e9fc17c0534f8823bd81e97ed",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/d7e83e28a04b537e64424546-2.0.1.inventory.json",
+          "inventory_sha256": "f833e9b32a85e5f60a1e73d4b33e3b7d1010488e39558dc2a0f49bd9e88404a7"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/d7e83e28a04b537e64424546-2.0.2.inventory.json",
+          "inventory_sha256": "d2ac7c5a3bd6f036bc7e84bd0d2b1c40104f74784f890beffeb1902abb57f362"
+        }
+      }
+    },
+    {
+      "package": "events",
+      "original_rank": 104,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "@babel/types",
+      "original_rank": 105,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.1.0",
+      "head_version": "8.1.2",
+      "selection_key": "8bbbde62987b0be782f190dbb4903c14c9d04bc02df7d1bc8bdb8f353327f871",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/2ceebc28b4cf4e68b76d1fa2-8.1.0.inventory.json",
+          "inventory_sha256": "dc6bd5b1af01b6cc9472e8169ba4fd06fc57207f5968f2b2be2a2d57ed09fc1e"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/2ceebc28b4cf4e68b76d1fa2-8.1.2.inventory.json",
+          "inventory_sha256": "4eb112cf18c30b2bab657806dad1d08467c7ad8cde1ba066fda7912b46b1368f"
+        }
+      }
+    },
+    {
+      "package": "glob-parent",
+      "original_rank": 106,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "p-locate",
+      "original_rank": 107,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "next",
+      "original_rank": 108,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "16.4.5",
+      "head_version": "16.4.6",
+      "selection_key": "b779b5bb82758c21f7633c1d46f5a827aa5001429c54b9d5c1174ef865cf5a07",
+      "sources": {
+        "base": {
+          "status": "acquisition_pending",
+          "inventory_path": null,
+          "inventory_sha256": null
+        },
+        "head": {
+          "status": "acquisition_pending",
+          "inventory_path": null,
+          "inventory_sha256": null
+        }
+      }
+    },
+    {
+      "package": "is-stream",
+      "original_rank": 109,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "open",
+      "original_rank": 110,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "11.0.3",
+      "head_version": "11.0.4",
+      "selection_key": "8187f039680eadc2949ba4193fbc95358fc8eec4a4514cbc16e4cf584b9e3e4c",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/2348f998744212575d859596-11.0.3.inventory.json",
+          "inventory_sha256": "7f16f00a1ea3bb6a7d95195a7cee505b53fe4689d942e07e1d3863e498306f89"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/2348f998744212575d859596-11.0.4.inventory.json",
+          "inventory_sha256": "16e7ee1fb0c42feb07097105eb6c92453334db9847c8b29a63147ead67e415c7"
+        }
+      }
+    },
+    {
+      "package": "jsonfile",
+      "original_rank": 111,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "dayjs",
+      "original_rank": 112,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "1.11.22",
+      "head_version": "1.11.23",
+      "selection_key": "b1bbe8d12a143394014bab1a614a893892ad8ff4401336642fc3be6478c6fb4c",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/41adf41426947593a54b2071-1.11.22.inventory.json",
+          "inventory_sha256": "9cccae0e748f64b86d3eb3299d9ce9b516fe47cbbe6d23fea843571593fc414b"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/41adf41426947593a54b2071-1.11.23.inventory.json",
+          "inventory_sha256": "328f8cd48a6a8242464adae2f48bb720b05617baa363bc4002a3aeac7b3be20d"
+        }
+      }
+    },
+    {
+      "package": "is-number",
+      "original_rank": 113,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "picocolors",
+      "original_rank": 114,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "deepmerge",
+      "original_rank": 115,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "eslint-plugin-react",
+      "original_rank": 116,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "date-fns",
+      "original_rank": 117,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "4.3.0",
+      "head_version": "4.4.0",
+      "selection_key": "af348c8e17882f30eeab76d320d7007bc22c2df6092b05ed01c6145e8da0e895",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/1a00cd023adff124057be39a-4.3.0.inventory.json",
+          "inventory_sha256": "265fb871ec2a06ad820366312da42487a742380177ae6658022c5fc43c09c91c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/1a00cd023adff124057be39a-4.4.0.inventory.json",
+          "inventory_sha256": "d87ec6a5d97eca2102f191a6ce522d594280223f8621c15f2b97c85ba9fe581f"
+        }
+      }
+    },
+    {
+      "package": "bluebird",
+      "original_rank": 118,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "resolve-from",
+      "original_rank": 119,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "eventemitter3",
+      "original_rank": 120,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "5.0.3",
+      "head_version": "5.0.4",
+      "selection_key": "dad39bbcdb255d58cd4bb84a1dc8c124b761981ecc7afe9e5ccd28eea7e9b924",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/ab333bf74218b6ed542aeb59-5.0.3.inventory.json",
+          "inventory_sha256": "3434db77bafe5cfa8eee56c720cadbf0b7d103a5830dd8e8ace89aa8fe2b49d6"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/ab333bf74218b6ed542aeb59-5.0.4.inventory.json",
+          "inventory_sha256": "e3af2abd0a3f7067645bec0180ff059e80130073257ca5140e959c9ee67faf3e"
+        }
+      }
+    },
+    {
+      "package": "rollup",
+      "original_rank": 121,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "4.68.2",
+      "head_version": "4.68.3",
+      "selection_key": "bba950ded217cec10de48e737bbb09a7b0f13a6aacfbbf0b5aab1241098a1ed4",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/45fb8b4d67311a0905e8bcff-4.68.2.inventory.json",
+          "inventory_sha256": "d1c882d67107853fb0404732afadd100f980d6963369223ae56d70bd179abe2c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/45fb8b4d67311a0905e8bcff-4.68.3.inventory.json",
+          "inventory_sha256": "a2c73e39ca873df7331e30eb38fd74d3d42f25d4f3bd58f139d5d9a5e6513bc1"
+        }
+      }
+    },
+    {
+      "package": "ejs",
+      "original_rank": 122,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "7.0.1",
+      "head_version": "7.0.2",
+      "selection_key": "7dda4843783e7d4e973ddf5e8da072b8da57a9c012ef84311a9f77f47b651438",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/8d23dfc14ff99b827d05d764-7.0.1.inventory.json",
+          "inventory_sha256": "1b409956d4bbd5792555024d5c015e8eaa271be1f7977f7e56739e421d71967b"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/8d23dfc14ff99b827d05d764-7.0.2.inventory.json",
+          "inventory_sha256": "93e0f646fb323ea2de6ac20d0bd85f4fc37ce9ddb80696f4fb40b5af79c847ce"
+        }
+      }
+    },
+    {
+      "package": "@babel/preset-env",
+      "original_rank": 123,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "7.29.7",
+      "head_version": "7.29.14",
+      "selection_key": "652fb8c2dbb9feed4b1e1bbaa8f042b1d6f4b11e3724edbb3056549fb5e9d3b2",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/b4406be0f3e7507ed288b4d9-7.29.7.inventory.json",
+          "inventory_sha256": "37beafa83b725af80c429e7f9ecdd46bcb7e48929e2e8d685d7ebdd99af82995"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/b4406be0f3e7507ed288b4d9-7.29.14.inventory.json",
+          "inventory_sha256": "096e7c19209f0a64bdd03e63f9b85cdf8cad4bdacc13ab0eee6252eac5a706a6"
+        }
+      }
+    },
+    {
+      "package": "browserslist",
+      "original_rank": 124,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "4.29.4",
+      "head_version": "4.29.5",
+      "selection_key": "15627cbbbba896e74669a84ffaca31b9c39c42dec8b33990a0757ddbe1d17885",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/b820910559108c7bae185e0c-4.29.4.inventory.json",
+          "inventory_sha256": "90d5aaaacca95c62d7081626a2845131d25e0eb28635c1bcad54a140308e6d47"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/b820910559108c7bae185e0c-4.29.5.inventory.json",
+          "inventory_sha256": "b4700480f5aada7f448c912fa116818f3fd3555db00e009cf0cf9525a5b8b709"
+        }
+      }
+    },
+    {
+      "package": "picomatch",
+      "original_rank": 125,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "4.0.6",
+      "head_version": "4.0.7",
+      "selection_key": "341173348e68af81d5f27c130029222750603e0beb4903097069514813da9701",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/0bf97c7b302d147594bb0c6e-4.0.6.inventory.json",
+          "inventory_sha256": "7b9caca419fd1243f806ba8cc37dea7eda7313fafac40fd6a3393926f9c30642"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/0bf97c7b302d147594bb0c6e-4.0.7.inventory.json",
+          "inventory_sha256": "41f364ebe697fb30874a4b5215d16c8f41923e407341e8dff2bedd03a1d24176"
+        }
+      }
+    },
+    {
+      "package": "log-symbols",
+      "original_rank": 126,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "path-key",
+      "original_rank": 127,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "ini",
+      "original_rank": 128,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "sprintf-js",
+      "original_rank": 129,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "json-schema-traverse",
+      "original_rank": 130,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "fast-deep-equal",
+      "original_rank": 131,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "strip-json-comments",
+      "original_rank": 132,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "convert-source-map",
+      "original_rank": 133,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "make-dir",
+      "original_rank": 134,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "bn.js",
+      "original_rank": 135,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "5.2.4",
+      "head_version": "5.2.5",
+      "selection_key": "755da56233edcfa279a51f9dd38b95f7fe4ac7e039cd0f67e70417fc0a42d02f",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/6563c5cf0c12dd7b638ffc80-5.2.4.inventory.json",
+          "inventory_sha256": "2c1bea2d0c388264bafe535896464adb6a8f7645733a7f2cfbf1e2af208dc549"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/6563c5cf0c12dd7b638ffc80-5.2.5.inventory.json",
+          "inventory_sha256": "e5f1ea0449f56d700bd014ba479292bfbaee5162385de0997819d3ff02153663"
+        }
+      }
+    },
+    {
+      "package": "regenerator-runtime",
+      "original_rank": 136,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "@babel/traverse",
+      "original_rank": 137,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "7.29.13",
+      "head_version": "7.29.14",
+      "selection_key": "4575580faaf31695ce436d2d3bc17226e1103b7a71428fac30c14eddae355f48",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/970fa7dca0855c8bd4ae36a7-7.29.13.inventory.json",
+          "inventory_sha256": "45f40e4c54c850ae56d285f955a338104ca3041485f692914f0a7f57f715f8e6"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/970fa7dca0855c8bd4ae36a7-7.29.14.inventory.json",
+          "inventory_sha256": "5762e4f17bcecc10c3e04dcd04a471b9726eca77c3fc396d3467694bfb694452"
+        }
+      }
+    },
+    {
+      "package": "eslint-config-prettier",
+      "original_rank": 138,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "onetime",
+      "original_rank": 139,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "zod",
+      "original_rank": 140,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "4.6.6",
+      "head_version": "4.6.7",
+      "selection_key": "0952f51b9cda9da66927d017874c6cd995062e4314d1e37b1b7df21443176d56",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/4f63cf5cd8ae579d5ec01d31-4.6.6.inventory.json",
+          "inventory_sha256": "b00bf41c02e98b855f116b3963be52a88c8be27ca793f9885b413d0ae241bc4c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/4f63cf5cd8ae579d5ec01d31-4.6.7.inventory.json",
+          "inventory_sha256": "76f39fdd147abb21d124b7acb2d540996a2e919cd9e850933a6bd486bc8abd67"
+        }
+      }
+    },
+    {
+      "package": "ignore",
+      "original_rank": 141,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "7.0.13",
+      "head_version": "7.0.14",
+      "selection_key": "f048197408d06ffc72cdebcb2579463828fc8206e2410f51c35709c341883344",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/5f0af516936c6ab13dfce523-7.0.13.inventory.json",
+          "inventory_sha256": "e4e6fb4045982190a45ee5f30a4ae1eb7ccf106a2f64fb8615d5e887a8266a5c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/5f0af516936c6ab13dfce523-7.0.14.inventory.json",
+          "inventory_sha256": "93bfe25db300a51dc29da16fbd7394802e4f8bf647b04e2fd58236cde56c66df"
+        }
+      }
+    },
+    {
+      "package": "lodash.merge",
+      "original_rank": 142,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "shebang-regex",
+      "original_rank": 143,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "isexe",
+      "original_rank": 144,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "3.1.5",
+      "head_version": "4.0.0",
+      "selection_key": "48548014e88dfcf731ee13662f9c26d887ca9d95de979e7b20e371868ead4345",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/73344e283934107b3a2e1e06-3.1.5.inventory.json",
+          "inventory_sha256": "1721b65c6e9aeb278905168b4af87b209e8293cae8d813a39bd0f40bb80554e5"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/73344e283934107b3a2e1e06-4.0.0.inventory.json",
+          "inventory_sha256": "8c7473fa799024573703d9351c6d4665ffaa96d5ff1448b877b95d70ffad0f1c"
+        }
+      }
+    },
+    {
+      "package": "prompts",
+      "original_rank": 145,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "estraverse",
+      "original_rank": 146,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "@babel/generator",
+      "original_rank": 147,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "8.1.0",
+      "head_version": "8.1.2",
+      "selection_key": "a398b57d9673bcb6743d9d733f09ce6d48047bbb791e02f6de2b805a69d516cf",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/b7dac2c0ba8015d98126ed87-8.1.0.inventory.json",
+          "inventory_sha256": "a3141ce529beeeca97ee8b8727d3ce997dc266f47bcb8519b8a093a8f9c0c2f0"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/b7dac2c0ba8015d98126ed87-8.1.2.inventory.json",
+          "inventory_sha256": "5019a8e25148e1f5ae63d0f5a341945172c4f40b8cfeaaf279c79e71906fc37a"
+        }
+      }
+    },
+    {
+      "package": "eslint-scope",
+      "original_rank": 148,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "9.1.1",
+      "head_version": "9.1.2",
+      "selection_key": "ea71bf867d2dc0054cc5b6077cc763cdcedef9072c66059e9f3f1688f389b0d7",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/9975a541f0b5c03471b433ad-9.1.1.inventory.json",
+          "inventory_sha256": "b0ed3532d7790c83b96ca70d7b8a716f2c223bf83acff92e0f2fc05c9dc2308e"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/9975a541f0b5c03471b433ad-9.1.2.inventory.json",
+          "inventory_sha256": "170ccf669c17c495e9bdd977637457249c4aa94813b67b17429aaabd7dda55c8"
+        }
+      }
+    },
+    {
+      "package": "http-errors",
+      "original_rank": 149,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "strip-bom",
+      "original_rank": 150,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "esbuild",
+      "original_rank": 151,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "0.28.1",
+      "head_version": "0.28.2",
+      "selection_key": "517e38cd61ebc191929c8c1a8187dc5f8d89353ab8d9a203c43f077dcf3e6480",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/58515e9681237126916ae976-0.28.1.inventory.json",
+          "inventory_sha256": "76e6237744b59d7925a474f972e721a8839aad4827d56adf63335a1a07842e33"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/58515e9681237126916ae976-0.28.2.inventory.json",
+          "inventory_sha256": "10744d23962e08d278e9ad12fa9e97b67943d1cfaf9ea6e432043d208e13a224"
+        }
+      }
+    },
+    {
+      "package": "babel-jest",
+      "original_rank": 152,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "30.5.1",
+      "head_version": "30.5.2",
+      "selection_key": "8c64ed8680f1f993e141d9c6745643d8538be915c50a3e48177830ac85ca3020",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/8f87d046d48cf6ab344d915c-30.5.1.inventory.json",
+          "inventory_sha256": "7dfd7672b272fb0e84bbe5c4ee6f15506d7135932ba489cfd75a69c1512f775c"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/8f87d046d48cf6ab344d915c-30.5.2.inventory.json",
+          "inventory_sha256": "bd5821f8dc6e5a51f9c9c109b9bc0554d9b753155e19658824e1afaac7a5e091"
+        }
+      }
+    },
+    {
+      "package": "function-bind",
+      "original_rank": 153,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "chokidar",
+      "original_rank": 154,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "5.0.0",
+      "head_version": "6.0.0",
+      "selection_key": "b528c0dcbdc77a47e11287ee11c7e182d62538225538940c07168a44d0f87a5e",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/9365374aff724ca31cca071c-5.0.0.inventory.json",
+          "inventory_sha256": "f6154d09534d830eb34b0e5211541ac29ac179caccc347d8fccadd62c44f6438"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "major-inspected/9365374aff724ca31cca071c-6.0.0.inventory.json",
+          "inventory_sha256": "287c8c0ecad172dc8154dd00f4897dfff0b47a5c3e3787f9f39297e3c877655e"
+        }
+      }
+    },
+    {
+      "package": "eslint-visitor-keys",
+      "original_rank": 155,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "make-error",
+      "original_rank": 156,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "clsx",
+      "original_rank": 157,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "pretty-format",
+      "original_rank": 158,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "30.5.0",
+      "head_version": "30.5.1",
+      "selection_key": "3ef3ed0ef3324092a93a185bfce23ad360f42d8b4918b3e21ec4952c6ffd622d",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/af7ae1b2ca2910395fe3c3af-30.5.0.inventory.json",
+          "inventory_sha256": "cad0b321e2d875957517eb5c56d958e6ef2a6b3dc8aadc1c8e4c96667f3c335d"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/af7ae1b2ca2910395fe3c3af-30.5.1.inventory.json",
+          "inventory_sha256": "14c60a6bea6aab2c64faef0b16b47996a1d195683e4490855665a49210dc1252"
+        }
+      }
+    },
+    {
+      "package": "braces",
+      "original_rank": 159,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "@testing-library/jest-dom",
+      "original_rank": 160,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "7.0.0",
+      "head_version": "7.0.1",
+      "selection_key": "9f605cdb6d49af172c6e0115bd53b3dfcb9540db7044bcd079e0d01c88ecfac1",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/992d1d41b7f16e05aab2c5ee-7.0.0.inventory.json",
+          "inventory_sha256": "b0a53c45c6ed4c4ce53d1d0f359cf10b8a87301ac371585e08d96bb138ba9282"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/992d1d41b7f16e05aab2c5ee-7.0.1.inventory.json",
+          "inventory_sha256": "585323c5119a9ae27d5e5ee6c3b2a2e03e030049e7640fe0f13d6ea679a86302"
+        }
+      }
+    },
+    {
+      "package": "tmp",
+      "original_rank": 161,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "0.2.6",
+      "head_version": "0.2.7",
+      "selection_key": "f9e146acd49dae79be4875d9592eff998fb7b71e237acf682bb8592566258166",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/cf10d3eb4b80f1fdd74306ab-0.2.6.inventory.json",
+          "inventory_sha256": "b39c579471096d9ba6998cf7156ad179f0749396f3f917d7b280ddd4aa78cfd3"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/cf10d3eb4b80f1fdd74306ab-0.2.7.inventory.json",
+          "inventory_sha256": "28844c1c72caa46007c56baef282a06ba9a3df5dad08094d3b51eebeec26a0c5"
+        }
+      }
+    },
+    {
+      "package": "ansi-escapes",
+      "original_rank": 162,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "caniuse-lite",
+      "original_rank": 163,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "1.0.30001823",
+      "head_version": "1.0.30001826",
+      "selection_key": "14e1acc85f894294c9c6601ff2571f7366f8457d188bb93951d9021109ac62a7",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/f78e7ea0d833a993d1a0589c-1.0.30001823.inventory.json",
+          "inventory_sha256": "678e9d9aff10d8f5f1fbd0a550ccb5c1f02e64369d136dcb69bef300cecd0734"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/f78e7ea0d833a993d1a0589c-1.0.30001826.inventory.json",
+          "inventory_sha256": "cb0ba2a19a5a73736c481d0081ea48bce0eac35794fa78cee0b6f6c3ec3102f1"
+        }
+      }
+    },
+    {
+      "package": "esprima",
+      "original_rank": 164,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "cliui",
+      "original_rank": 165,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "jquery",
+      "original_rank": 166,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "mime-db",
+      "original_rank": 167,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "minipass",
+      "original_rank": 168,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "once",
+      "original_rank": 169,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "create-require",
+      "original_rank": 170,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "xml2js",
+      "original_rank": 171,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "clone",
+      "original_rank": 172,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "extend",
+      "original_rank": 173,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "shebang-command",
+      "original_rank": 174,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "handlebars",
+      "original_rank": 175,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "4.7.9",
+      "head_version": "4.7.10",
+      "selection_key": "d0996d3e9eb0e5a6775a4084036e023f7c4c1f56717463790191fa74b31a5b06",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/74c6752473e581592bae20e8-4.7.9.inventory.json",
+          "inventory_sha256": "ecc82acb89793325866580d5da8ccf15d4ef8a779724694b74488fd6294b2893"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/74c6752473e581592bae20e8-4.7.10.inventory.json",
+          "inventory_sha256": "db2007387252847323256ca1c8927f1e8059215382cf5dbee27fce7e0cb807a0"
+        }
+      }
+    },
+    {
+      "package": "normalize-path",
+      "original_rank": 176,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "chai",
+      "original_rank": 177,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "6.2.2",
+      "head_version": "6.3.0",
+      "selection_key": "527a95e0242ed6d6c6d41e6b73f22e84f2a5baa3baf55ec76c1835b4ce3af809",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/ca9cfcfa498aa21bd1c28fd0-6.2.2.inventory.json",
+          "inventory_sha256": "4007dfd3ea67305d86ca474096769bf499075c36202de9a73b77e562868d42b2"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/ca9cfcfa498aa21bd1c28fd0-6.3.0.inventory.json",
+          "inventory_sha256": "fadfa4bedffe64110f79da3c802c1822afa4f3af666603bfe7940340a7f3d4ff"
+        }
+      }
+    },
+    {
+      "package": "y18n",
+      "original_rank": 178,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "v8-compile-cache-lib",
+      "original_rank": 179,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "whatwg-url",
+      "original_rank": 180,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "17.2.0",
+      "head_version": "17.3.0",
+      "selection_key": "b444e3911853a26e307b52a7d4aab0d3e0e757f28b8c6b906b8f6e8ebcd25285",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/a581fbb9c91c54cf21863b6f-17.2.0.inventory.json",
+          "inventory_sha256": "5aa1107b02b999e3045de559b5116cd038e1f4ae176598596fd372fb8c1f7409"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/a581fbb9c91c54cf21863b6f-17.3.0.inventory.json",
+          "inventory_sha256": "65cb6313fbfd66fb23eb802158843e1157bb113f332589466fa00b226f96d4f8"
+        }
+      }
+    },
+    {
+      "package": "readdirp",
+      "original_rank": 181,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "5.0.0",
+      "head_version": "5.1.1",
+      "selection_key": "e6ab7d77ab9b1d34cce33a4eb0f6a3092baedc684a01b05864a34e8f1dab85bd",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/519490e4e242f8301aff7a38-5.0.0.inventory.json",
+          "inventory_sha256": "d2d51749d9e6b8599ab3b26be55f46af62e5c6d9e2038395bb9c8a18fdf00b85"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/519490e4e242f8301aff7a38-5.1.1.inventory.json",
+          "inventory_sha256": "ec2b334e03db9f9bbf6a6c4f75b12457b5c583c4828e9fa8db6918a0f346f013"
+        }
+      }
+    },
+    {
+      "package": "tough-cookie",
+      "original_rank": 182,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "6.0.2",
+      "head_version": "6.1.0",
+      "selection_key": "196000de1898c61fb8c3590fcd51c1e53086daa0dd371a22a151053850cec4d0",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/e95bbdc51fa9675aba6ac640-6.0.2.inventory.json",
+          "inventory_sha256": "b2d221f93139a1d14ffd340585e10dc2fe4326561545c88b6024ea0c5e738177"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/e95bbdc51fa9675aba6ac640-6.1.0.inventory.json",
+          "inventory_sha256": "3dcad049c264426e5564b3f17a03a2d4d5093643ff36be59ee9eac00f16a1be6"
+        }
+      }
+    },
+    {
+      "package": "has-symbols",
+      "original_rank": 183,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "cors",
+      "original_rank": 184,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "vue",
+      "original_rank": 185,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "3.5.44",
+      "head_version": "3.5.45",
+      "selection_key": "27afbd3a73a7c1014aa87336f15f17b0954dbaee0a2459693f07bbf502d0b687",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/564382267519ae7fa9d8eb1a-3.5.44.inventory.json",
+          "inventory_sha256": "4e21ec237544327d8d298ae23858262be1e1d2f79c1188fce8677fbc51d95c0f"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/564382267519ae7fa9d8eb1a-3.5.45.inventory.json",
+          "inventory_sha256": "7f4f3652013e7b1c8c455c152e8fc04e9c823051f0da77518a3586e41903fca1"
+        }
+      }
+    },
+    {
+      "package": "scheduler",
+      "original_rank": 186,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "escalade",
+      "original_rank": 187,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "util-deprecate",
+      "original_rank": 188,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "got",
+      "original_rank": 189,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "16.1.0",
+      "head_version": "16.2.0",
+      "selection_key": "2a8d89b7406c03ee6d8a1f1e3c9f2745c3ff31f0498cc6976e2bf8d4bd049524",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/0497db517ef058cb6d3672d5-16.1.0.inventory.json",
+          "inventory_sha256": "59d1811d9f1334d6994e0fd01f3e1a8ace96827dce85d32cb83fed703457a635"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/0497db517ef058cb6d3672d5-16.2.0.inventory.json",
+          "inventory_sha256": "310eb312a90280e669a90599027f4065c7e20dc6e30aef643496ef1923288b8d"
+        }
+      }
+    },
+    {
+      "package": "reflect-metadata",
+      "original_rank": 190,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "extend-shallow",
+      "original_rank": 191,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "is-glob",
+      "original_rank": 192,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "call-bind",
+      "original_rank": 193,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "serve-static",
+      "original_rank": 194,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "schema-utils",
+      "original_rank": 195,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "4.8.2",
+      "head_version": "4.8.3",
+      "selection_key": "c908457230955f6762c7cc37dd3ddbd9f32dcd6943bfea78e1f9d08947ba686f",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/875f49728bdbc0a2682a6270-4.8.2.inventory.json",
+          "inventory_sha256": "0ed8334df94ab39cb5c2453e3852de4d3df113a76b56662fccd72629f4dcfde7"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/875f49728bdbc0a2682a6270-4.8.3.inventory.json",
+          "inventory_sha256": "aa630923f88cf30bee565c6f8e4838a055123cb91d0066c122234a3875157b74"
+        }
+      }
+    },
+    {
+      "package": "espree",
+      "original_rank": 196,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "11.1.1",
+      "head_version": "11.2.0",
+      "selection_key": "e1f1a1c1aa4d3ac50b8412531055acecac957aeeafe76a415487bfbf69c1b957",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/2ed0818e32673d764c12c2c4-11.1.1.inventory.json",
+          "inventory_sha256": "6f80cee2ab3d371df38909f57f28b5e135100b00550ec295686fbcbf1a196574"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/2ed0818e32673d764c12c2c4-11.2.0.inventory.json",
+          "inventory_sha256": "03162994b7e9c598b04800222bc83a74fd3c9fe38fbf18b581eb9d96b1d15249"
+        }
+      }
+    },
+    {
+      "package": "is-plain-object",
+      "original_rank": 197,
+      "screening_status": "excluded",
+      "screening_reason": "adjacent_base_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "eslint-plugin-react-hooks",
+      "original_rank": 198,
+      "screening_status": "source_review_pending",
+      "screening_reason": null,
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review",
+      "base_version": "7.1.0",
+      "head_version": "7.1.1",
+      "selection_key": "156c57720c1cc0fb8178835b093bcc2e15d4a242a1c18901a31f7fb078370347",
+      "sources": {
+        "base": {
+          "status": "inspected",
+          "inventory_path": "inspected/8f869c04a7f8e5a9fa76dcad-7.1.0.inventory.json",
+          "inventory_sha256": "c0e14259514ca7db073f3c7eecb0c777288b8862a33d523d82725644b9527ee5"
+        },
+        "head": {
+          "status": "inspected",
+          "inventory_path": "inspected/8f869c04a7f8e5a9fa76dcad-7.1.1.inventory.json",
+          "inventory_sha256": "1e5b74c2335a3319ba4437549050723bc6be672f479d4cadcccdb4c4a2dd1195"
+        }
+      }
+    },
+    {
+      "package": "to-regex-range",
+      "original_rank": 199,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    },
+    {
+      "package": "yocto-queue",
+      "original_rank": 200,
+      "screening_status": "excluded",
+      "screening_reason": "latest_stable_head_outside_window",
+      "selected": false,
+      "stratum": null,
+      "criteria_status": "pending_source_review"
+    }
+  ],
+  "reported_harmful_candidates": [
+    {
+      "archive_label": "coa",
+      "base_reference": "m_samples/coa/coa@2.0.2",
+      "head_reference": "m_samples/coa/coa@2.0.3",
+      "canonical_package_name": "coa",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "conventional-changelog",
+      "base_reference": "m_samples/conventional-changelog/conventional-changelog@1.1.12",
+      "head_reference": "m_samples/conventional-changelog/conventional-changelog@1.2.0",
+      "canonical_package_name": "conventional-changelog",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "eslint-scope",
+      "base_reference": "m_samples/eslint-scope/eslint-scope@3.7.1",
+      "head_reference": "m_samples/eslint-scope/eslint-scope@3.7.2",
+      "canonical_package_name": "eslint-scope",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "getcookies",
+      "base_reference": "m_samples/getcookies/getcookies@1.12.1",
+      "head_reference": "m_samples/getcookies/getcookies@1.12.3",
+      "canonical_package_name": "getcookies",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "kraken-api",
+      "base_reference": "m_samples/kraken-api/kraken-api@0.1.7",
+      "head_reference": "m_samples/kraken-api/kraken-api@0.1.8",
+      "canonical_package_name": "kraken-api",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "pm-controls",
+      "base_reference": "m_samples/pm-controls/pm-controls@1.1.7",
+      "head_reference": "m_samples/pm-controls/pm-controls@1.1.8",
+      "canonical_package_name": "pm-controls",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "rc",
+      "base_reference": "m_samples/rc/rc@1.2.8",
+      "head_reference": "m_samples/rc/rc@1.3.9",
+      "canonical_package_name": "rc",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "rpc-websocket",
+      "base_reference": "m_samples/rpc-websocket/rpc-websocket@0.7.6",
+      "head_reference": "m_samples/rpc-websocket/rpc-websocket@0.7.11",
+      "canonical_package_name": "rpc-websocket",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "ua-parser-js",
+      "base_reference": "m_samples/ua-parser-js/ua-parser-js@0.7.28",
+      "head_reference": "m_samples/ua-parser-js/ua-parser-js@0.7.29",
+      "canonical_package_name": "ua-parser-js",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "vue-backbone",
+      "base_reference": "m_samples/vue-backbone/vue-backbone@0.1.1",
+      "head_reference": "m_samples/vue-backbone/vue-backbone@0.1.2",
+      "canonical_package_name": "vue-backbone",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "github-jquery-widgets",
+      "base_reference": "m_samples/github-jquery-widgets/github-jquery-widgets@0.1.1",
+      "head_reference": "m_samples/github-jquery-widgets/github-jquery-widgets@0.1.2",
+      "canonical_package_name": "github-jquery-widgets",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "geoheat",
+      "base_reference": "m_samples/geoheat/geoheat@1.3.1",
+      "head_reference": "m_samples/geoheat/geoheat@1.3.2",
+      "canonical_package_name": "geoheat",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "grunt-radic",
+      "base_reference": "m_samples/grunt-radic/grunt-radic@0.1.0",
+      "head_reference": "m_samples/grunt-radic/grunt-radic@0.1.1",
+      "canonical_package_name": "grunt-radic",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "ember-power-timepicker",
+      "base_reference": "m_samples/ember-power-timepicker/ember-power-timepicker@1.0.7",
+      "head_reference": "m_samples/ember-power-timepicker/ember-power-timepicker@1.0.8",
+      "canonical_package_name": "ember-power-timepicker",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "uploader-plugin",
+      "base_reference": "m_samples/uploader-plugin/uploader-plugin@1.0.1",
+      "head_reference": "m_samples/uploader-plugin/uploader-plugin@1.0.2",
+      "canonical_package_name": "uploader-plugin",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "rc-calendar-jhorst",
+      "base_reference": "m_samples/rc-calendar-jhorst/rc-calendar-jhorst@8.4.2",
+      "head_reference": "m_samples/rc-calendar-jhorst/rc-calendar-jhorst@8.4.3",
+      "canonical_package_name": "rc-calendar-jhorst",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "radicjs",
+      "base_reference": "m_samples/radicjs/radicjs@0.2.0",
+      "head_reference": "m_samples/radicjs/radicjs@0.2.1",
+      "canonical_package_name": "radicjs",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "mx-nested-menu",
+      "base_reference": "m_samples/mx-nested-menu/mx-nested-menu@0.1.29",
+      "head_reference": "m_samples/mx-nested-menu/mx-nested-menu@0.1.30",
+      "canonical_package_name": "mx-nested-menu",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "leaflet-gpx",
+      "base_reference": "m_samples/leaflet-gpx/leaflet-gpx@1.0.0",
+      "head_reference": "m_samples/leaflet-gpx/leaflet-gpx@1.0.1",
+      "canonical_package_name": "leaflet-gpx",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "jekyll-for-github-projects",
+      "base_reference": "m_samples/jekyll-for-github-projects/jekyll-for-github-projects@0.2.11",
+      "head_reference": "m_samples/jekyll-for-github-projects/jekyll-for-github-projects@0.2.12",
+      "canonical_package_name": "jekyll-for-github-projects",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "device-mqtt",
+      "base_reference": "m_samples/device-mqtt/device-mqtt@1.0.10",
+      "head_reference": "m_samples/device-mqtt/device-mqtt@1.0.11",
+      "canonical_package_name": "device-mqtt",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "grunt-radical",
+      "base_reference": "m_samples/grunt-radical/grunt-radical@0.0.13",
+      "head_reference": "m_samples/grunt-radical/grunt-radical@0.0.14",
+      "canonical_package_name": "grunt-radical",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "leetlog",
+      "base_reference": "m_samples/leetlog/leetlog@0.1.1",
+      "head_reference": "m_samples/leetlog/leetlog@0.1.2",
+      "canonical_package_name": "leetlog",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "libubx",
+      "base_reference": "m_samples/libubx/libubx@1.0.2",
+      "head_reference": "m_samples/libubx/libubx@1.0.3",
+      "canonical_package_name": "libubx",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "motiv.scss",
+      "base_reference": "m_samples/motiv.scss/motiv.scss@0.4.19",
+      "head_reference": "m_samples/motiv.scss/motiv.scss@0.4.20",
+      "canonical_package_name": "motiv.scss",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "nginxbeautifier",
+      "base_reference": "m_samples/nginxbeautifier/nginxbeautifier@1.0.13",
+      "head_reference": "m_samples/nginxbeautifier/nginxbeautifier@1.0.14",
+      "canonical_package_name": "nginxbeautifier",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "ngx-pica",
+      "base_reference": "m_samples/ngx-pica/ngx-pica@1.1.4",
+      "head_reference": "m_samples/ngx-pica/ngx-pica@1.1.5",
+      "canonical_package_name": "ngx-pica",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "pensi-scheduler",
+      "base_reference": "m_samples/pensi-scheduler/pensi-scheduler@1.1.2",
+      "head_reference": "m_samples/pensi-scheduler/pensi-scheduler@1.1.3",
+      "canonical_package_name": "pensi-scheduler",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "precode.js",
+      "base_reference": "m_samples/precode.js/precode.js@1.1.0",
+      "head_reference": "m_samples/precode.js/precode.js@1.1.1",
+      "canonical_package_name": "precode.js",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "sailclothjs",
+      "base_reference": "m_samples/sailclothjs/sailclothjs@1.2.5",
+      "head_reference": "m_samples/sailclothjs/sailclothjs@1.2.6",
+      "canonical_package_name": "sailclothjs",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "ng-ui-library",
+      "base_reference": "m_samples/ng-ui-library/ng-ui-library@1.0.986",
+      "head_reference": "m_samples/ng-ui-library/ng-ui-library@1.0.987",
+      "canonical_package_name": "ng-ui-library",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "eslint-config-eslint",
+      "base_reference": "m_samples/eslint-config-eslint/eslint-config-eslint@5.0.1",
+      "head_reference": "m_samples/eslint-config-eslint/eslint-config-eslint@5.0.2",
+      "canonical_package_name": "eslint-config-eslint",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "rate-map",
+      "base_reference": "m_samples/rate-map/rate-map@1.0.2",
+      "head_reference": "m_samples/rate-map/rate-map@1.0.3",
+      "canonical_package_name": "rate-map",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "zemen",
+      "base_reference": "m_samples/zemen/zemen@0.0.4",
+      "head_reference": "m_samples/zemen/zemen@0.0.5",
+      "canonical_package_name": "zemen",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "stream-combine",
+      "base_reference": "m_samples/stream-combine/stream-combine@2.0.1",
+      "head_reference": "m_samples/stream-combine/stream-combine@2.0.2",
+      "canonical_package_name": "stream-combine",
+      "source_pair_present": false,
+      "identities_match_archive_paths": false,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_artifact_resolution"
+    },
+    {
+      "archive_label": "slush-fullstack-framework",
+      "base_reference": "m_samples/slush-fullstack-framework/slush-fullstack-framework@0.9.1",
+      "head_reference": "m_samples/slush-fullstack-framework/slush-fullstack-framework@0.9.2",
+      "canonical_package_name": "slush-fullstack-framework",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "scroool",
+      "base_reference": "m_samples/scroool/scroool@0.1.6",
+      "head_reference": "m_samples/scroool/scroool@0.1.7",
+      "canonical_package_name": "scroool",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "radic-util",
+      "base_reference": "m_samples/radic-util/radic-util@1.0.1",
+      "head_reference": "m_samples/radic-util/radic-util@1.0.2",
+      "canonical_package_name": "radic-util",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "pyramid-proportion",
+      "base_reference": "m_samples/pyramid-proportion/pyramid-proportion@1.0.4",
+      "head_reference": "m_samples/pyramid-proportion/pyramid-proportion@1.0.5",
+      "canonical_package_name": "pyramid-proportion",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "opencv.js",
+      "base_reference": "m_samples/opencv.js/opencv.js@1.0.0",
+      "head_reference": "m_samples/opencv.js/opencv.js@1.0.1",
+      "canonical_package_name": "opencv.js",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "node-ipc",
+      "base_reference": "m_samples/node-ipc/node-ipc@10.1.0",
+      "head_reference": "m_samples/node-ipc/node-ipc@10.1.1",
+      "canonical_package_name": "node-ipc",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "ngx-context-menu",
+      "base_reference": "m_samples/ngx-context-menu/ngx-context-menu@0.0.25",
+      "head_reference": "m_samples/ngx-context-menu/ngx-context-menu@0.0.26",
+      "canonical_package_name": "ngx-context-menu",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "jquery-airload",
+      "base_reference": "m_samples/jquery-airload/jquery-airload@0.2.4",
+      "head_reference": "m_samples/jquery-airload/jquery-airload@0.2.5",
+      "canonical_package_name": "jquery-airload",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "iie-viz",
+      "base_reference": "m_samples/iie-viz/iie-viz@1.0.3",
+      "head_reference": "m_samples/iie-viz/iie-viz@1.0.4",
+      "canonical_package_name": "iie-viz",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    },
+    {
+      "archive_label": "fangrong-xoc",
+      "base_reference": "m_samples/fangrong-xoc/fangrong-xoc@1.0.5",
+      "head_reference": "m_samples/fangrong-xoc/fangrong-xoc@1.0.6",
+      "canonical_package_name": "@fangrong/xoc",
+      "source_pair_present": true,
+      "identities_match_archive_paths": false,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_artifact_resolution"
+    },
+    {
+      "archive_label": "angular-location-update",
+      "base_reference": "m_samples/angular-location-update/angular-location-update@0.0.2",
+      "head_reference": "m_samples/angular-location-update/angular-location-update@0.0.3",
+      "canonical_package_name": "angular-location-update",
+      "source_pair_present": true,
+      "identities_match_archive_paths": true,
+      "selected": false,
+      "stratum": "reported_harmful_update_candidate",
+      "campaign_group": null,
+      "criteria_status": "pending_incident_and_source_review"
+    }
+  ],
+  "pair_audit": {
+    "artifact": "results/npm-review-v5-corpus-20261113/review-20261114/pair-audit.json",
+    "sha256": "f1e4f9bcf2b1ab86296d2c1f57f2e3ab92de7940e830568d077ced7e6ede317c",
+    "complete_pairs_audited": 133,
+    "popular_pairs": 88,
+    "historical_pairs": 45,
+    "historical_exact_identity_matches": 44,
+    "source_notes": 6,
+    "report_backed_grouping_constraints": 2,
+    "exact_code_overlap_leads": 4,
+    "eligibility_holds": [
+      "getcookies: base references absent test/harness.js; clean predecessor not established"
+    ],
+    "native_token_screen_performed": false,
+    "model_calls": 0,
+    "main_detector_runs": 0
+  },
+  "criteria_preparation": {
+    "artifact_directory": "results/npm-review-v5-corpus-20261113/criteria-20261114/",
+    "artifacts_sha256": {
+      "campaign-review-v2.json": "d0ef6722f87f0a28034a6b68fb0cd3ca7530b4448a6c3414dbd131ed14e4a289",
+      "device-mqtt-expectations.json": "9a698446f4f65e88faebe5d57d3bdc2fc6fbbc5f576866d5a18521aaf82dbf6c",
+      "incident-corroboration.json": "51857c58c5aa08daf4219c6709145bdb62aecc60ee049b523eb5f5b8ba2dd315",
+      "normal-source-notes.json": "c3e0f1714d2d1e8774604083e8598a5d7cc04803a920db753fde117adf2ab52c",
+      "queue-input-corpus-progress.json": "3c2b1fbfe7cb9fc94f38d08fc51fc01be6f5fc5f64c65efea9e61cbe24c406a9",
+      "selection-review-queue-v2.json": "1c274a7fcf3f38781b6db3d26a945816193f0d172e8bc3f0b2a1c304b20de278",
+      "selection-review-queue.json": "cbce7263b446322d92d58c072e93d7388fac7aad4a666f9c2c2d595787e21628",
+      "shared-fragment-review.json": "891bc4716a34258b03d996ae3bb173f42fd96e010a57121d35ffffc480646a32"
+    },
+    "additional_normal_notes": 7,
+    "normal_source_citations": 34,
+    "additional_harmful_expectations": 1,
+    "dependence_group_constraints": 3,
+    "attributed_report_constraints": 2,
+    "shared_payload_constraints": 1,
+    "eligibility_holds": [
+      "getcookies",
+      "rpc-websocket"
+    ],
+    "review_queue_records": 246,
+    "release_window_exclusions": 111,
+    "pending_candidate_records": 135,
+    "selected_cases": 0,
+    "rubric": "policies/npm-review-scoring-v5-draft.json",
+    "rubric_frozen": false,
+    "model_calls": 0,
+    "main_detector_runs": 0,
+    "target_code_executed": false
+  },
+  "sampling_revision": {
+    "date": "2026-11-14",
+    "final_case_count": null,
+    "former_fixed_quota_superseded": true,
+    "independent_harmful_groups": null,
+    "matching_and_resource_validation_pending": true,
+    "new_source_pairs_acquired": 0,
+    "recent_report_rows": 125,
+    "recent_screen_verified_update_pairs": 0,
+    "artifact_directory": "results/npm-review-v5-corpus-20261113/sampling-revision-20261114/",
+    "recent_triage_sha256": "6f882129fba7b007bb6ac42a839e0723715f11979b0db05bf6950a899dc2d4d3",
+    "model_calls": 0,
+    "main_detector_runs": 0,
+    "corpus_helper_tests_passed": 24
+  },
+  "eligibility_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/eligibility-20261114/",
+    "recent_report_rows": 125,
+    "recent_metadata_available": 125,
+    "previous_receipts_reused": 44,
+    "new_metadata_receipts": 81,
+    "recent_reports_with_named_versions_listed": 4,
+    "named_version_access_or_range_resolution_holds": 121,
+    "affected_ranges_exhaustively_resolved": false,
+    "newly_acquired_source_pairs": 3,
+    "verified_new_snapshots": 6,
+    "total_complete_candidate_source_pairs": 136,
+    "source_note_drafts": 7,
+    "conservative_group_constraints": 4,
+    "independent_eligible_groups": null,
+    "final_sample_size": null,
+    "main_cases_selected": 0,
+    "target_code_executed": false,
+    "model_calls": 0,
+    "main_guarddog_runs": 0,
+    "source_and_report_disagreements_retained": true
+  },
+  "matching_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/matching-20261114/",
+    "implementation": "scripts/npm_review_matching.py",
+    "matching_unit_tests_passed": 16,
+    "corpus_unit_tests_passed": 40,
+    "additional_entry_pairs_inspected": 5,
+    "node_ipc_commonjs_path_review": "resolved_static_only",
+    "conservative_dependence_constraints": 5,
+    "normalized_candidate_rows": 249,
+    "pending_rows": 138,
+    "release_window_exclusions": 111,
+    "recent_report_rows_without_pairs": 122,
+    "frame_closed": false,
+    "main_cases_selected": 0,
+    "complete_pairs_with_size_fields": 136,
+    "final_G": null,
+    "final_N": null,
+    "model_calls": 0,
+    "target_code_executed": false
+  },
+  "active_review_queue": "results/npm-review-v5-corpus-20261113/pending-source-review-20261115/selection-review-queue-v27.json",
+  "source_decision_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/decisions-20261114/",
+    "normalized_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "source_criteria_reviewed": 8,
+    "newly_verified_checks": 19,
+    "issue_specific_predecessor_checks": 3,
+    "current_frame_exclusions": [
+      "popularity:next",
+      "raid2025_known_update:stream-combine"
+    ],
+    "recent_report_rows_without_pairs": 122,
+    "final_G": null,
+    "final_N": null,
+    "model_calls": 0,
+    "target_code_executed": false
+  },
+  "active_recent_report_decisions": "results/npm-review-v5-corpus-20261113/mechanism-review-20261114/recent-access-decisions.json",
+  "range_access_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/range-review-20261114/",
+    "reports": 125,
+    "retained_version_entries_checked": 6709,
+    "complete_range_evaluations": 125,
+    "all_versions_range_reports": 92,
+    "all_versions_matching_holding_only": 89,
+    "registry_route_exclusions": {
+      "only_holding_metadata": 90,
+      "no_reported_version_metadata": 29,
+      "missing_predecessor": 1
+    },
+    "pending_reports": 5,
+    "pending_reports_with_pairs": 3,
+    "pending_reports_without_pairs": 2,
+    "normalized_rows": 249,
+    "normalized_excluded": 113,
+    "normalized_pending": 136,
+    "selected": 0,
+    "corpus_tests_passed": 57,
+    "version_range_tests_passed": 13,
+    "matching_tests_passed": 20,
+    "global_archive_absence_claim": false,
+    "model_calls": 0,
+    "target_code_executed": false
+  },
+  "mechanism_review_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/mechanism-review-20261114/",
+    "candidate_rows": 49,
+    "historical_rows": 46,
+    "recent_acquired_rows": 3,
+    "new_source_checkpoint_reviews": 3,
+    "total_source_checkpoint_reviews": 11,
+    "new_verified_checks": 5,
+    "registry_route_exclusions": 122,
+    "pending_reports": 3,
+    "pending_reports_without_pairs": 0,
+    "normalized_rows": 249,
+    "normalized_excluded": 113,
+    "normalized_pending": 136,
+    "selected": 0,
+    "final_G": null,
+    "final_N": null,
+    "dependence_constraints": 5,
+    "model_calls": 0,
+    "main_detector_runs": 0,
+    "target_code_executed": false
+  },
+  "active_dependence_review": "results/npm-review-v5-corpus-20261113/pending-source-review-20261115/campaign-review-v6.json",
+  "active_mechanism_coverage": "results/npm-review-v5-corpus-20261113/archive-verification-20261114/mechanism-coverage.json",
+  "browser_review_checkpoint": {
+    "browser_candidates": 32,
+    "changed_regions": 52,
+    "multi_package_components": 8,
+    "candidates_in_multi_package_components": 29,
+    "singleton_candidates": 3,
+    "total_dependence_constraints": 11,
+    "incomplete_outbound_candidates": 9,
+    "manifests_checked": 91,
+    "conflicting_manifests": 34,
+    "structured_holds": {
+      "retained-version-provenance": 34,
+      "incomplete-outbound-path": 9
+    },
+    "final_G": null,
+    "final_N": null,
+    "selected": 0,
+    "model_calls": 0,
+    "main_detector_runs": 0,
+    "target_code_executed": false,
+    "directory": "results/npm-review-v5-corpus-20261113/browser-review-20261114/",
+    "corpus_tests_passed": 60
+  },
+  "active_origin_review": "results/npm-review-v5-corpus-20261113/origin-review-20261114/origin-decisions.json",
+  "origin_review_checkpoint": {
+    "archives_inspected": 46,
+    "archives_integrity_verified": 46,
+    "available_base_metadata": 45,
+    "available_head_metadata": 1,
+    "complete_acquired_pairs": 137,
+    "exact_file_matching_states": 44,
+    "exact_version_metadata_requests": 92,
+    "final_G": null,
+    "final_N": null,
+    "fully_matched_registry_pairs": 1,
+    "main_detector_runs": 0,
+    "matched_pair": "ng-ui-library",
+    "metadata_available": 46,
+    "model_calls": 0,
+    "new_verified_gate_checks": 5,
+    "normalized_excluded": 112,
+    "normalized_pending": 137,
+    "normalized_rows": 249,
+    "recovered_base_pair": "stream-combine",
+    "retained_version_conflicts": 34,
+    "selected": 0,
+    "source_checkpoint_reviews": 12,
+    "target_code_executed": false,
+    "unresolved_version_provenance_holds": 33,
+    "directory": "results/npm-review-v5-corpus-20261113/origin-review-20261114/"
+  },
+  "active_access_closure": "results/npm-review-v5-corpus-20261113/closure-review-20261114/access-closure-decisions.json",
+  "acquisition_closure_checkpoint": {
+    "acquired_pairs_preserved": 137,
+    "acquisition_closed": true,
+    "conditional_upper_bound_N": 36,
+    "eligibility_review_closed": false,
+    "excluded": 145,
+    "final_G": null,
+    "final_N": null,
+    "known_constraint_upper_bound_G": 12,
+    "main_detector_runs": 0,
+    "model_calls": 0,
+    "new_access_exclusions": 33,
+    "normalized_rows": 249,
+    "pending": 104,
+    "retained_control_candidates": 88,
+    "retained_harmful_candidates": 16,
+    "selected": 0,
+    "target_code_executed": false,
+    "directory": "results/npm-review-v5-corpus-20261113/closure-review-20261114/",
+    "corpus_tests_passed": 60
+  },
+  "administrative_completion_estimate": {
+    "status": "withdrawn_as_planning_constraint",
+    "reason": "User explicitly prioritizes scientifically necessary checks over the deadline."
+  },
+  "necessary_followup": {
+    "date": "2026-11-14",
+    "authority": "User permits continuing interrupted checks when needed for the research.",
+    "current_queue_unchanged": false,
+    "newly_selected": 0,
+    "scope": "Existing frames and exact versions only; evidence-backed amendments before outcomes.",
+    "coverage_concern": {
+      "excluded_browser_related_candidates_or_leads": 32,
+      "other_excluded_package": "conventional-changelog"
+    },
+    "prior_36_case_ceiling_conditional": true,
+    "administrative_estimate_not_stopping_rule": true,
+    "superseded_by": "results/npm-review-v5-corpus-20261113/source-assurance-20261114/provenance-matrix.json"
+  },
+  "active_source_assurance": "results/npm-review-v5-corpus-20261113/archive-verification-20261114/provenance-matrix.json",
+  "source_assurance_checkpoint": {
+    "additional_explicit_provenance_holds": 12,
+    "closure_based_exclusions_returned_to_review": 33,
+    "conventional_changelog_equal_files": 7,
+    "conventional_changelog_public_files_compared": 8,
+    "excluded": 112,
+    "final_G": null,
+    "final_N": null,
+    "historical_candidates_audited": 46,
+    "main_detector_runs": 0,
+    "model_calls": 0,
+    "normalized_rows": 249,
+    "other_historical_heads_not_original_release_verified": 45,
+    "paired_registry_file_match": 1,
+    "pending": 137,
+    "selected": 0,
+    "target_code_executed": false,
+    "directory": "results/npm-review-v5-corpus-20261113/source-assurance-20261114/",
+    "whole_archive_integrity": "pending_validated_resumption"
+  },
+  "archive_verification_checkpoint": {
+    "excluded": 112,
+    "final_G": null,
+    "final_N": null,
+    "main_detector_runs": 0,
+    "main_model_calls": 0,
+    "new_verified_checks": 6,
+    "normalised_rows": 249,
+    "pending": 137,
+    "registry_public_copy_matching_head_files": 26,
+    "reviewed_recent_pairs": 3,
+    "selected": 0,
+    "source_checkpoint_reviews_total": 15,
+    "target_code_executed": false,
+    "full_osf_archive_sha256_verified": true,
+    "full_osf_archive_bytes": 220605173,
+    "retained_members_equal": 2,
+    "public_saved_head_copies_equal": 3,
+    "public_saved_head_files_equal": 26,
+    "saved_registry_digest_records_equal": 3,
+    "historical_original_release_holds_unchanged": 45,
+    "corpus_tests_passed": 60,
+    "directory": "results/npm-review-v5-corpus-20261113/archive-verification-20261114/"
+  },
+  "comparison_review_checkpoint": {
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "acquired_pairs_preserved": 137,
+    "new_verified_checks": [
+      [
+        "@emilgroup/discount-sdk",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "@emilgroup/partner-portal-sdk",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "cline",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "cline",
+        "declared_scope"
+      ],
+      [
+        "yargs",
+        "criteria"
+      ],
+      [
+        "yargs",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "esbuild",
+        "criteria"
+      ],
+      [
+        "esbuild",
+        "incident_or_normal_purpose"
+      ]
+    ],
+    "source_checkpoint_reviews_total": 17,
+    "normal_pairs_hash_and_citation_rechecked": 7,
+    "recent_incident_correspondence_reviews": 3,
+    "manifest_only_documentary_examples": 1,
+    "historical_original_release_holds_unchanged": 45,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "target_code_executed": false,
+    "final_G": null,
+    "final_N": null,
+    "directory": "results/npm-review-v5-corpus-20261113/comparison-review-20261115/"
+  },
+  "predecessor_control_checkpoint": {
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "normal_predecessor_pairs_verified": 88,
+    "registry_states_verified": 176,
+    "new_source_criteria": 3,
+    "source_checkpoint_reviews_total": 20,
+    "primary_payload_exact_matches": 1,
+    "primary_payload_indent_only_matches": 1,
+    "historical_whole_release_holds_unchanged": 45,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "target_code_executed": false,
+    "final_G": null,
+    "final_N": null,
+    "new_verified_check_count": 94,
+    "directory": "results/npm-review-v5-corpus-20261113/eligibility-review-20261115/"
+  },
+  "active_contrast_review": "results/npm-review-v5-corpus-20261113/comparison-alignment-20261115/contrast-review-matrix.json",
+  "generated_source_checkpoint": {
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "new_verified_checks": [
+      [
+        "popularity:caniuse-lite",
+        "criteria"
+      ],
+      [
+        "popularity:caniuse-lite",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:glob",
+        "criteria"
+      ],
+      [
+        "popularity:glob",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:lodash",
+        "criteria"
+      ],
+      [
+        "popularity:lodash",
+        "incident_or_normal_purpose"
+      ]
+    ],
+    "new_source_criteria": 3,
+    "source_checkpoint_reviews_total": 23,
+    "complete_source_pairs_rechecked": 3,
+    "minified_bundles_ast_compared": 4,
+    "source_maps_inspected": 10,
+    "caniuse_data_file_states_parsed": 1657,
+    "restricted_data_exports": 1655,
+    "local_feature_indexes": 2,
+    "parser_self_checks_passed": 12,
+    "historical_whole_release_holds_unchanged": 45,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "target_code_executed": false,
+    "final_G": null,
+    "final_N": null,
+    "directory": "results/npm-review-v5-corpus-20261113/generated-review-20261115/"
+  },
+  "active_control_review": "results/npm-review-v5-corpus-20261113/final-normal-controls-20261115/new-control-decisions.json",
+  "remaining_normal_source_reviews": 0,
+  "literature_controls_checkpoint": {
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "new_verified_checks": [
+      [
+        "popularity:body-parser",
+        "criteria"
+      ],
+      [
+        "popularity:body-parser",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:eslint-plugin-react-hooks",
+        "criteria"
+      ],
+      [
+        "popularity:eslint-plugin-react-hooks",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:globby",
+        "criteria"
+      ],
+      [
+        "popularity:globby",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:react",
+        "criteria"
+      ],
+      [
+        "popularity:react",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:tough-cookie",
+        "criteria"
+      ],
+      [
+        "popularity:tough-cookie",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:undici-types",
+        "criteria"
+      ],
+      [
+        "popularity:undici-types",
+        "incident_or_normal_purpose"
+      ]
+    ],
+    "new_source_criteria": 6,
+    "source_checkpoint_reviews_total": 29,
+    "remaining_normal_source_reviews": 70,
+    "complete_source_pairs_rechecked": 6,
+    "javascript_file_states_parsed": 28,
+    "react_entry_ast_comparisons": 4,
+    "source_maps_inspected": 2,
+    "unique_embedded_source_changes": 6,
+    "source_citations": 60,
+    "literature_existing_entry_strengthened": "IntelGuard",
+    "related_work_papers": 5,
+    "historical_whole_release_holds_unchanged": 45,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "target_code_executed": false,
+    "final_G": null,
+    "final_N": null,
+    "directory": "results/npm-review-v5-corpus-20261113/literature-controls-20261115/"
+  },
+  "active_literature_update": "results/npm-review-v5-corpus-20261113/literature-controls-20261115/literature-update.json",
+  "network_controls_checkpoint": {
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "new_verified_checks": [
+      [
+        "popularity:axios",
+        "criteria"
+      ],
+      [
+        "popularity:axios",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:brace-expansion",
+        "criteria"
+      ],
+      [
+        "popularity:brace-expansion",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:got",
+        "criteria"
+      ],
+      [
+        "popularity:got",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:resolve",
+        "criteria"
+      ],
+      [
+        "popularity:resolve",
+        "incident_or_normal_purpose"
+      ],
+      [
+        "popularity:uuid",
+        "criteria"
+      ],
+      [
+        "popularity:uuid",
+        "incident_or_normal_purpose"
+      ]
+    ],
+    "new_source_criteria": 5,
+    "source_checkpoint_reviews_total": 34,
+    "remaining_normal_source_reviews": 65,
+    "complete_source_pairs_rechecked": 6,
+    "javascript_file_states_parsed": 51,
+    "vue_states_parsed_without_criterion": 24,
+    "axios_minified_token_hunks": [
+      60,
+      8
+    ],
+    "axios_source_maps_inspected": 2,
+    "unique_embedded_source_changes": 2,
+    "source_citations": 48,
+    "historical_whole_release_holds_unchanged": 45,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "target_code_executed": false,
+    "final_G": null,
+    "final_N": null,
+    "directory": "results/npm-review-v5-corpus-20261113/network-controls-20261115/"
+  },
+  "continuous_review_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/continuous-review-20261115/",
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "new_source_criteria": 28,
+    "source_checkpoint_reviews_total": 62,
+    "remaining_normal_source_reviews": 37,
+    "normal_pairs_rehashed": 88,
+    "changed_javascript_states_parsed": 1039,
+    "guarddog_path_rules_checked": 55,
+    "alternative_source_names_queried": 171,
+    "additional_predecessor_archives_digest_verified": 3,
+    "reported_head_tarball_http_404": 3,
+    "new_verified_full_pairs": 0,
+    "historical_whole_release_holds_unchanged": 45,
+    "target_code_executed": false,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "final_G": null,
+    "final_C": null,
+    "final_R": null,
+    "final_N": null
+  },
+  "remaining_controls_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/remaining-controls-20261115/",
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "new_source_criteria": 17,
+    "source_checkpoint_reviews_total": 79,
+    "remaining_normal_source_reviews": 20,
+    "reviewed_bundle_pairs": 30,
+    "changed_javascript_states_parsed": 60,
+    "state_specific_file_citations": 205,
+    "acquired_complete_pairs_preserved": 137,
+    "historical_whole_release_holds_unchanged": 45,
+    "target_code_executed": false,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "final_G": null,
+    "final_C": null,
+    "final_R": null,
+    "final_N": null
+  },
+  "active_prospective_rule_scope": "results/npm-review-v5-corpus-20261113/semantic-controls-20261115/guarddog-prospective-scope.json",
+  "semantic_controls_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/semantic-controls-20261115/",
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "new_source_criteria": 8,
+    "source_checkpoint_reviews_total": 87,
+    "remaining_normal_source_reviews": 12,
+    "state_specific_file_citations": 156,
+    "rules_catalogued": 55,
+    "prospective_semantic_families": 10,
+    "harmless_changed_path_probes": 85,
+    "paths_visited_by_at_least_one_rule": 80,
+    "scope_gates_advanced": 0,
+    "acquired_complete_pairs_preserved": 137,
+    "historical_whole_release_holds_unchanged": 45,
+    "target_code_executed": false,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "final_G": null,
+    "final_C": null,
+    "final_R": null,
+    "final_N": null
+  },
+  "generated_controls_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/generated-controls-20261115/",
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "new_source_criteria": 4,
+    "source_checkpoint_reviews_total": 91,
+    "remaining_normal_source_reviews": 8,
+    "state_specific_file_citations": 88,
+    "new_distribution_entry_holds": 1,
+    "scope_gates_advanced": 0,
+    "acquired_complete_pairs_preserved": 137,
+    "historical_whole_release_holds_unchanged": 45,
+    "target_code_executed": false,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "final_G": null,
+    "final_C": null,
+    "final_R": null,
+    "final_N": null
+  },
+  "bundle_controls_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/bundle-controls-20261115/",
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "new_source_criteria": 5,
+    "source_checkpoint_reviews_total": 96,
+    "remaining_normal_source_reviews": 3,
+    "state_specific_file_citations": 267,
+    "new_distribution_entry_holds": 0,
+    "generated_token_pairs": 79,
+    "scope_gates_advanced": 0,
+    "acquired_complete_pairs_preserved": 137,
+    "historical_whole_release_holds_unchanged": 45,
+    "target_code_executed": false,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "final_G": null,
+    "final_C": null,
+    "final_R": null,
+    "final_N": null
+  },
+  "final_normal_controls_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/final-normal-controls-20261115/",
+    "normalised_rows": 249,
+    "excluded": 113,
+    "pending": 136,
+    "selected": 0,
+    "new_source_criteria": 3,
+    "source_checkpoint_reviews_total": 99,
+    "remaining_normal_source_reviews": 0,
+    "state_specific_file_citations": 1174,
+    "new_native_implementation_scope_holds": 1,
+    "static_boundary_file_states": 516,
+    "scope_gates_advanced": 0,
+    "acquired_complete_pairs_preserved": 137,
+    "historical_whole_release_holds_unchanged": 45,
+    "target_code_executed": false,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "final_G": null,
+    "final_C": null,
+    "final_R": null,
+    "final_N": null
+  },
+  "comparison_alignment_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/comparison-alignment-20261115/",
+    "matching_category_corrections": 7,
+    "reviewed_pairs": 8,
+    "reverified_file_states": 2722,
+    "source_citations": 19,
+    "checkpoint_paths": 11,
+    "criteria_total": 99,
+    "normal_criteria_remaining": 0,
+    "scope_gates_advanced": 0,
+    "selected": 0,
+    "model_calls": 0,
+    "main_detector_runs": 0,
+    "reviewed_harmful_rows": 10,
+    "legitimate_candidates": 23,
+    "routine_candidates": 65,
+    "pairwise_legitimate_comparisons": 230,
+    "changed_orders": 2,
+    "harmful_rows_with_exact_capability_control": 3,
+    "harmful_rows_with_all_three_dimensions_equal": 0
+  },
+  "active_contrast_suitability_review": "results/npm-review-v5-corpus-20261113/broad-comparison-review-20261115/contrast-suitability-reviews.json",
+  "contrast_suitability_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/contrast-suitability-20261115/",
+    "pair_reviews": 8,
+    "suitable_contextual_pairs": 3,
+    "unsuitable_primary_pairs": 5,
+    "corpus_tests_passed": 68,
+    "source_criteria_total": 99,
+    "eligibility_gates_advanced": 0,
+    "selected": 0,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "original_release_holds_unchanged": 45
+  },
+  "active_checkpoint_scope_decisions": "results/npm-review-v5-corpus-20261113/broad-comparison-review-20261115/checkpoint-scope-decisions.json",
+  "broad_comparison_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/broad-comparison-review-20261115/",
+    "normalised_rows": 249,
+    "excluded": 115,
+    "pending": 134,
+    "selected": 0,
+    "new_source_criteria": 3,
+    "source_criteria_total": 102,
+    "remaining_source_criteria": 35,
+    "positive_checks_advanced": 9,
+    "new_primary_scope_exclusions": 2,
+    "pair_assessments": 299,
+    "suitable_contextual_pairs": 13,
+    "unsuitable_primary_pairs": 280,
+    "pending_pair_reviews": 6,
+    "active_pending_pair_assessments": 253,
+    "documentary_scope_pair_assessments": 46,
+    "historical_file_states_verified": 121,
+    "normal_file_states_verified": 22212,
+    "changed_javascript_states_parsed": 3,
+    "original_release_holds_unchanged": 45,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "target_code_executed": false,
+    "final_G": null,
+    "final_C": null,
+    "final_R": null,
+    "final_N": null
+  },
+  "active_source_criteria": "results/npm-review-v5-corpus-20261113/pending-source-review-20261115/source-criteria.json",
+  "pending_source_checkpoint": {
+    "directory": "results/npm-review-v5-corpus-20261113/pending-source-review-20261115/",
+    "new_source_criteria": 35,
+    "total_source_criteria": 137,
+    "remaining_acquired_source_criteria": 0,
+    "rows": 249,
+    "decisions": {
+      "pending": 134,
+      "excluded": 115
+    },
+    "selected": 0,
+    "new_positive_checks": 35,
+    "complete_pairs_preserved": 137,
+    "reviewed_file_states": 4749,
+    "changed_js_states_parsed": 111,
+    "syntactic_insertion_contexts": 59,
+    "fixed_character_table_variants_decoded": 14,
+    "incomplete_outbound_cases": [
+      "iie-viz",
+      "jquery-airload",
+      "pensi-scheduler",
+      "pyramid-proportion",
+      "rc-calendar-jhorst",
+      "sailclothjs",
+      "slush-fullstack-framework",
+      "uploader-plugin",
+      "zemen"
+    ],
+    "new_dependence_member": "stream-combine",
+    "prior_pair_assessments_preserved": 299,
+    "new_case_pair_suitability": "not_yet_reviewed",
+    "original_release_holds_preserved": 45,
+    "main_model_calls": 0,
+    "main_detector_runs": 0,
+    "target_execution": false,
+    "final_G": null,
+    "final_C": null,
+    "final_R": null,
+    "final_N": null
+  },
+  "openai_environment_checkpoint": {
+    "status": "keyless_development_validated_authenticated_integration_pending",
+    "checkpoint": "results/npm-review-v5-corpus-20261113/openai-offline-20261115/environment-validation.json",
+    "runner": "scripts/npm_review_openai.py",
+    "transport_adapter": "scripts/npm_review_openai_transport.py",
+    "docker_compose": "compose.npm-review-openai.yaml",
+    "tests_passed": 32,
+    "local_docker_development_validated": true,
+    "compose_development_validated": true,
+    "api_transport_mock_validated": true,
+    "api_transport_wired_to_collection": false,
+    "api_calls": 0,
+    "user_deferred_key_issuance": true,
+    "authenticated_access_validated": false,
+    "native_input_fit_validated": false,
+    "github_actions_validated": false,
+    "main_criteria_and_scoring_integrated": false,
+    "main_protocol_frozen": false,
+    "historical_checkpoint": true,
+    "superseded_by": "results/npm-review-v5-corpus-20261113/openai-connection-20261115/validation.json"
+  },
+  "openai_connection_checkpoint": {
+    "status": "private_key_and_minimal_api_connection_verified_main_integration_pending",
+    "checkpoint": "results/npm-review-v5-corpus-20261113/openai-connection-20261115/validation.json",
+    "tests_passed": 49,
+    "private_key_mounted_read_only": true,
+    "credential_check_network": "none",
+    "connection_diagnostic": "scripts/check_openai_connection.py",
+    "api_compose": "compose.npm-review-openai-api.yaml",
+    "api_requests": 2,
+    "count_requests": 1,
+    "generation_requests": 1,
+    "automatic_retries": 0,
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "diagnostic_native_input_tokens": 19,
+    "reported_generation_output_tokens": 5,
+    "completed_answer": "OK",
+    "authenticated_diagnostic_access_validated": true,
+    "main_input_fit_validated": false,
+    "source_pair_api_integration_complete": false,
+    "main_answers_collected": 0,
+    "github_actions_validated": false
+  },
+  "operational_spend_record": "Not measured; one bounded diagnostic generation occurred. Do not infer zero expenditure. Financial analysis remains outside the thesis.",
+  "repository_cleanup": {
+    "status": "retired_experiment_removal",
+    "manifest": "results/npm-review-v5-corpus-20261113/repository-cleanup-20261115/deletion-manifest.json",
+    "current_corpus_and_validation_artifacts_preserved": true,
+    "authorization": "User explicitly requested deletion; no new archive is created."
+  },
+  "repository_layout": {
+    "required_project_repository": "ai-supply-chain-eval-targets",
+    "required_sibling_checkouts": [],
+    "development_fixture_directory": "tests/data/guarddog-smoke",
+    "generic_scanner_required": false
+  },
+  "repository_consolidation": {
+    "checkpoint": "results/npm-review-v5-corpus-20261113/repository-consolidation-20261115/verification.json",
+    "generic_scanner_retired": true,
+    "separate_fixtures_retired": true,
+    "relocated_development_files": 6,
+    "main_corpus_changed": false,
+    "api_calls": 0
+  }
+}

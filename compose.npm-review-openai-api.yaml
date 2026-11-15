@@ -1,0 +1,46 @@
+# Separate opt-in launch configuration. No target package directories are mounted.
+x-runtime: &runtime
+  image: ${NPM_REVIEW_PYTHON_IMAGE:?Set a verified immutable Python 3.11 image reference}
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+  mem_limit: 512m
+  cpus: 1
+  user: "${NPM_REVIEW_UID:-1000}:${NPM_REVIEW_GID:-1000}"
+  environment:
+    PYTHONDONTWRITEBYTECODE: '1'
+    OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=128m
+  working_dir: /evaluation
+
+x-key: &key
+  type: bind
+  source: ${NPM_REVIEW_OPENAI_KEY_FILE:?Set the private host credential file path}
+  target: /run/secrets/openai_api_key
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  credential-check:
+    <<: *runtime
+    network_mode: none
+    entrypoint: [python, /evaluation/scripts/npm_review_openai_transport.py]
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - *key
+  connection-check:
+    <<: *runtime
+    profiles: [api]
+    entrypoint: [python, /evaluation/scripts/check_openai_connection.py]
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - *key
+      - type: bind
+        source: ${NPM_REVIEW_API_OUTPUT:?Set an existing diagnostic output parent}
+        target: /output
+        bind:
+          create_host_path: false

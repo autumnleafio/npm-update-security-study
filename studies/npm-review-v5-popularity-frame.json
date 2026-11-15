@@ -1,0 +1,1014 @@
+{
+  "caveat": "Historical popularity frame, not current rankings or all npm.",
+  "normal_release_window_end_exclusive": "2026-11-14T00:00:00+00:00",
+  "normal_release_window_start": "2025-11-13T00:00:00+00:00",
+  "packages": [
+    {
+      "key": "c886ff11f6a51b611a867475",
+      "original_rank": 1,
+      "package": "chalk"
+    },
+    {
+      "key": "fc2dff6ac3e4ca52fececa9c",
+      "original_rank": 2,
+      "package": "commander"
+    },
+    {
+      "key": "0b8e9e995d8d77f1e4770f0f",
+      "original_rank": 3,
+      "package": "debug"
+    },
+    {
+      "key": "73d21c2a7fcc2a5741f740b9",
+      "original_rank": 4,
+      "package": "tslib"
+    },
+    {
+      "key": "baa7356b4f0c2575dee44bd5",
+      "original_rank": 5,
+      "package": "fs-extra"
+    },
+    {
+      "key": "50449d83eadc612bb8ac573a",
+      "original_rank": 6,
+      "package": "semver"
+    },
+    {
+      "key": "28c2dec15a9bd200bf935824",
+      "original_rank": 7,
+      "package": "glob"
+    },
+    {
+      "key": "f1e9db9cced25880b164a695",
+      "original_rank": 8,
+      "package": "@types/node"
+    },
+    {
+      "key": "969545dde1584d88227517c6",
+      "original_rank": 9,
+      "package": "typescript"
+    },
+    {
+      "key": "94a755535d135f12850ccd58",
+      "original_rank": 10,
+      "package": "lodash"
+    },
+    {
+      "key": "ecd460d0b4d02d8834937d9b",
+      "original_rank": 11,
+      "package": "yargs"
+    },
+    {
+      "key": "b45312c3f297dfaa5e2c0bd5",
+      "original_rank": 12,
+      "package": "axios"
+    },
+    {
+      "key": "75666699b77db631f576041e",
+      "original_rank": 13,
+      "package": "uuid"
+    },
+    {
+      "key": "b2cd46b2ec6c8b1c58ce1a4e",
+      "original_rank": 14,
+      "package": "mkdirp"
+    },
+    {
+      "key": "e68affe23118fe6e26fb140d",
+      "original_rank": 15,
+      "package": "js-yaml"
+    },
+    {
+      "key": "9c221ffe4a24f17843194fa2",
+      "original_rank": 16,
+      "package": "rimraf"
+    },
+    {
+      "key": "e497f5a5a076bdf3b2381a3b",
+      "original_rank": 17,
+      "package": "node-fetch"
+    },
+    {
+      "key": "c4414a0eb048df0315ce103e",
+      "original_rank": 18,
+      "package": "minimist"
+    },
+    {
+      "key": "0261167f888c18cb662484a7",
+      "original_rank": 19,
+      "package": "dotenv"
+    },
+    {
+      "key": "801026fa9b0d21c36133c927",
+      "original_rank": 20,
+      "package": "strip-ansi"
+    },
+    {
+      "key": "97889f239455457e2e12def1",
+      "original_rank": 21,
+      "package": "minimatch"
+    },
+    {
+      "key": "275976081ce1abf67779eb3c",
+      "original_rank": 22,
+      "package": "react"
+    },
+    {
+      "key": "f785c3ce1d580c8f22c1db8a",
+      "original_rank": 23,
+      "package": "ms"
+    },
+    {
+      "key": "e1d4ca802d959027d79bc2ee",
+      "original_rank": 24,
+      "package": "execa"
+    },
+    {
+      "key": "50a66195d31a5bb6afd46c84",
+      "original_rank": 25,
+      "package": "ws"
+    },
+    {
+      "key": "0e2b5d38f82d809a53269ca4",
+      "original_rank": 26,
+      "package": "ajv"
+    },
+    {
+      "key": "2d4a6334d2f2bb73c1c106cc",
+      "original_rank": 27,
+      "package": "async"
+    },
+    {
+      "key": "89ac7a1c4f712dd851c51857",
+      "original_rank": 28,
+      "package": "@babel/runtime"
+    },
+    {
+      "key": "a37d5ac72bea6c3d43bebde5",
+      "original_rank": 29,
+      "package": "@babel/core"
+    },
+    {
+      "key": "84f0ceca5ebebf54c45888a5",
+      "original_rank": 30,
+      "package": "acorn"
+    },
+    {
+      "key": "de7f2df91c095f0cd45d1c0b",
+      "original_rank": 31,
+      "package": "react-dom"
+    },
+    {
+      "key": "633793695727247fc33ddbe6",
+      "original_rank": 32,
+      "package": "string-width"
+    },
+    {
+      "key": "b4f8e38cc5466435b22dd0c8",
+      "original_rank": 33,
+      "package": "eslint"
+    },
+    {
+      "key": "a421b0bafc79bc3423c971f0",
+      "original_rank": 34,
+      "package": "core-js"
+    },
+    {
+      "key": "04ed2790ae60f67535218d79",
+      "original_rank": 35,
+      "package": "wrap-ansi"
+    },
+    {
+      "key": "4c6e66549d1f32425736921e",
+      "original_rank": 36,
+      "package": "prop-types"
+    },
+    {
+      "key": "351573d8d5d08010146c74bb",
+      "original_rank": 37,
+      "package": "qs"
+    },
+    {
+      "key": "3def7343c32c5c7b60dd82fb",
+      "original_rank": 38,
+      "package": "prettier"
+    },
+    {
+      "key": "1ec63275753fb19a54e664a8",
+      "original_rank": 39,
+      "package": "ora"
+    },
+    {
+      "key": "f88656af1264241f69f9eca0",
+      "original_rank": 40,
+      "package": "cross-spawn"
+    },
+    {
+      "key": "88369504f3f6e71ea4c90744",
+      "original_rank": 41,
+      "package": "readable-stream"
+    },
+    {
+      "key": "f8bc6415e9cefc291a016872",
+      "original_rank": 42,
+      "package": "type-fest"
+    },
+    {
+      "key": "fd2e37dce67af09e686328c4",
+      "original_rank": 43,
+      "package": "source-map"
+    },
+    {
+      "key": "7a5b7b3d94d2605f173b6630",
+      "original_rank": 44,
+      "package": "escape-string-regexp"
+    },
+    {
+      "key": "b88e74977606b574f7634c2c",
+      "original_rank": 45,
+      "package": "find-up"
+    },
+    {
+      "key": "b348b1ecf712d6ab42d44ec5",
+      "original_rank": 46,
+      "package": "rxjs"
+    },
+    {
+      "key": "c393d49b9030ef70b4ccd0ff",
+      "original_rank": 47,
+      "package": "form-data"
+    },
+    {
+      "key": "075ef620771848cc9e88cef3",
+      "original_rank": 48,
+      "package": "camelcase"
+    },
+    {
+      "key": "2e27a62bdab3ec83ed474cca",
+      "original_rank": 49,
+      "package": "iconv-lite"
+    },
+    {
+      "key": "d0ca8c2ac0dab879bf27bfb5",
+      "original_rank": 50,
+      "package": "buffer"
+    },
+    {
+      "key": "77bc06c55d29ee3cfa295b45",
+      "original_rank": 51,
+      "package": "which"
+    },
+    {
+      "key": "4c9cee91c1d490cd813be8b3",
+      "original_rank": 52,
+      "package": "ansi-regex"
+    },
+    {
+      "key": "aee62905a3c2e4ceb41390f3",
+      "original_rank": 53,
+      "package": "globby"
+    },
+    {
+      "key": "dead4ab3d0d6cec8d911d351",
+      "original_rank": 54,
+      "package": "@typescript-eslint/parser"
+    },
+    {
+      "key": "2c83e094e2dc89710dd4913f",
+      "original_rank": 55,
+      "package": "has-flag"
+    },
+    {
+      "key": "7b0fc11cb7149de83d1b423d",
+      "original_rank": 56,
+      "package": "safe-buffer"
+    },
+    {
+      "key": "1892370e648850280b5168c5",
+      "original_rank": 57,
+      "package": "ts-node"
+    },
+    {
+      "key": "b9a1b64eafbaa7aa70915dfe",
+      "original_rank": 58,
+      "package": "object-assign"
+    },
+    {
+      "key": "72110207b6499adb0ff6cdd2",
+      "original_rank": 59,
+      "package": "moment"
+    },
+    {
+      "key": "2575ee3a445c57834e5b37c1",
+      "original_rank": 60,
+      "package": "webpack"
+    },
+    {
+      "key": "291468643b653fcfb5e9e7a7",
+      "original_rank": 61,
+      "package": "inherits"
+    },
+    {
+      "key": "9872a5bb267f9a3a0a194693",
+      "original_rank": 62,
+      "package": "lru-cache"
+    },
+    {
+      "key": "bd72dbab9cfbbd2737ea7a4d",
+      "original_rank": 63,
+      "package": "path-exists"
+    },
+    {
+      "key": "dba73fc92af816aeb9e1967e",
+      "original_rank": 64,
+      "package": "@typescript-eslint/eslint-plugin"
+    },
+    {
+      "key": "df087996d45b03e7eb8c133c",
+      "original_rank": 65,
+      "package": "diff"
+    },
+    {
+      "key": "fdf09cdfc26cccf610edccd7",
+      "original_rank": 66,
+      "package": "resolve"
+    },
+    {
+      "key": "9831daaaa0a94144fc3378fd",
+      "original_rank": 67,
+      "package": "yaml"
+    },
+    {
+      "key": "fc5d96e081b32732cf4c2f81",
+      "original_rank": 68,
+      "package": "source-map-support"
+    },
+    {
+      "key": "a1638f39545ab4c4cb847a9b",
+      "original_rank": 69,
+      "package": "brace-expansion"
+    },
+    {
+      "key": "d1e6ffd9880a4f280188d1b9",
+      "original_rank": 70,
+      "package": "path-to-regexp"
+    },
+    {
+      "key": "797c6489f9729771238b2945",
+      "original_rank": 71,
+      "package": "yargs-parser"
+    },
+    {
+      "key": "f7845572639d991ad0e94d5e",
+      "original_rank": 72,
+      "package": "undici-types"
+    },
+    {
+      "key": "0b932ba1a82710538aa4f2bc",
+      "original_rank": 73,
+      "package": "react-is"
+    },
+    {
+      "key": "b25f03dedd69be07f356a06f",
+      "original_rank": 74,
+      "package": "arg"
+    },
+    {
+      "key": "d27f3b89e7cea28f25c24091",
+      "original_rank": 75,
+      "package": "nanoid"
+    },
+    {
+      "key": "84ac06eb66e5a7677ee4883a",
+      "original_rank": 76,
+      "package": "json5"
+    },
+    {
+      "key": "5ca71fcd263f1b79772f4761",
+      "original_rank": 77,
+      "package": "emoji-regex"
+    },
+    {
+      "key": "ed1e0765419752a7c03dfc92",
+      "original_rank": 78,
+      "package": "eslint-plugin-import"
+    },
+    {
+      "key": "6da6d69a6ea3035f66d1c773",
+      "original_rank": 79,
+      "package": "color-name"
+    },
+    {
+      "key": "55f325fa940c281136f5c648",
+      "original_rank": 80,
+      "package": "js-tokens"
+    },
+    {
+      "key": "7a23eb5ec61caea1ee931a1f",
+      "original_rank": 81,
+      "package": "fast-glob"
+    },
+    {
+      "key": "ab25a67072b917611b3765a8",
+      "original_rank": 82,
+      "package": "argparse"
+    },
+    {
+      "key": "b3518748b6d3b6a800c4cd92",
+      "original_rank": 83,
+      "package": "signal-exit"
+    },
+    {
+      "key": "939d59d1285efa522f396445",
+      "original_rank": 84,
+      "package": "slash"
+    },
+    {
+      "key": "739afe2faa28cfa754b0f55f",
+      "original_rank": 85,
+      "package": "mime-types"
+    },
+    {
+      "key": "5d05f50f272769a7bf199271",
+      "original_rank": 86,
+      "package": "string_decoder"
+    },
+    {
+      "key": "562e404b9771bde81d651da5",
+      "original_rank": 87,
+      "package": "through2"
+    },
+    {
+      "key": "5b5f7a2a6a13a185fca48f6f",
+      "original_rank": 88,
+      "package": "body-parser"
+    },
+    {
+      "key": "858aeb0a69b7bcc23d440d06",
+      "original_rank": 89,
+      "package": "acorn-walk"
+    },
+    {
+      "key": "caadff608748403a24ec0378",
+      "original_rank": 90,
+      "package": "mime"
+    },
+    {
+      "key": "cae6cdc835de5d32c17ee132",
+      "original_rank": 91,
+      "package": "locate-path"
+    },
+    {
+      "key": "44701fc5b201f819a01da9d5",
+      "original_rank": 92,
+      "package": "jsonwebtoken"
+    },
+    {
+      "key": "5d03d4fe96ad65b324286fa8",
+      "original_rank": 93,
+      "package": "is-fullwidth-code-point"
+    },
+    {
+      "key": "274f2e9a4b40fb846cba14b3",
+      "original_rank": 94,
+      "package": "globals"
+    },
+    {
+      "key": "d538b48b5bcab18a1ad7ac06",
+      "original_rank": 95,
+      "package": "graceful-fs"
+    },
+    {
+      "key": "c6027707701290e3534cb6f6",
+      "original_rank": 96,
+      "package": "@babel/parser"
+    },
+    {
+      "key": "ec8ac62c9acbbe534582eb83",
+      "original_rank": 97,
+      "package": "micromatch"
+    },
+    {
+      "key": "09b2e5671a3a0ccb87e5daa6",
+      "original_rank": 98,
+      "package": "get-stream"
+    },
+    {
+      "key": "6836448d09cc3e9951053d80",
+      "original_rank": 99,
+      "package": "pify"
+    },
+    {
+      "key": "d772dcb76a58d6177cb282c6",
+      "original_rank": 100,
+      "package": "isarray"
+    },
+    {
+      "key": "2b91f9d1e2cfc4abb30c8901",
+      "original_rank": 101,
+      "package": "kind-of"
+    },
+    {
+      "key": "6e246a6825971c010672e1a2",
+      "original_rank": 102,
+      "package": "https-proxy-agent"
+    },
+    {
+      "key": "d7e83e28a04b537e64424546",
+      "original_rank": 103,
+      "package": "cookie"
+    },
+    {
+      "key": "862417b9e7c3720bcb3263cd",
+      "original_rank": 104,
+      "package": "events"
+    },
+    {
+      "key": "2ceebc28b4cf4e68b76d1fa2",
+      "original_rank": 105,
+      "package": "@babel/types"
+    },
+    {
+      "key": "9e10037985a26c0c2e254cd9",
+      "original_rank": 106,
+      "package": "glob-parent"
+    },
+    {
+      "key": "9b98410f331c9cef10a09362",
+      "original_rank": 107,
+      "package": "p-locate"
+    },
+    {
+      "key": "c6c1c9a9c8543f1e4cd98006",
+      "original_rank": 108,
+      "package": "next"
+    },
+    {
+      "key": "73d56d960864c3d853381391",
+      "original_rank": 109,
+      "package": "is-stream"
+    },
+    {
+      "key": "2348f998744212575d859596",
+      "original_rank": 110,
+      "package": "open"
+    },
+    {
+      "key": "5bb8ae3a1799b67290ec0ed1",
+      "original_rank": 111,
+      "package": "jsonfile"
+    },
+    {
+      "key": "41adf41426947593a54b2071",
+      "original_rank": 112,
+      "package": "dayjs"
+    },
+    {
+      "key": "5e0e83b199ec12ae85d3c691",
+      "original_rank": 113,
+      "package": "is-number"
+    },
+    {
+      "key": "64d0008662b695518c654b3c",
+      "original_rank": 114,
+      "package": "picocolors"
+    },
+    {
+      "key": "03dc642a62b9fabc06567eb4",
+      "original_rank": 115,
+      "package": "deepmerge"
+    },
+    {
+      "key": "7be98c60be594660717cb2cb",
+      "original_rank": 116,
+      "package": "eslint-plugin-react"
+    },
+    {
+      "key": "1a00cd023adff124057be39a",
+      "original_rank": 117,
+      "package": "date-fns"
+    },
+    {
+      "key": "052d99ea8f31a3741b672cf7",
+      "original_rank": 118,
+      "package": "bluebird"
+    },
+    {
+      "key": "2319fd2227a75eac93243df1",
+      "original_rank": 119,
+      "package": "resolve-from"
+    },
+    {
+      "key": "ab333bf74218b6ed542aeb59",
+      "original_rank": 120,
+      "package": "eventemitter3"
+    },
+    {
+      "key": "45fb8b4d67311a0905e8bcff",
+      "original_rank": 121,
+      "package": "rollup"
+    },
+    {
+      "key": "8d23dfc14ff99b827d05d764",
+      "original_rank": 122,
+      "package": "ejs"
+    },
+    {
+      "key": "b4406be0f3e7507ed288b4d9",
+      "original_rank": 123,
+      "package": "@babel/preset-env"
+    },
+    {
+      "key": "b820910559108c7bae185e0c",
+      "original_rank": 124,
+      "package": "browserslist"
+    },
+    {
+      "key": "0bf97c7b302d147594bb0c6e",
+      "original_rank": 125,
+      "package": "picomatch"
+    },
+    {
+      "key": "1afe42cf14ccb21814f36f9c",
+      "original_rank": 126,
+      "package": "log-symbols"
+    },
+    {
+      "key": "18e03c4bb8047d38d25d50f9",
+      "original_rank": 127,
+      "package": "path-key"
+    },
+    {
+      "key": "57b64c521238c116d5723f80",
+      "original_rank": 128,
+      "package": "ini"
+    },
+    {
+      "key": "c4b1be109243341d1478a0cf",
+      "original_rank": 129,
+      "package": "sprintf-js"
+    },
+    {
+      "key": "f697ce213548a1009f91eb57",
+      "original_rank": 130,
+      "package": "json-schema-traverse"
+    },
+    {
+      "key": "84c5c44e1fb060bb5ac3666c",
+      "original_rank": 131,
+      "package": "fast-deep-equal"
+    },
+    {
+      "key": "f62d6f263a7a5ceae3a3218c",
+      "original_rank": 132,
+      "package": "strip-json-comments"
+    },
+    {
+      "key": "7422db7a1201bb8a17d9d222",
+      "original_rank": 133,
+      "package": "convert-source-map"
+    },
+    {
+      "key": "e831c560226dfe77401cb508",
+      "original_rank": 134,
+      "package": "make-dir"
+    },
+    {
+      "key": "6563c5cf0c12dd7b638ffc80",
+      "original_rank": 135,
+      "package": "bn.js"
+    },
+    {
+      "key": "9260d2e6cca5e8c46d9efdc6",
+      "original_rank": 136,
+      "package": "regenerator-runtime"
+    },
+    {
+      "key": "970fa7dca0855c8bd4ae36a7",
+      "original_rank": 137,
+      "package": "@babel/traverse"
+    },
+    {
+      "key": "c3f6489a269b0d9309f7e1c3",
+      "original_rank": 138,
+      "package": "eslint-config-prettier"
+    },
+    {
+      "key": "fbbafe476b8426ac0a29f87f",
+      "original_rank": 139,
+      "package": "onetime"
+    },
+    {
+      "key": "4f63cf5cd8ae579d5ec01d31",
+      "original_rank": 140,
+      "package": "zod"
+    },
+    {
+      "key": "5f0af516936c6ab13dfce523",
+      "original_rank": 141,
+      "package": "ignore"
+    },
+    {
+      "key": "f57f2fb63538750c72145c30",
+      "original_rank": 142,
+      "package": "lodash.merge"
+    },
+    {
+      "key": "578b7965af8c58a9a4aa3b73",
+      "original_rank": 143,
+      "package": "shebang-regex"
+    },
+    {
+      "key": "73344e283934107b3a2e1e06",
+      "original_rank": 144,
+      "package": "isexe"
+    },
+    {
+      "key": "eb7526362ee7678cb5650f67",
+      "original_rank": 145,
+      "package": "prompts"
+    },
+    {
+      "key": "ccdb4ff1eba5919e514baccf",
+      "original_rank": 146,
+      "package": "estraverse"
+    },
+    {
+      "key": "b7dac2c0ba8015d98126ed87",
+      "original_rank": 147,
+      "package": "@babel/generator"
+    },
+    {
+      "key": "9975a541f0b5c03471b433ad",
+      "original_rank": 148,
+      "package": "eslint-scope"
+    },
+    {
+      "key": "d65adb87364121a42d19e823",
+      "original_rank": 149,
+      "package": "http-errors"
+    },
+    {
+      "key": "7b61e2013e6aff111dc0b809",
+      "original_rank": 150,
+      "package": "strip-bom"
+    },
+    {
+      "key": "58515e9681237126916ae976",
+      "original_rank": 151,
+      "package": "esbuild"
+    },
+    {
+      "key": "8f87d046d48cf6ab344d915c",
+      "original_rank": 152,
+      "package": "babel-jest"
+    },
+    {
+      "key": "2fc6470ace6883de07482416",
+      "original_rank": 153,
+      "package": "function-bind"
+    },
+    {
+      "key": "9365374aff724ca31cca071c",
+      "original_rank": 154,
+      "package": "chokidar"
+    },
+    {
+      "key": "a1c8278867cff3cf7470f443",
+      "original_rank": 155,
+      "package": "eslint-visitor-keys"
+    },
+    {
+      "key": "fe2c7481b2f40f27b3c6a326",
+      "original_rank": 156,
+      "package": "make-error"
+    },
+    {
+      "key": "80d4351d813b4e5d91a7140f",
+      "original_rank": 157,
+      "package": "clsx"
+    },
+    {
+      "key": "af7ae1b2ca2910395fe3c3af",
+      "original_rank": 158,
+      "package": "pretty-format"
+    },
+    {
+      "key": "1c775808276a155c66a8fec3",
+      "original_rank": 159,
+      "package": "braces"
+    },
+    {
+      "key": "992d1d41b7f16e05aab2c5ee",
+      "original_rank": 160,
+      "package": "@testing-library/jest-dom"
+    },
+    {
+      "key": "cf10d3eb4b80f1fdd74306ab",
+      "original_rank": 161,
+      "package": "tmp"
+    },
+    {
+      "key": "caa02c7f96192783308a3962",
+      "original_rank": 162,
+      "package": "ansi-escapes"
+    },
+    {
+      "key": "f78e7ea0d833a993d1a0589c",
+      "original_rank": 163,
+      "package": "caniuse-lite"
+    },
+    {
+      "key": "e575ff038f742d418c21505c",
+      "original_rank": 164,
+      "package": "esprima"
+    },
+    {
+      "key": "99ee5f65016d7e895f202ce4",
+      "original_rank": 165,
+      "package": "cliui"
+    },
+    {
+      "key": "127c8cf59f228bb01a218a66",
+      "original_rank": 166,
+      "package": "jquery"
+    },
+    {
+      "key": "9648107d1427e0a743a2f501",
+      "original_rank": 167,
+      "package": "mime-db"
+    },
+    {
+      "key": "d45225d2ecf644e94e81b472",
+      "original_rank": 168,
+      "package": "minipass"
+    },
+    {
+      "key": "200651a8b2d5912f692db894",
+      "original_rank": 169,
+      "package": "once"
+    },
+    {
+      "key": "b4a5fcf1a5d308565a9567f6",
+      "original_rank": 170,
+      "package": "create-require"
+    },
+    {
+      "key": "f35dff2468d9bba0f35c08e1",
+      "original_rank": 171,
+      "package": "xml2js"
+    },
+    {
+      "key": "b5d61dc89a35d2c924b28c97",
+      "original_rank": 172,
+      "package": "clone"
+    },
+    {
+      "key": "bf0bb4ee60e2cd5a1a5283c4",
+      "original_rank": 173,
+      "package": "extend"
+    },
+    {
+      "key": "73836bcbd66d7fa6f22b472f",
+      "original_rank": 174,
+      "package": "shebang-command"
+    },
+    {
+      "key": "74c6752473e581592bae20e8",
+      "original_rank": 175,
+      "package": "handlebars"
+    },
+    {
+      "key": "fdf5358930da436b181a9e9e",
+      "original_rank": 176,
+      "package": "normalize-path"
+    },
+    {
+      "key": "ca9cfcfa498aa21bd1c28fd0",
+      "original_rank": 177,
+      "package": "chai"
+    },
+    {
+      "key": "6119be7c9199223911478dcd",
+      "original_rank": 178,
+      "package": "y18n"
+    },
+    {
+      "key": "f984dc6c67187a54994640cf",
+      "original_rank": 179,
+      "package": "v8-compile-cache-lib"
+    },
+    {
+      "key": "a581fbb9c91c54cf21863b6f",
+      "original_rank": 180,
+      "package": "whatwg-url"
+    },
+    {
+      "key": "519490e4e242f8301aff7a38",
+      "original_rank": 181,
+      "package": "readdirp"
+    },
+    {
+      "key": "e95bbdc51fa9675aba6ac640",
+      "original_rank": 182,
+      "package": "tough-cookie"
+    },
+    {
+      "key": "1f3e40e0ff2850ddf9dc7b0f",
+      "original_rank": 183,
+      "package": "has-symbols"
+    },
+    {
+      "key": "6f780a3c5df85fbb654f7be5",
+      "original_rank": 184,
+      "package": "cors"
+    },
+    {
+      "key": "564382267519ae7fa9d8eb1a",
+      "original_rank": 185,
+      "package": "vue"
+    },
+    {
+      "key": "a02ba163f3a02db22fdd14b3",
+      "original_rank": 186,
+      "package": "scheduler"
+    },
+    {
+      "key": "4d4ea86ae0f5a5f827952d7f",
+      "original_rank": 187,
+      "package": "escalade"
+    },
+    {
+      "key": "50e76eb1be244b0c83ba759f",
+      "original_rank": 188,
+      "package": "util-deprecate"
+    },
+    {
+      "key": "0497db517ef058cb6d3672d5",
+      "original_rank": 189,
+      "package": "got"
+    },
+    {
+      "key": "4275c0b905603f64cb983d8d",
+      "original_rank": 190,
+      "package": "reflect-metadata"
+    },
+    {
+      "key": "33f80e6de45e97063839f2c3",
+      "original_rank": 191,
+      "package": "extend-shallow"
+    },
+    {
+      "key": "3488017503b09d65cfaa5a8e",
+      "original_rank": 192,
+      "package": "is-glob"
+    },
+    {
+      "key": "ff025b410472c7ff7e42b77a",
+      "original_rank": 193,
+      "package": "call-bind"
+    },
+    {
+      "key": "6549a137ec232549950d4fdb",
+      "original_rank": 194,
+      "package": "serve-static"
+    },
+    {
+      "key": "875f49728bdbc0a2682a6270",
+      "original_rank": 195,
+      "package": "schema-utils"
+    },
+    {
+      "key": "2ed0818e32673d764c12c2c4",
+      "original_rank": 196,
+      "package": "espree"
+    },
+    {
+      "key": "47f3da30587a831e6d5f713f",
+      "original_rank": 197,
+      "package": "is-plain-object"
+    },
+    {
+      "key": "8f869c04a7f8e5a9fa76dcad",
+      "original_rank": 198,
+      "package": "eslint-plugin-react-hooks"
+    },
+    {
+      "key": "6b5479f7a510e1adf641eb71",
+      "original_rank": 199,
+      "package": "to-regex-range"
+    },
+    {
+      "key": "9ec041209bff08c4fe9ddce6",
+      "original_rank": 200,
+      "package": "yocto-queue"
+    }
+  ],
+  "purpose": "sampling_frame_not_final_cases",
+  "ranking_asset_id": 209403661,
+  "ranking_asset_updated_at": "2024-11-27T12:09:48Z",
+  "ranking_sha256": "43ed84309d9b6c5284bfc0ebe461cee4e73ab65d66ba1ea214f68ed0294ea104",
+  "ranking_source": "https://github.com/tristan-f-r/npm-rank/releases/download/latest/raw.json",
+  "schema_version": 1,
+  "selection_seed": "npm-review-20261113"
+}

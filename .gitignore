@@ -1,7 +1,6 @@
 node_modules/
 report.md
 evidence.json
-!baselines/**/evidence.json
 sample-report.md
 oss-baseline-results/
 results/
@@ -9,8 +8,6 @@ report-*.md
 advisory-*.md
 evidence-diff.json
 evidence-diff-report*.md
-!experiments/
-!experiments/**
 
 .env
 .env.*

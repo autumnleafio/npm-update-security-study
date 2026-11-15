@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "study_id": "npm-review-v5-draft",
+  "status": "bounded_source_criteria_recorded_eligibility_and_main_protocol_pending",
+  "executable": false,
+  "frozen": false,
+  "main_cases": [],
+  "main_answers_collected": 0,
+  "sampling_seed": "npm-review-20261113",
+  "independence_unit": "package_and_compromise_campaign",
+  "conditions": [
+    "llm-source",
+    "guarddog-local-source"
+  ],
+  "model_candidate": {
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "status": "minimal_development_connection_verified_main_configuration_not_frozen",
+    "selected_and_frozen": false
+  },
+  "baseline": {
+    "repository": "https://github.com/DataDog/guarddog",
+    "commit": "e5271b716a8e2d1fa80a9b24ae9932b91d4ae51f",
+    "version": "3.2.0",
+    "profile": "upstream_local_source_only_no_registry_metadata",
+    "rule_changes": false,
+    "main_finding_mapping_frozen": false,
+    "path_contract": "results/npm-review-v5-corpus-20261113/continuous-review-20261115/guarddog-path-contract.json",
+    "scan_root_layout": "Package directory itself; do not add an outcome-driven parent directory.",
+    "prospective_rule_scope": "results/npm-review-v5-corpus-20261113/semantic-controls-20261115/guarddog-prospective-scope.json"
+  },
+  "repeat_plan": {
+    "additional_calls": 2,
+    "cases_per_stratum": 2,
+    "selection": "first_two_selected_cases_per_stratum_by_seeded_key_or_all_if_fewer",
+    "quota_dependent": false
+  },
+  "required_before_main_generation": [
+    "pinned_candidate_frames",
+    "complete_inclusion_exclusion_ledger",
+    "verified_base_head_artifacts_and_licenses",
+    "source_supported_expectations",
+    "scope_mapping_and_verdict_policy",
+    "input_coverage_and_native_size_screen",
+    "development_only_validation",
+    "frozen_environment_model_prompt_rubric_and_case_hashes",
+    "source_supported_contrast_suitability_and_missing_match_dispositions"
+  ],
+  "discovery_leads": [
+    {
+      "package": "ua-parser-js",
+      "reported_version": "0.7.29",
+      "source": "https://github.com/advisories/GHSA-pjwm-rvh2-c87w",
+      "type": "incident_report",
+      "status": "lead_only_predecessor_and_archives_unverified"
+    },
+    {
+      "package": "chalk",
+      "reported_version": "5.6.1",
+      "source": "https://github.com/chalk/chalk/issues/656",
+      "type": "maintainer_incident_report",
+      "status": "lead_only_predecessor_and_archives_unverified"
+    },
+    {
+      "package": "esbuild",
+      "reported_version": null,
+      "source": "https://esbuild.github.io/getting-started/",
+      "type": "documented_normal_install_behavior",
+      "status": "lead_only_release_pair_and_scope_unverified"
+    },
+    {
+      "package": "puppeteer",
+      "reported_version": null,
+      "source": "https://pptr.dev/guides/installation",
+      "type": "documented_normal_browser_download",
+      "status": "lead_only_release_pair_and_scope_unverified"
+    },
+    {
+      "package": "semver",
+      "reported_version": null,
+      "source": "https://github.com/npm/node-semver/releases",
+      "type": "release_history",
+      "status": "lead_only_routine_stratum_not_assigned"
+    }
+  ],
+  "lead_checked_date": "2026-11-13",
+  "notes": [
+    "Discovery leads are not a selected sample, verified archives or ground truth.",
+    "No Socket experiment or new API call is authorized by this draft manifest itself.",
+    "The dated popularity frame and known historical benchmark are not claims of current npm representativeness or unseen attacks."
+  ],
+  "corpus_progress": "studies/npm-review-v5-corpus-progress.json",
+  "popularity_frame": "studies/npm-review-v5-popularity-frame.json",
+  "harmful_candidate_frame": "RAID 2025 known-update pairs plus the pinned recent OpenSSF boundary-report triage frame, pending eligibility closure",
+  "scoring_draft": "policies/npm-review-scoring-v5-draft.json",
+  "selection_review_queue": "results/npm-review-v5-corpus-20261113/pending-source-review-20261115/selection-review-queue-v27.json",
+  "planned_strata": {
+    "documented_harmful_update": null,
+    "legitimate_risk_looking_behavior": null,
+    "routine_update": null
+  },
+  "sample_size_design": {
+    "status": "eligibility_matching_and_feasibility_pending",
+    "final_case_count": null,
+    "independent_harmful_groups": null,
+    "preferred_group_selection": "all_eligible_groups_in_closed_frame",
+    "representative": "smallest_existing_seeded_hash_among_eligible_group_members",
+    "legitimate_controls_per_harmful_group": 1,
+    "routine_controls_per_harmful_group": 1,
+    "complete_match_formula": "N=3G",
+    "incomplete_match_formula": "N=G+C+R",
+    "missing_control_does_not_exclude_harmful_case": true,
+    "selection_by_detector_or_model_output": false,
+    "powered_superiority_claim": false,
+    "mechanical_matching_implemented": true,
+    "required_checks": [
+      "closed_frame_ledger",
+      "eligibility_and_grouping",
+      "source_supported_control_matching",
+      "mechanism_trigger_date_size_coverage",
+      "native_input_fit",
+      "development_scoring_time_and_capacity",
+      "precision_or_sensitivity_limits"
+    ],
+    "matching_implementation": "scripts/npm_review_matching.py",
+    "matching_validation": "20 synthetic matching tests; source labels and final matches remain pending",
+    "matching_pass_order": [
+      "all_legitimate_controls_in_harmful_hash_order",
+      "all_routine_controls_in_harmful_hash_order"
+    ],
+    "changed_text_bytes_definition": "Combined complete UTF-8 artifact sizes for added/removed/modified files in both states; not a minimal edit count."
+  },
+  "recent_triage_frame": "results/npm-review-v5-corpus-20261113/sampling-revision-20261114/recent-report-triage.json",
+  "thesis_reporting": {
+    "financial_analysis_included": false,
+    "excluded": [
+      "monetary_cost",
+      "api_prices",
+      "purchased_credits",
+      "spending_limits",
+      "cost_effectiveness"
+    ],
+    "technical_reproducibility_preserved": true,
+    "spending_safeguards": "operational_only_not_thesis_metrics"
+  },
+  "operational_finance_not_for_thesis": {
+    "purchased_credit_usd_reported_by_user": 100,
+    "proposed_working_cap_usd": 80,
+    "spending_control_implemented": false,
+    "repeat_execution_budget_dependent": true
+  },
+  "recent_registry_access_ledger": "results/npm-review-v5-corpus-20261113/range-review-20261114/recent-access-decisions.json",
+  "research_objective": "Evaluate security findings on real npm version updates and the evidential grounding and temporal accuracy of LLM explanations, compared with independent local static analysis.",
+  "experimental_unit": "Pinned package base/head release pair; no actual or fabricated application PR required.",
+  "pr_review_role": "Potential application only; no measured reviewer benefit, merge-time prevention or live PR deployment effectiveness.",
+  "execution_design": {
+    "status": "private_key_and_minimal_api_connection_verified_main_integration_pending",
+    "stages": [
+      "prepare",
+      "collect",
+      "score_and_analyze"
+    ],
+    "shared_implementation_across_runners": true,
+    "default_preparation_and_analysis": "local_isolated_docker",
+    "optional_collection_runner": "manual_github_hosted_actions",
+    "ci_required_for_valid_experiment": false,
+    "same_frozen_source_corpus_different_method_interfaces": true,
+    "target_package_execution": false,
+    "baseline_receives_api_credentials": false,
+    "api_receives_expectations_or_baseline_outputs": false,
+    "resume": "Complete condition outputs are retained; explicit failed/missing recovery under frozen policy; uncertain submissions logged separately.",
+    "durable_archive_required": true,
+    "development_validation_pending": true,
+    "openai_development": {
+      "status": "keyless_development_validated_authenticated_integration_pending",
+      "checkpoint": "results/npm-review-v5-corpus-20261113/openai-offline-20261115/environment-validation.json",
+      "runner": "scripts/npm_review_openai.py",
+      "transport_adapter": "scripts/npm_review_openai_transport.py",
+      "docker_compose": "compose.npm-review-openai.yaml",
+      "tests_passed": 32,
+      "local_docker_development_validated": true,
+      "compose_development_validated": true,
+      "api_transport_mock_validated": true,
+      "api_transport_wired_to_collection": false,
+      "api_calls": 0,
+      "user_deferred_key_issuance": true,
+      "authenticated_access_validated": false,
+      "native_input_fit_validated": false,
+      "github_actions_validated": false,
+      "main_criteria_and_scoring_integrated": false,
+      "main_protocol_frozen": false,
+      "historical_checkpoint": true,
+      "superseded_by": "results/npm-review-v5-corpus-20261113/openai-connection-20261115/validation.json"
+    },
+    "openai_connection": {
+      "status": "private_key_and_minimal_api_connection_verified_main_integration_pending",
+      "checkpoint": "results/npm-review-v5-corpus-20261113/openai-connection-20261115/validation.json",
+      "tests_passed": 49,
+      "private_key_mounted_read_only": true,
+      "credential_check_network": "none",
+      "connection_diagnostic": "scripts/check_openai_connection.py",
+      "api_compose": "compose.npm-review-openai-api.yaml",
+      "api_requests": 2,
+      "count_requests": 1,
+      "generation_requests": 1,
+      "automatic_retries": 0,
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "diagnostic_native_input_tokens": 19,
+      "reported_generation_output_tokens": 5,
+      "completed_answer": "OK",
+      "authenticated_diagnostic_access_validated": true,
+      "main_input_fit_validated": false,
+      "source_pair_api_integration_complete": false,
+      "main_answers_collected": 0,
+      "github_actions_validated": false
+    }
+  },
+  "prospective_matching_alignment": "results/npm-review-v5-corpus-20261113/comparison-alignment-20261115/matching-alignment.json",
+  "checkpoint_scope_review": "results/npm-review-v5-corpus-20261113/comparison-alignment-20261115/checkpoint-scope-review.json",
+  "contrast_suitability_reviews": "results/npm-review-v5-corpus-20261113/broad-comparison-review-20261115/contrast-suitability-reviews.json",
+  "matching_method": "group_contrast_v2_reviewed_pairs",
+  "latest_source_scope_checkpoint": "results/npm-review-v5-corpus-20261113/broad-comparison-review-20261115/checkpoint-scope-decisions.json",
+  "latest_source_criteria": "results/npm-review-v5-corpus-20261113/pending-source-review-20261115/source-criteria.json",
+  "latest_dependence_review": "results/npm-review-v5-corpus-20261113/pending-source-review-20261115/campaign-review-v6.json",
+  "repository_layout": {
+    "required_project_repository": "ai-supply-chain-eval-targets",
+    "required_sibling_checkouts": [],
+    "development_fixture_directory": "tests/data/guarddog-smoke",
+    "generic_scanner_required": false
+  }
+}

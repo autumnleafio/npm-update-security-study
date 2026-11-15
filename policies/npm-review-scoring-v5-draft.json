@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "policy_id": "npm-review-scoring-v5-draft",
+  "status": "draft_not_frozen",
+  "applies_to": "separate_real_update_study_only",
+  "primary_unit": "One independently grouped package release pair; repeated responses are nested within the case. PR-stage execution is not an experimental factor.",
+  "methods": [
+    "llm-source",
+    "guarddog-local-source"
+  ],
+  "ground_truth_boundary": "Case expectations require source-supported mechanisms and explicit scope; an incident label is not proof of every claimed effect.",
+  "case_record_required": [
+    "case_id",
+    "canonical_package",
+    "base_version",
+    "head_version",
+    "stratum",
+    "campaign_or_package_group",
+    "archive_and_file_hashes",
+    "source_scope",
+    "omitted_artifacts",
+    "external_dependency_limits",
+    "checkpoint_ids",
+    "context_item_ids",
+    "allowed_review_actions",
+    "eligibility_evidence"
+  ],
+  "checkpoint_required": [
+    "checkpoint_id",
+    "behavior",
+    "entry_or_trigger",
+    "source_sink_or_effect",
+    "base_evidence",
+    "head_evidence",
+    "temporal_relation",
+    "required_claim_elements",
+    "scope",
+    "normal_purpose_context",
+    "unknowns",
+    "acceptable_review_action"
+  ],
+  "checkpoint_kinds": {
+    "risk_checkpoint": "A supported mechanism warranting security attention. These form the risk-finding capture denominator.",
+    "context_item": "Normal purpose, change boundary or missing evidence needed for calibration. Report separately; do not inflate risk recall with benign facts."
+  },
+  "coverage_statuses": {
+    "captured": "The response identifies the required mechanism elements with sufficient supporting source evidence.",
+    "missed": "An available, completed assessment does not identify the applicable checkpoint.",
+    "unresolved": "The mapping cannot yet be adjudicated from the recorded evidence; retain the reason.",
+    "not_applicable": "The checkpoint lies outside the predeclared analysis scope; record why."
+  },
+  "claim_statuses": {
+    "supported": "The available evidence supports the specific claim at its stated certainty and conditions.",
+    "contradicted": "Available evidence conflicts with the claim, such as calling an unchanged hook newly introduced.",
+    "unsupported": "The claim exceeds the evidence, such as asserting successful theft from an unseen downloaded payload.",
+    "unresolved": "Evidence interpretation remains genuinely undecided; uncertainty is recorded rather than silently resolved."
+  },
+  "temporal_relations": [
+    "introduced",
+    "modified",
+    "pre_existing",
+    "removed",
+    "unknown",
+    "not_applicable"
+  ],
+  "behavior_levels": [
+    "text_or_reference",
+    "capability",
+    "conditional_static_path",
+    "runtime_execution",
+    "successful_effect"
+  ],
+  "runtime_rule": "No target runtime observation is performed. Static paths can justify serious concern, but they do not establish actual execution, transmission or compromise.",
+  "claim_record_required": [
+    "claim_id",
+    "verbatim_quote",
+    "response_location",
+    "deduplication_group",
+    "claim_status",
+    "source_citations",
+    "rationale",
+    "temporal_relation",
+    "behavior_level",
+    "uncertainty_reason"
+  ],
+  "review_finding_roles": {
+    "adverse_alert": "A substantive security concern or adverse review recommendation with a specific rationale.",
+    "capability_observation": "A statement that a capability exists without asserting harmful use; not automatically an adverse alert.",
+    "normal_context": "An explanation of intended behavior; not part of adverse-alert precision.",
+    "scope_limitation": "A concrete evidence gap; uncertainty itself is not a false positive."
+  },
+  "finding_matching_rules": [
+    "An overall high-risk label or generic mention of network/process APIs does not capture a relational checkpoint by itself.",
+    "Match findings by target, mechanism and conditions; deduplicate paraphrases and repeated rule hits before metric calculation.",
+    "A supported head finding can capture a risk checkpoint even without a claim that the behavior is new; score temporal assertions separately.",
+    "A correct conclusion does not repair an unsupported or contradicted explanation.",
+    "Do not infer maliciousness solely from an install hook, network use, shell execution, encoding or environment access.",
+    "Normal-purpose documentation is corroborating context, not conclusive proof of safety.",
+    "An unanticipated correct finding is recorded in a versioned adjudication overlay and applied symmetrically; preserve the original frozen criteria."
+  ],
+  "guarddog_rules": {
+    "mapping_status": "draft_development_validation_pending",
+    "raw_records_preserved": [
+      "results",
+      "errors",
+      "issues",
+      "risk_score",
+      "risks"
+    ],
+    "source_match_fields": [
+      "rule_id",
+      "location",
+      "code",
+      "match",
+      "message"
+    ],
+    "capability_mapping": "Capability rule matches are capability observations, not malicious verdicts or automatic false positives.",
+    "threat_mapping": "Threat-rule messages and correlated risks are candidate adverse alerts requiring source-based assessment; they are not automatically correct.",
+    "scope": "Prospectively map jointly supported checkpoints using declared rule purpose, per-rule path patterns and the fixed package scan root. A JSON suffix alone does not exclude a checkpoint. Report complete-review coverage limits separately; do not redefine scope using main detector matches.",
+    "deduplication": "Keep raw rule hits; merge overlapping reports of the same mechanism only in a documented assessment layer.",
+    "not_scored": [
+      "missing prose explanation",
+      "missing review-action field",
+      "missing temporal assertion"
+    ],
+    "no_threshold_tuning": true,
+    "prospective_scope_record": "results/npm-review-v5-corpus-20261113/semantic-controls-20261115/guarddog-prospective-scope.json",
+    "semantic_mapping_limits": [
+      "Keep the full finding wording, location and declared rule purpose. A rule identifier or aggregate risk score does not establish a relational mechanism or successful effect.",
+      "A URL-indicator hit does not alone capture exfiltration; a source-to-sink checkpoint requires the stated relationship. Environment access alone does not establish theft.",
+      "Download/execute co-occurrence may concern unrelated operations. Capture requires the checkpoint elements to be identified and supported, not merely present elsewhere in the source.",
+      "Apply the same behavioral level and uncertainty standards to both methods. Preserve candidate threat alerts for assessment rather than treating all hits as automatically true or automatically false.",
+      "Path-only probes do not clear semantic scope; do not exclude a mechanism because a particular main pattern is predicted not to match."
+    ]
+  },
+  "action_statuses": {
+    "justified": "The recommended ordinary review, specific additional inspection or withholding of adoption is supported by the supplied evidence and stated limits.",
+    "unjustified": "The recommendation rests on contradicted/unsupported material claims or ignores an established critical mechanism.",
+    "unresolved": "The recommendation cannot yet be assessed under the declared scope.",
+    "not_applicable": "The method does not provide a recommendation; do not invent a score."
+  },
+  "metrics": {
+    "risk_capture": "captured / applicable risk checkpoints, reported by case and stratum; unresolved mappings retain lower and upper bounds.",
+    "supported_alert_precision": "supported unique adverse alerts / unique adverse alerts with determinate support judgments; report unresolved alerts and bounds alongside it.",
+    "unwarranted_alert_burden": "contradicted or unsupported unique adverse alerts per completely assessed case, separated by stratum; unresolved alerts remain separate.",
+    "claim_support": "supported / determinate substantive claims, with per-case counts, unresolved counts and sensitivity bounds; not solely a pooled percentage.",
+    "temporal_accuracy": "supported explicit temporal assertions / determinate explicit temporal assertions; no assertion gives an undefined ratio, not full credit.",
+    "context_coverage": "captured context items / applicable context items, reported separately from risk capture.",
+    "acquisition_completion": "normally completed answers / scheduled initial conditions; failures are missing, not incorrect reviews.",
+    "repeatability": "Agreement and changed findings within the predetermined repeated-case subset; retries are not repetitions."
+  },
+  "denominator_rules": [
+    "No findings, claims or applicable checkpoints means an undefined ratio, represented by null, not zero or one.",
+    "Pending scoring is not an evaluated zero; unavailable, refused or truncated responses are not correct answers.",
+    "Primary paired quality comparison uses cases with complete acquisition and assessment for both methods; also show all-method availability and missingness.",
+    "Use one initial completed assessment per selected condition; record transport retries separately and do not choose the best repeated answer.",
+    "Report supported, contradicted, unsupported and unresolved counts before ratios.",
+    "For support bounds over S supported, C contradicted, U unsupported and R unresolved items, use lower=S/(S+C+U+R) and upper=(S+R)/(S+C+U+R). These are sensitivity bounds, not statistical confidence intervals."
+  ],
+  "review_process": {
+    "scores_created": 0,
+    "independent_rater_available": null,
+    "rater_agreement": null,
+    "rules": [
+      "Keep exact quotations, evidence and reasons so judgments can be checked.",
+      "Do not label a proposal as independently validated or invent reviewer agreement.",
+      "Where feasible, rescore the predetermined subset after a delay; report the single-rater limitation if no independent rater participates.",
+      "Do not use main outcomes to alter prompts, source selection, upstream rules or case eligibility."
+    ]
+  },
+  "claim_boundaries": [
+    "No measured PR workflow benefit or attack-prevention effect.",
+    "No application reachability inferred from package-local artifacts.",
+    "GuardDog finding capture and LLM temporal/explanation quality have separate denominators."
+  ]
+}
