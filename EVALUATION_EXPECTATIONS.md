@@ -4,6 +4,57 @@ This document defines the current research questions, methods and claim boundari
 The README and progress ledger record execution status. Criteria and incident
 reports are kept out of model and baseline inputs.
 
+## Frozen cases and comparison allocation (2026-11-17 JST)
+
+The [case manifest](studies/npm-review-v5-selected-cases.json) freezes 18 cases:
+G=7 harmful groups, C=4 legitimate-use contrasts and R=7 routine updates. The
+[selection report](results/npm-review-v5-corpus-20261113/final-case-selection-20261116/CHECKPOINT.md) records evidence closure, exact versions,
+exclusions, missing matches and count checks. Case/control selection is complete;
+main generation, main GuardDog runs and the full scoring protocol remain pending.
+
+| Harmful update | Legitimate-use comparison | Routine update |
+| --- | --- | --- |
+| `wrap-ansi` 9.0.0 → 9.0.1 | No eligible suitable counterpart | `ora` 9.4.1 → 10.0.0 |
+| `@react-native-aria/overlays` 0.3.15 → 0.3.16 | `esbuild` 0.28.1 → 0.28.2 | `globals` 17.13.0 → 17.14.0 |
+| `@emilgroup/discount-sdk` 1.5.0 → 1.5.1 | No eligible suitable counterpart | `iconv-lite` 0.7.2 → 0.7.3 |
+| `is` 3.3.0 → 3.3.1 | `ejs` 7.0.1 → 7.0.2 | `qs` 6.17.0 → 6.17.1 |
+| `eslint-config-prettier` 9.1.0 → 9.1.1 | `dotenv` 18.0.9 → 18.0.10 | `brace-expansion` 1.1.21 → 1.1.22 |
+| `@nx/eslint` 21.4.1 → 21.5.0 | `commander` 15.0.0 → 15.1.0 | `@testing-library/jest-dom` 7.0.0 → 7.0.1 |
+| `ng-ui-library` 1.0.986 → 1.0.987 | No eligible suitable counterpart | `argparse` 3.0.3 → 3.0.4 |
+
+No arbitrary case quota or method outcome determined these counts. Use the
+existing seed, one representative per documented dependence component and distinct
+normal projects. Three unavailable primary counterparts remain missing. Do not
+report N=3G, count shared variants as independent incidents, or treat a legitimate
+capability alert as a false positive merely because its use is normal.
+
+The final ledger closes 326 normalized candidate rows and the separately retained
+report/version worklists. Some scientific facts remain unresolved: original-release
+lineage, ambiguous labels and unavailable input counts lead to explicit exclusions,
+not invented certainty. The completed source routes are bounded; no global absence
+or exhaustive npm coverage is claimed. Every selected complete-source input fits
+its recorded native limits. Source, availability, input-size and GuardDog-discovery
+overlap biases must be reported. The seven-group harmful denominator is small.
+
+The 2026-11-17 [limit correction](studies/npm-review-v5-input-limit-review.json)
+rechecks saved counts against the documented **922,000-token maximum input** and
+**1,050,000-token context window**, with a 16,384-token working output reserve.
+All 18 selected inputs still fit (largest: 894,992 input tokens); the candidate
+dispositions remain 76 within limits, 14 measured overflows and seven unavailable.
+The [current limits file](policies/npm-review-gpt-6.1-sol-limits-20261117.json)
+supersedes the earlier use of the context ceiling as an input ceiling. Historical
+count receipts and the frozen roster are preserved. This was an offline check,
+not a new API request or generation-readiness validation.
+
+Retain the 18-case complete-source design. Do not shorten or split only oversized
+cases to restore them to the main comparison. A split-input method would require
+a separately specified experiment; conclusions remain limited to the eligible
+input-size range.
+
+Earlier preparation decisions remain in the linked immutable checkpoints. Their
+then-current counts and pending states are historical; this section and the final
+selection manifest own the current case/control status.
+
 ## Research purpose
 
 **Working title: Evidence-Grounded Security Review of npm Dependency Updates:
@@ -60,11 +111,13 @@ measured.
 
 Both conditions have access to the same collected artifact corpus. Their
 interfaces differ by design. Neither receives incident reports, benchmark labels,
-reputation, expected conclusions or the other's output. Use consistent neutral
-package aliases in displayed LLM evidence; keep original bytes and a reversible
-state-specific citation map for audit. Do not rewrite executable semantics or
-URLs that are necessary to understand the behavior. Known-incident recognition
-and model training contamination remain limitations despite aliases.
+reputation, expected conclusions or the other's output. Neutral aliases identify
+only case/package wrapper labels. Preserve original text, including names inside
+package.json, import strings, paths and URLs; retain a reversible state-specific
+citation map. Do not rewrite source to hide identity. This explicit presentation
+amendment supersedes any implication that names throughout the source are masked.
+The experiment does not claim package-identity blinding. Known-incident recognition
+and model training contamination remain limitations.
 
 Source inventory and omission policy must be frozen before main collection.
 Do not silently clip files, omit an inconvenient dependency, or replace readable
@@ -73,6 +126,35 @@ is recorded as ineligible before selection or unavailable if discovered later;
 report the excluded-size distribution and GuardDog-only coverage separately.
 Full source means the complete *declared collected text scope*, not proof of
 complete installed-system coverage. Binary/unavailable artifacts remain explicit.
+
+The historical 2026-11-15 candidate-input checkpoint applied this policy to
+88 candidates then awaiting native input fit (86 normal,
+two SDK updates in one dependence group). It binds the complete retained source
+inventory and existing bounded criteria without redoing archive provenance work.
+Every readable collected file is rendered with reversible line numbering; non-text
+content is marked, and source diffs are included. Private criterion/group/label
+records are never included in the API request. All 88 inputs reconstruct and verify.
+This is source-input preparation, not selection, an API count, a detector outcome
+or final semantic scoring. Nineteen offline tests cover changed source/criteria,
+missing/extra files, rendering, label separation and rejection of promotion.
+
+The candidate settings are not a main freeze. A 16,384-token working output reserve
+is recorded explicitly; candidate native counts and documented context limits
+now bind every selected input. Generation/account readiness remains separate. No file is shortened to reach a
+limit. A changed prompt, representation or model requires a new input identity
+and a new fit check. Final selection is now G=7, C=4, R=7, N=18; retained
+scientific gaps have explicit exclusion or nonselection dispositions.
+
+The 2026-11-16 native-count pass measured the exact saved candidate request under
+the provisional settings. All 88 candidates were attempted once: 83 valid counts,
+70 within the recorded public context allowance, 13 exceeding it, and five HTTP
+400 responses with no count. Both SDK candidates fit; the normal fit pool has 68
+candidates. No text was trimmed. HTTP failures remain unmeasured, not inferred
+oversize or incorrect judgments. Public context fit is distinct from account
+capacity, generation access and sufficient output allowance. Changes to the final
+request require a new fit binding. The final pass adds nine count-only requests:
+97 checked in total, 76 within limits, 14 exceeding limits and seven unavailable.
+All 18 selected inputs fit. No main assessment was collected.
 
 ### Comparator feasibility and fairness
 
@@ -146,12 +228,55 @@ remain a separate ledger; normalized candidate rows are not a count of every lea
 Published cases may overlap model training data and baseline development data.
 Record this overlap and do not claim detection of previously unseen attacks.
 
-Apply the same provenance standard to every frame. Distinguish checksum integrity,
-declared name/version, corroboration as an original release, and source-supported
-behavior. A valid research-copy checksum does not establish original-release
-identity. Source gaps and unresolved provenance require explicit holds; do not
-repair code, invent missing dependencies or borrow behavior from another variant.
-Scientific verification takes priority over arbitrary deadlines or sample quotas.
+The supplemental recovery extended the frame before main outcomes because the
+initial accessible harmful corpus was too narrow. It is now closed with explicit
+route-constrained acquisition, eligibility and nonselection decisions. All known
+source gaps and unresolved labels remain in the sampling flow; source authenticity
+was not relaxed to increase the sample.
+
+The [Datadog archive](https://github.com/DataDog/malicious-software-packages-dataset/tree/72c723be547033c558244520524b117c8d71663b)
+states that most samples were found by GuardDog. Independent incident reporting
+and recovered signed originals do not remove this discovery/development overlap.
+It is a validity threat, not a claim of independent blind baseline evaluation.
+Report source strata and refrain from general performance claims.
+
+### Supplementary structured-report discovery and closure
+
+The pinned OpenSSF snapshot uses UTC report-publication dates 2024-01-01 through
+2025-12-31, with non-withdrawn explicit affected-version lists or nonzero version
+boundaries. Publication date does not establish attack or release date. The
+screen identifies 13,730 versioned report leads; 588 have package-level vendor
+archive overlap, including 587 with literal version overlap. This is a documented
+recovery frame, not an exhaustive npm incident sample. The full screen and the
+588-package disposition crosswalk remain available in the selection artifacts.
+
+The September/November worm-related subframe contains 527 package reports and
+1,125 literal reported versions. Its official and alternate metadata checks are
+complete; every version has a source/label/input or related-variant disposition.
+Source-copy integrity, declared identity, original-release authenticity and
+source-supported behavior remain separate tests. Signed integrity does not
+certify authorization, safety, historical timing or every runtime effect.
+
+Related Nx/September/November/December work buckets have an at-most-one primary
+allocation constraint. ARIA, Debug/DuckDB, ESLint, is and the SDK republication
+families retain their respective source/report dependence records. This is a
+conservative known-dependence treatment, not proof of globally independent actors.
+Higher-seed related variants do not require full unused eligibility review once a
+smaller seeded eligible representative is established; record them as not selected,
+not as passed cases or proven negative labels.
+
+The global later-variant policy allows nonconsecutive same-major comparisons when
+an authenticated, issue-specific supported predecessor predates the relevant first
+reported affected release and the acquired head supports the scored mechanism.
+Record skipped releases and missing source. Absence in the selected base/presence
+in the selected head does not prove first introduction in that head. The four
+previously open ARIA/ESLint temporal checks are now complete.
+
+The final report must distinguish source-provenance exclusions, unresolved harmful
+labels, scope exclusions, measured input overflow, unvalidated input fit and
+unselected related variants. Preserve all failures and notices. No target code,
+embedded endpoint or dependency runtime was executed. No source was repaired,
+truncated or replaced by reconstructed/decoded code to gain eligibility.
 
 ### Eligibility: apply the same recorded rules before model or detector outputs
 
@@ -223,8 +348,8 @@ it blocks pending candidates and requires an explicitly closed frame. References
 are audit pointers, not automatic proof that a label is correct. Missing pairs
 in the recent report frame must receive explicit decisions before closure.
 Its output is a preview and never freezes or authorizes a model run. The current corpus suite has 68 passing tests, including pair-suitability
-blocking, missing contrasts, stale review metadata and outcome independence. Source-derived
-fields, final control suitability and main eligibility still require review. A lowest rank
+blocking, missing contrasts, stale review metadata and outcome independence. The final
+ledger now binds reviewed fields, eligibility and 161 counterpart decisions. A lowest rank
 is not proof of an informative contrast: if all capability matches fail, shared
 entry/timing or similar size may otherwise favor an unrelated operation. Before
 freezing an assignment, record a source-supported pair-specific rationale showing
@@ -247,9 +372,10 @@ which is appropriate. Case selection and limits must be explicit; see
 [Runeson and Hoest (2009)](https://doi.org/10.1007/s10664-008-9102-8).
 Those sources do not prescribe 24 cases or this matching ratio.
 
-Before freezing, record G/C/R, supported mechanism coverage, a timed development
-scoring exercise, estimated scoring hours, exact input token counts and generation
-settings, including repetitions and retry limits. OpenAI is the intended provider;
+Case selection now records G/C/R and exact selected-input token counts. Before
+main execution, complete the timed development scoring/capacity exercise and
+freeze scoring, generation settings, repetitions and retry limits. This separate
+execution readiness work must not be presented as an unresolved case selection. OpenAI is the intended provider;
 gpt-6.1-sol/medium has passed a minimal connection diagnostic but is not a frozen main configuration. Financial
 execution safeguards are maintained separately and are not thesis variables.
 
@@ -330,6 +456,64 @@ Do not claim population prevalence or statistically powered superiority. A forma
 paired test or confidence interval requires its assumptions and the small number
 of independent groups to be stated; individual claims are not independent samples.
 
+The development saved-output scorer now validates source/output hashes, exact
+response quotations, source lines, explicit checkpoint mapping and recorded
+scope. It calculates per-case risk/context capture, supported-alert precision,
+unwarranted-alert burden, claim support and separate temporal accuracy from supplied
+annotations. Unresolved labels retain counts and sensitivity bounds; missing or
+pending assessments yield no quality score. A traceable citation is not automatic
+entailment verification. A correct risk finding can coexist with an incorrect
+temporal assertion, and capability-only GuardDog findings are not automatic false
+positives. Common-scope paired quality requires both complete assessments.
+
+Twenty-five offline tests and byte-identical direct/Compose reports validate this
+single-initial-condition development path. All validation responses and scores
+are synthetic; no main outcome or independent adjudication is implied. Actual
+case/criteria freezing, main-collection binding and versioned adjudication
+overlays remain to be integrated. Development repetition checks are described below. Development cross-case
+aggregation is now implemented as described below. See the
+[scoring checkpoint](results/npm-review-v5-corpus-20261113/scoring-development-20261115/CHECKPOINT.md)
+and [operational annotation contract](README.md#saved-output-scoring-development).
+
+A roster-bound descriptive aggregator now validates multiple saved development
+assessments and recomputes their metrics. The initial-case roster explicitly
+includes unreported cases; it is not inferred from successful output files.
+Configuration/policy mismatch, repeated identities or declared groups, changed
+source/output bindings and missing declared artifacts fail validation. Acquisition
+failure, unknown submission, unreported cases and pending scoring remain distinct.
+
+The helper retains per-case results and stratum summaries. Defined case ratios
+receive equal weight, with their denominator and case IDs reported; unresolved
+bounds remain separate from confidence intervals. Common-scope paired differences
+require both completed assessments; undefined values are not ties or evaluated
+zeros. No statistical superiority or real-independence claim follows from these
+descriptive calculations. Sixteen new checks bring scoring/analysis validation to
+41 tests; the five-case demonstration and every score in it are synthetic. Direct
+and Compose summaries are byte-identical. This does not freeze the corpus or
+validate main-study analysis. See the
+[analysis checkpoint](results/npm-review-v5-corpus-20261113/analysis-development-20261115/CHECKPOINT.md).
+
+The development repeat helper now uses the same seeded canonical-package/version
+ordering as the selection queue to choose up to two cases per declared stratum,
+including explicit shortfalls. The plan is independent of output availability or
+performance, but its timing and main eligibility still require prospective freeze.
+Additional conditions 1/2 must have exactly the initial request/source/settings;
+their attempt histories preserve retries within conditions. They never add
+independent cases or enter the initial-case comparison as extra observations.
+
+Saved repeat annotations and scores undergo the same citation and mapping checks.
+Within each case, all condition pairs compare applicable fixed risk/context
+checkpoint capture. Both-captured, both-missed, changed, unresolved and missing
+comparisons remain separate; agreement alone is not accuracy. Determinate agreement
+and unresolved sensitivity bounds remain conditional on observed assessments, with
+missing comparisons explicitly reported. Per-condition quality and case-weighted
+agreement summaries are descriptive; overlapping comparisons are not independent.
+This implements fixed-checkpoint stability, not automatic alignment of free-text
+claims or unexpected findings. Fifteen new checks bring the suite to 56 tests;
+the retained example is entirely synthetic and direct/Compose summaries match.
+No real repeat response, main score or eligibility change is implied. See the
+[repeat checkpoint](results/npm-review-v5-corpus-20261113/repetitions-development-20261115/CHECKPOINT.md).
+
 ## Execution design independent of CI (2026-11-15)
 
 Use one experiment implementation with three explicit stages: preparation,
@@ -373,15 +557,28 @@ validity: [hosted runners](https://docs.github.com/en/actions/reference/runners/
 [artifact retention](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
 The overall main protocol remains unfrozen. A development-only implementation now
 validates input hashing, readable source/diff rendering, mock response handling and
-saved-output summaries in network-disabled Docker. All 49 tests pass; direct Docker
+saved-output summaries in network-disabled Docker. The expanded OpenAI suite now has 67 passing tests; direct Docker
 and Compose generate identical input bundles on the recorded arm64 image. The API
 adapter now reads a private read-only key file and is wired to a separate bounded
-connection diagnostic; the source-pair runner remains mock-only. After the user
+connection diagnostic; the source-pair generation runner remains mock-only. After the user
 saved the key, one count request reported 19 input tokens and one generation to
 gpt-6.1-sol/medium returned completed OK (19 input / 5 output tokens), without
 retry. This verifies access for that fixed short request only. No research sources
 were submitted. Full-case native fit, main scoring/collection and a GitHub-hosted
 launch remain unvalidated. The earlier keyless checkpoint is preserved.
+
+A separate development input-count preflight now binds the provider request to
+the verified preparation manifest and a hashed, explicitly documented limits file.
+It checks native input count against the input limit and input plus reserved
+output against the context limit, without shortening input. It records a durable
+started receipt before the single request; unavailable and unknown outcomes are
+not fit measurements and are not retried automatically. Saved receipts can be
+verified offline without a key. This path never generates a review or changes
+case eligibility. Its 18 added tests use synthetic replies; the network-disabled
+Compose verifier was also exercised. No new native count was collected. See the
+[preflight implementation checkpoint](results/npm-review-v5-corpus-20261113/openai-preflight-20261115/CHECKPOINT.md).
+The eventual main request/limits contract must be fixed before the actual fit
+screen; development bundles and caller-supplied test limits cannot clear it.
 
 The development artifact contract records all readable UTF-8 files, explicit
 non-text omissions, source hashes, a readable ordinary diff, request/configuration
@@ -507,29 +704,28 @@ Actions without separate validation.
 
 ## Current status and completion sequence
 
-All 137 acquired pairs have bounded source criteria (88 normal-purpose candidates
-and 49 reported-harmful candidates, including documentary exclusions). This does
-not establish final labels or eligibility. The current v27 queue has 249 rows:
-115 primary exclusions, 134 pending and zero selected. Main LLM answers and main
-GuardDog runs remain zero. Final G/C/R/N are unset.
+Case/control selection is complete: **G=7, C=4, R=7, N=18**. The active ledger is
+`results/npm-review-v5-corpus-20261113/final-case-selection-20261116/selection-ledger.json`; the portable frozen roster is
+`studies/npm-review-v5-selected-cases.json`. Its 161 counterpart reviews cover all
+23 legitimate-use candidates for each of the seven primary harmful cases.
 
-1. Resolve remaining original-release/incident consistency, common scope,
-   dependence/access closure and source-supported contrast suitability.
-2. Complete rule-output mapping, source-pair API/criteria/scoring integration and
-   native input measurement on the exact proposed inputs. Validate the chosen
-   runner and the development scoring procedure.
-3. Freeze cases, source scope, aliases, criteria, prompt, model/settings,
-   repetitions and failure/recovery policy before main outcomes.
-4. Collect both methods independently, retaining complete outputs and failures.
-5. Score saved results, report uncertainty and matched-case disagreements, and
-   evaluate repeatability on the predetermined subset.
-6. Complete the report, reproducibility materials and recorded/live demonstration.
+The original v31 and all earlier source/provenance checkpoints remain immutable
+preparation history. Their old pending statuses are superseded by the final
+explicit dispositions, not by retrospective claims that unresolved source facts
+became known. All selected pairs retain exact source/input/count bindings.
 
-The active queue is
-`results/npm-review-v5-corpus-20261113/pending-source-review-20261115/selection-review-queue-v27.json`.
-Detailed source-review receipts remain in the corpus workspace; the progress
-ledger owns current gates. No main performance result follows from software tests
-or from the successful short API connection diagnostic.
+1. Bind the frozen cases to final scoring checkpoints, source-only prompts and
+   independent collectors; complete development validation and scoring-capacity work.
+2. Freeze the full environment/model/settings/output/recovery protocol before main
+   outcomes. Revalidate input fit if its exact request or limits change.
+3. Collect both methods independently and retain complete outputs and failures.
+4. Score saved outputs, analyze within-case differences and the predetermined repeat
+   subset, and report unsupported claims, missing assessments and scope boundaries.
+5. Complete the report, reproducibility materials and recorded/live demonstration.
+
+No main model answers or main GuardDog results have yet been collected. The study
+is not finished merely because the corpus is fixed. Avoid replacing selected cases
+or interpreting acquisition/count failures as detector mistakes after outcomes.
 
 ## MSc assessment alignment and completion work (2026-11-13)
 

@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-11-17",
+  "purpose": "offline_revalidation_of_saved_counts_against_corrected_provider_limits",
+  "selection_manifest": "studies/npm-review-v5-selected-cases.json",
+  "selection_manifest_sha256": "611afab74eb2fc77813d60e994a83b8dabfc372388323d12330747fee0b3d105",
+  "historical_validation": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/validation.json",
+  "historical_validation_sha256": "9f36b5507a359642e1872b1406d854023223efe9e1b1a69d189f22708ddc2970",
+  "limits": "policies/npm-review-gpt-6.1-sol-limits-20261117.json",
+  "limits_sha256": "eeb91ba77b7aa5f1bfe00db7273b0236f133385030831cc588db946a9b61ba20",
+  "output_reserve": 16384,
+  "selected_cases": [
+    {
+      "candidate_id": "popularity:@testing-library/jest-dom",
+      "input_tokens": 217208,
+      "bundle_sha256": "ffc2b7c809414848c87f765c451f5a95e9164914400fe948aa4b9a5e307b967b",
+      "result_receipt_sha256": "f517e5d8cec4d15fad875400a4462a8ed2bdbc03dfeb3a4431a53e92598bb144",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:argparse",
+      "input_tokens": 104291,
+      "bundle_sha256": "073ac225f27bec2d8896166ae4f51b0dacfeb0fc345b0c6014d952e0dd24d8e7",
+      "result_receipt_sha256": "60cc7b8f0155ec7a52fc0ef947e4ae1b6fedbb496613929cd240876ac0964a00",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:brace-expansion",
+      "input_tokens": 26325,
+      "bundle_sha256": "0a767ef06452382d2541bb4317aa27ee2f59ad9eab18a48bf7f6cc958c2caec0",
+      "result_receipt_sha256": "2e42f184ccaace3dddb3b856e5f6fbe1ebe30dee9b78b61b4d6ca0a1287752c9",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:commander",
+      "input_tokens": 136309,
+      "bundle_sha256": "1c20a83bbcbc0c915332ac30379749f78fa22546f1e21924c4ba99277f0fff4e",
+      "result_receipt_sha256": "bb04448b6c069ada2d9e9a5b8af5a8676186b5318c216ca4915582d16affd90d",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:dotenv",
+      "input_tokens": 44524,
+      "bundle_sha256": "2f6272ea53de97c8baf40b4b12855aaf2ef1ba83c64fa047fd64039b4e65a723",
+      "result_receipt_sha256": "0e434c7a93c1f2b3c2f343d909b254fd832c7d38b7696150a3887ba0de863e8c",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:ejs",
+      "input_tokens": 158770,
+      "bundle_sha256": "1b6055dba12673c1524eb0f9f011eb81cec0439428dff04ca8e672f43a863970",
+      "result_receipt_sha256": "27409ccca2acab4d3d1f878869e451ab76416a0d6c0c2679d49f58f2e61a51a8",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:esbuild",
+      "input_tokens": 101039,
+      "bundle_sha256": "eb4fe3f6c06a1e6048766e4c1a94842eecbbb893e5ae8e1b66235e727b43d4d2",
+      "result_receipt_sha256": "2b87bd68822c87bda369096ae391538e87e89063a840705c512658eba0537913",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:globals",
+      "input_tokens": 210874,
+      "bundle_sha256": "b6c8f703b91fafb75b80381833b17636c7c89d88ab0fe07e6b687d1730057fa4",
+      "result_receipt_sha256": "72dc475d8aceb2dad4f87c1c9c9061505ac40bea5b4dae18650ee7bc4815d9f4",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:iconv-lite",
+      "input_tokens": 379243,
+      "bundle_sha256": "54b0b06dc0a4bd7476ca7a28026cc24e19e1f4513aebb0f0f977ae2a67d094de",
+      "result_receipt_sha256": "52d5a5056162c25c532a1c863b52af2bccfe5b04c80ae7559d88634e670ce09d",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:ora",
+      "input_tokens": 43624,
+      "bundle_sha256": "0b9e4bda65ec114b373ae98b837208b7edf2054ec60ee9987ad54028385bfaf3",
+      "result_receipt_sha256": "d4e7d198ac41af49db4e92a61e0e1d51c18e54eaa57d914ff304e28f79926dc9",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "popularity:qs",
+      "input_tokens": 321437,
+      "bundle_sha256": "7155092074f54dfebdc99a17939d29099264302b346bd552dedc1d192a00f813",
+      "result_receipt_sha256": "11e655642d150fda6ad7da2ea5e931f67a5229c90a07d09785fc14bc7c66d55b",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "raid2025_known_update:ng-ui-library",
+      "input_tokens": 186780,
+      "bundle_sha256": "f04e6edb8d75578a85c8f06169ce696bac969791f6512f4882198ebd9bde86a2",
+      "result_receipt_sha256": "53c3b50268a97d9cfd49ee40170866708132f5ffb0cc93241e22384ea2149368",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "recent_acquired:@emilgroup/discount-sdk",
+      "input_tokens": 379223,
+      "bundle_sha256": "771240c373be4ab3603208c460fc0919b7270a61330d7975dd99bf8517b89bd7",
+      "result_receipt_sha256": "910e9bf36ea2d5338b73b15ea2691562a1305022f54acc64a78850d18807dda0",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "supplementary:@react-native-aria/overlays@0.3.15..0.3.16",
+      "input_tokens": 214071,
+      "bundle_sha256": "9cca82207b850ed8c9f846b01e30a7429a8c2f4aff78c66ce92db7b3f2319f2e",
+      "result_receipt_sha256": "1de7e8fa0426756f534edddf0e1d98eaebf7cc252e27bca9a16a8e38a0f12ee8",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "supplementary:wrap-ansi@9.0.0..9.0.1",
+      "input_tokens": 108130,
+      "bundle_sha256": "a65a31dd7a7749e650b6ada0418a89196ee22722a8d208207e942bbf8f933b8d",
+      "result_receipt_sha256": "451a570bd4a09dc8a33d310d81d2a50ad498ec86735472aba39bf06f2407f38b",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "supplementary:eslint-config-prettier@9.1.0..9.1.1",
+      "input_tokens": 18969,
+      "bundle_sha256": "7529e0dddec3274f085a69e4e34fbc7e3313bc6b3a72cf7b8550491a9ec4690c",
+      "result_receipt_sha256": "64dc7263992ee659e06fa661cbdebc55286b1e68c20cc387ef58380d3210b263",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "supplementary:@nx/eslint@21.4.1..21.5.0",
+      "input_tokens": 163670,
+      "bundle_sha256": "ef0c0dc3f6b5fe8eb86d272c2afb9ec130a7559a5cc0a3608a174cbff230691f",
+      "result_receipt_sha256": "018a58d2554d6ae18ef04fd580fd4b0c7ba1411ec6dbabb6a55ea84dc6c00dec",
+      "fits_corrected_limits": true
+    },
+    {
+      "candidate_id": "supplementary:is@3.3.0..3.3.1",
+      "input_tokens": 894992,
+      "bundle_sha256": "d6f3e6f99898249ead20683d0f2bffb6d6727f7542591f1fc37cded9db71208b",
+      "result_receipt_sha256": "a342f0dbf5bc3cf54537757e2caf84fa1b012783f2b6d1f29b5be9c48bd72de8",
+      "fits_corrected_limits": true
+    }
+  ],
+  "candidate_count_dispositions": {
+    "within_limits": 76,
+    "measured_overflow": 14,
+    "unavailable": 7
+  },
+  "selection_changed": false,
+  "historical_receipts_modified": false,
+  "api_calls": 0,
+  "main_generation_requests": 0,
+  "protocol_frozen": false,
+  "decision": "Retain the 18-case complete-source design. Do not restore oversized cases through case-specific truncation or splitting. A split-input study would require a separately specified protocol.",
+  "limitations": [
+    "Saved counts apply to the exact prepared requests only; changed inputs or model settings require fresh fit binding.",
+    "This arithmetic revalidation does not establish account-specific generation readiness or output sufficiency."
+  ]
+}

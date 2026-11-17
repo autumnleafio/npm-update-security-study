@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "model": "gpt-6.1-sol",
+  "input_limit": 922000,
+  "context_limit": 1050000,
+  "reference": "https://developers.openai.com/api/docs/models/gpt-6.1-sol.md (checked 2026-11-17 JST: maximum input 922,000; context window 1,050,000)"
+}

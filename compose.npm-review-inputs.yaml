@@ -1,0 +1,50 @@
+# Candidate source preparation only. No API credentials, network or target execution.
+x-runtime: &runtime
+  image: ${NPM_REVIEW_PYTHON_IMAGE:?Set a verified immutable Python 3.11 image reference}
+  pull_policy: never
+  network_mode: none
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+  mem_limit: 1g
+  cpus: 1
+  user: "${NPM_REVIEW_UID:-1000}:${NPM_REVIEW_GID:-1000}"
+  environment:
+    PYTHONDONTWRITEBYTECODE: '1'
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=128m
+  working_dir: /evaluation
+services:
+  tests:
+    <<: *runtime
+    entrypoint: [python, -m, unittest, discover, -s, tests/inputs, -v]
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - ./policies:/evaluation/policies:ro
+      - ./tests:/evaluation/tests:ro
+  prepare:
+    <<: *runtime
+    entrypoint: [python, /evaluation/scripts/npm_review_inputs.py, prepare]
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - ./policies:/evaluation/policies:ro
+      - type: bind
+        source: ${NPM_REVIEW_INPUT_SOURCE:-./results}
+        target: /input
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${NPM_REVIEW_INPUT_OUTPUT:-./results}
+        target: /output
+        bind: {create_host_path: false}
+  verify:
+    <<: *runtime
+    entrypoint: [python, /evaluation/scripts/npm_review_inputs.py, verify]
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - type: bind
+        source: ${NPM_REVIEW_INPUT_SOURCE:-./results}
+        target: /input
+        read_only: true
+        bind: {create_host_path: false}

@@ -55,98 +55,41 @@ source inventory, all 137 pairs and case eligibility are unchanged by retirement
 - Financial analysis is excluded from the thesis; operational controls remain
   separate. Preserve technical limits and actual exclusions accurately.
 
-## Current source checkpoint
+## Current selection and continuation
 
-Continue from `results/npm-review-v5-corpus-20261113/pending-source-review-20261115/selection-review-queue-v27.json`.
-All 137 acquired pairs now have bounded source criteria:
-88 normal and 49 reported-harmful candidates, including documentary exclusions.
-The new 35 criteria complete the previously pending source-criterion pass; they
-do not establish original-release authenticity, independent groups, exhaustive
-semantic validation or final incident labels. The 249 normalized rows remain
-115 excluded, 134 pending and zero selected. The separate recent-report frame is
-unchanged; 249 is not a count of every report lead.
+Case/control selection is complete and frozen in
+`studies/npm-review-v5-selected-cases.json`: G=7, C=4, R=7, N=18.
+Continue from `results/npm-review-v5-corpus-20261113/final-case-selection-20261116/CHECKPOINT.md` and the two maintained ledgers' current_work.
+The final selection ledger has 326 rows, 76 eligible candidates, 18 selected and
+zero pending primary-selection decisions. Separate public-report and worm-version
+ledgers are different units. Historical checkpoint pending counts are immutable
+history, not instructions to repeat completed acquisition or reopen the corpus.
 
-The latest review verified 4,749 file states across 35 pairs and retained all
-diffs. All 111 changed JavaScript states parse; 59 insertion contexts and 14
-fixed-character-table variants are recorded without target execution. Literal
-decoding is an audit view only: model/detector source bytes are not rewritten.
-Main/root entry, alternative browser distributions and evaluation of a specific
-artifact are distinct. Strict contexts can reject undeclared assignments; a
-parent module's strict directive does not propagate into a separately required
-CommonJS child. Parsing and syntax location are not runtime observations.
+Preserve all original source/label/entry qualifications. Forty-three historical
+provenance holds, Rxap/studio ambiguity, TypeScript's native-implementation boundary,
+Toptal manifest-only scope, input-limit failures and related-variant nonselection
+have explicit current dispositions. Unresolved truth is not a benign verdict.
+HTTP 400 count failures are unvalidated fit, never measured overflow. Do not retry
+unchanged failures, silently shorten inputs or replace a case after seeing results.
 
-Nine cases retain the incomplete-outbound-path hold. Their added form/cookie
-collection regions call an empty sender or construct values without an outbound
-use. The same-page fetch and bundled jQuery capabilities do not establish that
-those values are exfiltrated. Do not reconstruct missing code, borrow another
-variant's destination or label the entire package benign. Other browser variants
-contain explicit prefetch/form-action data paths, conditional on their guards
-and environment. CSP string checks are not a verified policy bypass; prefetch
-does not guarantee transmission. PM-controls also has a May 31, 2018 date guard.
+All 18 selected inputs have exact native-count receipts. Selected sources remain
+original; audit decodes, incident labels and expected answers are not tool inputs.
+The is and ESLint inner/opaque payload limitations, ng-ui-library strict-mode and
+resolver boundaries, ARIA dependencies and all source-specific activation conditions
+remain in their bound criteria. Node resolve-only checks did not execute target code.
+The reported Nx/September/November/December component allows at most one primary.
+Preserve fixed seed, matcher and distinct control projects; missing legitimate-use
+counterparts for wrap-ansi, SDK republication and ng-ui-library are deliberate.
 
-Getcookies now has an explicit missing-required-base-harness hold. Its unchanged
-index requires test/harness.js, absent from the saved base and added in the head.
-The head harness contains request-header-controlled buffering and delayed VM
-evaluation; the test path is not proof of test-only activation. Leetlog's source
-supports attempted SSH authorization-file modification, not successful login;
-its educational-origin qualification remains. Rpc-websocket's new hook/socket/
-shell path is source-supported, but its predecessor/report disagreement remains.
+Use `policies/npm-review-gpt-6.1-sol-limits-20261117.json` for prospective fit:
+922,000 input tokens and 1,050,000 total context tokens. The offline review in
+`studies/npm-review-v5-input-limit-review.json` confirms unchanged selection
+and count dispositions. Preserve the historical limits and count receipts.
+Do not split or shorten oversized cases to add them to this main experiment.
 
-Stream-combine uses the already recovered exact registry base supplement. Its
-inserted CoffeeScript-file region matches the existing four-member form-harvester
-source group after documented whitespace normalization; it is added as a fifth
-member under the same at-most-one constraint. This is conservative dependence,
-not attacker attribution or compiled equivalence. Its shipped JavaScript path is
-reviewed separately. Existing group constraints remain; grouping is not closed.
-
-Thirty-five criteria checks advance; no other positive eligibility gate is
-cleared. All 45 original-release holds remain. The earlier 299 pair assessments
-(13 suitable, 280 unsuitable, six date-fns pending) are unchanged and cover only
-the preceding subset. Suitability for the new criteria is not yet reviewed.
-The matching helper still blocks incomplete eligibility/pair reviews and does
-not assign controls, clear missing contrasts, freeze the protocol or permit runs.
-
-Keep the v26 coa/rc batch-scope exclusions and the earlier Cline manifest-scope
-exclusion as documentary examples, not detector misses. UA mixed shell/batch
-scope, lru-cache missing-entry and TypeScript native-implementation holds remain.
-Pinned GuardDog path visitation spans 55 rules, with rule-specific JSON handling;
-visitation is not detection. Do not relocate files or narrow checkpoints to fit
-the baseline. Preserve the fixed package-root layout and all earlier records.
-
-The study concerns source-based findings and grounded explanations for npm
-version updates; PR execution and reviewer intervention are not measured factors.
-Base/head temporal accuracy remains. Preparation freezes evidence/criteria,
-collection accepts that package, and scoring reads saved outputs. Local Docker
-and manual Actions must share the same code/artifact contract; the main runner
-still needs source-pair API and scoring integration. Final G/C/R/N remain unset. Next resolve provenance and
-incident/predecessor consistency, common scope, dependence/access closure and
-control suitability, then full-case OpenAI native input fit and runner checks.
-No main model/detector call or target installation/import/build/execution accompanied the source-review checkpoint. Preserve the current corpus and its provenance records.
-
-## Execution and credentials
-
-Use local Docker for preparation and saved-output analysis. Manual GitHub-hosted
-Actions is optional and must share the same code/artifact contract; validate it
-before using it. No automatic PR triggers, comments, publication or output commits.
-No host package installs or virtual environments. Never install/import/build/run
-target packages or contact URLs found in their source. Keep source parsing isolated.
-Do not change billing or publish third-party source material automatically.
-
-The selected provider is OpenAI. gpt-6.1-sol/medium passed one bounded connection
-diagnostic: 19 native input tokens and a completed OK response (19 input / 5 output
-tokens), with no retry. This is not a main result or proof of full-case fit.
-The source-pair runner is still mock-only; main cases/settings remain unfrozen.
-No successful diagnostic needs automatic resubmission.
-
-The key is outside Git at ~/.config/ai-supply-chain-eval/openai-api-key. Use the
-read-only file mount in compose.npm-review-openai-api.yaml; never print, copy,
-hash into artifacts or embed the credential value in container environment values.
-The credential-check service has no network. Only the explicit connection check
-has API access, with at most one count and one generation request. Keep the
-offline compose services keyless and network-disabled.
-
-The current tests are tests/corpus, tests/guarddog and tests/openai_runner.
-Use pinned cached Docker images and network-disabled tests. Do not confuse test
-success, source parsing, path visitation or minimal API access with main validity.
-Keep runtime artifacts and acquisition data in ignored results/. Preserve exact
-implementation/source hashes, failures and omissions for the current study.
+Next bind the frozen roster to main collection/scoring, finish development/scoring-
+capacity validation and freeze the full protocol before main outcomes. Case freeze
+is separate from protocol freeze: no main generation or baseline run occurred in
+selection. Any exact input/model-limit change requires prospective fit validation.
+Keep source data private until distribution rights/notice handling are checked.
+No obsolete scanner, fixture repository or prior experiment needs restoration.

@@ -1,0 +1,64 @@
+# Candidate input counting only; no generation service or target execution.
+x-runtime: &runtime
+  image: ${NPM_REVIEW_PYTHON_IMAGE:?Set a verified immutable Python 3.11 image reference}
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+  mem_limit: 1g
+  cpus: 1
+  user: "${NPM_REVIEW_UID:-1000}:${NPM_REVIEW_GID:-1000}"
+  environment:
+    PYTHONDONTWRITEBYTECODE: '1'
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=128m
+  working_dir: /evaluation
+  entrypoint: [python, /evaluation/scripts/npm_review_candidate_preflight.py]
+
+x-bundle: &bundle
+  type: bind
+  source: ${NPM_REVIEW_CANDIDATE_BUNDLE:?Set an existing prepared candidate bundle}
+  target: /bundle
+  read_only: true
+  bind: {create_host_path: false}
+
+x-limits: &limits
+  type: bind
+  source: ${NPM_REVIEW_CANDIDATE_LIMITS:?Set an existing documented limits JSON file}
+  target: /limits.json
+  read_only: true
+  bind: {create_host_path: false}
+
+x-output: &output
+  type: bind
+  source: ${NPM_REVIEW_CANDIDATE_OUTPUT:?Set an existing preflight output parent}
+  target: /output
+  bind: {create_host_path: false}
+
+services:
+  input-count:
+    <<: *runtime
+    profiles: [api]
+    environment:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - *bundle
+      - *limits
+      - *output
+      - type: bind
+        source: ${NPM_REVIEW_OPENAI_KEY_FILE:-/nonexistent/npm-review-no-key}
+        target: /run/secrets/openai_api_key
+        read_only: true
+        bind: {create_host_path: false}
+  verify:
+    <<: *runtime
+    network_mode: none
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - *bundle
+      - *limits
+      - <<: *output
+        read_only: true

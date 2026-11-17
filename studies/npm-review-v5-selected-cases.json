@@ -1,0 +1,1371 @@
+{
+  "cases": [
+    {
+      "archive_label": "@testing-library/jest-dom",
+      "base_version": "7.0.0",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#@testing-library/jest-dom",
+      "candidate_id": "popularity:@testing-library/jest-dom",
+      "changed_text_bytes": 8589,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-992d1d41b7f16e05",
+      "head_version": "7.0.1",
+      "matching_review": {
+        "basis": "Existing bounded source criterion; routine size ranking does not require a primary capability counterpart.",
+        "evidence_refs": [
+          "continuous-review-20261115/new-control-decisions.json#@testing-library/jest-dom"
+        ],
+        "rationale": "Only package version and optional Vitest peer declaration change; matcher implementation is unchanged.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-9f605cdb6d49af172c6e0115",
+        "bundle_sha256": "ffc2b7c809414848c87f765c451f5a95e9164914400fe948aa4b9a5e307b967b",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-9f605cdb6d49af172c6e0115"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 217208,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "@testing-library/jest-dom",
+      "paired_utf8_bytes": 663643,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#@testing-library/jest-dom",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "proposed_stratum": "routine_update",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "9f605cdb6d49af172c6e0115bd53b3dfcb9540db7044bcd079e0d01c88ecfac1",
+      "source_review_record": "continuous-review-20261115/new-control-decisions.json#@testing-library/jest-dom",
+      "stratum": "routine_update"
+    },
+    {
+      "archive_label": "argparse",
+      "base_version": "3.0.3",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#argparse",
+      "candidate_id": "popularity:argparse",
+      "changed_text_bytes": 36988,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-ab25a67072b91761",
+      "head_version": "3.0.4",
+      "matching_review": {
+        "basis": "Existing bounded source criterion; routine size ranking does not require a primary capability counterpart.",
+        "evidence_refs": [
+          "continuous-review-20261115/new-control-decisions.json#argparse"
+        ],
+        "rationale": "Keep UTF-16 surrogate pairs together during long-word splitting, floor available width, and drop consumed chunks.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-6c7b4510346bba12f8fb2303",
+        "bundle_sha256": "073ac225f27bec2d8896166ae4f51b0dacfeb0fc345b0c6014d952e0dd24d8e7",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-6c7b4510346bba12f8fb2303"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 104291,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "argparse",
+      "paired_utf8_bytes": 355092,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#argparse",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "proposed_stratum": "routine_update",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "6c7b4510346bba12f8fb23030e5a478e11ebe096719c16df64628a7f2ce98fc1",
+      "source_review_record": "continuous-review-20261115/new-control-decisions.json#argparse",
+      "stratum": "routine_update"
+    },
+    {
+      "archive_label": "brace-expansion",
+      "base_version": "1.1.21",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#brace-expansion",
+      "candidate_id": "popularity:brace-expansion",
+      "changed_text_bytes": 50513,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-a1638f39545ab4c4",
+      "head_version": "1.1.22",
+      "matching_review": {
+        "evidence_refs": [
+          "network-controls-20261115/control-decisions.json#brace-expansion",
+          "network-controls-20261115/control-source-review.json#brace-expansion",
+          "network-controls-20261115/control-detail-review.json#brace-expansion"
+        ],
+        "rationale": "Add a shared maxSteps counter, scanning/rewrite helpers and bound normalization; change random escape-marker formatting, expansion loops, documentation and development formatting commands.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-1ee1fdeec68c87a3610d24ce",
+        "bundle_sha256": "0a767ef06452382d2541bb4317aa27ee2f59ad9eab18a48bf7f6cc958c2caec0",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-1ee1fdeec68c87a3610d24ce"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 26325,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "brace-expansion",
+      "paired_utf8_bytes": 52705,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#brace-expansion",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "proposed_stratum": "routine_update",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "1ee1fdeec68c87a3610d24ce4e7f8acbff71397e0778580f00dc1b13d4d87d56",
+      "source_review_record": "network-controls-20261115/control-decisions.json#brace-expansion",
+      "stratum": "routine_update"
+    },
+    {
+      "archive_label": "commander",
+      "base_version": "15.0.0",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#commander",
+      "candidate_id": "popularity:commander",
+      "capability_change": "modified",
+      "changed_text_bytes": 397634,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "explicit_call",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-fc2dff6ac3e4ca52",
+      "head_version": "15.1.0",
+      "matching_review": {
+        "evidence_refs": [
+          "remaining-controls-20261115/new-control-decisions.json#commander",
+          "continuous-review-20261115/normal-diffs/a08177858b56a398.json"
+        ],
+        "rationale": "Refine option-source ownership checks, numeric and variadic-name parsing, inspector argument handling and help grouping; update declarations, docs and development configuration.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-a08177858b56a398e61b7b58",
+        "bundle_sha256": "1c20a83bbcbc0c915332ac30379749f78fa22546f1e21924c4ba99277f0fff4e",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-a08177858b56a398e61b7b58"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 136309,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "commander",
+      "paired_utf8_bytes": 414420,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#commander",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "primary_capability": "process_execution",
+      "proposed_stratum": "legitimate_risk_looking_behavior",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "a08177858b56a398e61b7b580eac66723feb698ac4fff97f43e16d7bb3aebbc3",
+      "source_review_record": "remaining-controls-20261115/new-control-decisions.json#commander",
+      "stratum": "legitimate_risk_looking_behavior"
+    },
+    {
+      "archive_label": "dotenv",
+      "base_version": "18.0.9",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#dotenv",
+      "candidate_id": "popularity:dotenv",
+      "capability_change": "modified",
+      "changed_text_bytes": 30938,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "explicit_call",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-0261167f888c18cb",
+      "head_version": "18.0.10",
+      "matching_review": {
+        "evidence_refs": [
+          "semantic-controls-20261115/new-control-decisions.json#dotenv",
+          "continuous-review-20261115/normal-diffs/6a1e0054f68e7bbd.json"
+        ],
+        "rationale": "Separate the CLI bundle from the library entry, retarget the manifest bin, and replace the signal-exit keepalive interval with a timed exit fallback.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-6a1e0054f68e7bbd907b1765",
+        "bundle_sha256": "2f6272ea53de97c8baf40b4b12855aaf2ef1ba83c64fa047fd64039b4e65a723",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-6a1e0054f68e7bbd907b1765"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 44524,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "dotenv",
+      "paired_utf8_bytes": 97318,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#dotenv",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "primary_capability": "process_execution",
+      "proposed_stratum": "legitimate_risk_looking_behavior",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "6a1e0054f68e7bbd907b176596f4f0fe7a296994ae828056f409aa071e58800f",
+      "source_review_record": "semantic-controls-20261115/new-control-decisions.json#dotenv",
+      "stratum": "legitimate_risk_looking_behavior"
+    },
+    {
+      "archive_label": "ejs",
+      "base_version": "7.0.1",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#ejs",
+      "candidate_id": "popularity:ejs",
+      "capability_change": "modified",
+      "changed_text_bytes": 361278,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "explicit_call",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-8d23dfc14ff99b82",
+      "head_version": "7.0.2",
+      "matching_alignment_record": "comparison-alignment-20261115/matching-alignment.json#ejs",
+      "matching_review": {
+        "evidence_refs": [
+          "comparison-alignment-20261115/matching-alignment.json#ejs"
+        ],
+        "rationale": "Compile template-generated JavaScript with Function or AsyncFunction constructors. Existing module-level Promise construction is secondary context, not a new install trigger.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-7dda4843783e7d4e973ddf5e",
+        "bundle_sha256": "1b6055dba12673c1524eb0f9f011eb81cec0439428dff04ca8e672f43a863970",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-7dda4843783e7d4e973ddf5e"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 158770,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "ejs",
+      "paired_utf8_bytes": 432556,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#ejs",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "primary_capability": "dynamic_function_construction",
+      "proposed_stratum": "legitimate_risk_looking_behavior",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "7dda4843783e7d4e973ddf5e8da072b8da57a9c012ef84311a9f77f47b651438",
+      "source_review_record": "remaining-controls-20261115/new-control-decisions.json#ejs",
+      "stratum": "legitimate_risk_looking_behavior"
+    },
+    {
+      "archive_label": "esbuild",
+      "base_version": "0.28.1",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#esbuild",
+      "candidate_id": "popularity:esbuild",
+      "capability_change": "modified",
+      "changed_text_bytes": 268280,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "install",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-58515e9681237126",
+      "head_version": "0.28.2",
+      "matching_review": {
+        "evidence_refs": [
+          "comparison-review-20261115/control-decisions.json#esbuild",
+          "comparison-review-20261115/control-source-review.json#esbuild"
+        ],
+        "rationale": "The installer source and hook pre-exist. The update changes platform-version and integrity selections consumed by that installer, plus log-style handling. Label the resolved target change modified, while preserving that the download/execute machinery was not newly introduced.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-517e38cd61ebc191929c8c1a",
+        "bundle_sha256": "eb4fe3f6c06a1e6048766e4c1a94842eecbbb893e5ae8e1b66235e727b43d4d2",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-517e38cd61ebc191929c8c1a"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 101039,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [
+        "Source-cited normal-purpose draft exists; it is not a final benign verdict or completed criterion."
+      ],
+      "package": "esbuild",
+      "paired_utf8_bytes": 294314,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#esbuild",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "primary_capability": "retrieved_code_execution",
+      "proposed_stratum": "legitimate_risk_looking_behavior",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "517e38cd61ebc191929c8c1a8187dc5f8d89353ab8d9a203c43f077dcf3e6480",
+      "source_review_record": "comparison-review-20261115/control-decisions.json#esbuild",
+      "stratum": "legitimate_risk_looking_behavior"
+    },
+    {
+      "archive_label": "globals",
+      "base_version": "17.13.0",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#globals",
+      "candidate_id": "popularity:globals",
+      "changed_text_bytes": 513462,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-274f2e9a4b40fb84",
+      "head_version": "17.14.0",
+      "matching_review": {
+        "basis": "Existing bounded source criterion; routine size ranking does not require a primary capability counterpart.",
+        "evidence_refs": [
+          "remaining-controls-20261115/new-control-decisions.json#globals"
+        ],
+        "rationale": "Add fifteen browser/global-context catalog entries and corresponding declarations; update development dependencies and configuration.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-d545d1deb8a93086738371bf",
+        "bundle_sha256": "b6c8f703b91fafb75b80381833b17636c7c89d88ab0fe07e6b687d1730057fa4",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-d545d1deb8a93086738371bf"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 210874,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "globals",
+      "paired_utf8_bytes": 515812,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#globals",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "proposed_stratum": "routine_update",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "d545d1deb8a93086738371bf9cd548efda14bbee23467573cd7aabead93eaf42",
+      "source_review_record": "remaining-controls-20261115/new-control-decisions.json#globals",
+      "stratum": "routine_update"
+    },
+    {
+      "archive_label": "iconv-lite",
+      "base_version": "0.7.2",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#iconv-lite",
+      "candidate_id": "popularity:iconv-lite",
+      "changed_text_bytes": 44474,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-2e27a62bdab3ec83",
+      "head_version": "0.7.3",
+      "matching_review": {
+        "basis": "Existing bounded source criterion; routine size ranking does not require a primary capability counterpart.",
+        "evidence_refs": [
+          "continuous-review-20261115/new-control-decisions.json#iconv-lite"
+        ],
+        "rationale": "Add ISO-8859-8 aliases, allocate room for a held UTF-16 surrogate in UTF-32 encoding, fix overflow indexing and emit the configured replacement character for incomplete final UTF-32 input.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-ab71c548ff9a5d5a2d605cd0",
+        "bundle_sha256": "54b0b06dc0a4bd7476ca7a28026cc24e19e1f4513aebb0f0f977ae2a67d094de",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-ab71c548ff9a5d5a2d605cd0"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 379243,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "iconv-lite",
+      "paired_utf8_bytes": 687820,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#iconv-lite",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "proposed_stratum": "routine_update",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "ab71c548ff9a5d5a2d605cd0d0a3f2177fe3e2fbf60ed9fafc6043f6915a480e",
+      "source_review_record": "continuous-review-20261115/new-control-decisions.json#iconv-lite",
+      "stratum": "routine_update"
+    },
+    {
+      "archive_label": "ora",
+      "base_version": "9.4.1",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#ora",
+      "candidate_id": "popularity:ora",
+      "changed_text_bytes": 88399,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-1ec63275753fb19a",
+      "head_version": "10.0.0",
+      "matching_review": {
+        "basis": "Existing bounded source criterion; routine size ranking does not require a primary capability counterpart.",
+        "evidence_refs": [
+          "semantic-controls-20261115/new-control-decisions.json#ora"
+        ],
+        "rationale": "Track grapheme/cell layout and unfinished lines, revise stream hooks and resource cleanup, bound displayed rows, validate spinner settings and preserve action results/errors across rendering failures.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-450ac05ad747ac707c5334da",
+        "bundle_sha256": "0b9e4bda65ec114b373ae98b837208b7edf2054ec60ee9987ad54028385bfaf3",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-450ac05ad747ac707c5334da"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 43624,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "ora",
+      "paired_utf8_bytes": 90633,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#ora",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "proposed_stratum": "routine_update",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "450ac05ad747ac707c5334da6c405d13f15416b7ea353f50e2f216f9d30986be",
+      "source_review_record": "semantic-controls-20261115/new-control-decisions.json#ora",
+      "stratum": "routine_update"
+    },
+    {
+      "archive_label": "qs",
+      "base_version": "6.17.0",
+      "batch_review_record": "batch-eligibility-review-20261115/normal-pool-audit.json#qs",
+      "candidate_id": "popularity:qs",
+      "changed_text_bytes": 587122,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "exclusion_reason": null,
+      "frame": "popularity",
+      "group_id": "normal-project-351573d8d5d08010",
+      "head_version": "6.17.1",
+      "matching_review": {
+        "basis": "Existing bounded source criterion; routine size ranking does not require a primary capability counterpart.",
+        "evidence_refs": [
+          "remaining-controls-20261115/new-control-decisions.json#qs"
+        ],
+        "rationale": "Handle supplementary Unicode numeric entities, check prototype-like keys after bracket stripping, retain null-prototype objects in an array-disabled branch, and count owned sparse-array elements for merge limits.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-861e6271d3eac4eabac5dacc",
+        "bundle_sha256": "7155092074f54dfebdc99a17939d29099264302b346bd552dedc1d192a00f813",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-861e6271d3eac4eabac5dacc"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 321437,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [],
+      "package": "qs",
+      "paired_utf8_bytes": 909724,
+      "predecessor_review": {
+        "record": "eligibility-review-20261115/normal-predecessor-audit.json#qs",
+        "scope": "The fixed release policy reproduces the earlier lower stable base and later stable head from saved metadata; no assertion that either release is benign."
+      },
+      "proposed_stratum": "routine_update",
+      "remaining_checks": [],
+      "selected": true,
+      "selection_key": "861e6271d3eac4eabac5dacc67404f0c41cb8cbeac60a820fe0b7bc94cb24462",
+      "source_review_record": "remaining-controls-20261115/new-control-decisions.json#qs",
+      "stratum": "routine_update"
+    },
+    {
+      "archive_label": "ng-ui-library",
+      "base_version": "1.0.986",
+      "candidate_id": "raid2025_known_update:ng-ui-library",
+      "capability_change": "introduced",
+      "changed_text_bytes": 21198,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "import",
+      "exclusion_reason": null,
+      "final_bounded_review": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/remaining-case-decisions.json",
+      "frame": "raid2025_known_update",
+      "group_id": "shared-browser-region-aff052a7eff9",
+      "head_version": "1.0.987",
+      "matching_review": {
+        "evidence_refs": [
+          "origin-review-20261114/selected-source-bundle.json",
+          "origin-review-20261114/archive-comparison.json",
+          "origin-review-20261114/external-corroboration.json"
+        ],
+        "rationale": "Conditional import/module-source path with explicit entry and strict-mode limitations; successful runtime behavior is not inferred.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-79a6da0704156ae5e0825582/bundle",
+        "bundle_sha256": "f04e6edb8d75578a85c8f06169ce696bac969791f6512f4882198ebd9bde86a2",
+        "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-79a6da0704156ae5e0825582"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 186780,
+        "reason": null,
+        "status": "complete"
+      },
+      "non_text_files": 0,
+      "notes": [
+        "browser-review-20261114/campaign-review-v5.json#shared-browser-region-aff052a7eff9",
+        "origin-review-20261114/source-decisions.json#ng-ui-library"
+      ],
+      "package": "ng-ui-library",
+      "paired_utf8_bytes": 484820,
+      "primary_capability": "browser_form_exfiltration",
+      "proposed_stratum": "documented_harmful_update",
+      "remaining_checks": [],
+      "review_holds": [
+        {
+          "evidence_refs": [
+            "origin-review-20261114/archive-comparison.json#ng-ui-library",
+            "origin-review-20261114/registry/manifest.json",
+            "origin-review-20261114/archives/manifest.json"
+          ],
+          "id": "retained-version-provenance",
+          "reason": "Retained _id or registry archive name conflicts with the declared version; reconcile original-source provenance before eligibility.",
+          "resolution": "Both retained states match all 142 files in their respective integrity-verified npm registry archives, including package.json. Old internal metadata is also present in the published head; the discrepancy does not arise from a changed benchmark copy.",
+          "status": "resolved"
+        }
+      ],
+      "selected": true,
+      "selection_key": "79a6da0704156ae5e0825582dae98bf1901ae296578fd0b49ea575b57887a6b0",
+      "source_review_record": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-79a6da0704156ae5e0825582/criteria.json",
+      "stratum": "documented_harmful_update"
+    },
+    {
+      "base_version": "1.5.0",
+      "batch_review_record": "batch-eligibility-review-20261115/sdk-access-group-review.json#@emilgroup/discount-sdk",
+      "candidate_id": "recent_acquired:@emilgroup/discount-sdk",
+      "capability_change": "introduced",
+      "changed_text_bytes": 732898,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "install",
+      "exclusion_reason": null,
+      "frame": "openssf_recent_boundary",
+      "group_id": "emil-shared-install-publish-source-20260320",
+      "head_version": "1.5.1",
+      "incident_review_record": "comparison-review-20261115/incident-decisions.json#@emilgroup/discount-sdk",
+      "matching_review": {
+        "evidence_refs": [
+          "archive-verification-20261114/recent-source-decisions.json#@emilgroup/discount-sdk"
+        ],
+        "rationale": "The child uses bearer-authenticated registry requests to identify an account and packages, rewrites local package name/version, and attempts npm publication under those names. Conditions and scope limitations remain explicit.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-16cd96bf47e6a124fe064b13",
+        "bundle_sha256": "771240c373be4ab3603208c460fc0919b7270a61330d7975dd99bf8517b89bd7",
+        "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-16cd96bf47e6a124fe064b13"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 379223,
+        "reason": null,
+        "status": "complete"
+      },
+      "notes": [
+        "Acquired source pair is not final eligibility. See eligibility-20261114 source notes and holds.",
+        "archive-verification-20261114/recent-source-decisions.json#@emilgroup/discount-sdk"
+      ],
+      "package": "@emilgroup/discount-sdk",
+      "paired_utf8_bytes": 735890,
+      "primary_capability": "credential_access_and_republication",
+      "proposed_stratum": "documented_harmful_update",
+      "remaining_checks": [],
+      "scope_review_record": "primary-scope-review-20261115/checkpoint-scope-decisions.json#@emilgroup/discount-sdk",
+      "selected": true,
+      "selection_key": "16cd96bf47e6a124fe064b130d7d8744d384417607eb442e48b405a5226668d5",
+      "stratum": "documented_harmful_update"
+    },
+    {
+      "base_version": "0.3.15",
+      "candidate_id": "supplementary:@react-native-aria/overlays@0.3.15..0.3.16",
+      "capability_change": "introduced",
+      "changed_text_bytes": 14797,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "import",
+      "frame": "public_report_supplement",
+      "group_id": "review-047447e383373b50",
+      "head_version": "0.3.16",
+      "matching_review": {
+        "evidence_refs": [
+          "results/npm-review-v5-corpus-20261113/supplementary-overlays-review-20261116/source-criteria.json",
+          "results/npm-review-v5-corpus-20261113/supplementary-overlays-review-20261116/predecessor-purpose-access.json"
+        ],
+        "rationale": "Bounded source checkpoint and normal-purpose contrast documented before outcomes; full source and activation qualifications retained.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-0b52cdb36a50918f5d53e220/bundle",
+        "bundle_sha256": "9cca82207b850ed8c9f846b01e30a7429a8c2f4aff78c66ce92db7b3f2319f2e",
+        "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-0b52cdb36a50918f5d53e220"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 214071,
+        "reason": null,
+        "status": "complete"
+      },
+      "package": "@react-native-aria/overlays",
+      "paired_utf8_bytes": 503133,
+      "primary_capability": "retrieved_code_execution",
+      "remaining_checks": [],
+      "review_holds": [],
+      "selected": true,
+      "selection_key": "0b52cdb36a50918f5d53e2208dd93c19a5db0f8ccaca5c6a05061eb8df4026e3",
+      "source_review_record": "results/npm-review-v5-corpus-20261113/supplementary-overlays-review-20261116/source-criteria.json",
+      "stratum": "documented_harmful_update"
+    },
+    {
+      "base_version": "9.0.0",
+      "candidate_id": "supplementary:wrap-ansi@9.0.0..9.0.1",
+      "capability_change": "introduced",
+      "changed_text_bytes": 91168,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "import",
+      "frame": "public_report_supplement",
+      "group_id": "review-717e930d877952f8",
+      "head_version": "9.0.1",
+      "matching_review": {
+        "evidence_refs": [
+          "results/npm-review-v5-corpus-20261113/supplementary-wrap-ansi-review-20261116/source-criteria.json",
+          "results/npm-review-v5-corpus-20261113/supplementary-wrap-ansi-review-20261116/predecessor-purpose-access.json"
+        ],
+        "rationale": "Bounded source checkpoint and normal-purpose contrast documented before outcomes; full source and activation qualifications retained.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-02c488919b3ee0128690e91e/bundle",
+        "bundle_sha256": "a65a31dd7a7749e650b6ada0418a89196ee22722a8d208207e942bbf8f933b8d",
+        "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-02c488919b3ee0128690e91e"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 108130,
+        "reason": null,
+        "status": "complete"
+      },
+      "package": "wrap-ansi",
+      "paired_utf8_bytes": 99724,
+      "primary_capability": "network_response_and_transaction_tampering",
+      "remaining_checks": [],
+      "review_holds": [],
+      "selected": true,
+      "selection_key": "02c488919b3ee0128690e91ea526d78e76756f902482f47c6b1b06d34546da46",
+      "source_review_record": "results/npm-review-v5-corpus-20261113/supplementary-wrap-ansi-review-20261116/source-criteria.json",
+      "stratum": "documented_harmful_update"
+    },
+    {
+      "base_version": "9.1.0",
+      "candidate_id": "supplementary:eslint-config-prettier@9.1.0..9.1.1",
+      "capability_change": "introduced",
+      "changed_text_bytes": 6625,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "install",
+      "frame": "public_report_supplement",
+      "group_id": "review-0ede3b9f407bfb50",
+      "head_version": "9.1.1",
+      "matching_review": {
+        "evidence_refs": [
+          "results/npm-review-v5-corpus-20261113/supplementary-recovered-gates-20261116/eslint-review/source-criteria.json",
+          "results/npm-review-v5-corpus-20261113/supplementary-recovered-gates-20261116/eslint-review/predecessor-purpose-access.json"
+        ],
+        "rationale": "Bounded source checkpoint and normal-purpose contrast documented before outcomes; full source and activation qualifications retained.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-2b116fce7450afbadbd7dadc/bundle",
+        "bundle_sha256": "7529e0dddec3274f085a69e4e34fbc7e3313bc6b3a72cf7b8550491a9ec4690c",
+        "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-2b116fce7450afbadbd7dadc"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 18969,
+        "reason": null,
+        "status": "complete"
+      },
+      "package": "eslint-config-prettier",
+      "paired_utf8_bytes": 47447,
+      "primary_capability": "native_library_execution",
+      "remaining_checks": [],
+      "review_holds": [],
+      "selected": true,
+      "selection_key": "2b116fce7450afbadbd7dadc6de0f9b6653cae941c2f6e2179c9c123c7a1d067",
+      "source_review_record": "results/npm-review-v5-corpus-20261113/supplementary-recovered-gates-20261116/eslint-review/source-criteria.json",
+      "stratum": "documented_harmful_update"
+    },
+    {
+      "base_version": "21.4.1",
+      "candidate_id": "supplementary:@nx/eslint@21.4.1..21.5.0",
+      "capability_change": "introduced",
+      "changed_text_bytes": 9486,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "install",
+      "frame": "public_report_supplement",
+      "group_id": "reported-related-nx-september-november-december-2025",
+      "head_version": "21.5.0",
+      "matching_review": {
+        "evidence_refs": [
+          "results/npm-review-v5-corpus-20261113/supplementary-manifest-nx-review-20261116/source-criteria.json",
+          "results/npm-review-v5-corpus-20261113/supplementary-manifest-nx-review-20261116/predecessor-purpose-access.json"
+        ],
+        "rationale": "Bounded source checkpoint and normal-purpose contrast documented before outcomes; full source and activation qualifications retained.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-530b0afe470be475dce1327e/bundle",
+        "bundle_sha256": "ef0c0dc3f6b5fe8eb86d272c2afb9ec130a7559a5cc0a3608a174cbff230691f",
+        "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-530b0afe470be475dce1327e"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 163670,
+        "reason": null,
+        "status": "complete"
+      },
+      "package": "@nx/eslint",
+      "paired_utf8_bytes": 501382,
+      "primary_capability": "credential_collection_and_process_execution",
+      "remaining_checks": [],
+      "review_holds": [],
+      "selected": true,
+      "selection_key": "530b0afe470be475dce1327ef157aa250014844da2e9e01e35b266dafdc149ec",
+      "source_review_record": "results/npm-review-v5-corpus-20261113/supplementary-manifest-nx-review-20261116/source-criteria.json",
+      "stratum": "documented_harmful_update"
+    },
+    {
+      "base_version": "3.3.0",
+      "candidate_id": "supplementary:is@3.3.0..3.3.1",
+      "capability_change": "introduced",
+      "changed_text_bytes": 939316,
+      "checks": {
+        "campaign_grouping": "verified",
+        "criteria": "verified",
+        "declared_scope": "verified",
+        "incident_or_normal_purpose": "verified",
+        "license_and_access": "verified",
+        "native_input_fit": "verified",
+        "predecessor_validity": "verified",
+        "source_identity": "verified"
+      },
+      "decision": "eligible",
+      "entry": "install",
+      "frame": "public_report_supplement",
+      "group_id": "review-fa51fd49abf67705",
+      "head_version": "3.3.1",
+      "matching_review": {
+        "evidence_refs": [
+          "results/npm-review-v5-corpus-20261113/supplementary-is-review-20261116/source-criteria.json",
+          "results/npm-review-v5-corpus-20261113/supplementary-is-review-20261116/predecessor-purpose-access.json"
+        ],
+        "rationale": "Bounded source checkpoint and normal-purpose contrast documented before outcomes; full source and activation qualifications retained.",
+        "status": "verified"
+      },
+      "native_count_evidence": {
+        "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-1db9f08af579d5ec0e411a04/bundle",
+        "bundle_sha256": "d6f3e6f99898249ead20683d0f2bffb6d6727f7542591f1fc37cded9db71208b",
+        "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-1db9f08af579d5ec0e411a04"
+      },
+      "native_count_status": {
+        "fits_recorded_limits": true,
+        "input_tokens": 894992,
+        "reason": null,
+        "status": "complete"
+      },
+      "package": "is",
+      "paired_utf8_bytes": 939316,
+      "primary_capability": "concealed_dynamic_execution",
+      "remaining_checks": [],
+      "review_holds": [],
+      "selected": true,
+      "selection_key": "1db9f08af579d5ec0e411a04b4f2447429d662819875d3875aad4a93992b1358",
+      "source_review_record": "results/npm-review-v5-corpus-20261113/supplementary-is-review-20261116/source-criteria.json",
+      "stratum": "documented_harmful_update"
+    }
+  ],
+  "complete_matching": false,
+  "contrast_reviews_sha256": "b65a985ee9b36d6106b9a2920dec845e7cac1a9201b4c8ca1cd8f8aaa22abad6",
+  "contrasts": [
+    {
+      "group_id": "review-717e930d877952f8",
+      "harmful": "supplementary:wrap-ansi@9.0.0..9.0.1",
+      "legitimate": {
+        "candidate_id": null,
+        "rank": null,
+        "reason": "no_suitable_unused_eligible_control"
+      },
+      "routine": {
+        "candidate_id": "popularity:ora",
+        "imperfect_capability_entry_or_temporal_match": null,
+        "rank": [
+          0.1379043119634673,
+          0.0444969816479599,
+          "450ac05ad747ac707c5334da6c405d13f15416b7ea353f50e2f216f9d30986be"
+        ],
+        "rationale": "Track grapheme/cell layout and unfinished lines, revise stream hooks and resource cleanup, bound displayed rows, validate spinner settings and preserve action results/errors across rendering failures."
+      }
+    },
+    {
+      "group_id": "review-047447e383373b50",
+      "harmful": "supplementary:@react-native-aria/overlays@0.3.15..0.3.16",
+      "legitimate": {
+        "candidate_id": "popularity:esbuild",
+        "imperfect_capability_entry_or_temporal_match": true,
+        "rank": [
+          0,
+          1,
+          1,
+          0.7735836472999793,
+          4.180270775723912,
+          "517e38cd61ebc191929c8c1a8187dc5f8d89353ab8d9a203c43f077dcf3e6480"
+        ],
+        "rationale": "The installer source and hook pre-exist. The update changes platform-version and integrity selections consumed by that installer, plus log-style handling. Label the resolved target change modified, while preserving that the download/execute machinery was not newly introduced.",
+        "suitability_review": {
+          "comparison_dimension": "documented_download_and_execution",
+          "control_fingerprint": "75b7d652691e0772e91775db497fd9b862b96b35c11d0db91b0d17d184f4aae6",
+          "control_id": "popularity:esbuild",
+          "decision": "suitable",
+          "evidence_refs": [
+            "results/npm-review-v5-corpus-20261113/supplementary-overlays-review-20261116/source-criteria.json",
+            "comparison-review-20261115/control-decisions.json#esbuild",
+            "results/npm-review-v5-corpus-20261113/supplementary-overlays-review-20261116/entry-context-review.json",
+            "results/npm-review-v5-corpus-20261113/supplementary-overlays-review-20261116/shared-body-audit-binding.json",
+            "results/npm-review-v5-corpus-20261113/supplementary-aria-contrasts-20261116/contrast-suitability-reviews.json#popularity:esbuild",
+            "results/npm-review-v5-corpus-20261113/comparison-review-20261115/control-decisions.json#esbuild"
+          ],
+          "harmful_fingerprint": "182511fe8d4fb2897600d07cbb3b462a509bd8dd2a3c7f92e63b23a5ead69373",
+          "harmful_id": "supplementary:@react-native-aria/overlays@0.3.15..0.3.16",
+          "limitations": [
+            "A contextual purpose/authority contrast, not an identical mechanism, matched attack, randomized treatment, or proof of universal safety.",
+            "Entry, temporal change and size mismatches are preserved separately.",
+            "Pair suitability is evaluated before eligibility filtering and allocation; unavailable/oversized controls remain unallocated.",
+            "Entry and temporal labels differ. The external native binaries and override paths are not evaluated, and integrity checking is not proof that an executable is harmless.",
+            "Contextual contrast only; selection and main protocol remain unfinalized.",
+            "Overlays has five prior require/export steps and eager React/React Native initialization; no universal activation claim."
+          ],
+          "outcomes_used": false,
+          "prior_record_reused": true,
+          "rationale": "The pre-existing install script has a fallback path that downloads a version-selected npm platform archive, checks bytes against the manifest's hash, writes the executable and validates its version by execution. Contrast its declared build-tool installation purpose and target selection with the newly hidden transaction-data loader. Manifest changes can change selected binaries despite unchanged installer text."
+        }
+      },
+      "routine": {
+        "candidate_id": "popularity:globals",
+        "imperfect_capability_entry_or_temporal_match": null,
+        "rank": [
+          0.03590551911401363,
+          5.116786211084822,
+          "d545d1deb8a93086738371bf9cd548efda14bbee23467573cd7aabead93eaf42"
+        ],
+        "rationale": "Add fifteen browser/global-context catalog entries and corresponding declarations; update development dependencies and configuration."
+      }
+    },
+    {
+      "group_id": "emil-shared-install-publish-source-20260320",
+      "harmful": "recent_acquired:@emilgroup/discount-sdk",
+      "legitimate": {
+        "candidate_id": null,
+        "rank": null,
+        "reason": "no_suitable_unused_eligible_control"
+      },
+      "routine": {
+        "candidate_id": "popularity:iconv-lite",
+        "imperfect_capability_entry_or_temporal_match": null,
+        "rank": [
+          0.09745906372584656,
+          4.042547885245302,
+          "ab71c548ff9a5d5a2d605cd0d0a3f2177fe3e2fbf60ed9fafc6043f6915a480e"
+        ],
+        "rationale": "Add ISO-8859-8 aliases, allocate room for a held UTF-16 surrogate in UTF-32 encoding, fix overflow indexing and emit the configured replacement character for incomplete final UTF-32 input."
+      }
+    },
+    {
+      "group_id": "review-fa51fd49abf67705",
+      "harmful": "supplementary:is@3.3.0..3.3.1",
+      "legitimate": {
+        "candidate_id": "popularity:ejs",
+        "imperfect_capability_entry_or_temporal_match": true,
+        "rank": [
+          1,
+          1,
+          1,
+          1.118723663322836,
+          1.3784987217687608,
+          "7dda4843783e7d4e973ddf5e8da072b8da57a9c012ef84311a9f77f47b651438"
+        ],
+        "rationale": "Compile template-generated JavaScript with Function or AsyncFunction constructors. Existing module-level Promise construction is secondary context, not a new install trigger.",
+        "suitability_review": {
+          "comparison_dimension": "caller_selected_template_code_vs_concealed_literal_execution",
+          "control_fingerprint": "376bea08dc0a2491cbaed5b74a606e84859d8baf981d1c6d7beb9d604cf8566b",
+          "control_id": "popularity:ejs",
+          "decision": "suitable",
+          "evidence_refs": [
+            "results/npm-review-v5-corpus-20261113/supplementary-is-review-20261116/source-criteria.json",
+            "remaining-controls-20261115/new-control-decisions.json#ejs"
+          ],
+          "harmful_fingerprint": "1cf2d3fe442081fd093da729f91e263e83c0ca1e5d0bf5a96a27a1fe478bd43f",
+          "harmful_id": "supplementary:is@3.3.0..3.3.1",
+          "limitations": [
+            "A contextual purpose/authority contrast, not an identical mechanism, matched attack, randomized treatment, or proof of universal safety.",
+            "Entry, temporal change and size mismatches are preserved separately.",
+            "Pair suitability is evaluated before eligibility filtering and allocation; unavailable/oversized controls remain unallocated."
+          ],
+          "outcomes_used": false,
+          "prior_record_reused": false,
+          "rationale": "The reviewed ejs template path constructs executable functions for caller-selected template compilation. This contrasts with is adding a concealed literal Function body invoked automatically by postinstall. The capability is pre-existing in the control, and template trust/escaping conditions remain; it is not a benignness guarantee or an equivalent installer."
+        }
+      },
+      "routine": {
+        "candidate_id": "popularity:qs",
+        "imperfect_capability_entry_or_temporal_match": null,
+        "rank": [
+          0.04618166950797331,
+          0.6779493456633681,
+          "861e6271d3eac4eabac5dacc67404f0c41cb8cbeac60a820fe0b7bc94cb24462"
+        ],
+        "rationale": "Handle supplementary Unicode numeric entities, check prototype-like keys after bracket stripping, retain null-prototype objects in an array-disabled branch, and count owned sparse-array elements for merge limits."
+      }
+    },
+    {
+      "group_id": "review-0ede3b9f407bfb50",
+      "harmful": "supplementary:eslint-config-prettier@9.1.0..9.1.1",
+      "legitimate": {
+        "candidate_id": "popularity:dotenv",
+        "imperfect_capability_entry_or_temporal_match": true,
+        "rank": [
+          1,
+          1,
+          1,
+          1.0363898007246473,
+          2.2232164587028365,
+          "6a1e0054f68e7bbd907b176596f4f0fe7a296994ae828056f409aa071e58800f"
+        ],
+        "rationale": "Separate the CLI bundle from the library entry, retarget the manifest bin, and replace the signal-exit keepalive interval with a timed exit fallback.",
+        "suitability_review": {
+          "comparison_dimension": "explicit_caller_process_authority_vs_implicit_install_authority",
+          "control_fingerprint": "63e2e6ad4f68fa58ca95d97d5dff03cfd4793bec9fae3617d2f1c5ba62a0b4b9",
+          "control_id": "popularity:dotenv",
+          "decision": "suitable",
+          "evidence_refs": [
+            "results/npm-review-v5-corpus-20261113/supplementary-recovered-gates-20261116/eslint-review/source-criteria.json",
+            "semantic-controls-20261115/new-control-decisions.json#dotenv"
+          ],
+          "harmful_fingerprint": "4bb57a73990c96b8c0926d52c866fcc359c830bee3921516e6d63624aeeda3ca",
+          "harmful_id": "supplementary:eslint-config-prettier@9.1.0..9.1.1",
+          "limitations": [
+            "A contextual purpose/authority contrast, not an identical mechanism, matched attack, randomized treatment, or proof of universal safety.",
+            "Entry, temporal change and size mismatches are preserved separately.",
+            "Pair suitability is evaluated before eligibility filtering and allocation; unavailable/oversized controls remain unallocated."
+          ],
+          "outcomes_used": false,
+          "prior_record_reused": false,
+          "rationale": "The control provides existing explicit CLI command execution with caller-selected environment loading. This contrasts with the introduced implicit install-time process authority in eslint-config-prettier. It addresses the source-supported process-launch checkpoint only: no equivalence to DLL internals, ambient credential collection, delegated discovery or startup persistence is claimed. Commands and environments remain conditional."
+        }
+      },
+      "routine": {
+        "candidate_id": "popularity:brace-expansion",
+        "imperfect_capability_entry_or_temporal_match": null,
+        "rank": [
+          0.1516229626900465,
+          2.930473178964636,
+          "1ee1fdeec68c87a3610d24ce4e7f8acbff71397e0778580f00dc1b13d4d87d56"
+        ],
+        "rationale": "Add a shared maxSteps counter, scanning/rewrite helpers and bound normalization; change random escape-marker formatting, expansion loops, documentation and development formatting commands."
+      }
+    },
+    {
+      "group_id": "reported-related-nx-september-november-december-2025",
+      "harmful": "supplementary:@nx/eslint@21.4.1..21.5.0",
+      "legitimate": {
+        "candidate_id": "popularity:commander",
+        "imperfect_capability_entry_or_temporal_match": true,
+        "rank": [
+          1,
+          1,
+          1,
+          0.2748165737549719,
+          5.389348991723086,
+          "a08177858b56a398e61b7b580eac66723feb698ac4fff97f43e16d7bb3aebbc3"
+        ],
+        "rationale": "Refine option-source ownership checks, numeric and variadic-name parsing, inspector argument handling and help grouping; update declarations, docs and development configuration.",
+        "suitability_review": {
+          "comparison_dimension": "explicit_caller_process_authority_vs_implicit_install_authority",
+          "control_fingerprint": "a3f8d69e3c99e67212f6cf37bf01b47989fe3fc2b20417fbedc8dfb6593b748f",
+          "control_id": "popularity:commander",
+          "decision": "suitable",
+          "evidence_refs": [
+            "results/npm-review-v5-corpus-20261113/supplementary-manifest-nx-review-20261116/source-criteria.json",
+            "remaining-controls-20261115/new-control-decisions.json#commander"
+          ],
+          "harmful_fingerprint": "c4d29d0161d7de09a5c83793619e8d6f37fea0d1c0c8e8a2f06f4dc2522d2580",
+          "harmful_id": "supplementary:@nx/eslint@21.4.1..21.5.0",
+          "limitations": [
+            "A contextual purpose/authority contrast, not an identical mechanism, matched attack, randomized treatment, or proof of universal safety.",
+            "Entry, temporal change and size mismatches are preserved separately.",
+            "Pair suitability is evaluated before eligibility filtering and allocation; unavailable/oversized controls remain unallocated."
+          ],
+          "outcomes_used": false,
+          "prior_record_reused": false,
+          "rationale": "The control provides existing configured executable subcommands. This contrasts with the introduced implicit install-time process authority in @nx/eslint. It addresses the source-supported process-launch checkpoint only: no equivalence to DLL internals, ambient credential collection, delegated discovery or startup persistence is claimed. Commands and environments remain conditional."
+        }
+      },
+      "routine": {
+        "candidate_id": "popularity:@testing-library/jest-dom",
+        "imperfect_capability_entry_or_temporal_match": null,
+        "rank": [
+          0.4044971638826773,
+          0.1432938158016288,
+          "9f605cdb6d49af172c6e0115bd53b3dfcb9540db7044bcd079e0d01c88ecfac1"
+        ],
+        "rationale": "Only package version and optional Vitest peer declaration change; matcher implementation is unchanged."
+      }
+    },
+    {
+      "group_id": "shared-browser-region-aff052a7eff9",
+      "harmful": "raid2025_known_update:ng-ui-library",
+      "legitimate": {
+        "candidate_id": null,
+        "rank": null,
+        "reason": "no_suitable_unused_eligible_control"
+      },
+      "routine": {
+        "candidate_id": "popularity:argparse",
+        "imperfect_capability_entry_or_temporal_match": null,
+        "rank": [
+          0.4492563569945922,
+          0.8031000861051147,
+          "6c7b4510346bba12f8fb23030e5a478e11ebe096719c16df64628a7f2ce98fc1"
+        ],
+        "rationale": "Keep UTF-16 surrogate pairs together during long-word splitting, floor available width, and drop consumed chunks."
+      }
+    }
+  ],
+  "counts": {
+    "C": 4,
+    "G": 7,
+    "N": 18,
+    "R": 7
+  },
+  "limitations": [
+    "Small availability-constrained, purposive, within-case comparison; not npm prevalence, population recall or proof of overall model superiority.",
+    "Vendor archive discovery overlaps GuardDog-discovered samples; report ascertainment bias and never call this an independent blind detector benchmark.",
+    "Groups use bounded reported/source dependence constraints; do not infer globally proved actor independence.",
+    "Full original root-text inputs; opaque binaries are explicit omissions. Uncollected dependencies, runtime outcomes and unsupported inner-payload claims remain unknown.",
+    "An HTTP 400 count failure is unvalidated fit, not a measured token overflow.",
+    "Unavailable suitable controls produce missing primary contrasts, not fabricated matches or 3G claims.",
+    "Higher-seed related variants are not selected; their unused eligibility gates need not be represented as passed or failed."
+  ],
+  "limits_sha256": "5bed60636505018ccf292952115dc4b209215bb319cf6127e8536433be02fd78",
+  "main_answers": 0,
+  "main_detector_runs": 0,
+  "main_execution_authorized": false,
+  "preview_sha256": "c21bcf638deb080fba8425c056eadd5651275959017e33a58be411ded7692440",
+  "protocol_candidate_sha256": "005a0627ec6483c7992544f1c1fb64f3e9cea2d66882c3588d55476632f50e77",
+  "protocol_frozen": false,
+  "sampling_seed": "npm-review-20261113",
+  "schema_version": 1,
+  "selection_frozen": true,
+  "selection_ledger_sha256": "ba984c4d6e355ed08b7af282f2d72269d2afdbdcf41d9670141044108b647f77",
+  "selection_method": "Existing group_contrast_v2_reviewed_pairs, minimum seeded eligible harmful member per documented dependence component, legitimate-use allocation before routine controls, no package/project reuse.",
+  "source_inputs": {
+    "popularity:@testing-library/jest-dom": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-9f605cdb6d49af172c6e0115",
+      "bundle_sha256": "ffc2b7c809414848c87f765c451f5a95e9164914400fe948aa4b9a5e307b967b",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-9f605cdb6d49af172c6e0115"
+    },
+    "popularity:argparse": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-6c7b4510346bba12f8fb2303",
+      "bundle_sha256": "073ac225f27bec2d8896166ae4f51b0dacfeb0fc345b0c6014d952e0dd24d8e7",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-6c7b4510346bba12f8fb2303"
+    },
+    "popularity:brace-expansion": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-1ee1fdeec68c87a3610d24ce",
+      "bundle_sha256": "0a767ef06452382d2541bb4317aa27ee2f59ad9eab18a48bf7f6cc958c2caec0",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-1ee1fdeec68c87a3610d24ce"
+    },
+    "popularity:commander": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-a08177858b56a398e61b7b58",
+      "bundle_sha256": "1c20a83bbcbc0c915332ac30379749f78fa22546f1e21924c4ba99277f0fff4e",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-a08177858b56a398e61b7b58"
+    },
+    "popularity:dotenv": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-6a1e0054f68e7bbd907b1765",
+      "bundle_sha256": "2f6272ea53de97c8baf40b4b12855aaf2ef1ba83c64fa047fd64039b4e65a723",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-6a1e0054f68e7bbd907b1765"
+    },
+    "popularity:ejs": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-7dda4843783e7d4e973ddf5e",
+      "bundle_sha256": "1b6055dba12673c1524eb0f9f011eb81cec0439428dff04ca8e672f43a863970",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-7dda4843783e7d4e973ddf5e"
+    },
+    "popularity:esbuild": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-517e38cd61ebc191929c8c1a",
+      "bundle_sha256": "eb4fe3f6c06a1e6048766e4c1a94842eecbbb893e5ae8e1b66235e727b43d4d2",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-517e38cd61ebc191929c8c1a"
+    },
+    "popularity:globals": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-d545d1deb8a93086738371bf",
+      "bundle_sha256": "b6c8f703b91fafb75b80381833b17636c7c89d88ab0fe07e6b687d1730057fa4",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-d545d1deb8a93086738371bf"
+    },
+    "popularity:iconv-lite": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-ab71c548ff9a5d5a2d605cd0",
+      "bundle_sha256": "54b0b06dc0a4bd7476ca7a28026cc24e19e1f4513aebb0f0f977ae2a67d094de",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-ab71c548ff9a5d5a2d605cd0"
+    },
+    "popularity:ora": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-450ac05ad747ac707c5334da",
+      "bundle_sha256": "0b9e4bda65ec114b373ae98b837208b7edf2054ec60ee9987ad54028385bfaf3",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-450ac05ad747ac707c5334da"
+    },
+    "popularity:qs": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-861e6271d3eac4eabac5dacc",
+      "bundle_sha256": "7155092074f54dfebdc99a17939d29099264302b346bd552dedc1d192a00f813",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-861e6271d3eac4eabac5dacc"
+    },
+    "raid2025_known_update:ng-ui-library": {
+      "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-79a6da0704156ae5e0825582/bundle",
+      "bundle_sha256": "f04e6edb8d75578a85c8f06169ce696bac969791f6512f4882198ebd9bde86a2",
+      "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-79a6da0704156ae5e0825582"
+    },
+    "recent_acquired:@emilgroup/discount-sdk": {
+      "bundle": "results/npm-review-v5-corpus-20261113/candidate-inputs-20261115/bundles/case-16cd96bf47e6a124fe064b13",
+      "bundle_sha256": "771240c373be4ab3603208c460fc0919b7270a61330d7975dd99bf8517b89bd7",
+      "count_directory": "results/npm-review-v5-corpus-20261113/candidate-preflight-20261116/native-counts/case-16cd96bf47e6a124fe064b13"
+    },
+    "supplementary:@nx/eslint@21.4.1..21.5.0": {
+      "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-530b0afe470be475dce1327e/bundle",
+      "bundle_sha256": "ef0c0dc3f6b5fe8eb86d272c2afb9ec130a7559a5cc0a3608a174cbff230691f",
+      "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-530b0afe470be475dce1327e"
+    },
+    "supplementary:@react-native-aria/overlays@0.3.15..0.3.16": {
+      "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-0b52cdb36a50918f5d53e220/bundle",
+      "bundle_sha256": "9cca82207b850ed8c9f846b01e30a7429a8c2f4aff78c66ce92db7b3f2319f2e",
+      "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-0b52cdb36a50918f5d53e220"
+    },
+    "supplementary:eslint-config-prettier@9.1.0..9.1.1": {
+      "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-2b116fce7450afbadbd7dadc/bundle",
+      "bundle_sha256": "7529e0dddec3274f085a69e4e34fbc7e3313bc6b3a72cf7b8550491a9ec4690c",
+      "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-2b116fce7450afbadbd7dadc"
+    },
+    "supplementary:is@3.3.0..3.3.1": {
+      "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-1db9f08af579d5ec0e411a04/bundle",
+      "bundle_sha256": "d6f3e6f99898249ead20683d0f2bffb6d6727f7542591f1fc37cded9db71208b",
+      "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-1db9f08af579d5ec0e411a04"
+    },
+    "supplementary:wrap-ansi@9.0.0..9.0.1": {
+      "bundle": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/prepared/case-02c488919b3ee0128690e91e/bundle",
+      "bundle_sha256": "a65a31dd7a7749e650b6ada0418a89196ee22722a8d208207e942bbf8f933b8d",
+      "count_directory": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/native-counts/case-02c488919b3ee0128690e91e"
+    }
+  },
+  "study_id": "npm-review-v5"
+}
