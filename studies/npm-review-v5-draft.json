@@ -1398,7 +1398,7 @@
   "latest_source_criteria": "results/npm-review-v5-corpus-20261113/pending-source-review-20261115/source-criteria.json",
   "latest_dependence_review": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/frame-closure.json",
   "repository_layout": {
-    "required_project_repository": "ai-supply-chain-eval-targets",
+    "required_project_repository": "npm-update-security-study",
     "required_sibling_checkouts": [],
     "development_fixture_directory": "tests/data/guarddog-smoke",
     "generic_scanner_required": false

@@ -4634,7 +4634,7 @@
     "authorization": "User explicitly requested deletion; no new archive is created."
   },
   "repository_layout": {
-    "required_project_repository": "ai-supply-chain-eval-targets",
+    "required_project_repository": "npm-update-security-study",
     "required_sibling_checkouts": [],
     "development_fixture_directory": "tests/data/guarddog-smoke",
     "generic_scanner_required": false

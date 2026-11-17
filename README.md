@@ -1,4 +1,4 @@
-# ai-supply-chain-eval-targets
+# npm-update-security-study
 
 Research workspace for evidence-grounded security review of real npm version
 updates. Compare source-based LLM findings with GuardDog's independent local
