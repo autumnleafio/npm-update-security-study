@@ -57,39 +57,40 @@ source inventory, all 137 pairs and case eligibility are unchanged by retirement
 
 ## Current selection and continuation
 
-Case/control selection is complete and frozen in
-`studies/npm-review-v5-selected-cases.json`: G=7, C=4, R=7, N=18.
-Continue from `results/npm-review-v5-corpus-20261113/final-case-selection-20261116/CHECKPOINT.md` and the two maintained ledgers' current_work.
-The final selection ledger has 326 rows, 76 eligible candidates, 18 selected and
-zero pending primary-selection decisions. Separate public-report and worm-version
-ledgers are different units. Historical checkpoint pending counts are immutable
-history, not instructions to repeat completed acquisition or reopen the corpus.
+The user requested additional legitimate-use comparisons on 2026-11-17. That
+prospective additive review is complete: `studies/npm-review-v5-selected-cases-v2.json`
+freezes G=7, C=7, R=7, N=21. The original 18-case manifest is immutable history.
+Continue from `studies/npm-review-v5-legitimate-extension.json` and
+`results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md`.
+Original harmful/routine cases and four legitimate assignments are unchanged.
+The added nock, ky and @semantic-release/npm cases fill the three previous gaps.
+Do not repeat completed acquisition or treat old missing-slot counts as current.
 
-Preserve all original source/label/entry qualifications. Forty-three historical
-provenance holds, Rxap/studio ambiguity, TypeScript's native-implementation boundary,
-Toptal manifest-only scope, input-limit failures and related-variant nonselection
-have explicit current dispositions. Unresolved truth is not a benign verdict.
-HTTP 400 count failures are unvalidated fit, never measured overflow. Do not retry
-unchanged failures, silently shorten inputs or replace a case after seeing results.
+The added controls are contextual purpose/authority contrasts, not exact matches.
+Nock's low-level hooks are delegated to an uncollected dependency; only root
+matching/playback, activation and response delegation are evidenced. Ky's credential
+policy does not imply document.cookie access. Explicit project publication does
+not imply account-wide rewriting. Preserve all source-specific limitations,
+historical exclusions, reported dependence constraints and GuardDog discovery overlap.
 
-All 18 selected inputs have exact native-count receipts. Selected sources remain
-original; audit decodes, incident labels and expected answers are not tool inputs.
-The is and ESLint inner/opaque payload limitations, ng-ui-library strict-mode and
-resolver boundaries, ARIA dependencies and all source-specific activation conditions
-remain in their bound criteria. Node resolve-only checks did not execute target code.
-The reported Nx/September/November/December component allows at most one primary.
-Preserve fixed seed, matcher and distinct control projects; missing legitimate-use
-counterparts for wrap-ansi, SDK republication and ng-ui-library are deliberate.
+Use `policies/npm-review-gpt-6.1-sol-limits-20261117.json`: 922,000 input and
+1,050,000 total context tokens. All 21 saved inputs fit with the working 16,384
+output reserve. No text was shortened or split. Across 104 native-count attempts,
+82 fit, 15 overflow and seven remain unmeasured; HTTP 400 is not overflow.
+The expanded candidate ledger has 338 rows, 82 eligible and zero pending selection
+decisions. Preserve both original and supplemental records and all failures.
 
-Use `policies/npm-review-gpt-6.1-sol-limits-20261117.json` for prospective fit:
-922,000 input tokens and 1,050,000 total context tokens. The offline review in
-`studies/npm-review-v5-input-limit-review.json` confirms unchanged selection
-and count dispositions. Preserve the historical limits and count receipts.
-Do not split or shorten oversized cases to add them to this main experiment.
+The sampling-validity assessment in EVALUATION_EXPECTATIONS.md distinguishes
+coverage from representativeness. Preserve the 5/1/1 harmful source-route labels,
+unknown individual GuardDog discovery status, mixed report-window predicates and
+root-scope selection bias. The 2026 report screen is already included. Credential
+collection and service/startup changes are already represented; opaque payload
+semantics remain unknown. Carry these qualifications into the main protocol;
+this descriptive assessment does not reopen selection or change scoring criteria.
 
-Next bind the frozen roster to main collection/scoring, finish development/scoring-
-capacity validation and freeze the full protocol before main outcomes. Case freeze
-is separate from protocol freeze: no main generation or baseline run occurred in
-selection. Any exact input/model-limit change requires prospective fit validation.
-Keep source data private until distribution rights/notice handling are checked.
-No obsolete scanner, fixture repository or prior experiment needs restoration.
+Next bind the 21-case roster to main collection/scoring, finish development/scoring
+capacity checks, and freeze settings/repetitions/recovery before main outcomes.
+Case freeze is separate from protocol freeze; no main generation or detector run
+has occurred. Changed inputs/models require fresh fit binding. Keep source data
+private until distribution rights/notice handling are checked. No retired scanner,
+fixture repository or experiment needs restoration.

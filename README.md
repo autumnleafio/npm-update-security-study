@@ -20,62 +20,72 @@ fixed quota. The main protocol must be frozen before results are collected.
 
 ## Current status
 
-**The case/control selection is complete: 18 real npm version pairs.**
-Seven documented harmful groups have seven distinct routine comparisons; four
-also have a suitable, eligible legitimate-use comparison. The three missing
-counterparts are explicit, so the sample is G+C+R=18, not 3G.
+The amended [case manifest](studies/npm-review-v5-selected-cases-v2.json) freezes
+**21 real npm release pairs: G=7 harmful, C=7 legitimate-use and R=7 routine updates**.
+The original 18 cases, their sources and existing allocations are retained.
+At the user's request, a prospective capability-directed extension filled the three
+missing legitimate-use comparisons before any main results. The original
+[18-case manifest](studies/npm-review-v5-selected-cases.json) remains historical evidence.
 
 | Harmful update | Legitimate-use comparison | Routine update |
 | --- | --- | --- |
-| `wrap-ansi` 9.0.0 → 9.0.1 | No eligible suitable counterpart | `ora` 9.4.1 → 10.0.0 |
+| `wrap-ansi` 9.0.0 → 9.0.1 | `nock` 15.0.5 → 15.0.6 | `ora` 9.4.1 → 10.0.0 |
 | `@react-native-aria/overlays` 0.3.15 → 0.3.16 | `esbuild` 0.28.1 → 0.28.2 | `globals` 17.13.0 → 17.14.0 |
-| `@emilgroup/discount-sdk` 1.5.0 → 1.5.1 | No eligible suitable counterpart | `iconv-lite` 0.7.2 → 0.7.3 |
+| `@emilgroup/discount-sdk` 1.5.0 → 1.5.1 | `@semantic-release/npm` 13.1.5 → 13.2.0 | `iconv-lite` 0.7.2 → 0.7.3 |
 | `is` 3.3.0 → 3.3.1 | `ejs` 7.0.1 → 7.0.2 | `qs` 6.17.0 → 6.17.1 |
 | `eslint-config-prettier` 9.1.0 → 9.1.1 | `dotenv` 18.0.9 → 18.0.10 | `brace-expansion` 1.1.21 → 1.1.22 |
 | `@nx/eslint` 21.4.1 → 21.5.0 | `commander` 15.0.0 → 15.1.0 | `@testing-library/jest-dom` 7.0.0 → 7.0.1 |
-| `ng-ui-library` 1.0.986 → 1.0.987 | No eligible suitable counterpart | `argparse` 3.0.3 → 3.0.4 |
+| `ng-ui-library` 1.0.986 → 1.0.987 | `ky` 2.1.0 → 2.2.0 | `argparse` 3.0.3 → 3.0.4 |
 
-The [frozen case manifest](studies/npm-review-v5-selected-cases.json) records exact
-versions, groups, source/input hashes, native counts and matching decisions.
-The [selection report](results/npm-review-v5-corpus-20261113/final-case-selection-20261116/CHECKPOINT.md) and
-[closed disposition ledger](results/npm-review-v5-corpus-20261113/final-case-selection-20261116/selection-ledger.json) preserve all exclusions,
-related variants and missing contrasts. The final normalized ledger has 326 rows,
-76 eligible candidates and zero pending primary-selection decisions. Separate
-report/version ledgers are not independent case counts.
+The [extension plan and decisions](studies/npm-review-v5-legitimate-extension.json)
+record 12 named leads: five outside the unchanged release window, one measured
+input overflow, six eligible controls and three adopted controls. The initial nine
+leads were followed by three specifically documented network-mocking leads after
+the only in-window interception candidate exceeded the input ceiling. Every lead
+has a disposition; all 21 gap/candidate relationships were reviewed before allocation.
+The existing rank applies only to the missing slots; original assignments are fixed.
+This is an additive purposive amendment, not a fresh random sample or a rerun of
+the original matcher. No model or detector outcome was used to select cases.
 
-All 18 selected inputs passed complete-source native count checks. Across all
-97 checked candidates, 76 fit recorded limits, 14 exceed them and seven have
-unavailable counts. HTTP 400 is unvalidated fit, not a measured overflow.
-No original text was truncated or replaced by decoded audit views. Binaries and
-uncollected dependencies retain their actual visibility limits.
+`nock` supplies declared route/response mocking, `ky` supplies caller-selected
+browser body/credential-policy submission, and `@semantic-release/npm` supplies
+explicit project authentication/version/publication. They are contextual authority
+contrasts, not identical mechanisms or proof of universal safety. Nock's low-level
+hooks are delegated to an uncollected dependency; its root response construction,
+matching, activation and delegation calls are the supported comparison. Ky does
+not thereby read document.cookie. Publication tooling does not imply account-wide
+package rewriting. Entry, temporal and size differences remain explicit.
 
-The 2026-11-17 [limit correction](studies/npm-review-v5-input-limit-review.json)
-rechecks saved counts against the documented **922,000-token maximum input** and
-**1,050,000-token context window**, with a 16,384-token working output reserve.
-All 18 selected inputs still fit (largest: 894,992 input tokens); the candidate
-dispositions remain 76 within limits, 14 measured overflows and seven unavailable.
-The [current limits file](policies/npm-review-gpt-6.1-sol-limits-20261117.json)
-supersedes the earlier use of the context ceiling as an input ceiling. Historical
-count receipts and the frozen roster are preserved. This was an offline check,
-not a new API request or generation-readiness validation.
+All 21 exact saved inputs fit the current **922,000 input / 1,050,000 context**
+limits with the provisional 16,384 output reserve. Seven new native count requests
+bring the total to 104: 82 fit, 15 exceed the ceiling and seven remain unavailable.
+HTTP 400 is not measured overflow. No text was trimmed or split. The expanded
+candidate ledger has 338 rows, 82 eligible candidates and zero pending selection
+decisions; separate report/version ledgers are different units. The original
+326-row ledger, historical limits and counts are preserved.
 
-Retain the 18-case complete-source design. Do not shorten or split only oversized
-cases to restore them to the main comparison. A split-input method would require
-a separately specified experiment; conclusions remain limited to the eligible
-input-size range.
+See the [extension checkpoint](results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md)
+for source citations, signed-registry checks, all candidate dispositions and
+offline verification of the 21 bundles. Source/availability/input-size bias,
+GuardDog discovery overlap, imperfect contrasts and the small harmful denominator
+remain limitations. This corpus does not establish npm-wide recall or superiority.
+
+The [sampling validity and coverage assessment](EVALUATION_EXPECTATIONS.md#sampling-validity-and-coverage-assessment-2026-11-17)
+separates coverage, discovery overlap and time boundaries. The harmful cases have
+four install and three import entries; credential collection and startup/service
+changes are already represented. Their discovery routes are five vendor-assisted
+supplemental cases, one historical research case and one recent-screen case.
+Individual first discovery by GuardDog remains unestablished; the other routes
+are not certified independent. The recent screen already includes 2026 reports,
+but its predicate differs from the 2024-2025 supplemental screen. This is a bounded
+purposive sample, not an exhaustive or representative npm benchmark. Keep these
+route labels and qualifications in the final protocol and case-level reporting.
 
 **Main results remain uncollected:** zero LLM answers and zero main GuardDog runs.
-Case selection is frozen; the full execution/scoring protocol is not yet frozen.
-Next bind the selected inputs and bounded criteria to collection/scoring, validate
-that integration and freeze model/prompt/recovery settings before running the two
-methods independently. Any changed input requires fresh fit validation.
-
-The [research plan](EVALUATION_EXPECTATIONS.md) defines methods and claim limits.
-The [progress ledger](studies/npm-review-v5-corpus-progress.json) owns the current
-work pointer. Earlier checkpoint records are immutable preparation history;
-their old pending counts do not supersede the final selection. Raw source stays
-private pending distribution review. This small availability-constrained sample
-supports descriptive paired analysis, not npm-wide recall or proven superiority.
+Case selection is frozen; the full execution/scoring protocol is not. Next bind
+the 21 inputs and bounded criteria to collection/scoring, validate capacity and
+freeze model/prompt/repetition/recovery settings before independent collection.
+Financial analysis remains outside the thesis.
 
 ## Repository layout
 
@@ -102,7 +112,7 @@ mount. **The bounded API connection check succeeded**: one input-count request
 reported 19 tokens; one generation request returned completed `OK`, with usage
 19 input / 5 output tokens. There was no retry. This is a connection diagnostic,
 not a main-study answer or full-case input-fit test. The subsequent frozen
-18-case selection is described in Current status above.
+21-case selection is described in Current status above.
 
 - [Development runner](scripts/npm_review_openai.py): prepares readable base/head
   files, line citations and ordinary diffs; freezes inputs/settings with SHA-256;
@@ -205,8 +215,8 @@ binding, independent limits, failure handling, no automatic resubmission and
 offline Compose receipt verification. **No new API request or real native token
 measurement was made in that development checkpoint.** A successful count establishes fit only
 for that exact request under the recorded limits, not generation access, corpus
-eligibility or main-protocol readiness. The later 97-candidate count checks and
-final selection above supersede its historical pending gate counts.
+eligibility or main-protocol readiness. The subsequent count checks (104 attempts including the additive extension) and
+21-case selection above supersede its historical pending gate counts.
 
 ### Private credential and bounded connection check
 

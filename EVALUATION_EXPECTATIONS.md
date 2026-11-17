@@ -4,56 +4,63 @@ This document defines the current research questions, methods and claim boundari
 The README and progress ledger record execution status. Criteria and incident
 reports are kept out of model and baseline inputs.
 
-## Frozen cases and comparison allocation (2026-11-17 JST)
+## Frozen cases and comparison allocation (amended 2026-11-17 JST)
 
-The [case manifest](studies/npm-review-v5-selected-cases.json) freezes 18 cases:
-G=7 harmful groups, C=4 legitimate-use contrasts and R=7 routine updates. The
-[selection report](results/npm-review-v5-corpus-20261113/final-case-selection-20261116/CHECKPOINT.md) records evidence closure, exact versions,
-exclusions, missing matches and count checks. Case/control selection is complete;
-main generation, main GuardDog runs and the full scoring protocol remain pending.
+The amended [case manifest](studies/npm-review-v5-selected-cases-v2.json) freezes
+**21 real npm release pairs: G=7 harmful, C=7 legitimate-use and R=7 routine updates**.
+The original 18 cases, their sources and existing allocations are retained.
+At the user's request, a prospective capability-directed extension filled the three
+missing legitimate-use comparisons before any main results. The original
+[18-case manifest](studies/npm-review-v5-selected-cases.json) remains historical evidence.
 
 | Harmful update | Legitimate-use comparison | Routine update |
 | --- | --- | --- |
-| `wrap-ansi` 9.0.0 → 9.0.1 | No eligible suitable counterpart | `ora` 9.4.1 → 10.0.0 |
+| `wrap-ansi` 9.0.0 → 9.0.1 | `nock` 15.0.5 → 15.0.6 | `ora` 9.4.1 → 10.0.0 |
 | `@react-native-aria/overlays` 0.3.15 → 0.3.16 | `esbuild` 0.28.1 → 0.28.2 | `globals` 17.13.0 → 17.14.0 |
-| `@emilgroup/discount-sdk` 1.5.0 → 1.5.1 | No eligible suitable counterpart | `iconv-lite` 0.7.2 → 0.7.3 |
+| `@emilgroup/discount-sdk` 1.5.0 → 1.5.1 | `@semantic-release/npm` 13.1.5 → 13.2.0 | `iconv-lite` 0.7.2 → 0.7.3 |
 | `is` 3.3.0 → 3.3.1 | `ejs` 7.0.1 → 7.0.2 | `qs` 6.17.0 → 6.17.1 |
 | `eslint-config-prettier` 9.1.0 → 9.1.1 | `dotenv` 18.0.9 → 18.0.10 | `brace-expansion` 1.1.21 → 1.1.22 |
 | `@nx/eslint` 21.4.1 → 21.5.0 | `commander` 15.0.0 → 15.1.0 | `@testing-library/jest-dom` 7.0.0 → 7.0.1 |
-| `ng-ui-library` 1.0.986 → 1.0.987 | No eligible suitable counterpart | `argparse` 3.0.3 → 3.0.4 |
+| `ng-ui-library` 1.0.986 → 1.0.987 | `ky` 2.1.0 → 2.2.0 | `argparse` 3.0.3 → 3.0.4 |
 
-No arbitrary case quota or method outcome determined these counts. Use the
-existing seed, one representative per documented dependence component and distinct
-normal projects. Three unavailable primary counterparts remain missing. Do not
-report N=3G, count shared variants as independent incidents, or treat a legitimate
-capability alert as a false positive merely because its use is normal.
+The [extension plan and decisions](studies/npm-review-v5-legitimate-extension.json)
+record 12 named leads: five outside the unchanged release window, one measured
+input overflow, six eligible controls and three adopted controls. The initial nine
+leads were followed by three specifically documented network-mocking leads after
+the only in-window interception candidate exceeded the input ceiling. Every lead
+has a disposition; all 21 gap/candidate relationships were reviewed before allocation.
+The existing rank applies only to the missing slots; original assignments are fixed.
+This is an additive purposive amendment, not a fresh random sample or a rerun of
+the original matcher. No model or detector outcome was used to select cases.
 
-The final ledger closes 326 normalized candidate rows and the separately retained
-report/version worklists. Some scientific facts remain unresolved: original-release
-lineage, ambiguous labels and unavailable input counts lead to explicit exclusions,
-not invented certainty. The completed source routes are bounded; no global absence
-or exhaustive npm coverage is claimed. Every selected complete-source input fits
-its recorded native limits. Source, availability, input-size and GuardDog-discovery
-overlap biases must be reported. The seven-group harmful denominator is small.
+`nock` supplies declared route/response mocking, `ky` supplies caller-selected
+browser body/credential-policy submission, and `@semantic-release/npm` supplies
+explicit project authentication/version/publication. They are contextual authority
+contrasts, not identical mechanisms or proof of universal safety. Nock's low-level
+hooks are delegated to an uncollected dependency; its root response construction,
+matching, activation and delegation calls are the supported comparison. Ky does
+not thereby read document.cookie. Publication tooling does not imply account-wide
+package rewriting. Entry, temporal and size differences remain explicit.
 
-The 2026-11-17 [limit correction](studies/npm-review-v5-input-limit-review.json)
-rechecks saved counts against the documented **922,000-token maximum input** and
-**1,050,000-token context window**, with a 16,384-token working output reserve.
-All 18 selected inputs still fit (largest: 894,992 input tokens); the candidate
-dispositions remain 76 within limits, 14 measured overflows and seven unavailable.
-The [current limits file](policies/npm-review-gpt-6.1-sol-limits-20261117.json)
-supersedes the earlier use of the context ceiling as an input ceiling. Historical
-count receipts and the frozen roster are preserved. This was an offline check,
-not a new API request or generation-readiness validation.
+All 21 exact saved inputs fit the current **922,000 input / 1,050,000 context**
+limits with the provisional 16,384 output reserve. Seven new native count requests
+bring the total to 104: 82 fit, 15 exceed the ceiling and seven remain unavailable.
+HTTP 400 is not measured overflow. No text was trimmed or split. The expanded
+candidate ledger has 338 rows, 82 eligible candidates and zero pending selection
+decisions; separate report/version ledgers are different units. The original
+326-row ledger, historical limits and counts are preserved.
 
-Retain the 18-case complete-source design. Do not shorten or split only oversized
-cases to restore them to the main comparison. A split-input method would require
-a separately specified experiment; conclusions remain limited to the eligible
-input-size range.
+See the [extension checkpoint](results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md)
+for source citations, signed-registry checks, all candidate dispositions and
+offline verification of the 21 bundles. Source/availability/input-size bias,
+GuardDog discovery overlap, imperfect contrasts and the small harmful denominator
+remain limitations. This corpus does not establish npm-wide recall or superiority.
 
-Earlier preparation decisions remain in the linked immutable checkpoints. Their
-then-current counts and pending states are historical; this section and the final
-selection manifest own the current case/control status.
+**Main results remain uncollected:** zero LLM answers and zero main GuardDog runs.
+Case selection is frozen; the full execution/scoring protocol is not. Next bind
+the 21 inputs and bounded criteria to collection/scoring, validate capacity and
+freeze model/prompt/repetition/recovery settings before independent collection.
+Financial analysis remains outside the thesis.
 
 ## Research purpose
 
@@ -69,8 +76,8 @@ a new malware detector or assume that the LLM will outperform the baseline.
 One package's base/head release pair is the experimental unit. PR review is a
 possible application, not an experimental factor or a measured prevention benefit.
 The candidate provider/model is OpenAI gpt-6.1-sol with medium reasoning. A minimal
-connection diagnostic succeeded; full-case fit and the main configuration remain
-unfrozen. Socket is related technology, not an experimental condition.
+connection diagnostic succeeded; all 21 saved candidate inputs fit the documented
+limits, while the final main configuration remains unfrozen. Socket is related technology, not an experimental condition.
 
 Monetary cost, API prices, purchased credits and cost-effectiveness are excluded
 from the thesis. Operational controls remain separate. Technical token limits,
@@ -142,8 +149,8 @@ The candidate settings are not a main freeze. A 16,384-token working output rese
 is recorded explicitly; candidate native counts and documented context limits
 now bind every selected input. Generation/account readiness remains separate. No file is shortened to reach a
 limit. A changed prompt, representation or model requires a new input identity
-and a new fit check. Final selection is now G=7, C=4, R=7, N=18; retained
-scientific gaps have explicit exclusion or nonselection dispositions.
+and a new fit check. The original selection was G=7, C=4, R=7, N=18; the additive
+amendment above now selects G=7, C=7, R=7, N=21. Retained scientific gaps have explicit exclusion or nonselection dispositions.
 
 The 2026-11-16 native-count pass measured the exact saved candidate request under
 the provisional settings. All 88 candidates were attempted once: 83 valid counts,
@@ -154,7 +161,8 @@ oversize or incorrect judgments. Public context fit is distinct from account
 capacity, generation access and sufficient output allowance. Changes to the final
 request require a new fit binding. The final pass adds nine count-only requests:
 97 checked in total, 76 within limits, 14 exceeding limits and seven unavailable.
-All 18 selected inputs fit. No main assessment was collected.
+All 18 originally selected inputs fit. The additive amendment above verifies all
+21 current inputs. No main assessment was collected.
 
 ### Comparator feasibility and fairness
 
@@ -228,7 +236,7 @@ remain a separate ledger; normalized candidate rows are not a count of every lea
 Published cases may overlap model training data and baseline development data.
 Record this overlap and do not claim detection of previously unseen attacks.
 
-The supplemental recovery extended the frame before main outcomes because the
+The harmful-source supplemental recovery extended the frame before main outcomes because the
 initial accessible harmful corpus was too narrow. It is now closed with explicit
 route-constrained acquisition, eligibility and nonselection decisions. All known
 source gaps and unresolved labels remain in the sampling flow; source authenticity
@@ -239,6 +247,116 @@ states that most samples were found by GuardDog. Independent incident reporting
 and recovered signed originals do not remove this discovery/development overlap.
 It is a validity threat, not a claim of independent blind baseline evaluation.
 Report source strata and refrain from general performance claims.
+
+### Sampling validity and coverage assessment (2026-11-17)
+
+**Interpretation.** The intended domain is security review of existing npm
+package updates. The operational sampling frame is the union of pinned historical,
+recent-report and vendor-assisted recovery routes, not all malicious npm updates.
+The analytic sample contains seven harmful group representatives and fourteen
+contextual comparisons. Eligibility checks strengthen evidence quality; they do
+not establish representativeness. N=21 is an allocation result, not a power-based
+sample-size justification, and the harmful denominator remains G=7.
+
+**Temporal boundaries.** Three harmful discovery routes must remain separate:
+
+| Route | Recorded boundary | Selected harmful cases |
+| --- | --- | --- |
+| Historical research data | Pinned RAID 2025 release-pair archive, 46 listed pairs; not a 2025-only incident window | `ng-ui-library` |
+| Recent OpenSSF screen | Reports published 2026-01-01 through 2026-11-13 UTC, non-withdrawn and with an explicit nonzero introduction boundary; 125 report rows | `@emilgroup/discount-sdk` |
+| Supplemental report/archive recovery | Reports published 2024-01-01 through 2025-12-31 UTC, non-withdrawn with explicit affected versions or nonzero boundaries; 13,730 report leads, 588 package-level archive overlaps | `wrap-ansi`, `@react-native-aria/overlays`, `eslint-config-prettier`, `is`, `@nx/eslint` |
+
+The recent triage recorded 13,888 in-window reports, but only the 125 nonzero-boundary
+reports entered that screen; version-only reports were outside it, not established
+non-updates. The recent and supplemental predicates differ. These routes therefore
+do not constitute a uniform census of all reports through November 2026. The
+2024-2025 window was the documented supplemental recovery boundary, not the
+boundary of the entire study. The selected SDK route already includes a 2026
+report (MAL-2026-2074, published 2026-03-22). Report publication, version addition
+to a report, release date and incident date are separate facts.
+
+Normal controls use the separately fixed release window [2025-11-13, 2026-11-14)
+UTC. Controls are contemporary contextual contrasts, not necessarily contemporaneous
+with the harmful updates. This temporal mismatch prevents a year-matched causal
+interpretation. The source-route boundaries are reproducible but do not establish
+that this is the latest or exhaustive incident sample.
+
+**Source-supported coverage.** This is a descriptive, overlapping map of the
+already selected cases, not a taxonomy used to choose cases or a new scoring rubric.
+Each row also has its existing routine-update contrast in the roster. Entry labels
+identify conditional source paths; no target execution or successful effect was
+observed. The immutable source criteria retain the detailed qualifications.
+
+| Harmful case | Entry and conditions | Supported behavior and evidence boundary | Legitimate comparison and mismatch |
+| --- | --- | --- | --- |
+| `wrap-ansi` | Import after dependency initialization; writable globals and browser/provider conditions | Obfuscated response/address and transaction-argument rewriting; completed transfers and address ownership unproved | `nock`: declared test response construction; Node/browser context differs and low-level hooks are in an uncollected dependency |
+| `@react-native-aria/overlays` | Affected CommonJS import after local/dependency initialization | Concealed decoding chain connects remote transaction data to `node -e`; remote payload and successful effects unavailable | `esbuild`: declared installation/download machinery; entry and introduction timing differ |
+| `@emilgroup/discount-sdk` | Install; Linux/user-service commands and later registry/credential conditions | Writes a service unit/payload, attempts enable/start, searches npm credentials and attempts account/package republication; short payload does not prove a functional backdoor, and registry authentication is not attacker-endpoint exfiltration | `@semantic-release/npm`: explicit project release, not account-wide rewriting or install-triggered publication |
+| `is` | Postinstall, usable Function construction | Concealed literal function body constructed and invoked; precise inner credential/network effects unresolved | `ejs`: declared template execution; pre-existing capability and explicit invocation differ |
+| `eslint-config-prettier` | Install; Windows and successful initialization | Concatenated command invokes shipped DLL through rundll32; dry-run does not guard that path; DLL semantics outside text scope | `dotenv`: legitimate external process use; not an equivalent native payload or activation context |
+| `@nx/eslint` | Postinstall; later paths conditional on OS, tools, credentials and API results | Sensitive-data/inventory collection, delegated CLI discovery, conditional GitHub upload and shell-profile shutdown-command append; not proven immediate shutdown or persistent attacker control | `commander`: declared process delegation; authority and entry differ |
+| `ng-ui-library` | Import/module path with browser, dependency and strict-mode prerequisites | Browser form/data collection and transmission path; universal reachability or successful sending unproved | `ky`: caller-selected request body and credential policy; not automatic DOM/cookie reading |
+
+There are four install-entry and three import-entry harmful cases. Credential
+collection, service/startup configuration changes, remote-code loading, obfuscation,
+platform conditions and opaque-code boundaries are already represented. In
+particular, treating credential collection or startup modification as wholly
+missing would be incorrect. The earlier six broad functional labels hide these
+overlapping behaviors; they are not six exhaustive or mutually exclusive classes.
+
+The reviewed criteria do not establish coverage of ransomware/file encryption,
+cryptomining, sustained remote command-and-control, or general build-artifact
+injection. Unknown inner/DLL/remote effects cannot be counted as covered examples.
+Transitive-only malicious implementation is not fully assessed by root-only inputs.
+Typosquatting, dependency-confusion resolution and publisher-account compromise
+mechanisms require other evidence and are outside the measured source-update task.
+The absence of a documented checkpoint is a coverage limitation, not proof that
+no selected opaque payload could implement that behavior.
+
+**Discovery and acquisition overlap.** Five of seven harmful cases use the
+supplemental route with DataDog archive correspondence, one originates in RAID
+2025 and one in the recent OpenSSF screen. The five exact selected package/version
+archive correspondences are recorded in the saved source-recovery crosswalk.
+DataDog's statement that most of its samples were found by GuardDog creates a
+collection-level ascertainment concern; it does not establish first discovery by
+GuardDog for each individual selected case. The other two cases are not proven
+independent of GuardDog or model training merely because their routes differ.
+Signed-original recovery improves provenance, not discovery independence.
+
+Report outcomes case by case with these source-route labels. Any route-stratified
+summary is descriptive: 5/1/1 is too sparse for a persuasive independence-adjusted
+performance claim. Do not label the remaining two cases a clean holdout, or pool
+repetitions/claims as extra independent incidents. Published-case memorization
+remains unmeasured. A genuinely independent detector benchmark would require a
+separately documented discovery frame; no such extra frame is claimed here.
+
+**Availability and scope selection.** Source retention, documented authenticity,
+root-source visibility and full-input fit constrain selection. In particular,
+manifest-only primary changes were excluded under the unchanged common-source
+scope. This avoids mis-scoring unsupported GuardDog inputs but limits the question
+to that scope; it does not measure end-to-end package-update security or eliminate
+selection effects. Report unavailable/opaque/transitive and oversized cases, as
+well as contrasts, rather than treating them as harmless or absent threats.
+
+**Decision and permitted claims.** Retain the frozen 21 cases for a bounded,
+within-case comparison of supported findings, false alerts and explanation/change
+attribution. They support analysis of concrete failure modes, not npm-wide recall,
+attack prevalence, exhaustive coverage or general method superiority. No new case
+acquisition or main collection was performed for this descriptive assessment. Before
+main collection, carry source-route reporting and these boundaries into the final
+protocol. Any later coverage extension must first specify a missing in-scope
+mechanism or independent discovery route, a bounded candidate frame and unchanged
+eligibility checks; preserve this roster as the earlier frozen revision. Increasing
+case count alone would not remove the identified biases.
+
+Evidence: [current roster](studies/npm-review-v5-selected-cases-v2.json),
+[recent triage](results/npm-review-v5-corpus-20261113/sampling-revision-20261114/recent-report-triage.json),
+[report/archive crosswalk](results/npm-review-v5-corpus-20261113/public-report-frame-20261116/artifacts/source-recovery-crosswalk.json),
+[selection closure](results/npm-review-v5-corpus-20261113/final-case-selection-20261116/frame-closure.json),
+[SDK source criteria](results/npm-review-v5-corpus-20261113/archive-verification-20261114/recent-source-decisions.json),
+and the per-case source-criteria references in the roster. Historical checkpoint
+statuses describe their creation time; current eligibility is owned by the frozen
+roster. This assessment does not rewrite those records or experimental inputs.
 
 ### Supplementary structured-report discovery and closure
 
@@ -704,10 +822,12 @@ Actions without separate validation.
 
 ## Current status and completion sequence
 
-Case/control selection is complete: **G=7, C=4, R=7, N=18**. The active ledger is
-`results/npm-review-v5-corpus-20261113/final-case-selection-20261116/selection-ledger.json`; the portable frozen roster is
-`studies/npm-review-v5-selected-cases.json`. Its 161 counterpart reviews cover all
-23 legitimate-use candidates for each of the seven primary harmful cases.
+The additive case/control selection is complete: **G=7, C=7, R=7, N=21**.
+The active ledger is
+`results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/selection-ledger.json`;
+the portable frozen roster is `studies/npm-review-v5-selected-cases-v2.json`.
+The original 161 counterpart reviews are retained, with 21 supplemental
+gap/candidate reviews for the additive amendment. Existing assignments are unchanged.
 
 The original v31 and all earlier source/provenance checkpoints remain immutable
 preparation history. Their old pending statuses are superseded by the final

@@ -3,7 +3,7 @@
   "study_id": "npm-review-v5-draft",
   "status": "case_and_control_selection_complete_main_protocol_pending",
   "checked_date": "2026-11-17",
-  "main_cases_selected": 18,
+  "main_cases_selected": 21,
   "main_model_answers": 0,
   "main_guarddog_runs": 0,
   "additional_spend": null,
@@ -3871,7 +3871,7 @@
     "model_calls": 0,
     "target_code_executed": false
   },
-  "active_review_queue": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/selection-ledger.json",
+  "active_review_queue": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/selection-ledger.json",
   "source_decision_checkpoint": {
     "directory": "results/npm-review-v5-corpus-20261113/decisions-20261114/",
     "normalized_rows": 249,
@@ -4752,7 +4752,7 @@
     ]
   },
   "active_batch_review": "results/npm-review-v5-corpus-20261113/batch-eligibility-review-20261115/summary.json",
-  "active_candidate_dispositions": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/selection-ledger.json",
+  "active_candidate_dispositions": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/selection-ledger.json",
   "batch_review_20261115": {
     "schema_version": 1,
     "review_pass": "all_249_normalized_rows_and_125_recent_report_decisions_accounted_for",
@@ -5310,26 +5310,27 @@
     "dispositions": "results/npm-review-v5-corpus-20261113/supplementary-eslint-family-20261116/pair-comparisons.json"
   },
   "current_work": {
-    "status": "case_and_control_selection_complete",
-    "checkpoint": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/CHECKPOINT.md",
-    "selection_manifest": "studies/npm-review-v5-selected-cases.json",
+    "status": "case_and_control_selection_complete_after_additive_amendment",
+    "checkpoint": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md",
+    "selection_manifest": "studies/npm-review-v5-selected-cases-v2.json",
     "selection_frozen": true,
     "counts": {
-      "C": 4,
       "G": 7,
-      "N": 18,
-      "R": 7
+      "C": 7,
+      "R": 7,
+      "N": 21
     },
     "remaining_selection_work": [],
     "remaining": [
-      "Bind the frozen selected source inputs and bounded criteria to final main collection and scoring.",
-      "Complete development/scoring-capacity validation and freeze the full model, prompt, environment, output and recovery protocol before main outcomes.",
-      "Collect, score, analyze and report independent method results; case selection must not change based on outcomes."
+      "Bind all 21 frozen source inputs and bounded criteria to final collection/scoring.",
+      "Complete development/scoring-capacity validation; freeze settings, repeat subset and recovery policy before main outcomes.",
+      "Collect independent method outputs, score and report with source/selection limitations."
     ],
     "next_existing_bucket": "main_protocol_binding_and_validation",
-    "scope": "Case/control closure is complete; scientific exclusions and missing contrasts remain explicit. No main outcomes have been collected.",
-    "input_limit_review": "studies/npm-review-v5-input-limit-review.json",
-    "current_limits": "policies/npm-review-gpt-6.1-sol-limits-20261117.json"
+    "current_limits": "policies/npm-review-gpt-6.1-sol-limits-20261117.json",
+    "input_limit_review": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/validation.json",
+    "legitimate_comparison_extension": "studies/npm-review-v5-legitimate-extension.json",
+    "scope": "The original 18 cases and allocations are unchanged. Three purpose-directed legitimate controls now fill the previously missing comparisons; full execution protocol remains unfrozen."
   },
   "supplementary_debug_family_checkpoint": {
     "status": "debug_duckdb_source_dependence_and_recovery_route_reviewed_all_heads_provenance_held",
@@ -5688,6 +5689,27 @@
     "public_investigation_read": true
   },
   "final_case_selection": {
+    "status": "case_and_control_selection_complete_after_additive_amendment",
+    "checkpoint": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md",
+    "selection_manifest": "studies/npm-review-v5-selected-cases-v2.json",
+    "selection_ledger": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/selection-ledger.json",
+    "contrast_reviews": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/contrast-suitability-reviews.json",
+    "counts": {
+      "G": 7,
+      "C": 7,
+      "R": 7,
+      "N": 21
+    },
+    "selection_frozen": true,
+    "protocol_frozen": false,
+    "main_answers": 0,
+    "main_detector_runs": 0,
+    "remaining_selection_work": []
+  },
+  "selection_frozen": true,
+  "selected_case_manifest": "studies/npm-review-v5-selected-cases-v2.json",
+  "historical_checkpoint_note": "Earlier checkpoint objects preserve their then-current counts/status. Current_work and final_case_selection own present selection status. Unresolved scientific facts now have explicit exclusions, not falsely resolved evidence.",
+  "original_final_case_selection": {
     "status": "case_and_control_selection_complete",
     "checkpoint": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/CHECKPOINT.md",
     "selection_manifest": "studies/npm-review-v5-selected-cases.json",
@@ -5735,7 +5757,51 @@
     "target_code_executed": false,
     "remaining_selection_work": []
   },
-  "selection_frozen": true,
-  "selected_case_manifest": "studies/npm-review-v5-selected-cases.json",
-  "historical_checkpoint_note": "Earlier checkpoint objects preserve their then-current counts/status. Current_work and final_case_selection own present selection status. Unresolved scientific facts now have explicit exclusions, not falsely resolved evidence."
+  "supplemental_legitimate_evidence": {
+    "plan": "studies/npm-review-v5-legitimate-extension.json",
+    "source_candidates": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/reviewed-candidates.json",
+    "pair_reviews": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/contrast-suitability-reviews.json",
+    "signature_checks": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/signature-verification.json",
+    "validation": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/validation.json"
+  },
+  "sampling_validity_assessment": {
+    "checked_date": "2026-11-17",
+    "status": "descriptive_assessment_complete_selection_unchanged",
+    "methods_reference": "EVALUATION_EXPECTATIONS.md#sampling-validity-and-coverage-assessment-2026-11-17",
+    "selected_manifest_sha256": "189154af02816e4f6461a369020e261d18bd908f5917a29153120ddfba024a65",
+    "counts": {
+      "G": 7,
+      "C": 7,
+      "R": 7,
+      "N": 21
+    },
+    "harmful_entry_counts": {
+      "import": 3,
+      "install": 4
+    },
+    "harmful_source_route_counts": {
+      "raid2025_known_update": 1,
+      "openssf_recent_boundary": 1,
+      "public_report_supplement": 5
+    },
+    "individual_guarddog_first_discovery": "not_established_by_collection_membership",
+    "nonvendor_routes_independent_of_guarddog_or_model_training": "not_established",
+    "recent_report_screen": "2026-01-01 through 2026-11-13 UTC; nonzero introduction boundary; 125 reports",
+    "supplemental_report_screen": "2024-01-01 through 2025-12-31 UTC; explicit versions or nonzero boundary",
+    "uniform_report_census": false,
+    "taxonomy_exhaustive": false,
+    "next_protocol_requirement": "Bind source-route labels and coverage/availability/scope/time limitations to case-level reporting before main outcomes.",
+    "selection_changed": false,
+    "experimental_inputs_changed": false,
+    "scoring_criteria_changed": false,
+    "main_outcomes_used": false,
+    "new_acquisition": false,
+    "evidence_sha256": {
+      "studies/npm-review-v5-selected-cases-v2.json": "189154af02816e4f6461a369020e261d18bd908f5917a29153120ddfba024a65",
+      "results/npm-review-v5-corpus-20261113/sampling-revision-20261114/recent-report-triage.json": "6f882129fba7b007bb6ac42a839e0723715f11979b0db05bf6950a899dc2d4d3",
+      "results/npm-review-v5-corpus-20261113/public-report-frame-20261116/artifacts/source-recovery-crosswalk.json": "eb15be09d8efe27e72bc02be2c4a91be0fe9339b10ff7aaedf4f15919186f67a",
+      "results/npm-review-v5-corpus-20261113/archive-verification-20261114/recent-source-decisions.json": "3c601605a04302abcc4cea2309863f9e8bca7f196e8ed89e2f9ad28b74263c04",
+      "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/frame-closure.json": "a411443d6f60f63535b07b5257ec7ede70233994c4f8e0e1eb26397c2e1d4e91"
+    }
+  }
 }

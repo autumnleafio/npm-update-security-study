@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "amendment_date": "2026-11-17",
+  "status": "complete_three_controls_adopted",
+  "authority": "User requested additional legitimate-use comparisons before main outcomes.",
+  "original_selection": "studies/npm-review-v5-selected-cases.json",
+  "original_selection_sha256": "611afab74eb2fc77813d60e994a83b8dabfc372388323d12330747fee0b3d105",
+  "purpose": "Fill the three documented legitimate-use gaps using a prospective capability-directed supplemental frame; not a new popularity sample.",
+  "checkpoint": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117",
+  "scope": {
+    "original_18_cases_retained": true,
+    "existing_four_legitimate_matches_retained": true,
+    "harmful_and_routine_frames_unchanged": true,
+    "model_or_detector_outcomes_used": false
+  },
+  "candidates": [
+    {
+      "package": "fetch-intercept",
+      "target_gap": "wrap-ansi",
+      "discovery_reference": "https://github.com/mlegenhausen/fetch-intercept"
+    },
+    {
+      "package": "@mswjs/interceptors",
+      "target_gap": "wrap-ansi",
+      "discovery_reference": "https://github.com/mswjs/interceptors"
+    },
+    {
+      "package": "whatwg-fetch",
+      "target_gap": "wrap-ansi",
+      "discovery_reference": "https://github.com/JakeChampion/fetch"
+    },
+    {
+      "package": "ky",
+      "target_gap": "ng-ui-library",
+      "discovery_reference": "https://github.com/sindresorhus/ky"
+    },
+    {
+      "package": "superagent",
+      "target_gap": "ng-ui-library",
+      "discovery_reference": "https://github.com/ladjs/superagent"
+    },
+    {
+      "package": "wretch",
+      "target_gap": "ng-ui-library",
+      "discovery_reference": "https://github.com/elbywan/wretch"
+    },
+    {
+      "package": "np",
+      "target_gap": "@emilgroup/discount-sdk",
+      "discovery_reference": "https://github.com/sindresorhus/np"
+    },
+    {
+      "package": "@semantic-release/npm",
+      "target_gap": "@emilgroup/discount-sdk",
+      "discovery_reference": "https://github.com/semantic-release/npm"
+    },
+    {
+      "package": "publish-please",
+      "target_gap": "@emilgroup/discount-sdk",
+      "discovery_reference": "https://github.com/inikulin/publish-please"
+    }
+  ],
+  "discovery_rationale": {
+    "wrap-ansi": "Documented opt-in network interception/response replacement or global fetch polyfills; distinguish declared testing/compatibility authority from hidden transaction/response manipulation.",
+    "ng-ui-library": "Caller-selected browser form/body submission and credential-bearing requests; not generic server networking alone.",
+    "@emilgroup/discount-sdk": "Explicit release tooling with package publication and credential/configuration handling; not generic process spawning alone."
+  },
+  "release_policy": "Use the existing latest chronological stable head / prior lower stable predecessor selection with both releases in [2025-11-13, 2026-11-14) UTC. Do not relax dates or select a smaller older version after inspecting inputs.",
+  "eligibility": "Preserve existing authenticity, predecessor, source criteria, declared root scope, access/license and exact native input-fit gates. No installation, target execution, reconstructed code, source truncation or per-case analyzer rule change.",
+  "allocation": "Review all nine named leads and all three gap relationships for each source-qualified candidate before selection. Retain existing assignments; use the existing capability/entry/temporal/size/hash ranking among suitable eligible unused supplemental controls, in fixed harmful-key order. No package/project reuse. This is an additive amendment, not a rerun of the original allocation.",
+  "closure": "Record a disposition for every named lead. If none qualifies for a gap, retain it as missing; further expansion requires a new prospective amendment with specific sources, not a silent substitute.",
+  "current_limits": "policies/npm-review-gpt-6.1-sol-limits-20261117.json",
+  "main_generation_requests": 0,
+  "main_detector_runs": 0,
+  "limitations": [
+    "Targeted supplemental controls are purposively selected; they do not represent normal npm prevalence.",
+    "Normal purpose is scoped to reviewed source and does not certify universal package safety.",
+    "Incomplete matching remains permissible; do not assert 21 cases until all three new controls pass."
+  ],
+  "followup_frames": [
+    {
+      "id": "network_mocking_followup",
+      "reason": "The only in-window global-interception candidate from the initial frame, @mswjs/interceptors, measured 1,451,649 input tokens and fails the unchanged 922,000 limit. Investigate specific additional mocking implementations, without shortening that input or changing the release window.",
+      "candidates": [
+        {
+          "package": "fetch-mock",
+          "target_gap": "wrap-ansi",
+          "discovery_reference": "https://www.wheresrhys.co.uk/fetch-mock/docs/API/mocking-and-spying/"
+        },
+        {
+          "package": "nock",
+          "target_gap": "wrap-ansi",
+          "discovery_reference": "https://github.com/nock/nock"
+        },
+        {
+          "package": "mock-xmlhttprequest",
+          "target_gap": "wrap-ansi",
+          "discovery_reference": "https://github.com/berniegp/mock-xmlhttprequest"
+        }
+      ],
+      "all_leads_reviewed_before_allocation": true,
+      "main_outcomes_used": false
+    }
+  ],
+  "selected_manifest": "studies/npm-review-v5-selected-cases-v2.json",
+  "selected_manifest_sha256": "189154af02816e4f6461a369020e261d18bd908f5917a29153120ddfba024a65",
+  "result": {
+    "counts": {
+      "G": 7,
+      "C": 7,
+      "R": 7,
+      "N": 21
+    },
+    "additional_cases": [
+      {
+        "package": "nock",
+        "base_version": "15.0.5",
+        "head_version": "15.0.6",
+        "input_tokens": 115523
+      },
+      {
+        "package": "@semantic-release/npm",
+        "base_version": "13.1.5",
+        "head_version": "13.2.0",
+        "input_tokens": 25110
+      },
+      {
+        "package": "ky",
+        "base_version": "2.1.0",
+        "head_version": "2.2.0",
+        "input_tokens": 608084
+      }
+    ],
+    "candidate_dispositions": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/candidate-dispositions.json",
+    "allocation": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/allocation.json",
+    "validation": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/validation.json",
+    "main_generation_requests": 0,
+    "main_detector_runs": 0
+  }
+}
