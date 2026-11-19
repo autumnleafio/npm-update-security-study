@@ -1,0 +1,38 @@
+# Frozen single-condition collection. Expected answers and baseline results are not mounted.
+services:
+  collect:
+    image: ${NPM_REVIEW_PYTHON_IMAGE:?Set the verified immutable Python image ID}
+    pull_policy: never
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 1g
+    user: "${NPM_REVIEW_UID:-1000}:${NPM_REVIEW_GID:-1000}"
+    environment:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    entrypoint: [python, /evaluation/scripts/npm_review_main_collection.py]
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - type: bind
+        source: ${NPM_REVIEW_COLLECTION_CONTRACT:?Set the frozen collection contract file}
+        target: /contract.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${NPM_REVIEW_COLLECTION_REQUESTS:?Set the bound source-only request directory}
+        target: /requests
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${NPM_REVIEW_COLLECTION_OUTPUT:?Set an existing result parent}
+        target: /output
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${NPM_REVIEW_OPENAI_KEY_FILE:?Set the private credential file path}
+        target: /run/secrets/openai_api_key
+        read_only: true
+        bind: {create_host_path: false}

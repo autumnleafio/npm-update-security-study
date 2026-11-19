@@ -1,6 +1,7 @@
 # Evaluation Plan: Evidence-Grounded Review of npm Package Updates
 
-This document defines the current research questions, methods and claim boundaries.
+This document defines the current research questions, methods and claim boundaries,
+with the scientific manuscript maintained separately in [manuscript/report.md](manuscript/report.md).
 The README and progress ledger record execution status. Criteria and incident
 reports are kept out of model and baseline inputs.
 
@@ -43,7 +44,7 @@ not thereby read document.cookie. Publication tooling does not imply account-wid
 package rewriting. Entry, temporal and size differences remain explicit.
 
 All 21 exact saved inputs fit the current **922,000 input / 1,050,000 context**
-limits with the provisional 16,384 output reserve. Seven new native count requests
+limits with the now-frozen 16,384 output allowance. Seven new native count requests
 bring the total to 104: 82 fit, 15 exceed the ceiling and seven remain unavailable.
 HTTP 400 is not measured overflow. No text was trimmed or split. The expanded
 candidate ledger has 338 rows, 82 eligible candidates and zero pending selection
@@ -56,10 +57,14 @@ offline verification of the 21 bundles. Source/availability/input-size bias,
 GuardDog discovery overlap, imperfect contrasts and the small harmful denominator
 remain limitations. This corpus does not establish npm-wide recall or superiority.
 
-**Main results remain uncollected:** zero LLM answers and zero main GuardDog runs.
-Case selection is frozen; the full execution/scoring protocol is not. Next bind
-the 21 inputs and bounded criteria to collection/scoring, validate capacity and
-freeze model/prompt/repetition/recovery settings before independent collection.
+**Main collection is complete:** all 21 LLM answers and 21 baseline pairs
+(42 state scans) are complete and verified under the frozen protocol. The completed
+first case was preserved unchanged. All 21 cases now have complete annotations for
+both methods and a verified aggregate; no case remains to collect or assess. Two
+individual mechanism judgments remain explicitly unresolved. See the
+[complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md), the
+[collection checkpoint](results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md)
+and [frozen protocol](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
 Financial analysis remains outside the thesis.
 
 ## Research purpose
@@ -75,9 +80,9 @@ a new malware detector or assume that the LLM will outperform the baseline.
 
 One package's base/head release pair is the experimental unit. PR review is a
 possible application, not an experimental factor or a measured prevention benefit.
-The candidate provider/model is OpenAI gpt-6.1-sol with medium reasoning. A minimal
-connection diagnostic succeeded; all 21 saved candidate inputs fit the documented
-limits, while the final main configuration remains unfrozen. Socket is related technology, not an experimental condition.
+The frozen provider/model is OpenAI gpt-6.1-sol with medium reasoning. All 21
+saved inputs fit the documented limits, and the same output setting has completed
+a source-based development request. Socket is related technology, not an experimental condition.
 
 Monetary cost, API prices, purchased credits and cost-effectiveness are excluded
 from the thesis. Operational controls remain separate. Technical token limits,
@@ -89,9 +94,13 @@ failures, actual exclusions and methodological limits must still be reported.
 | --- | --- | --- |
 | RQ1: Which source-supported security review findings does the LLM identify, compared with GuardDog's local source analysis, on the same real updates? | Matched checkpoint capture, supported finding precision, missed findings and unwarranted alerts, separated by case stratum and supported tool scope | Whether the LLM adds useful findings, merely duplicates the analyzer, or introduces additional errors |
 | RQ2: Does the LLM correctly explain the change and its security relevance? | Support for individual claims, base/head temporal accuracy, localization, justified uncertainty and appropriateness of the proposed review action | Correct classification can coexist with misleading explanations; reliable limits are useful even without a detection gain |
-| RQ3: How consistently can the review procedure produce complete, repeatable assessments? | Complete/missing answers, technical input/output limits, latency including retries, and agreement on a predetermined repeated subset | Where input size, service availability or response instability limits the procedure; no production reliability claim without supporting data |
 
-The intended contribution is an independently sampled, reproducible evaluation
+Acquisition completion, technical limits and failures are operational diagnostics,
+not a third response-stability research question. Each selected case contributes
+one completed LLM assessment at most. Results describe those saved assessments;
+they do not estimate variability or expected performance across repeated generations.
+
+The intended contribution is an explicitly sampled, reproducible evaluation
 that connects **finding an issue, explaining the actual change, and supporting
 the explanation**. Novelty is not assumed: npm version-diff detection, input
 preprocessing and LLM explanation evaluation already have close prior work.
@@ -145,8 +154,8 @@ This is source-input preparation, not selection, an API count, a detector outcom
 or final semantic scoring. Nineteen offline tests cover changed source/criteria,
 missing/extra files, rendering, label separation and rejection of promotion.
 
-The candidate settings are not a main freeze. A 16,384-token working output reserve
-is recorded explicitly; candidate native counts and documented context limits
+The original candidate preparation was not itself a protocol freeze. The separate
+2026-11-18 protocol now freezes the same 16,384-token output allowance; candidate native counts and documented context limits
 now bind every selected input. Generation/account readiness remains separate. No file is shortened to reach a
 limit. A changed prompt, representation or model requires a new input identity
 and a new fit check. The original selection was G=7, C=4, R=7, N=18; the additive
@@ -162,7 +171,7 @@ capacity, generation access and sufficient output allowance. Changes to the fina
 request require a new fit binding. The final pass adds nine count-only requests:
 97 checked in total, 76 within limits, 14 exceeding limits and seven unavailable.
 All 18 originally selected inputs fit. The additive amendment above verifies all
-21 current inputs. No main assessment was collected.
+21 current inputs. No main assessment was collected during that count phase.
 
 ### Comparator feasibility and fairness
 
@@ -483,27 +492,27 @@ source-supported rationale and limitations.
 ### Size adequacy, coverage and a stopping rule
 
 The design justification is coverage of a specified accessible frame plus explicit
-contrast cases and measured source-review capacity. It is not a census of all npm
+contrast cases, exact input feasibility and a completed development scoring workflow.
+No measured human annotation throughput is used to justify N. It is not a census of all npm
 attacks. [Lakens (2022)](https://doi.org/10.1525/collabra.33267) distinguishes
 resource, precision and power justifications; the inference sought must determine
 which is appropriate. Case selection and limits must be explicit; see
 [Runeson and Hoest (2009)](https://doi.org/10.1007/s10664-008-9102-8).
 Those sources do not prescribe 24 cases or this matching ratio.
 
-Case selection now records G/C/R and exact selected-input token counts. Before
-main execution, complete the timed development scoring/capacity exercise and
-freeze scoring, generation settings, repetitions and retry limits. This separate
-execution readiness work must not be presented as an unresolved case selection. OpenAI is the intended provider;
-gpt-6.1-sol/medium has passed a minimal connection diagnostic but is not a frozen main configuration. Financial
-execution safeguards are maintained separately and are not thesis variables.
+Case selection records G/C/R and exact selected-input token counts. The timed
+development exercise and output-setting validation are complete, and scoring,
+generation and recovery settings were frozen before main outcomes. The exercise
+reviewed 14 claims and four checkpoints on a small retained source pair; its elapsed
+workflow time includes preparation and tool operations. It is not a representative
+human scoring-rate estimate or a reason to cap the selected corpus. All 21 cases
+remain committed. Large-case effort and output completion remain limitations to
+report, not reasons to silently replace difficult cases or select successful results.
 
-If all eligible groups exceed the measured source-review capacity, report the
-shortfall and amend the sampling cap and ordering before any main outcome. Do not
-silently select easy cases. Freeze sample size once eligibility, matching
-and feasibility are resolved, and never stop or add cases based on significance.
-Review unresolved eligibility explicitly rather than treating time elapsed as
-approval. Lack of coverage requires a narrower claim or a prospectively documented
-frame extension, not another package from the same attack.
+Do not stop, add or replace cases based on significance or observed detector quality.
+Record unresolved assessments explicitly and narrow conclusions where evidence is
+insufficient. The original source-frame coverage and imperfect matching limitations
+remain. Financial execution safeguards stay separate from thesis variables.
 
 For transparency, assess attainable precision/sensitivity under stated assumptions
 before generation. As an illustration only, a binomial result of 4/8 has a 95%
@@ -517,10 +526,59 @@ infer those without evidence or calculate power for pooled claims.
 If evidence remains sparse, report a bounded descriptive comparison, not equivalent
 performance or statistically established superiority.
 
-Keep the prospective repeatability check separate: first two selected cases per
-stratum by fixed key, two extra LLM calls each, subject to the frozen execution plan.
-If a stratum has fewer than two cases, use all of it and report the shortfall.
-Freeze this subset before generation. Retries are not independent repetitions.
+The approved execution design is one LLM assessment for each of the 21 selected
+cases, with no additional repetitions. The previous six-case/two-extra-call plan
+was removed before any main outcomes because repeated-response stability is not a
+research question in this bounded comparison. This change does not affect case
+selection, source scope, checkpoint contents or the initial request bytes. Retries
+for eligible failed attempts remain within the same condition; a completed answer
+must not be regenerated. Do not claim response stability from a single assessment.
+
+The [single-pass checkpoint](results/npm-review-v5-corpus-20261113/single-pass-20261117/CHECKPOINT.md)
+supersedes the historical 33-condition execution proposal while retaining its
+source/count evidence. The current schedule has 21 initial and zero repeat
+conditions, with 42 baseline state scans for the same 21 paired cases.
+
+### Source-bound main criteria and saved-output integration (2026-11-17)
+
+The original private `main-criteria-20261117/manifest.json` pins all 21 converted
+criteria. The current `single-pass-20261117/criteria-manifest.json` reuses the exact
+same criterion files under `policies/npm-review-scoring-v5-single-pass.json`.
+Only the execution/measurement scope changes; no source expectations are altered.
+Each criterion retains the original source-record hash, bundle hash, file inventory,
+required claim elements, exact source quotations, temporal relation, limitations,
+allowed review actions and prospective method applicability. There are 16 risk
+checkpoints across seven harmful cases. The 49 context items cover normal purpose,
+temporal distinctions and evidential limits across all 21 cases.
+
+All 16 risk mechanisms are in the declared common shipped-source scope. This does
+not assert that GuardDog has a rule for every mechanism. Reporting a generic network
+or process capability does not capture a connected security mechanism unless the
+required elements are supported. A native payload or remote resource remains outside
+the claim's evidence scope; a conditional static path is not observed execution.
+
+The 49 context items are supplementary LLM-only diagnostics. Their denominator is
+separate from risk coverage and they never penalize GuardDog for missing explanatory
+prose or recommendations. Baseline findings are still assessed for source support
+and unwarranted alerts, including normal cases. Do not pool 65 items into one
+accuracy score or treat them as 65 independent cases. A normal case with no risk
+checkpoints has undefined risk recall, not perfect recall.
+
+The converter preserves source-level qualifications and resolves hash-only file
+references into exact line quotations. Some minified or whole-file references are
+broad; quote/hash verification alone does not establish that a quotation entails
+a claim. Semantic judgments require explicit saved annotations. Neither independent
+adjudication nor inter-rater agreement has been established by this software work.
+
+The collection adapter has been tested with simulated complete, partial, refused,
+rate-limited and unknown-outcome responses. It accepts only frozen exact requests,
+uses no automatic retry and preserves failure metadata. Complete outputs are reused;
+unknown outcomes cannot be resubmitted by this adapter. The subsequent frozen contract sets two attempts at most, no automatic retry,
+a 16,384-token allowance and a 600-second timeout; unknown outcomes are not retried. Saved-output scoring rejects
+partial answers, altered source/response quotations and incomplete checkpoint-element
+mappings. Main and simulated packet purposes remain distinct. Host and offline Docker
+both pass 34 integration tests, and independently verify 495 citation references.
+This verifies software/provenance, not model performance or scoring capacity.
 
 ## Scoring and analysis
 
@@ -554,8 +612,8 @@ by this experiment.
    latency, retries and measured usage. Conditional quality covers complete
    answers only; availability is a separate denominator. All failed attempts and
    input exclusions remain visible. Usage means technical token counts where
-   relevant to input fit or truncation, not monetary expenditure. Repeated outputs
-   remain clustered by case.
+   relevant to input fit or truncation, not monetary expenditure. Each main case contributes one completed output; repeated-generation stability is
+   not measured.
 
 Scoring requires checking the source and explanations, not accepting an automatic
 judge as truth. Keep evidence quotations, judgments and disagreements auditable.
@@ -568,8 +626,8 @@ stratified subset where feasible, reporting any smaller available subset. Sensit
 
 Use paired case tables and distributions, not a single "AI wins" percentage.
 Show strata and capability-scope breakdowns, package/campaign clustering, all
-missingness, and failures with exact supporting evidence. For the final group-derived corpus, prioritize descriptive estimates and
-case-level disagreement; its size is currently unset.
+missingness, and failures with exact supporting evidence. For the frozen group-derived corpus of 21 pairs, prioritize descriptive estimates
+and case-level disagreement.
 Do not claim population prevalence or statistically powered superiority. A formal
 paired test or confidence interval requires its assumptions and the small number
 of independent groups to be stated; individual claims are not independent samples.
@@ -588,7 +646,8 @@ Twenty-five offline tests and byte-identical direct/Compose reports validate thi
 single-initial-condition development path. All validation responses and scores
 are synthetic; no main outcome or independent adjudication is implied. Actual
 case/criteria freezing, main-collection binding and versioned adjudication
-overlays remain to be integrated. Development repetition checks are described below. Development cross-case
+overlays remained pending at that checkpoint. Repetition analysis is now outside
+the main study. Development cross-case
 aggregation is now implemented as described below. See the
 [scoring checkpoint](results/npm-review-v5-corpus-20261113/scoring-development-20261115/CHECKPOINT.md)
 and [operational annotation contract](README.md#saved-output-scoring-development).
@@ -611,26 +670,41 @@ and Compose summaries are byte-identical. This does not freeze the corpus or
 validate main-study analysis. See the
 [analysis checkpoint](results/npm-review-v5-corpus-20261113/analysis-development-20261115/CHECKPOINT.md).
 
-The development repeat helper now uses the same seeded canonical-package/version
-ordering as the selection queue to choose up to two cases per declared stratum,
-including explicit shortfalls. The plan is independent of output availability or
-performance, but its timing and main eligibility still require prospective freeze.
-Additional conditions 1/2 must have exactly the initial request/source/settings;
-their attempt histories preserve retries within conditions. They never add
-independent cases or enter the initial-case comparison as extra observations.
+The historical synthetic repetition helper and receipts remain auditable development
+work. They are not part of the current main protocol and require no further main
+integration. No repeated real outputs were collected before this scope amendment.
 
-Saved repeat annotations and scores undergo the same citation and mapping checks.
-Within each case, all condition pairs compare applicable fixed risk/context
-checkpoint capture. Both-captured, both-missed, changed, unresolved and missing
-comparisons remain separate; agreement alone is not accuracy. Determinate agreement
-and unresolved sensitivity bounds remain conditional on observed assessments, with
-missing comparisons explicitly reported. Per-condition quality and case-weighted
-agreement summaries are descriptive; overlapping comparisons are not independent.
-This implements fixed-checkpoint stability, not automatic alignment of free-text
-claims or unexpected findings. Fifteen new checks bring the suite to 56 tests;
-the retained example is entirely synthetic and direct/Compose summaries match.
-No real repeat response, main score or eligibility change is implied. See the
-[repeat checkpoint](results/npm-review-v5-corpus-20261113/repetitions-development-20261115/CHECKPOINT.md).
+### Main single-pass aggregation and annotation revisions (2026-11-18)
+
+The current main adapter reconstructs scoring packets from the saved source bundle,
+criterion set, execution contract and complete method outputs before recomputing
+scores. The roster is bound to every scheduled single-pass case, not inferred from
+successful files. Omitted/duplicate cases, changed configuration, invented packet
+content and scores inconsistent with annotations fail verification.
+
+The summary preserves all case identities and reports strata and discovery routes
+separately. Acquisition status (including unknown submission), pending assessment,
+undefined metrics and completed scores remain distinct. Missing answers do not
+enter quality denominators as wrong answers. Defined case ratios receive equal
+weight; risk capture, context coverage, support, temporal accuracy and alert burden
+remain separate. Paired common-risk differences require complete assessments for
+both methods and an applicable risk denominator. No superiority test, response
+stability estimate or npm-population inference follows from these summaries.
+
+Annotation revisions are append-only artifacts linking the parent and revised
+annotations to the same packet, with a reason for each changed method. Parent and
+revised metrics are recomputed when the chain is validated. This records corrections
+without claiming an independent second rater or semantic validation by hash checks.
+The scope and criterion set cannot be changed through this revision mechanism.
+
+54 tests pass on host and offline Docker. All 21 real-case missing-output packets
+also reconstruct and aggregate, with byte-identical host/Docker summaries. At that pre-collection checkpoint, no
+actual model/detector results or quality scores existed; every quality ratio in
+that validation was undefined. The complete main results below supersede that
+historical availability status. The unknown-status mapping was corrected in the
+current scorer; earlier validation artifacts remain unchanged. Software runtime
+is not a measurement of reviewer scoring capacity. See the
+[checkpoint](results/npm-review-v5-corpus-20261113/main-analysis-20261118/CHECKPOINT.md).
 
 ## Execution design independent of CI (2026-11-15)
 
@@ -653,7 +727,7 @@ does not add a main case or change a criterion, source artifact or detector rule
   and its own key, but no answer key, incident report or GuardDog output. Neither
   task installs, imports, builds or runs target code. Treat model text as data.
 - A condition ID binds the case/input hash, method/configuration, implementation
-  and repetition index. Save complete outputs and attempt metadata incrementally;
+  and the fixed initial condition index (r0). Save complete outputs and attempt metadata incrementally;
   resume only missing/failed conditions under the fixed retry policy. Unknown
   submission outcomes are recorded, not promised exactly-once API calls. Never
   select the best retry or mix repetitions with transport recovery.
@@ -673,7 +747,8 @@ GitHub documents job isolation and artifact expiry; neither establishes scientif
 validity: [hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners),
 [secure workflow use](https://docs.github.com/en/actions/reference/security/secure-use),
 [artifact retention](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
-The overall main protocol remains unfrozen. A development-only implementation now
+The original development implementation below is historical; the current main
+protocol was frozen on 2026-11-18 before the first main outcome. A development-only implementation now
 validates input hashing, readable source/diff rendering, mock response handling and
 saved-output summaries in network-disabled Docker. The expanded OpenAI suite now has 67 passing tests; direct Docker
 and Compose generate identical input bundles on the recorded arm64 image. The API
@@ -763,8 +838,8 @@ The main study evaluates source-supported findings on matched real package updat
 including whether review claims correctly distinguish introduced behavior from
 pre-existing capabilities and configuration-driven changes. Common-scope detection
 and LLM-specific explanation measures remain separate. This combined design is a
-candidate empirical contribution, not proof of unprecedented methodology. Equal or negative
-main results can still characterize review limitations; actual results are pending.
+bounded empirical contribution, not proof of unprecedented methodology. The
+completed results below characterize both useful findings and review limitations.
 
 Before finalizing the literature chapter, follow the closest papers' citations
 on static package analysis and security-explanation evaluation; record inclusion
@@ -834,18 +909,74 @@ preparation history. Their old pending statuses are superseded by the final
 explicit dispositions, not by retrospective claims that unresolved source facts
 became known. All selected pairs retain exact source/input/count bindings.
 
-1. Bind the frozen cases to final scoring checkpoints, source-only prompts and
-   independent collectors; complete development validation and scoring-capacity work.
-2. Freeze the full environment/model/settings/output/recovery protocol before main
-   outcomes. Revalidate input fit if its exact request or limits change.
-3. Collect both methods independently and retain complete outputs and failures.
-4. Score saved outputs, analyze within-case differences and the predetermined repeat
-   subset, and report unsupported claims, missing assessments and scope boundaries.
-5. Complete the report, reproducibility materials and recorded/live demonstration.
+1. Critically revise the [manuscript](manuscript/report.md) and check its argument,
+   citations and chapter coverage against the assessment rubric. Preserve the
+   recorded denominators and uncertainty; no case collection or scoring remains.
+2. Complete any personal management reflection from actual records and assemble
+   the submission document, including declaration, student number and formatting.
+3. Prepare reproducibility access and the recorded or live demonstration.
 
-No main model answers or main GuardDog results have yet been collected. The study
-is not finished merely because the corpus is fixed. Avoid replacing selected cases
-or interpreting acquisition/count failures as detector mistakes after outcomes.
+All 21 single-pass responses and baseline pairs are complete and verified. Acquisition
+completion does not establish detector performance. The
+[complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md)
+contains all 21 assessed cases (G=7, C=7, R=7), with no pending cases. Full shared
+mechanism capture is 14/16 for the LLM and 0/16 for GuardDog, but GuardDog has
+supported adverse alerts in four of seven harmful cases. The latter descriptive
+count exposes useful partial findings; neither measure is binary classification
+accuracy. Compound full-capture criteria can create a floor for concise rules.
+The LLM covers 40/49 context items. NG-T1 includes acquisition/provenance evidence
+outside its input, and other compound items omit specific subdetails despite useful
+related explanations. These are measurement limitations, not automatically false
+risk reasoning. One LLM extra-mechanism claim and one dependency-mediated baseline
+claim remain unresolved. Supplementary records do not alter the frozen denominator.
+No independent adjudication or repeated-generation stability is established.
+The development output check remains separate from main observations. No completed
+condition should be regenerated or replaced based on its apparent quality.
+
+## Manuscript evidence map
+
+The [manuscript](manuscript/report.md) contains Abstract, Introduction, Related Work,
+Methodology, Results, Discussion, Threats to Validity, Project Process, Conclusion
+and References. It is a complete first scientific draft, not a submission-ready
+report. Table M1 derives from the frozen case manifest; result tables and numeric
+outcomes derive from
+[summary-v3](results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v3.json),
+with exact claim/source links in the
+[active annotation roster](results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v3.json).
+The [complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md)
+contains all 21 case rows and the two unresolved judgments. The
+[descriptive alert-presence record](results/npm-review-v5-corpus-20261113/main-scoring-20261118/descriptive-alert-presence-v1.json)
+is supplementary and does not change primary endpoints. Protocol settings derive
+from the [pre-outcome freeze](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
+
+Table R1 is restricted to the seven harmful cases because the 16 shared risk
+checkpoints are applicable there. Table R2 uses all 21 cases. Table R3 describes saved collection metadata; Appendix A
+reports all 21 cases in three tables (coverage, claims and alerts) and links their
+active annotation revisions. The linked annotation
+records preserve case-specific source paths, quoted lines, judgments and revisions;
+the tables are not substitutes for those supporting records. The inspected
+versions of all five related papers are identified in the reference list, rather
+than assuming their published full texts are identical. The literature chapter
+is a focused synthesis, not an exhaustive systematic search.
+
+The Results chapter includes two worked scoring examples linked to the frozen
+criteria and active annotations; these clarify existing scores without adding
+observations. Word conversion is excluded at the user's request; the editable
+report remains Markdown.
+
+The remaining report work is critical revision of the integrated draft, any
+required personal management reflection from actual records, and preparation of
+the submission document with its declaration, student number and final formatting.
+A chapter-to-rubric check must distinguish a drafted section from demonstrated
+assessment quality.
+The [submission guide](manuscript/submission.md) now provides a verified offline
+reproduction procedure and demonstration outline. Both the current checkout and a
+separate temporary copy reproduce the saved summary byte-for-byte. A private ZIP
+revision 2 also passes the same check after extraction and includes all 42 selected
+archives and 338 candidate dispositions. The declared provenance supplement is
+complete; final distribution and report assembly remain unfinished. Code/data release preparation and the
+recorded or live demonstration remain separate submission tasks. Public access to private source/result artifacts has
+not been assumed from these repository-relative links.
 
 ## MSc assessment alignment and completion work (2026-11-13)
 
@@ -863,13 +994,13 @@ additional checklist to impose on the research route.
 
 | Report section / assessed criterion | Weight | Existing evidence to use | Work required before claiming completion |
 | --- | ---: | --- | --- |
-| Introduction and specification | 5% | Scoped npm dependency-update review question and explicit comparison conditions | State objectives and bounded contribution consistently with the actual cases |
-| Literature review | 15% | Focused related-work comparison and npm threat-context sources | Synthesize the closest work critically, extend citation coverage, and address any available CSC40100 feedback |
-| Methodology | 30% | Real-update design, shared source pins, independent baseline and scoring plan | Explain sampling, exposure judgments, scoring procedure, ethical boundaries and validity threats; distinguish software validation from validity of the research |
-| Results and discussion | 30% | Main real-update results remain to be collected | Complete the separately frozen main study, resolve or explicitly retain scoring uncertainty, and connect each finding to a research question and related work |
-| Conclusion | 5% | Real-update review questions and demonstrated limitations | Answer the objectives within demonstrated limits; do not claim general malware detection or human decision improvement |
+| Introduction and specification | 5% | Draft background, aim, RQ1/RQ2, objectives and bounded contribution | Check alignment of the opening claims with the reported evidence |
+| Literature review | 15% | Draft synthesis of five close papers, threat-context sources and versioned references | Critically review coverage and novelty boundaries; incorporate actual available feedback |
+| Methodology | 30% | Draft sampling/allocation, evidence scope, implementation, frozen execution, annotation, formulas and ethical handling | Verify explanation sufficiency and cross-chapter consistency; retain construct-validity limits |
+| Results and discussion | 30% | All 21 cases assessed; integrated results, discussion and validity with verified tables | Critically review inference strength, partial alerts and uncertainty against the stated methods |
+| Conclusion | 5% | Draft answers to both research questions and a bounded contribution statement | Align with the final introduction and results; retain the limits on general detection and human reviewer benefit |
 | Structure and presentation | 10% | Research design, provenance and case-level evidence | Produce a coherent report with references/appendices and a clear video or arranged live demonstration |
-| Quality of management | 5% | Version history, decisions, failures, tests and recovery records | Explain milestones, changes and learning; document actual supervisor contact and feedback without inferring it from commits |
+| Quality of management | 5% | Draft project-process account grounded in implementation decisions and validation records | Add any required personal reflection and actual supervisor/feedback evidence; do not infer these from commits |
 
 The report's methodology plus results/discussion account for 60%; with literature
 review they account for 75%. Prioritize defensible analysis over additional tool

@@ -1,0 +1,33 @@
+# One opt-in development request. No main corpus or scoring expectations mounted.
+services:
+  output-check:
+    image: ${NPM_REVIEW_PYTHON_IMAGE:?Set the verified immutable Python image ID}
+    pull_policy: never
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    user: "${NPM_REVIEW_UID:-1000}:${NPM_REVIEW_GID:-1000}"
+    environment:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    entrypoint: [python, /evaluation/scripts/check_npm_review_output.py]
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - type: bind
+        source: ${NPM_REVIEW_OUTPUT_INPUT:?Set the prepared development request directory}
+        target: /input
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${NPM_REVIEW_OUTPUT_RESULT:?Set an existing empty result parent}
+        target: /output
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${NPM_REVIEW_OPENAI_KEY_FILE:?Set the private credential file path}
+        target: /run/secrets/openai_api_key
+        read_only: true
+        bind: {create_host_path: false}

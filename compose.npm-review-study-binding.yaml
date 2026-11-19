@@ -1,0 +1,36 @@
+# Offline selected-case preparation; no credentials, network or target execution.
+x-runtime: &runtime
+  image: ${NPM_REVIEW_PYTHON_IMAGE:?Set the verified immutable Python image ID}
+  pull_policy: never
+  network_mode: none
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+  mem_limit: 1g
+  cpus: 1
+  user: "${NPM_REVIEW_UID:-1000}:${NPM_REVIEW_GID:-1000}"
+  environment:
+    PYTHONDONTWRITEBYTECODE: '1'
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=128m
+  working_dir: /evaluation
+services:
+  tests:
+    <<: *runtime
+    entrypoint: [python, -m, unittest, discover, -s, tests/study_binding, -v]
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - ./tests:/evaluation/tests:ro
+  binding:
+    <<: *runtime
+    entrypoint: [python, /evaluation/scripts/npm_review_study_binding.py]
+    volumes:
+      - ./scripts:/evaluation/scripts:ro
+      - ./studies:/evaluation/studies:ro
+      - ./policies:/evaluation/policies:ro
+      - ./results:/evaluation/results:ro
+      - type: bind
+        source: ${NPM_REVIEW_BINDING_OUTPUT:?Set an existing absolute output parent directory}
+        target: /output
+        bind: {create_host_path: false}

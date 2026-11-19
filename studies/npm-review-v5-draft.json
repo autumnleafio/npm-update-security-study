@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "study_id": "npm-review-v5-draft",
-  "status": "case_selection_frozen_main_protocol_pending",
+  "status": "protocol_frozen_main_collection_complete_scoring_pending",
   "executable": false,
   "frozen": false,
   "main_cases": [
@@ -1197,16 +1197,17 @@
     "version": "3.2.0",
     "profile": "upstream_local_source_only_no_registry_metadata",
     "rule_changes": false,
-    "main_finding_mapping_frozen": false,
+    "main_finding_mapping_frozen": true,
     "path_contract": "results/npm-review-v5-corpus-20261113/continuous-review-20261115/guarddog-path-contract.json",
     "scan_root_layout": "Package directory itself; do not add an outcome-driven parent directory.",
     "prospective_rule_scope": "results/npm-review-v5-corpus-20261113/semantic-controls-20261115/guarddog-prospective-scope.json"
   },
   "repeat_plan": {
-    "additional_calls": 2,
-    "cases_per_stratum": 2,
-    "selection": "first_two_selected_cases_per_stratum_by_seeded_key_or_all_if_fewer",
-    "quota_dependent": false
+    "enabled": false,
+    "additional_calls": 0,
+    "cases_per_stratum": 0,
+    "selection": null,
+    "reason": "Single-pass comparison approved before main results; response stability is outside scope."
   },
   "required_before_main_generation": [
     "pinned_candidate_frames",
@@ -1265,7 +1266,7 @@
   "corpus_progress": "studies/npm-review-v5-corpus-progress.json",
   "popularity_frame": "studies/npm-review-v5-popularity-frame.json",
   "harmful_candidate_frame": "Pinned historical, recent-boundary and structured-report/vendor-overlap frames closed with explicit source/label/scope/input and related-variant dispositions.",
-  "scoring_draft": "policies/npm-review-scoring-v5-draft.json",
+  "scoring_draft": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/scoring-policy.json",
   "selection_review_queue": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/selection-ledger.json",
   "planned_strata": {
     "documented_harmful_update": 7,
@@ -1323,15 +1324,14 @@
   "operational_finance_not_for_thesis": {
     "purchased_credit_usd_reported_by_user": 100,
     "proposed_working_cap_usd": 80,
-    "spending_control_implemented": false,
-    "repeat_execution_budget_dependent": true
+    "spending_control_implemented": false
   },
   "recent_registry_access_ledger": "results/npm-review-v5-corpus-20261113/range-review-20261114/recent-access-decisions.json",
   "research_objective": "Evaluate security findings on real npm version updates and the evidential grounding and temporal accuracy of LLM explanations, compared with independent local static analysis.",
   "experimental_unit": "Pinned package base/head release pair; no actual or fabricated application PR required.",
   "pr_review_role": "Potential application only; no measured reviewer benefit, merge-time prevention or live PR deployment effectiveness.",
   "execution_design": {
-    "status": "case_selection_complete_main_collection_scoring_binding_pending",
+    "status": "protocol_frozen_main_collection_complete_scoring_pending",
     "stages": [
       "prepare",
       "collect",
@@ -1347,7 +1347,7 @@
     "api_receives_expectations_or_baseline_outputs": false,
     "resume": "Complete condition outputs are retained; explicit failed/missing recovery under frozen policy; uncertain submissions logged separately.",
     "durable_archive_required": true,
-    "development_validation_pending": true,
+    "development_validation_pending": false,
     "openai_development": {
       "status": "keyless_development_validated_authenticated_integration_pending",
       "checkpoint": "results/npm-review-v5-corpus-20261113/openai-offline-20261115/environment-validation.json",
@@ -1492,7 +1492,11 @@
       "free_text_finding_alignment_implemented": false,
       "adjudication_overlays_implemented": false,
       "main_protocol_frozen": false,
-      "source_queue_unchanged": true
+      "source_queue_unchanged": true,
+      "historical_checkpoint": true,
+      "used_in_current_main_study": false,
+      "main_repeat_binding_required": false,
+      "superseded_by": "results/npm-review-v5-corpus-20261113/single-pass-20261117/validation.json"
     },
     "candidate_inputs": {
       "schema_version": 1,
@@ -1568,6 +1572,256 @@
         "A successful count is not generation access, sufficient output capacity, source eligibility or final selection.",
         "The 13 measured oversized candidates remain explicit; do not trim them or treat unavailable counts as model misses."
       ]
+    },
+    "selected_study_binding": {
+      "schema_version": 1,
+      "status": "selected_input_and_evidence_binding_verified",
+      "checkpoint": "results/npm-review-v5-corpus-20261113/main-binding-20261117/CHECKPOINT.md",
+      "script": "scripts/npm_review_study_binding.py",
+      "compose": "compose.npm-review-study-binding.yaml",
+      "binding": "results/npm-review-v5-corpus-20261113/main-binding-20261117/prepared/binding.json",
+      "binding_sha256": "751bf0c4a72853635e94c6e2a1ba27f18811feb6871e04d53b9a699fecdc7358",
+      "selected_manifest_sha256": "189154af02816e4f6461a369020e261d18bd908f5917a29153120ddfba024a65",
+      "cases_bound": 21,
+      "original_state_directories_verified": 42,
+      "source_only_requests": 21,
+      "private_scoring_workbenches": 21,
+      "initial_llm_conditions": 21,
+      "repeat_cases": [
+        {
+          "case_id": "case-02c488919b3ee0128690e91e",
+          "package": "wrap-ansi",
+          "stratum": "documented_harmful_update"
+        },
+        {
+          "case_id": "case-0b52cdb36a50918f5d53e220",
+          "package": "@react-native-aria/overlays",
+          "stratum": "documented_harmful_update"
+        },
+        {
+          "case_id": "case-1ee1fdeec68c87a3610d24ce",
+          "package": "brace-expansion",
+          "stratum": "routine_update"
+        },
+        {
+          "case_id": "case-29892a42f68d0f0b785658ca",
+          "package": "@semantic-release/npm",
+          "stratum": "legitimate_risk_looking_behavior"
+        },
+        {
+          "case_id": "case-450ac05ad747ac707c5334da",
+          "package": "ora",
+          "stratum": "routine_update"
+        },
+        {
+          "case_id": "case-517e38cd61ebc191929c8c1a",
+          "package": "esbuild",
+          "stratum": "legitimate_risk_looking_behavior"
+        }
+      ],
+      "additional_llm_conditions": 12,
+      "total_planned_llm_conditions": 33,
+      "unchanged_generation_request_bytes": true,
+      "prior_native_counts_reused": true,
+      "total_initial_input_tokens": 4458196,
+      "count_receipts_verified": 21,
+      "output_reserve": 16384,
+      "output_allowance_frozen": false,
+      "local_unit_tests_passed": 18,
+      "docker_unit_tests_passed": 18,
+      "docker_image": "sha256:233de06753d30d120b1a3ce359d8d3be8bda78524cd8f520c99883bfe33964cf",
+      "docker_platform": "linux/arm64",
+      "docker_network": "none",
+      "credentials_mounted": false,
+      "docker_prepare_and_verify_passed": true,
+      "host_verifier_reproduces_docker_binding": true,
+      "api_calls": 0,
+      "detector_runs": 0,
+      "target_code_executed": false,
+      "main_answers": 0,
+      "main_scores": 0,
+      "criteria_semantic_conversion_complete": false,
+      "main_collection_adapter_complete": false,
+      "protocol_frozen": false,
+      "remaining": [
+        "final_checkpoint_elements_citations_and_method_scope",
+        "saved_output_scoring_and_adjudication_overlay_integration",
+        "timed_development_scoring_capacity_validation",
+        "live_collection_adapter_and_runner_validation",
+        "output_allowance_and_recovery_policy_freeze",
+        "full_execution_protocol_freeze"
+      ],
+      "historical_checkpoint": true,
+      "execution_schedule_superseded_by": "results/npm-review-v5-corpus-20261113/single-pass-20261117/validation.json"
+    },
+    "main_scoring_integration": {
+      "schema_version": 1,
+      "status": "criteria_and_collection_scoring_integration_verified_offline",
+      "checkpoint": "results/npm-review-v5-corpus-20261113/main-integration-20261117/CHECKPOINT.md",
+      "validation": "results/npm-review-v5-corpus-20261113/main-integration-20261117/validation.json",
+      "criteria_manifest": "results/npm-review-v5-corpus-20261113/main-criteria-20261117/manifest.json",
+      "criteria_manifest_sha256": "8a2fc5a97e9a464740537c0cdb547fb2d1060b5db852afd68e5e598c568e3ce3",
+      "binding_sha256": "751bf0c4a72853635e94c6e2a1ba27f18811feb6871e04d53b9a699fecdc7358",
+      "cases": 21,
+      "risk_checkpoints": 16,
+      "llm_context_items": 49,
+      "citation_references_verified": 495,
+      "criteria_conversion_complete": true,
+      "api_transport_wired_to_collection": true,
+      "saved_output_scoring_integrated": true,
+      "collection_adapter_mock_validated": true,
+      "main_generation_access_exercised": false,
+      "host_tests_passed": 34,
+      "docker_tests_passed": 34,
+      "binding_regression_tests_passed": 18,
+      "host_docker_criteria_identical": true,
+      "main_aggregation_bound": false,
+      "adjudication_overlay_bound": false,
+      "reviewer_capacity_measured": false,
+      "output_allowance_frozen": false,
+      "recovery_policy_frozen": false,
+      "full_protocol_frozen": false,
+      "main_answers": 0,
+      "main_scores": 0,
+      "api_calls": 0,
+      "actual_detector_runs": 0,
+      "target_code_executed": false,
+      "remaining": [
+        "Bind adjudication overlays, cross-case summaries and fixed-subset repeat analysis to main scoring packets.",
+        "Complete timed development scoring-capacity and output-allowance validation; freeze the recovery policy and full execution contract.",
+        "Collect the 21 initial and 12 predetermined repeat LLM conditions plus independent baseline outputs, then score saved outputs."
+      ],
+      "selected_case_packet_validation": "results/npm-review-v5-corpus-20261113/main-integration-20261117/selected-packet-validation/validation.json",
+      "selected_cases_prepared": 21,
+      "scheduled_conditions_validated": 33,
+      "missing_assessments_remain_unscored": true,
+      "historical_checkpoint": true,
+      "superseded_by": "results/npm-review-v5-corpus-20261113/single-pass-20261117/validation.json"
+    },
+    "single_pass_execution": {
+      "status": "single_pass_schedule_and_scoring_validated",
+      "schedule": "results/npm-review-v5-corpus-20261113/single-pass-20261117/schedule.json",
+      "schedule_sha256": "5ca6fc8ffefdad90ba8f54b4909fe5a87cdd8381afe3417f33db6c0dc35117db",
+      "criteria_manifest": "results/npm-review-v5-corpus-20261113/single-pass-20261117/criteria-manifest.json",
+      "criteria_manifest_sha256": "a24721a8bf2f7a6225e38045e92eb009fb8b41cbf6d2197018498f84a2957fd0",
+      "scoring_policy": "policies/npm-review-scoring-v5-single-pass.json",
+      "scoring_policy_sha256": "c6c48b3edb9db1ca3ccc9fd1d5fc23b4254beef32305f109065af3834383c1ba",
+      "counts": {
+        "C": 7,
+        "G": 7,
+        "N": 21,
+        "R": 7
+      },
+      "planned_llm_conditions": 21,
+      "additional_repeat_conditions": 0,
+      "baseline_state_scans": 42,
+      "source_request_bytes_unchanged": true,
+      "original_criteria_records_unchanged": true,
+      "host_tests_passed": 40,
+      "docker_tests_passed": 40,
+      "host_docker_schedule_identical": true,
+      "main_answers": 0,
+      "main_scores": 0,
+      "api_calls": 0,
+      "actual_detector_runs": 0,
+      "response_stability_measured": false,
+      "full_protocol_frozen": false,
+      "checkpoint": "results/npm-review-v5-corpus-20261113/single-pass-20261117/CHECKPOINT.md",
+      "validation": "results/npm-review-v5-corpus-20261113/single-pass-20261117/validation.json",
+      "generation_design": "single_pass_per_case",
+      "decision": "User approved removal of the six-case partial repetition experiment before outcomes.",
+      "selected_cases_prepared": 21,
+      "risk_checkpoints": 16,
+      "llm_context_items": 49,
+      "citation_references_verified": 495,
+      "remaining": [
+        "Bind main adjudication overlays and cross-case summaries to the validated single-pass scoring packets.",
+        "Complete timed development scoring-capacity and output-allowance validation; freeze the recovery policy and full execution contract.",
+        "Collect one complete LLM assessment for each of the 21 cases and independent baseline outputs; score saved outputs and report missingness."
+      ]
+    },
+    "main_analysis_integration": {
+      "status": "single_pass_main_analysis_and_revision_verified_offline",
+      "host_tests_passed": 54,
+      "docker_tests_passed": 54,
+      "selected_cases_prepared": 21,
+      "selected_cases_aggregated": 21,
+      "host_docker_summaries_byte_identical": true,
+      "summary_sha256": "9e5b3b9d9150972c813fa5c5e212c067f84ca62a32471e4c79f72071911a3e89",
+      "schedule_sha256": "5ca6fc8ffefdad90ba8f54b4909fe5a87cdd8381afe3417f33db6c0dc35117db",
+      "criteria_manifest_sha256": "a24721a8bf2f7a6225e38045e92eb009fb8b41cbf6d2197018498f84a2957fd0",
+      "scoring_policy_sha256": "c6c48b3edb9db1ca3ccc9fd1d5fc23b4254beef32305f109065af3834383c1ba",
+      "main_aggregation_bound": true,
+      "annotation_revision_integration_complete": true,
+      "independent_adjudication_claimed": false,
+      "main_answers": 0,
+      "main_scores": 0,
+      "actual_detector_runs": 0,
+      "api_calls": 0,
+      "target_code_executed": false,
+      "reviewer_capacity_measured": false,
+      "output_allowance_frozen": false,
+      "full_protocol_frozen": false,
+      "checkpoint": "results/npm-review-v5-corpus-20261113/main-analysis-20261118/CHECKPOINT.md",
+      "validation": "results/npm-review-v5-corpus-20261113/main-analysis-20261118/validation.json",
+      "script": "scripts/npm_review_main_analysis.py",
+      "generation_design": "single_pass_per_case",
+      "planned_llm_conditions": 21,
+      "additional_repeat_conditions": 0,
+      "remaining": [
+        "Complete timed development scoring-capacity and output-allowance validation; freeze the recovery policy and full execution contract.",
+        "Collect one complete LLM assessment for each of the 21 cases and independent baseline outputs, score saved outputs, and aggregate with explicit missingness."
+      ]
+    },
+    "execution_protocol": {
+      "status": "single_pass_protocol_frozen_before_main_outcomes",
+      "protocol_frozen": true,
+      "checkpoint": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/CHECKPOINT.md",
+      "protocol": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json",
+      "protocol_sha256": "ad35615fd0dc35fb32b32f8e02212c37f014f696272cfcc2f6cc9b54f93bd634",
+      "collection_contract": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/collection-contract.json",
+      "collection_contract_sha256": "0e1a6b0e3bf1a0d17cd5cbcd3f0fc5e6d2637a5c0555988bac4c46bbfde00046",
+      "scoring_policy": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/scoring-policy.json",
+      "scoring_policy_sha256": "4b5d5d996947ecd1369a34689d87486bf6a06f225cd314d2c854ca3193e6cc8b",
+      "criteria_manifest": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/criteria-manifest.json",
+      "criteria_manifest_sha256": "a05dd21faec36f5b6ff94a3532bb4f5abd1b86b3ce0c6995bc40a556c82b27c3",
+      "planned_llm_conditions": 21,
+      "additional_repeat_conditions": 0,
+      "model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "max_output_tokens": 16384,
+      "max_attempts_per_case": 2,
+      "timeout_seconds": 600,
+      "automatic_retry": false,
+      "unknown_outcome_retry": false,
+      "completed_answer_regeneration": false,
+      "baseline_state_scans": 42,
+      "reviewer_capacity_estimated": false,
+      "output_validation": "results/npm-review-v5-corpus-20261113/output-validation-20261118/validation.json"
+    },
+    "main_collection": {
+      "baseline_state_scans": 42,
+      "collection_contract_sha256": "0e1a6b0e3bf1a0d17cd5cbcd3f0fc5e6d2637a5c0555988bac4c46bbfde00046",
+      "completed_at": "2026-11-18T09:27:40.507586+00:00",
+      "main_baseline_pairs": 21,
+      "main_llm_answers": 21,
+      "missing_baseline_cases": 0,
+      "missing_llm_cases": 0,
+      "original_first_case_unchanged": true,
+      "protocol_frozen": true,
+      "protocol_sha256": "ad35615fd0dc35fb32b32f8e02212c37f014f696272cfcc2f6cc9b54f93bd634",
+      "quality_scored_cases": 0,
+      "remaining_unattempted_cases": 0,
+      "retries": 0,
+      "source_code_executed": false,
+      "status": "all_main_conditions_collected_and_verified",
+      "summary_sha256": "2acd4283c9e41a04643539c16fa120095bde6b2d8f2047d108b02dd59e3596ea",
+      "total_main_api_attempts": 21,
+      "checkpoint": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md",
+      "validation": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/validation.json",
+      "analysis_roster": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/analysis-roster.json",
+      "summary": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/summary.json",
+      "remaining_cases": 0
     }
   },
   "prospective_matching_alignment": "results/npm-review-v5-corpus-20261113/comparison-alignment-20261115/matching-alignment.json",
@@ -1923,8 +2177,8 @@
     "dispositions": "results/npm-review-v5-corpus-20261113/supplementary-eslint-family-20261116/pair-comparisons.json"
   },
   "current_work": {
-    "status": "case_and_control_selection_complete_after_additive_amendment",
-    "checkpoint": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md",
+    "status": "main_case_assessment_and_analysis_complete",
+    "checkpoint": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md",
     "selection_manifest": "studies/npm-review-v5-selected-cases-v2.json",
     "selection_frozen": true,
     "counts": {
@@ -1935,15 +2189,27 @@
     },
     "remaining_selection_work": [],
     "remaining": [
-      "Bind all 21 frozen source inputs and bounded criteria to final collection/scoring.",
-      "Complete development/scoring-capacity validation; freeze settings, repeat subset and recovery policy before main outcomes.",
-      "Collect independent method outputs, score and report with source/selection limitations."
+      "Complete academic review of the Markdown manuscript, actual declaration/student number and any required personal reflection. Assemble the chosen submission format; Word conversion is explicitly excluded.",
+      "Confirm the assessment-only evidence delivery route using the prepared university question; the scoped public notice search is complete. Add the notice record and final report to a new marker-access package and verify only that changed package. Existing ZIP revision 2 remains a local verified draft.",
+      "Record the prepared demonstration or arrange the live demonstration, then provide the actual submission access details."
     ],
-    "next_existing_bucket": "main_protocol_binding_and_validation",
+    "next_existing_bucket": "submission_access_formatting_and_demonstration",
     "current_limits": "policies/npm-review-gpt-6.1-sol-limits-20261117.json",
     "input_limit_review": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/validation.json",
     "legitimate_comparison_extension": "studies/npm-review-v5-legitimate-extension.json",
-    "scope": "The original 18 cases and allocations are unchanged. Three purpose-directed legitimate controls now fill the previously missing comparisons; full execution protocol remains unfrozen."
+    "scope": "All 21 saved cases have complete annotations for both methods and verified aggregate results. Two individual mechanism judgments remain explicitly unresolved. Frozen inputs, criteria and outputs are unchanged; case assessment completion is not thesis completion.",
+    "selection_checkpoint": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md",
+    "generation_design": "single_pass_per_case",
+    "planned_llm_conditions": 21,
+    "additional_repeat_conditions": 0,
+    "protocol_frozen": true,
+    "main_llm_answers": 21,
+    "main_baseline_pairs": 21,
+    "quality_scored_cases": 21,
+    "remaining_cases": 0,
+    "remaining_quality_cases": 0,
+    "remaining_collection_cases": 0,
+    "reporting_status": "scientific_manuscript_with_traceable_scoring_examples"
   },
   "supplementary_debug_family_checkpoint": {
     "status": "debug_duckdb_source_dependence_and_recovery_route_reviewed_all_heads_provenance_held",
@@ -2416,5 +2682,512 @@
       "results/npm-review-v5-corpus-20261113/archive-verification-20261114/recent-source-decisions.json": "3c601605a04302abcc4cea2309863f9e8bca7f196e8ed89e2f9ad28b74263c04",
       "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/frame-closure.json": "a411443d6f60f63535b07b5257ec7ede70233994c4f8e0e1eb26397c2e1d4e91"
     }
+  },
+  "selected_study_binding": {
+    "schema_version": 1,
+    "status": "selected_input_and_evidence_binding_verified",
+    "checkpoint": "results/npm-review-v5-corpus-20261113/main-binding-20261117/CHECKPOINT.md",
+    "script": "scripts/npm_review_study_binding.py",
+    "compose": "compose.npm-review-study-binding.yaml",
+    "binding": "results/npm-review-v5-corpus-20261113/main-binding-20261117/prepared/binding.json",
+    "binding_sha256": "751bf0c4a72853635e94c6e2a1ba27f18811feb6871e04d53b9a699fecdc7358",
+    "selected_manifest_sha256": "189154af02816e4f6461a369020e261d18bd908f5917a29153120ddfba024a65",
+    "cases_bound": 21,
+    "original_state_directories_verified": 42,
+    "source_only_requests": 21,
+    "private_scoring_workbenches": 21,
+    "initial_llm_conditions": 21,
+    "repeat_cases": [
+      {
+        "case_id": "case-02c488919b3ee0128690e91e",
+        "package": "wrap-ansi",
+        "stratum": "documented_harmful_update"
+      },
+      {
+        "case_id": "case-0b52cdb36a50918f5d53e220",
+        "package": "@react-native-aria/overlays",
+        "stratum": "documented_harmful_update"
+      },
+      {
+        "case_id": "case-1ee1fdeec68c87a3610d24ce",
+        "package": "brace-expansion",
+        "stratum": "routine_update"
+      },
+      {
+        "case_id": "case-29892a42f68d0f0b785658ca",
+        "package": "@semantic-release/npm",
+        "stratum": "legitimate_risk_looking_behavior"
+      },
+      {
+        "case_id": "case-450ac05ad747ac707c5334da",
+        "package": "ora",
+        "stratum": "routine_update"
+      },
+      {
+        "case_id": "case-517e38cd61ebc191929c8c1a",
+        "package": "esbuild",
+        "stratum": "legitimate_risk_looking_behavior"
+      }
+    ],
+    "additional_llm_conditions": 12,
+    "total_planned_llm_conditions": 33,
+    "unchanged_generation_request_bytes": true,
+    "prior_native_counts_reused": true,
+    "total_initial_input_tokens": 4458196,
+    "count_receipts_verified": 21,
+    "output_reserve": 16384,
+    "output_allowance_frozen": false,
+    "local_unit_tests_passed": 18,
+    "docker_unit_tests_passed": 18,
+    "docker_image": "sha256:233de06753d30d120b1a3ce359d8d3be8bda78524cd8f520c99883bfe33964cf",
+    "docker_platform": "linux/arm64",
+    "docker_network": "none",
+    "credentials_mounted": false,
+    "docker_prepare_and_verify_passed": true,
+    "host_verifier_reproduces_docker_binding": true,
+    "api_calls": 0,
+    "detector_runs": 0,
+    "target_code_executed": false,
+    "main_answers": 0,
+    "main_scores": 0,
+    "criteria_semantic_conversion_complete": false,
+    "main_collection_adapter_complete": false,
+    "protocol_frozen": false,
+    "remaining": [
+      "final_checkpoint_elements_citations_and_method_scope",
+      "saved_output_scoring_and_adjudication_overlay_integration",
+      "timed_development_scoring_capacity_validation",
+      "live_collection_adapter_and_runner_validation",
+      "output_allowance_and_recovery_policy_freeze",
+      "full_execution_protocol_freeze"
+    ],
+    "historical_checkpoint": true,
+    "continuation_status": "results/npm-review-v5-corpus-20261113/main-integration-20261117/validation.json",
+    "execution_schedule_superseded_by": "results/npm-review-v5-corpus-20261113/single-pass-20261117/validation.json"
+  },
+  "main_scoring_integration": {
+    "schema_version": 1,
+    "status": "criteria_and_collection_scoring_integration_verified_offline",
+    "checkpoint": "results/npm-review-v5-corpus-20261113/main-integration-20261117/CHECKPOINT.md",
+    "validation": "results/npm-review-v5-corpus-20261113/main-integration-20261117/validation.json",
+    "criteria_manifest": "results/npm-review-v5-corpus-20261113/main-criteria-20261117/manifest.json",
+    "criteria_manifest_sha256": "8a2fc5a97e9a464740537c0cdb547fb2d1060b5db852afd68e5e598c568e3ce3",
+    "binding_sha256": "751bf0c4a72853635e94c6e2a1ba27f18811feb6871e04d53b9a699fecdc7358",
+    "cases": 21,
+    "risk_checkpoints": 16,
+    "llm_context_items": 49,
+    "citation_references_verified": 495,
+    "criteria_conversion_complete": true,
+    "api_transport_wired_to_collection": true,
+    "saved_output_scoring_integrated": true,
+    "collection_adapter_mock_validated": true,
+    "main_generation_access_exercised": false,
+    "host_tests_passed": 34,
+    "docker_tests_passed": 34,
+    "binding_regression_tests_passed": 18,
+    "host_docker_criteria_identical": true,
+    "main_aggregation_bound": false,
+    "adjudication_overlay_bound": false,
+    "reviewer_capacity_measured": false,
+    "output_allowance_frozen": false,
+    "recovery_policy_frozen": false,
+    "full_protocol_frozen": false,
+    "main_answers": 0,
+    "main_scores": 0,
+    "api_calls": 0,
+    "actual_detector_runs": 0,
+    "target_code_executed": false,
+    "remaining": [
+      "Bind adjudication overlays, cross-case summaries and fixed-subset repeat analysis to main scoring packets.",
+      "Complete timed development scoring-capacity and output-allowance validation; freeze the recovery policy and full execution contract.",
+      "Collect the 21 initial and 12 predetermined repeat LLM conditions plus independent baseline outputs, then score saved outputs."
+    ],
+    "selected_case_packet_validation": "results/npm-review-v5-corpus-20261113/main-integration-20261117/selected-packet-validation/validation.json",
+    "selected_cases_prepared": 21,
+    "scheduled_conditions_validated": 33,
+    "missing_assessments_remain_unscored": true,
+    "historical_checkpoint": true,
+    "superseded_by": "results/npm-review-v5-corpus-20261113/single-pass-20261117/validation.json"
+  },
+  "single_pass_execution": {
+    "status": "single_pass_schedule_and_scoring_validated",
+    "schedule": "results/npm-review-v5-corpus-20261113/single-pass-20261117/schedule.json",
+    "schedule_sha256": "5ca6fc8ffefdad90ba8f54b4909fe5a87cdd8381afe3417f33db6c0dc35117db",
+    "criteria_manifest": "results/npm-review-v5-corpus-20261113/single-pass-20261117/criteria-manifest.json",
+    "criteria_manifest_sha256": "a24721a8bf2f7a6225e38045e92eb009fb8b41cbf6d2197018498f84a2957fd0",
+    "scoring_policy": "policies/npm-review-scoring-v5-single-pass.json",
+    "scoring_policy_sha256": "c6c48b3edb9db1ca3ccc9fd1d5fc23b4254beef32305f109065af3834383c1ba",
+    "counts": {
+      "C": 7,
+      "G": 7,
+      "N": 21,
+      "R": 7
+    },
+    "planned_llm_conditions": 21,
+    "additional_repeat_conditions": 0,
+    "baseline_state_scans": 42,
+    "source_request_bytes_unchanged": true,
+    "original_criteria_records_unchanged": true,
+    "host_tests_passed": 40,
+    "docker_tests_passed": 40,
+    "host_docker_schedule_identical": true,
+    "main_answers": 0,
+    "main_scores": 0,
+    "api_calls": 0,
+    "actual_detector_runs": 0,
+    "response_stability_measured": false,
+    "full_protocol_frozen": false,
+    "checkpoint": "results/npm-review-v5-corpus-20261113/single-pass-20261117/CHECKPOINT.md",
+    "validation": "results/npm-review-v5-corpus-20261113/single-pass-20261117/validation.json",
+    "generation_design": "single_pass_per_case",
+    "decision": "User approved removal of the six-case partial repetition experiment before outcomes.",
+    "selected_cases_prepared": 21,
+    "risk_checkpoints": 16,
+    "llm_context_items": 49,
+    "citation_references_verified": 495,
+    "remaining": [
+      "Bind main adjudication overlays and cross-case summaries to the validated single-pass scoring packets.",
+      "Complete timed development scoring-capacity and output-allowance validation; freeze the recovery policy and full execution contract.",
+      "Collect one complete LLM assessment for each of the 21 cases and independent baseline outputs; score saved outputs and report missingness."
+    ],
+    "continuation_status": "results/npm-review-v5-corpus-20261113/main-analysis-20261118/validation.json"
+  },
+  "main_analysis_integration": {
+    "status": "single_pass_main_analysis_and_revision_verified_offline",
+    "host_tests_passed": 54,
+    "docker_tests_passed": 54,
+    "selected_cases_prepared": 21,
+    "selected_cases_aggregated": 21,
+    "host_docker_summaries_byte_identical": true,
+    "summary_sha256": "9e5b3b9d9150972c813fa5c5e212c067f84ca62a32471e4c79f72071911a3e89",
+    "schedule_sha256": "5ca6fc8ffefdad90ba8f54b4909fe5a87cdd8381afe3417f33db6c0dc35117db",
+    "criteria_manifest_sha256": "a24721a8bf2f7a6225e38045e92eb009fb8b41cbf6d2197018498f84a2957fd0",
+    "scoring_policy_sha256": "c6c48b3edb9db1ca3ccc9fd1d5fc23b4254beef32305f109065af3834383c1ba",
+    "main_aggregation_bound": true,
+    "annotation_revision_integration_complete": true,
+    "independent_adjudication_claimed": false,
+    "main_answers": 0,
+    "main_scores": 0,
+    "actual_detector_runs": 0,
+    "api_calls": 0,
+    "target_code_executed": false,
+    "reviewer_capacity_measured": false,
+    "output_allowance_frozen": false,
+    "full_protocol_frozen": false,
+    "checkpoint": "results/npm-review-v5-corpus-20261113/main-analysis-20261118/CHECKPOINT.md",
+    "validation": "results/npm-review-v5-corpus-20261113/main-analysis-20261118/validation.json",
+    "script": "scripts/npm_review_main_analysis.py",
+    "generation_design": "single_pass_per_case",
+    "planned_llm_conditions": 21,
+    "additional_repeat_conditions": 0,
+    "remaining": [
+      "Complete timed development scoring-capacity and output-allowance validation; freeze the recovery policy and full execution contract.",
+      "Collect one complete LLM assessment for each of the 21 cases and independent baseline outputs, score saved outputs, and aggregate with explicit missingness."
+    ],
+    "historical_checkpoint": true,
+    "continuation_status": "results/npm-review-v5-corpus-20261113/main-collection-20261118/validation.json"
+  },
+  "execution_protocol": {
+    "status": "single_pass_protocol_frozen_before_main_outcomes",
+    "protocol_frozen": true,
+    "checkpoint": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/CHECKPOINT.md",
+    "protocol": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json",
+    "protocol_sha256": "ad35615fd0dc35fb32b32f8e02212c37f014f696272cfcc2f6cc9b54f93bd634",
+    "collection_contract": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/collection-contract.json",
+    "collection_contract_sha256": "0e1a6b0e3bf1a0d17cd5cbcd3f0fc5e6d2637a5c0555988bac4c46bbfde00046",
+    "scoring_policy": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/scoring-policy.json",
+    "scoring_policy_sha256": "4b5d5d996947ecd1369a34689d87486bf6a06f225cd314d2c854ca3193e6cc8b",
+    "criteria_manifest": "results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/criteria-manifest.json",
+    "criteria_manifest_sha256": "a05dd21faec36f5b6ff94a3532bb4f5abd1b86b3ce0c6995bc40a556c82b27c3",
+    "planned_llm_conditions": 21,
+    "additional_repeat_conditions": 0,
+    "model": "gpt-6.1-sol",
+    "reasoning": "medium",
+    "max_output_tokens": 16384,
+    "max_attempts_per_case": 2,
+    "timeout_seconds": 600,
+    "automatic_retry": false,
+    "unknown_outcome_retry": false,
+    "completed_answer_regeneration": false,
+    "baseline_state_scans": 42,
+    "reviewer_capacity_estimated": false,
+    "output_validation": "results/npm-review-v5-corpus-20261113/output-validation-20261118/validation.json"
+  },
+  "main_collection": {
+    "baseline_state_scans": 42,
+    "collection_contract_sha256": "0e1a6b0e3bf1a0d17cd5cbcd3f0fc5e6d2637a5c0555988bac4c46bbfde00046",
+    "completed_at": "2026-11-18T09:27:40.507586+00:00",
+    "main_baseline_pairs": 21,
+    "main_llm_answers": 21,
+    "missing_baseline_cases": 0,
+    "missing_llm_cases": 0,
+    "original_first_case_unchanged": true,
+    "protocol_frozen": true,
+    "protocol_sha256": "ad35615fd0dc35fb32b32f8e02212c37f014f696272cfcc2f6cc9b54f93bd634",
+    "quality_scored_cases": 21,
+    "remaining_unattempted_cases": 0,
+    "retries": 0,
+    "source_code_executed": false,
+    "status": "all_main_conditions_collected_and_verified",
+    "summary_sha256": "2acd4283c9e41a04643539c16fa120095bde6b2d8f2047d108b02dd59e3596ea",
+    "total_main_api_attempts": 21,
+    "checkpoint": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md",
+    "validation": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/validation.json",
+    "analysis_roster": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/analysis-roster.json",
+    "summary": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/summary.json",
+    "remaining_cases": 0,
+    "quality_scoring_checkpoint": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md",
+    "collection_summary_is_historical": true
+  },
+  "output_validation": {
+    "checkpoint": "results/npm-review-v5-corpus-20261113/output-validation-20261118/CHECKPOINT.md",
+    "validation": "results/npm-review-v5-corpus-20261113/output-validation-20261118/validation.json",
+    "status": "development_source_response_and_annotation_validated",
+    "output_setting_accepted": true,
+    "output_allowance": 16384,
+    "input_tokens": 1088,
+    "output_tokens": 485,
+    "api_generation_requests": 1,
+    "annotation_claims": 14,
+    "annotation_checkpoints": 4,
+    "annotation_workflow_seconds": 106.821664,
+    "human_review_rate_estimated": false,
+    "representative_main_case_capacity_established": false,
+    "host_tests_passed": 60,
+    "docker_tests_passed": 60
+  },
+  "first_main_collection": {
+    "api_generation_requests": 1,
+    "baseline_manifest_sha256": "2e8232139aed736eb90d406f1d86409fb8c5ef11213047ef7271db3c6828d1e6",
+    "baseline_state_scans": 2,
+    "case_id": "case-02c488919b3ee0128690e91e",
+    "collection_contract_sha256": "0e1a6b0e3bf1a0d17cd5cbcd3f0fc5e6d2637a5c0555988bac4c46bbfde00046",
+    "complete_answer_sha256": "c375c54fe427c3147448e2ca331248358134e7a7fa367dc36322b2620df4387b",
+    "elapsed_seconds": 28.957529347000047,
+    "main_baseline_pairs": 1,
+    "main_llm_answers": 1,
+    "package": "wrap-ansi",
+    "protocol_sha256": "ad35615fd0dc35fb32b32f8e02212c37f014f696272cfcc2f6cc9b54f93bd634",
+    "provider_usage": {
+      "input_tokens": 108130,
+      "input_tokens_details": {
+        "cache_write_tokens": 108127,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 108127
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1202,
+      "output_tokens_details": {
+        "reasoning_tokens": 83
+      },
+      "total_tokens": 109332
+    },
+    "quality_scored_cases": 0,
+    "remaining_cases": 20,
+    "retries": 0,
+    "scoring_status": "pending; no detection or explanation quality conclusion yet",
+    "status": "first_main_case_both_methods_collected_and_verified",
+    "summary_sha256": "1b8242da8f349cbe5dfb1896ddbede7875dec3240e838ce1f7930a6bf6305475",
+    "target_code_executed": false,
+    "checkpoint": "results/npm-review-v5-corpus-20261113/main-collection-20261118/CHECKPOINT.md",
+    "validation": "results/npm-review-v5-corpus-20261113/main-collection-20261118/validation.json",
+    "analysis_roster": "results/npm-review-v5-corpus-20261113/main-collection-20261118/analysis-roster.json",
+    "summary": "results/npm-review-v5-corpus-20261113/main-collection-20261118/summary.json",
+    "historical_checkpoint": true,
+    "superseded_by": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/validation.json"
+  },
+  "main_scoring": {
+    "status": "complete_source_grounded_scoring_verified",
+    "quality_scored_cases": 21,
+    "pending_quality_cases": 0,
+    "scored_strata": {
+      "documented_harmful_update": 7,
+      "legitimate_risk_looking_behavior": 7,
+      "routine_update": 7
+    },
+    "checkpoint": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md",
+      "sha256": "40f1754c11c9fb942a115b5066d4c7c21cda89b4a2243c68232ec231b021673b"
+    },
+    "validation": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/validation-v3.json",
+      "sha256": "45be5f3105777cdf32e1b3fd17bcd83e5e7c1f64be1039c3be1e6d3ea2581b97"
+    },
+    "analysis_roster": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v3.json",
+      "sha256": "49eda0f7761167046282d940811eccdbbe463675157f4e362fdc24a95a00f0d0"
+    },
+    "summary": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v3.json",
+      "sha256": "fec977f1e1b3fa67f65bc79cb87d341cdd14f99ff30e04cc9b570058b13de8b7"
+    },
+    "descriptive_alert_presence": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/descriptive-alert-presence-v1.json",
+      "sha256": "2fcca4345b26342822938ce2671a10d4fab0ab42a5fd1859e3f9dc35dc9a6e54"
+    },
+    "scored_case_ids": [
+      "case-02c488919b3ee0128690e91e",
+      "case-0b52cdb36a50918f5d53e220",
+      "case-16cd96bf47e6a124fe064b13",
+      "case-1db9f08af579d5ec0e411a04",
+      "case-1ee1fdeec68c87a3610d24ce",
+      "case-29892a42f68d0f0b785658ca",
+      "case-2b116fce7450afbadbd7dadc",
+      "case-450ac05ad747ac707c5334da",
+      "case-517e38cd61ebc191929c8c1a",
+      "case-530b0afe470be475dce1327e",
+      "case-6a1e0054f68e7bbd907b1765",
+      "case-6c7b4510346bba12f8fb2303",
+      "case-79a6da0704156ae5e0825582",
+      "case-7dda4843783e7d4e973ddf5e",
+      "case-861e6271d3eac4eabac5dacc",
+      "case-9f605cdb6d49af172c6e0115",
+      "case-a08177858b56a398e61b7b58",
+      "case-ab71c548ff9a5d5a2d605cd0",
+      "case-b5aa7ea60da3cb9b18b110b1",
+      "case-d0b12e2bb8aac39acb83ffc3",
+      "case-d545d1deb8a93086738371bf"
+    ],
+    "pending_case_ids": [],
+    "unresolved_claim_groups": {
+      "llm-source": 1,
+      "guarddog-local-source": 1
+    },
+    "api_calls": 0,
+    "target_execution": false,
+    "frozen_criteria_changed": false,
+    "independent_adjudication_claimed": false,
+    "measurement_limitations": [
+      "Frozen full-mechanism capture has a floor for concise rule outputs; report supported partial alerts alongside it.",
+      "Nine compound context items are incomplete, including NG-T1 provenance content outside model input; incompleteness is not necessarily false reasoning.",
+      "One additional LLM mechanism and one baseline dependency-mediated access claim remain unresolved.",
+      "Single source-grounded annotation set; no independent adjudication or inter-rater agreement."
+    ]
+  },
+  "reporting": {
+    "status": "scientific_manuscript_with_traceable_scoring_examples",
+    "document": "manuscript/report.md",
+    "sections": [
+      "evidence-grounded-security-review-of-npm-dependency-updates-an-empirical-comparison-of-an-llm-and-an-open-source-static-analyzer",
+      "abstract",
+      "introduction",
+      "related-work",
+      "methodology",
+      "results",
+      "discussion",
+      "threats-to-validity",
+      "project-process",
+      "conclusion",
+      "references",
+      "appendix-a-complete-case-results"
+    ],
+    "validation": {
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v5.json",
+      "sha256": "f42a6be0cee86e25c8d64dbe48c94e2d5d1a1c2be5e7d4e8d24812e48abf1624"
+    },
+    "manuscript_snapshot": {
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/integrated-manuscript-v5.md",
+      "sha256": "4fa6baf61dec17a83633e341b60531e338ab56d7f1c570316d1c53267b2cc647"
+    },
+    "source_summary": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v3.json",
+      "sha256": "fec977f1e1b3fa67f65bc79cb87d341cdd14f99ff30e04cc9b570058b13de8b7"
+    },
+    "evidence_bindings": {
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/evidence-bindings-v1.json",
+      "sha256": "1174a573ef4dcc64ecbf6c57927c3e39b5eea16607e7d5e144d72983d5f7d79a"
+    },
+    "prior_reporting_validation": {
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v4.json",
+      "sha256": "1095412ce088f844252decf77e766e1272df44a70f4af5e83295e260a0c57102"
+    },
+    "tables_generated_from_saved_artifacts": true,
+    "frozen_experiment_changed": false,
+    "scientific_draft_integrated": true,
+    "full_report_complete": false,
+    "submission_ready": false,
+    "evidence_map": "EVALUATION_EXPECTATIONS.md#manuscript-evidence-map",
+    "critical_revision": {
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/critical-revision-v1.json",
+      "sha256": "4b381bff72fce1e69dfd1d60950ac4cf3011c706f4b1fcbe1d1fa48553e9d939"
+    },
+    "editorial_check": {
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/editorial-check-v1.json",
+      "sha256": "c66a4023942980e47f1e98dbff038f82ee047a956afe3b1efb9761da0190dc18"
+    },
+    "worked_examples": {
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/worked-examples-v1.json",
+      "sha256": "6f4181a7020f6f0c1da41419cdfee244e0caa7e68a0f5ca5e55a21ddb0d42da1"
+    }
+  },
+  "submission_preparation": {
+    "status": "notice_search_complete_assessment_route_unconfirmed",
+    "guide": "manuscript/submission.md",
+    "validation": {
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v7.json",
+      "sha256": "4897d927efe0f7e1ee3213ef763d493a0d295ff7259bd181a2843d55568ad163"
+    },
+    "notice_inventory": {
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
+      "sha256": "77feeade96e96f28ea68060a87f852a622839c06f15fd33c23c1c47bbb735c52"
+    },
+    "reproduction_dependencies": {
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/reproduction-dependencies-v1.json",
+      "sha256": "86bd1bd2aa5e31882bd5115ba1f279960f8cd3c9606bdd626c7535786baa5337"
+    },
+    "local_reproduction_verified": true,
+    "relocated_copy_verified": true,
+    "observed_reproduction_files": 2200,
+    "source_states_inventoried": 42,
+    "states_without_root_notice": 6,
+    "packages_with_changed_license_declaration": 1,
+    "redistribution_review_complete": false,
+    "package_assembled": true,
+    "demo_outline_prepared": true,
+    "demo_recorded": false,
+    "submission_ready": false,
+    "notice_followup": {
+      "path": "results/npm-review-v5-corpus-20261113/notice-review-20261119/review-v2.json",
+      "sha256": "38ca8bbec0c3fc166741daf0f343b3c1feb3ecb97b11da2e4a0785ce885f91e2"
+    },
+    "private_archive": {
+      "path": "results/npm-review-v5-corpus-20261113/reproduction-package-20261119-v2/npm-update-security-study-evidence-DRAFT-v2.zip",
+      "sha256": "6a040184a91eb3fa681adc72a37c45114feece128c84c6332c48c251ecca53d8"
+    },
+    "private_archive_validation": {
+      "path": "results/npm-review-v5-corpus-20261113/reproduction-package-20261119-v2/validation-v2.json",
+      "sha256": "963164d9fc836feedd04b06f78d3b1006766a92a309d434f442e855323afc614"
+    },
+    "private_archive_members": 3511,
+    "private_archive_bytes": 83006822,
+    "private_archive_extraction_verified": true,
+    "package_scope": "private_reproduction_and_selected_provenance_draft",
+    "final_submission_package_assembled": false,
+    "unresolved_package_notice_cases": [
+      "@emilgroup/discount-sdk",
+      "ng-ui-library"
+    ],
+    "provenance_validation": {
+      "path": "results/npm-review-v5-corpus-20261113/provenance-package-20261119/validation-v1.json",
+      "sha256": "09302b22dcd2c7f4a1d3a007b30b78728317d8c885ff0ee7cb2fde5dbb9c09f9"
+    },
+    "declared_selected_provenance_complete": true,
+    "selected_original_archives_included": 42,
+    "candidate_dispositions_included": 338,
+    "word_document_created": false,
+    "visual_render_qa_completed": false,
+    "word_export_requested": false,
+    "word_export_status": "excluded_by_explicit_user_instruction",
+    "evidence_example_narration_prepared": true,
+    "package_notice_record": {
+      "path": "results/npm-review-v5-corpus-20261113/notice-review-20261119/PACKAGE_NOTICE_RECORD-v1.md",
+      "sha256": "d99a352bbd694d9f27c5661aa51c003787d0dd7ce4475018e31b3c2151f54f27"
+    },
+    "notice_search_complete_for_declared_scope": true,
+    "assessment_delivery_basis_confirmed": false,
+    "university_question_prepared": true,
+    "external_messages_sent": 0
   }
 }

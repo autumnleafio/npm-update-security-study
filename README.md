@@ -23,7 +23,8 @@ not a measured experimental outcome.
 
 The main measures are supported finding coverage, supported-alert precision,
 unwarranted alerts, and LLM claim grounding/change attribution. Missing answers,
-scope limitations and repeatability are reported separately. Sample size follows
+scope limitations and acquisition failures are reported separately. Response
+stability is outside scope: collect one complete LLM assessment per case. Sample size follows
 eligible independent harmful groups and source-supported normal contrasts, not a
 fixed quota. The main protocol must be frozen before results are collected.
 
@@ -66,7 +67,7 @@ not thereby read document.cookie. Publication tooling does not imply account-wid
 package rewriting. Entry, temporal and size differences remain explicit.
 
 All 21 exact saved inputs fit the current **922,000 input / 1,050,000 context**
-limits with the provisional 16,384 output reserve. Seven new native count requests
+limits with the now-frozen 16,384 output allowance. Seven new native count requests
 bring the total to 104: 82 fit, 15 exceed the ceiling and seven remain unavailable.
 HTTP 400 is not measured overflow. No text was trimmed or split. The expanded
 candidate ledger has 338 rows, 82 eligible candidates and zero pending selection
@@ -90,11 +91,21 @@ but its predicate differs from the 2024-2025 supplemental screen. This is a boun
 purposive sample, not an exhaustive or representative npm benchmark. Keep these
 route labels and qualifications in the final protocol and case-level reporting.
 
-**Main results remain uncollected:** zero LLM answers and zero main GuardDog runs.
-Case selection is frozen; the full execution/scoring protocol is not. Next bind
-the 21 inputs and bounded criteria to collection/scoring, validate capacity and
-freeze model/prompt/repetition/recovery settings before independent collection.
+**Main collection is complete:** all 21 LLM answers and 21 baseline pairs
+(42 state scans) are complete and verified under the frozen protocol. The completed
+first case was preserved unchanged. **All 21 cases now have complete source-grounded
+annotations for both methods and verified aggregate results; no cases remain pending.**
+Two individual mechanism judgments remain explicitly unresolved. See the
+[complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md), the
+[collection checkpoint](results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md)
+and [frozen protocol](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
 Financial analysis remains outside the thesis.
+
+The [manuscript](manuscript/report.md) has been editorially prepared, including
+ordered result tables and the complete case appendix. The [submission guide](manuscript/submission.md)
+records the remaining declaration, submission access and demonstration work.
+Word conversion is excluded at the user's request; the editable report is Markdown.
+No final submission document has been generated.
 
 ## Repository layout
 
@@ -113,6 +124,195 @@ The small [GuardDog development pair](tests/data/guarddog-smoke/README.md) is lo
 test data, excluded from the research corpus and experimental sample counts.
 External upstream tools, container images and model services remain dependencies.
 No retired experiment protocol is needed to understand or run this study.
+
+## Selected-study binding
+
+The [offline binding helper](scripts/npm_review_study_binding.py) prepares and
+verifies all selected cases without API access or target execution. The
+[checkpoint](results/npm-review-v5-corpus-20261113/main-binding-20261117/CHECKPOINT.md)
+and its validation.json bind 21 exact source-only requests, 42 original baseline
+state directories and 21 private scoring workbenches. All saved count receipts
+were rechecked against current limits without new requests. Input bytes and the
+frozen roster are unchanged. Host and network-disabled Docker each pass 18 tests;
+the Docker binding reproduces on the host.
+
+The current execution schedule is **21 cases, one LLM assessment per case**.
+The earlier six-case repetition proposal was removed at the user's request before
+main outcomes. The historical binding remains evidence of source/request checks;
+its repeat conditions are superseded by the
+[single-pass schedule](results/npm-review-v5-corpus-20261113/single-pass-20261117/schedule.json).
+Use [npm_review_single_pass.py](scripts/npm_review_single_pass.py) to verify that
+schedule. Its requests are byte-identical to the original 21 initial inputs.
+The main collector rejects nonzero repetition indices. Failed-call recovery stays
+within the same condition and cannot regenerate a completed answer.
+
+The comparison covers detected findings, errors and explanatory grounding in this
+one execution per case. It does not estimate response stability or expected quality
+across repeated generations. GuardDog still receives both base and head sources:
+42 state scans for 21 case comparisons, not 42 independent cases.
+
+`prepared/requests/` contains model inputs only. `prepared/scoring/` and binding.json
+contain private criteria and labels and must not be submitted to either method.
+Workbenches index existing evidence and remain immutable. They have now been
+converted into a separate main criterion set, described below. The binding helper
+itself cannot collect or score results; the separate current execution protocol is frozen.
+Use [the offline Compose configuration](compose.npm-review-study-binding.yaml)
+with an existing absolute `NPM_REVIEW_BINDING_OUTPUT`, the pinned Python image and
+UID/GID settings. To verify the saved preparation:
+
+```bash
+docker compose --env-file /dev/null -f compose.npm-review-study-binding.yaml run --rm --no-deps binding verify --root /evaluation --directory /output/prepared --expected 751bf0c4a72853635e94c6e2a1ba27f18811feb6871e04d53b9a699fecdc7358
+```
+
+## Main criteria and collection integration
+
+The [integration checkpoint](results/npm-review-v5-corpus-20261113/main-integration-20261117/CHECKPOINT.md)
+records 21 converted source criteria: **16 risk checkpoints and 49 supplementary
+LLM context items**. All 495 citation references match the saved source text.
+Original source records, source inventories and exact request bytes remain bound.
+Citation matching validates provenance, not semantic entailment or reviewer agreement.
+
+[Collection](scripts/npm_review_main_collection.py) sends one frozen source-only
+request per condition through the existing OpenAI transport. It journals failures,
+requires an explicit reason for a permitted retry, never resends completed conditions
+and refuses uncertain-outcome retries. Incomplete/refused responses retain failure
+metadata but are not saved as answers or scored. No live main request has been made.
+
+[Scoring](scripts/npm_review_main_scoring.py) consumes verified saved outputs and
+explicit annotations. Shared risk coverage is separate from LLM context, grounding,
+change attribution and review actions. GuardDog receives no prose/action penalty;
+missing outputs have null metrics and zero denominators remain undefined. Synthetic
+fixtures are marked as simulations and are not research findings.
+
+Host and network-disabled Docker each pass 34 collection/scoring tests; the 18
+binding regression tests also pass. Docker and host reproduce the same 21-case
+criterion validation. All 21 actual bundles also pass scoring-packet preparation;
+the current 21-condition schedule validates and missing answers retain null scores.
+The [single-pass validation](results/npm-review-v5-corpus-20261113/single-pass-20261117/validation.json)
+passes 40 tests on host and Docker and preserves the criterion contents under the
+[current scoring policy](policies/npm-review-scoring-v5-single-pass.json).
+The [offline Compose file](compose.npm-review-main-validation.yaml)
+mounts no credentials. With the pinned Python image and UID/GID variables set:
+
+```bash
+docker compose --env-file /dev/null -f compose.npm-review-main-validation.yaml run --rm --no-deps tests
+```
+
+The development response/annotation exercise and output-setting validation are
+complete. The current frozen protocol retains the 16,384-token allowance and all
+21 cases. This does not guarantee complete outputs on every large input or estimate
+human review throughput. No main criterion or prompt was tuned using outcomes.
+
+## Main aggregation and annotation revisions
+
+The [2026-11-18 checkpoint](results/npm-review-v5-corpus-20261113/main-analysis-20261118/CHECKPOINT.md)
+connects all 21 single-pass cases to [saved-output aggregation](scripts/npm_review_main_analysis.py).
+The roster includes every scheduled case, including unreported results. Before
+aggregation, each supplied packet is reconstructed from the frozen source bundle,
+criterion set, collection contract and saved method outputs. Every supplied score
+is recomputed from its annotation. Rehashing an invented packet or altered score
+cannot make it eligible for aggregation.
+
+Reports retain case-level results, strata and source-route summaries. Missing,
+unknown and pending assessments remain separate; undefined ratios are not zeros.
+Defined case ratios receive equal case weight. Paired risk differences require
+both methods to be acquired and assessed on the same applicable checkpoints.
+LLM context and review-action metrics remain separate from common risk capture.
+
+The `revise` action creates a new annotation, score and revision receipt with reasons
+for changed methods; it never overwrites the parent. Aggregation verifies the chain
+and recomputes its before/after metrics. This is an auditable annotation revision,
+not evidence of independent adjudication or reviewer agreement. The commands
+`prepare`, `aggregate` and `revise` expose their arguments with `--help`.
+
+**54 tests pass on host and network-disabled Docker.** All 21 actual cases pass
+packet reconstruction and aggregation; host/Docker summaries are byte-identical.
+These are missing-output checks, not experiment results: every quality metric is
+undefined; no main response had been collected at that checkpoint and no target was executed.
+The collector-to-scorer mapping now preserves an unknown transport outcome as
+`unknown`, rather than grouping it with unavailable output. Original receipts and
+older scoring packets remain historical; new packets record the corrected code.
+
+For Docker aggregation, set `NPM_REVIEW_ANALYSIS_OUTPUT` to an existing directory
+and run the `analysis` service in `compose.npm-review-main-validation.yaml`.
+It has no network or API credential mount. The subsequent development exercise and protocol freeze are recorded below; no
+human annotation-rate estimate is inferred.
+
+## Frozen execution and completed main collection
+
+The [output validation](results/npm-review-v5-corpus-20261113/output-validation-20261118/CHECKPOINT.md)
+used the retained six-file development pair, not a selected case. One real API
+request completed with 1,088 input and 485 output tokens under the exact proposed
+model/prompt/settings and a 16,384 output allowance. Four source expectations were
+written before the request; 14 answer claims and four checkpoints then passed the
+saved-annotation scoring workflow. Its approximately 107-second elapsed workflow
+is not a human labor estimate or a capacity estimate for large cases. No main-case
+accuracy claim follows from this exercise. 60 host/Docker tests pass.
+
+The [frozen contract](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/collection-contract.json)
+uses gpt-6.1-sol, medium reasoning, 16,384 output tokens, one case at a time and a
+600-second timeout. Each case permits at most two attempts: no automatic retry,
+an explicit reason for eligible failures, no unknown-outcome retry and no regeneration
+of a completed answer. Partial answers are not stored as answers or scored. Settings,
+criteria and source scope remain fixed after main outcomes.
+
+GuardDog 3.2.0 uses the pinned unchanged 55-rule image, the package root as scan
+root, Docker isolation, no network, and a 300-second timeout per state. Both states
+are scanned once per case. No target package code is installed or executed.
+The [collection Compose file](compose.npm-review-main-collection.yaml) mounts only
+code, the frozen contract, source-only requests, an output parent and the read-only
+API key. Criteria and baseline results are not mounted into that container.
+
+All 21 cases now have one complete LLM answer and complete baseline base/head
+outputs. Each case passed collection verification, scoring-packet reconstruction
+and inclusion in the complete 21-case roster. All 21 cases (G=7, C=7, R=7) are now
+assessed for both methods. The active analysis-roster-v3/summary-v3 reconstruct all
+packets, recompute scores and verify two append-only temporal corrections. Original
+outputs and frozen criteria are unchanged. The LLM fully captures 14/16 shared
+mechanism checkpoints; GuardDog fully captures 0/16 but provides supported adverse
+alerts in four of seven harmful cases. These are different measures: zero full
+mechanism capture does not mean no useful warning or zero case detection. LLM
+context coverage is 40/49, with compound-item measurement limitations. One LLM and
+one baseline claim group remain unresolved. The
+[complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md)
+records all counts, source-conflicting claims, uncertainty and sampling limits.
+The English [integrated manuscript](manuscript/report.md)
+now covers Abstract, Introduction, Related Work, Methodology, Results, Discussion,
+Threats to Validity, Project Process, Conclusion and References. The manuscript is
+maintained in its own file; [EVALUATION_EXPECTATIONS.md](EVALUATION_EXPECTATIONS.md)
+retains the research design, scoring criteria and evidence map. Its allocation table binds
+to the selected manifest and its result tables to summary-v3. The original results,
+annotations and experiment are unchanged. Next critically revise the draft and
+prepare the submission document, reproducibility access and demonstration. The
+scientific draft now includes explicit stratum definitions, a question-to-measure
+mapping, saved collection diagnostics and the complete 21-case results appendix.
+Its first critical revision is recorded; it is not submission-ready. No case collection
+or annotation batch remains. Do not regenerate completed conditions.
+
+## Submission and saved-result reproduction
+
+The [submission guide](manuscript/submission.md) provides the exact offline
+reconstruction command, evidence-package requirements and an approximately
+eight-minute demonstration outline. Both the current checkout and a separate
+temporary copy reproduce the 21-case summary byte-for-byte. The observed dependency
+inventory contains 2,200 files (125,538,607 bytes); it covers reconstruction, not
+all selection/provenance or submission materials.
+
+The current private evidence ZIP (revision 2) contains 3,511 members (83,006,822 compressed bytes)
+and reproduces the summary byte-for-byte after extraction. The
+[submission guide](manuscript/submission.md#verified-local-evidence-archive)
+links the draft, inventory and verification receipt. It includes all 42 selected
+original archives and all 338 candidate dispositions, with acquisition and direct
+review-record mappings. This completes the declared provenance supplement, not
+every rejected package's raw source or every historical workspace artifact. No
+source archive has been uploaded.
+
+The notice follow-up recovered overlays' MIT text at the recorded base commit and
+preserved its embedded Apache-related notices. The discount-sdk declaration change
+and ng-ui-library owner/notice question remain explicit. Final distribution review,
+front matter and the recorded/arranged live demonstration are
+unfinished. No additional model API or target execution was used.
+See the [current preparation receipt](results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v4.json).
 
 ## OpenAI development and connection environment
 
@@ -177,10 +377,8 @@ directories; non-text content is explicitly marked omitted with hashes. Its
 64 MiB per-state limit fails rather than trimming. This is not final common-scope
 selection or blinding, and it must not be used to submit the unselected corpus.
 The sample's 4,096 output-token allowance and three-attempt ceiling are development
-settings only. Main prompt, token allowance, repeats and recovery policy remain
-unfrozen. Next integrate the API path with the prospectively specified source-pair
-contract and criteria, preserving the selected cases and their exact input/count
-bindings. Scoring integration and full execution-protocol freeze remain necessary.
+settings only. Those historical development defaults are superseded by the frozen single-pass
+main contract above; do not use them for main collection.
 
 ### Prepared-input count preflight
 
@@ -296,7 +494,7 @@ refresh at startup; blocked attempts are retained in stderr, not hidden.
 Rebuild instructions and captured dependency versions are in
 [docker/guarddog.Dockerfile](docker/guarddog.Dockerfile) and
 [docker/guarddog-constraints.txt](docker/guarddog-constraints.txt). A rebuilt image
-must have its own ID recorded; do not treat this feasibility image as a frozen
+must have its own ID recorded. The current protocol pins the verified local image;
 main-study environment. Run wrapper checks with:
 
 ```bash
@@ -376,7 +574,7 @@ The [development checkpoint](results/npm-review-v5-corpus-20261113/scoring-devel
 contains a synthetic packet/annotation example and validation receipts. Its
 numbers are test data, not model/detector performance. The implementation handles
 one initial condition. The cross-case helper below aggregates those records;
-a separate repeat helper below handles repeated conditions. Adjudication overlays
+the historical repeat helper is excluded from the current study. Adjudication overlays
 remain unimplemented. The initial scorer still rejects main criteria and nonzero
 repetition indices. Main-case scoring and the source-selection queue remain unchanged.
 
@@ -430,64 +628,12 @@ This service is network-disabled and keyless. The
 contains a five-case **synthetic** roster and a summary reproduced byte-for-byte
 through Compose. These are examples of the artifact contract, not observed study
 performance. Main-run integration and adjudication overlays remain pending.
-The separate development repeat helper below keeps repeated conditions nested within cases. Source selection and final G/C/R/N are unchanged.
+### Historical repetition validation
 
-### Within-case repetition checks
-
-[npm_review_repetitions.py](scripts/npm_review_repetitions.py) implements the
-development repeat plan and saved-output analysis. `plan` selects the first two
-cases in each declared stratum using the existing seeded queue ordering:
-SHA256 of `seed|canonical_package|base_version|head_version`. It ignores output
-availability and scores, records shortfalls, and schedules repetitions 1 and 2.
-The initial response is condition 0. With the same roster identities/settings,
-adding result references later does not change selection. This does not prove
-pre-outcome timing or freeze the real study; fix the actual plan before generation.
-
-The `repetitions` Compose service uses the same offline input/output mounts. Its
-four actions take pinned paths/hashes and create new outputs exclusively:
-
-- `plan`: `--roster`, `--roster-sha256`, `--seed`, `--strata` (all intended strata,
-  including empty ones), and a new `--output` plan file.
-- `prepare-repeat`: plan, initial packet, initial bundle and repeat bundle paths,
-  each with its `--...-sha256`; optional `--run` reads a saved mock collection;
-  `--output` is a new directory containing a repeat packet and pending template.
-- `score-repeat`: repeat packet and annotation paths/hashes, plus a new output file.
-  It reuses the per-case source/quotation checks and keeps pending/failed outputs unscored.
-- `analyze`: plan, initial roster and repeat index paths/hashes, plus a new output file.
-
-Prepare a repeat bundle through the existing `prepare-development` command with
-`--repetition 1` or `2` and exactly the initial source/configuration. The repeat
-helper rejects any other change to the prepared manifest except repetition and
-its derived condition ID. Reusing a retry as a new repetition fails the condition
-binding. The pending repeat annotation has `repeat_packet_sha256` and a `method`
-record with the same claim/finding/coverage/action fields as ordinary scoring.
-
-The repeat index declares `purpose: development_only`, `plan_sha256`, and one
-record per selected `case_id`/`repetition`. Each record has `artifacts: null` when
-unreported, or references for `bundle`, `packet`, `annotation` and `report` using
-relative path/SHA-256 pairs. A missing scheduled row is an error. The analyzer
-checks the unchanged initial criteria/source/configuration and recomputes scores.
-It does not rerun GuardDog or collect a model response.
-
-```bash
-docker compose --env-file /dev/null -f compose.npm-review-scoring.yaml run --rm --no-deps repetitions analyze --plan /input/plan.json --plan-sha256 "$PLAN_SHA256" --roster /input/roster.json --roster-sha256 "$ROSTER_SHA256" --index /input/index.json --index-sha256 "$INDEX_SHA256" --output /output/repeats-001.json
-```
-
-For fixed applicable checkpoints, each case has comparisons 0-1, 0-2 and 1-2.
-The summary distinguishes consistent captures, consistent misses, changed capture,
-unresolved mappings and missing assessments. Risk/context denominators are separate.
-Agreement can reflect repeated mistakes. Determinate agreement and sensitivity
-bounds are conditional on observed, assessed comparisons; missing conditions remain
-visible and are not treated as agreement or zero. Comparisons share responses,
-so they are not independent samples. Per-condition quality and attempts are retained;
-independent case counts do not increase. The initial-case aggregator remains unchanged.
-
-The [repeat checkpoint](results/npm-review-v5-corpus-20261113/repetitions-development-20261115/CHECKPOINT.md)
-contains synthetic test artifacts and a direct/Compose-identical summary. The
-15 new checks include seeded selection, exact-input binding, retries, missingness,
-unresolved labels, repeated misses and rejection of altered scores. This covers
-fixed-checkpoint stability only; free-text finding alignment, adjudication overlays
-and main-study repeat binding remain pending. No real repeated model outputs were collected.
+The synthetic repetition helper and its immutable development receipts are retained
+for audit only. They are excluded from the current study, have no main-study binding
+task, and must not supply an execution schedule. No real repeated answers were
+collected. Use the 21-condition single-pass schedule above.
 
 ## Offline implementation checks
 

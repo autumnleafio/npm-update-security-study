@@ -5,8 +5,9 @@
 Maintain documentation in English. This repository owns the real npm version-pair
 study, source provenance, selection, expectations, independent GuardDog baseline,
 OpenAI execution and analysis. README owns current status; EVALUATION_EXPECTATIONS.md
-owns methods; the progress ledger and draft manifest own current machine-readable
-gates. Do not restore removed experiments or their workflows.
+owns the research design and scoring criteria; manuscript/report.md owns the
+editable scientific manuscript. The progress ledger and draft manifest own current
+machine-readable gates. Do not restore removed experiments or their workflows.
 
 The user explicitly requested deletion of retired experiments and their results
 on 2026-11-15. Earlier instructions to preserve those retired artifacts are
@@ -74,8 +75,8 @@ not imply account-wide rewriting. Preserve all source-specific limitations,
 historical exclusions, reported dependence constraints and GuardDog discovery overlap.
 
 Use `policies/npm-review-gpt-6.1-sol-limits-20261117.json`: 922,000 input and
-1,050,000 total context tokens. All 21 saved inputs fit with the working 16,384
-output reserve. No text was shortened or split. Across 104 native-count attempts,
+1,050,000 total context tokens. All 21 saved inputs fit with the now-frozen 16,384
+output allowance. No text was shortened or split. Across 104 native-count attempts,
 82 fit, 15 overflow and seven remain unmeasured; HTTP 400 is not overflow.
 The expanded candidate ledger has 338 rows, 82 eligible and zero pending selection
 decisions. Preserve both original and supplemental records and all failures.
@@ -88,9 +89,118 @@ collection and service/startup changes are already represented; opaque payload
 semantics remain unknown. Carry these qualifications into the main protocol;
 this descriptive assessment does not reopen selection or change scoring criteria.
 
-Next bind the 21-case roster to main collection/scoring, finish development/scoring
-capacity checks, and freeze settings/repetitions/recovery before main outcomes.
-Case freeze is separate from protocol freeze; no main generation or detector run
-has occurred. Changed inputs/models require fresh fit binding. Keep source data
+The selected-study binding is verified at
+`results/npm-review-v5-corpus-20261113/main-binding-20261117/CHECKPOINT.md`.
+It binds 21 unchanged requests, 42 original source directories and 21 private
+criterion workbenches; 18 host/Docker tests pass. It records the existing seeded
+earlier six-case repeat proposal, now superseded by the user-approved single-pass
+schedule at `results/npm-review-v5-corpus-20261113/single-pass-20261117/schedule.json`.
+Only 21 initial conditions are active; never execute the old 12 repeat conditions.
+Do not rerun
+native counts for unchanged requests or confuse workbenches with final criteria.
+The subsequent main-integration-20261117 checkpoint converts all 21 criteria into
+16 common-scope risk checkpoints and 49 LLM-only context items. Host/Docker each
+pass 34 collection/scoring tests; all 495 citation references verify. The 18 binding
+regression tests pass. Collection uses the existing transport, explicit recovery
+and complete-answer-only scoring. No real main generation was performed.
+The single-pass amendment passes 40 host/Docker tests and prepares all 21 scoring
+packets with unchanged source/criterion bytes. Use the single-pass scoring policy
+and criterion index referenced by `single_pass_execution` in both ledgers. Response
+stability is outside scope; recovery attempts do not create extra observations.
+The 2026-11-18 main-analysis checkpoint integrates single-pass aggregation and
+append-only annotation revisions. All 21 packets reconstruct from saved artifacts;
+54 host/Docker tests pass and actual-roster missing-output summaries are byte-identical.
+Unknown transport outcomes now retain their distinct status through scoring. Old
+scoring packets/receipts are historical; use the new checkpoint with current code.
+Do not repeat the completed main aggregation binding or restore repeat analysis.
+The development output check completed one real source-based response under the
+same main settings (1,088 input/485 output tokens). Its 14-claim/four-checkpoint
+annotation exercise is complete; about 107 elapsed workflow seconds is not a human
+throughput estimate or representative main-case capacity. No such estimate caps N.
+60 host/Docker tests pass. Do not rerun completed diagnostics or reopen case selection.
+
+The full protocol was frozen before main outcomes at
+`results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json`.
+Use its collection-contract.json, scoring-policy.json and criteria-manifest.json;
+old draft policies and validation packets are historical. Model/settings: gpt-6.1-sol,
+medium, 16,384 output tokens, 600-second timeout, one case at a time, at most two
+attempts per case, no automatic/unknown-outcome retries and no completed-answer redo.
+GuardDog uses the pinned image/profile, Docker isolation, no network and 300 seconds
+per state. Source/criterion contents and the 21-case selection are unchanged.
+
+Main collection is complete at
+`results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md`:
+21 complete LLM answers and 21 baseline pairs (42 scans). Its zero-scored status
+is historical; current scoring is recorded below.
+The earlier first-case checkpoint is historical; wrap-ansi was not regenerated.
+All cases have passed saved-output and scoring-packet verification. Current scoring:
+`results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md` records
+all 21 cases assessed for both methods (G=7, C=7, R=7), with zero pending cases.
+Use analysis-roster-v3.json, summary-v3.json and validation-v3.json. All packets and
+scores reconstruct; two append-only revisions separate behavioral errors from
+correct temporal attribution. Earlier interim checkpoints and pending audit notes
+are historical. One LLM extra-mechanism claim (is) and one baseline rc-mediated
+access claim remain unresolved; this does not mean an unassessed case. Preserve
+uncertainty and never silently credit or discard it. LLM full mechanism capture is
+14/16; GuardDog is 0/16, but has supported adverse alerts in four of seven harmful
+cases. Never equate zero full capture with no warning or binary detection recall.
+LLM context coverage is 40/49; retain all compound-item and NG-T1 input-availability
+limitations. Preserve exact quotes, source citations and supplementary adjudications;
+corrections require append-only revisions. Fixed/pre-existing/conditional normal-use
+warnings are not automatically malicious-update accusations. Results, Discussion,
+Threats to Validity and Conclusion retain their verified findings. The integrated
+scientific manuscript now runs from Abstract through References in
+manuscript/report.md, including Introduction, Related Work, Methodology and
+Project Process. EVALUATION_EXPECTATIONS.md retains the design, criteria and evidence
+map; do not duplicate the editable manuscript there. reporting-20261119/validation-v5.json
+binds the critically revised snapshot to the selected manifest and summary-v3. Earlier
+reporting snapshots and validation receipts are immutable history.
+The manuscript retains all 21 case rows in three four-column appendix tables,
+captioned result tables in order, saved collection diagnostics and a
+question-to-measure mapping. This revision changes no experiment or annotation;
+critical-revision-v1.json records its scope and remaining submission work.
+Submission preparation is recorded in submission-preparation-20261119/validation-v7.json
+and manuscript/submission.md. Both the existing checkout and a separate temporary
+copy reproduce summary-v3 byte-for-byte using saved artifacts, with no API/target
+execution. The 2,200-file dependency inventory covers reconstruction, not a complete
+provenance/distribution package. The 42-state notice inventory has six root-notice
+absences (overlays, discount-sdk and ng-ui-library). notice-review-20261119 recovers
+the overlays base-commit MIT text and records 16 embedded Apache-notice files per
+state. Official metadata confirms discount-sdk's differing declarations; the pinned
+ng-ui-library base root has no notice file. Handling of the latter two package-specific notice issues remains unconfirmed; these are not new case eligibility failures.
+notice-review-20261119/review-v2.json completes the scoped public notice search:
+all 185 entries and three READMEs at the ng-ui-library base commit were checked;
+SDK package-level Unlicense does not override selected head 1.5.1 ISC. No additional
+owner-specific notice was recovered. A version-specific notice companion and an
+unsent university question are prepared. Do not repeat these searches without new
+evidence. Keep assessment-only access distinct from public publication; neither
+route is approved by the notice record. Report editing can continue independently.
+The current reproduction-package-20261119-v2 ZIP has 3,511 members and passes all 21
+cases after extraction. provenance-package-20261119 binds all 42 selected archives
+(1,564 regular-file observations) to frozen inventories and acquisition records.
+It includes 338 candidate dispositions (82 eligible, 256 excluded, 21 selected)
+and all structured direct review-file references. The declared selected-source and
+candidate-disposition supplement is complete; not every rejected package's raw
+source or historical workspace file is included. Revision 1 is immutable history.
+The draft is private and not distribution-cleared. Do not reopen completed source,
+selection or packaging checks without changed evidence or a changed delivery package.
+Do not rewrite sources or invent copyright owners. The user explicitly excluded
+Word conversion on 2026-11-19. Continue with the English Markdown manuscript;
+do not install document runtimes or treat DOCX generation as an outstanding task.
+The Results chapter now has source-linked wrap-ansi/ora scoring examples with
+verified saved quotations; worked-examples-v1.json records their unchanged judgments.
+The guide includes corresponding demonstration narration. No recording, external
+delivery or submission is claimed. Existing ZIPs retain packaging-time snapshots.
+Do not repeat completed portability checks without a changed package or new concern.
+Use the reporting ledger and these document roles. Continue
+critical revision, actual personal management evidence where required, submission
+formatting, release-rights review and demonstration preparation. Do not invent
+supervisor feedback, hours or independent adjudication. The integrated draft is
+not a complete submission; no case collection or annotation batch remains.
+Do not rerun completed conditions or present collection completion as accuracy.
+Current authoritative machine fields are execution_protocol, main_collection and
+current_work; earlier checkpoint flags are historical. Keep criteria/baseline output
+out of model requests. No independent adjudication or human capacity is established.
+Changed inputs/models require fresh fit binding. Keep source data
 private until distribution rights/notice handling are checked. No retired scanner,
 fixture repository or experiment needs restoration.

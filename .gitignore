@@ -12,3 +12,6 @@ evidence-diff-report*.md
 .env
 .env.*
 !.env.example
+
+# Track the scientific manuscript; generated reports remain ignored.
+!/manuscript/report.md
