@@ -1,7 +1,7 @@
 # Evaluation Plan: Evidence-Grounded Review of npm Package Updates
 
 This document defines the current research questions, methods and claim boundaries,
-with the scientific manuscript maintained separately in [manuscript/report.md](manuscript/report.md).
+with the scientific manuscript maintained separately in a local, Git-ignored directory.
 The README and progress ledger record execution status. Criteria and incident
 reports are kept out of model and baseline inputs.
 
@@ -911,7 +911,7 @@ preparation history. Their old pending statuses are superseded by the final
 explicit dispositions, not by retrospective claims that unresolved source facts
 became known. All selected pairs retain exact source/input/count bindings.
 
-1. Critically revise the [manuscript](manuscript/report.md) and check its argument,
+1. Critically revise the local manuscript and check its argument,
    citations and chapter coverage against the assessment rubric. Preserve the
    recorded denominators and uncertainty; no case collection or scoring remains.
 2. Complete any personal management reflection from actual records and assemble
@@ -937,7 +937,7 @@ condition should be regenerated or replaced based on its apparent quality.
 
 ## Manuscript evidence map
 
-The [manuscript](manuscript/report.md) contains Abstract, Introduction, Related Work,
+The local manuscript contains Abstract, Introduction, Related Work,
 Methodology, Results, Discussion, Threats to Validity, Project Process, Conclusion
 and References. It is a complete first scientific draft, not a submission-ready
 report. Table M1 derives from the frozen case manifest; result tables and numeric
@@ -971,15 +971,18 @@ required personal management reflection from actual records, and preparation of
 the submission document with its declaration, student number and final formatting.
 A chapter-to-rubric check must distinguish a drafted section from demonstrated
 assessment quality.
-The [submission guide](manuscript/submission.md) now provides a verified offline
+The local submission guide now provides a verified offline
 reproduction procedure and demonstration outline. Both the current checkout and a
 separate temporary copy reproduce the saved summary byte-for-byte. A private ZIP
 revision 3 also passes the same check after extraction, adds the notice supplement
 and current manuscript, and includes all 42 selected
 archives and 338 candidate dispositions. The declared provenance supplement is
-complete; final distribution and report assembly remain unfinished. Code/data release preparation and the
-recorded or live demonstration remain separate submission tasks. Public access to private source/result artifacts has
-not been assumed from these repository-relative links.
+complete. That local ZIP includes the thesis and must not be uploaded to GitHub.
+The separately scoped research-data release excludes manuscript and submission
+materials; see [RESEARCH_DATA.md](RESEARCH_DATA.md). Report assembly and the
+recorded or live demonstration remain separate submission tasks. Repository-relative
+results links resolve after extracting the research-data release. GitHub access
+follows the repository visibility; a private release does not establish public access.
 
 ## MSc assessment alignment and completion work (2026-11-13)
 

@@ -2190,7 +2190,7 @@
     "remaining_selection_work": [],
     "remaining": [
       "Complete academic review of the Markdown manuscript, actual declaration/student number and any required personal reflection. Assemble the chosen submission format; Word conversion is explicitly excluded.",
-      "Complete final report/front matter and provide marker access to the verified evidence ZIP revision 3. Notice documentation is complete; preserve disclosed gaps. University consultation is optional, not a prerequisite to research or local packaging. Verify again only if the final delivered package changes.",
+      "Complete final report/front matter and provide marker access to the separate research-data release (excluding the thesis). Notice documentation is complete; preserve disclosed gaps. University consultation is optional, not a prerequisite to research or local packaging. Verify again only if the final delivered package changes.",
       "Record the prepared demonstration or arrange the live demonstration, then provide the actual submission access details."
     ],
     "next_existing_bucket": "submission_access_formatting_and_demonstration",
@@ -3120,7 +3120,8 @@
     "worked_examples": {
       "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/worked-examples-v1.json",
       "sha256": "6f4181a7020f6f0c1da41419cdfee244e0caa7e68a0f5ca5e55a21ddb0d42da1"
-    }
+    },
+    "distribution": "local_only_not_part_of_research_data_release"
   },
   "submission_preparation": {
     "status": "notice_documentation_complete_v3_package_verified",
@@ -3192,6 +3193,18 @@
     "notice_documentation_complete": true,
     "university_consultation_required": false,
     "legal_clearance_asserted": false,
-    "missing_package_specific_notices_resolved": false
+    "missing_package_specific_notices_resolved": false,
+    "distribution": "local_only_not_part_of_research_data_release"
+  },
+  "distribution": {
+    "scope": "research_data_only",
+    "thesis_in_git": false,
+    "thesis_location": "local_ignored_manuscript_directory",
+    "historical_thesis_commits": "retained_pending_separate_history_rewrite_authorization",
+    "research_data_document": "RESEARCH_DATA.md",
+    "repository_visibility": "unchanged_private",
+    "older_private_archives_include_thesis": true,
+    "release_manifest": "studies/npm-review-v5-data-release-v1.json",
+    "research_data_release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v1"
   }
 }

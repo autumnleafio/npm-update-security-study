@@ -13,5 +13,5 @@ evidence-diff-report*.md
 .env.*
 !.env.example
 
-# Track the scientific manuscript; generated reports remain ignored.
-!/manuscript/report.md
+# Keep the thesis and submission materials local; distribute research data separately.
+/manuscript/

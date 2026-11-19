@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "tag": "research-data-v1",
+  "release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v1",
+  "scope": "research_data_only",
+  "repository_visibility": "private_unchanged",
+  "publication_status": "prepared_for_upload",
+  "local_directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261119-v1",
+  "archive": {
+    "name": "npm-update-security-study-research-data-v1.zip",
+    "sha256": "7d38896b35d7464b0650840ae6417b1cb636ad77a19f7a0f9a46f9f532ab94c0",
+    "bytes": 82712156,
+    "members": 3474
+  },
+  "validation": {
+    "path": "results/npm-review-v5-corpus-20261113/research-data-release-20261119-v1/validation.json",
+    "sha256": "87d6b1639839a930faae38d65950f05ee71ec4900062d42cd22d17b9d325888e"
+  },
+  "checks": {
+    "cases_reconstructed": 21,
+    "selected_source_archives_verified": 42,
+    "candidate_dispositions": 338,
+    "all_member_hashes_verified": true,
+    "summary_reproduced_byte_for_byte": true,
+    "thesis_included": false,
+    "api_calls": 0,
+    "target_execution": false
+  },
+  "exclusions": [
+    "manuscript/",
+    "reporting-* snapshots",
+    "submission-preparation-* materials",
+    "development-only tests",
+    "private environment and Git metadata"
+  ],
+  "history_status": "Earlier thesis commits retained; no history rewrite authorized."
+}

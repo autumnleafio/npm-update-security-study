@@ -101,11 +101,9 @@ Two individual mechanism judgments remain explicitly unresolved. See the
 and [frozen protocol](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
 Financial analysis remains outside the thesis.
 
-The [manuscript](manuscript/report.md) has been editorially prepared, including
-ordered result tables and the complete case appendix. The [submission guide](manuscript/submission.md)
-records the remaining declaration, submission access and demonstration work.
-Word conversion is excluded at the user's request; the editable report is Markdown.
-No final submission document has been generated.
+The thesis and submission materials are maintained locally and excluded from new
+Git commits and research-data releases. See [research data](RESEARCH_DATA.md) for
+the distribution scope and offline reproduction instructions.
 
 ## Repository layout
 
@@ -276,45 +274,21 @@ context coverage is 40/49, with compound-item measurement limitations. One LLM a
 one baseline claim group remain unresolved. The
 [complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md)
 records all counts, source-conflicting claims, uncertainty and sampling limits.
-The English [integrated manuscript](manuscript/report.md)
-now covers Abstract, Introduction, Related Work, Methodology, Results, Discussion,
-Threats to Validity, Project Process, Conclusion and References. The manuscript is
-maintained in its own file; [EVALUATION_EXPECTATIONS.md](EVALUATION_EXPECTATIONS.md)
-retains the research design, scoring criteria and evidence map. Its allocation table binds
-to the selected manifest and its result tables to summary-v3. The original results,
-annotations and experiment are unchanged. Next critically revise the draft and
-prepare the submission document, reproducibility access and demonstration. The
-scientific draft now includes explicit stratum definitions, a question-to-measure
-mapping, saved collection diagnostics and the complete 21-case results appendix.
-Its first critical revision is recorded; it is not submission-ready. No case collection
-or annotation batch remains. Do not regenerate completed conditions.
+The research design, scoring criteria and evidence map remain in
+[EVALUATION_EXPECTATIONS.md](EVALUATION_EXPECTATIONS.md). No case collection or
+annotation batch remains. Do not regenerate completed conditions.
 
-## Submission and saved-result reproduction
+## Research data and reproduction
 
-The [submission guide](manuscript/submission.md) provides the exact offline
-reconstruction command, evidence-package requirements and an approximately
-eight-minute demonstration outline. Both the current checkout and a separate
-temporary copy reproduce the 21-case summary byte-for-byte. The observed dependency
-inventory contains 2,200 files (125,538,607 bytes); it covers reconstruction, not
-all selection/provenance or submission materials.
-
-The current private evidence ZIP (revision 3) contains 3,546 members (83,146,585 compressed bytes)
-and reproduces the summary byte-for-byte after extraction. It adds the notice
-supplement and current manuscript while preserving the original research artifacts. The
-[submission guide](manuscript/submission.md#verified-local-evidence-archive)
-links the draft, inventory and verification receipt. It includes all 42 selected
-original archives and all 338 candidate dispositions, with acquisition and direct
-review-record mappings. This completes the declared provenance supplement, not
-every rejected package's raw source or every historical workspace artifact. No
-source archive has been uploaded.
+[RESEARCH_DATA.md](RESEARCH_DATA.md) describes the GitHub research-data release,
+including all 42 selected source archives, the 338 candidate dispositions, frozen
+conditions, saved outputs, annotations and the offline reconstruction procedure.
+The thesis, submission guide and their snapshots are excluded from that release.
+Original experimental artifacts and unresolved judgments are retained unchanged.
 
 The [notice supplement](notices/README.md) preserves original declarations and
 includes separately labelled ISC/Unlicense reference texts. Missing package-specific
-notices remain disclosed; no owner/year was invented. Notice documentation is
-complete and university consultation is not a required research/packaging gate.
-This does not assert legal clearance or actual delivery. Final front matter,
-submission access and the recorded/arranged live demonstration remain unfinished.
-See the [current preparation receipt](results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v8.json).
+notices remain disclosed; no owner/year was invented.
 
 ## OpenAI development and connection environment
 

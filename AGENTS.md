@@ -6,7 +6,7 @@ Maintain documentation in English. This repository owns the real npm version-pai
 study, source provenance, selection, expectations, independent GuardDog baseline,
 OpenAI execution and analysis. README owns current status; EVALUATION_EXPECTATIONS.md
 owns the research design and scoring criteria; manuscript/report.md owns the
-editable scientific manuscript. The progress ledger and draft manifest own current
+editable scientific manuscript locally (Git-ignored). The progress ledger and draft manifest own current
 machine-readable gates. Do not restore removed experiments or their workflows.
 
 The user explicitly requested deletion of retired experiments and their results
@@ -208,3 +208,21 @@ out of model requests. No independent adjudication or human capacity is establis
 Changed inputs/models require fresh fit binding. No source-data publication is
 performed by notice preparation; preserve the documented limitations. No retired scanner,
 fixture repository or experiment needs restoration.
+
+## Research-data distribution (2026-11-19)
+
+The user requests research data on GitHub and excludes the thesis itself.
+Keep manuscript/ and all reporting/submission draft snapshots local and ignored.
+Do not upload the earlier private evidence ZIP revisions: they contain the thesis.
+Use the separate research-data release described in RESEARCH_DATA.md. Preserve
+original research bytes, provenance, scoring revisions and notice limitations.
+Do not change repository visibility. Removing files from the current tree does
+not remove earlier Git history; never claim complete historical removal without
+checking it. Any history rewrite must be separately authorized and preserve local
+manuscript files and backups. The old local ZIPs remain unchanged.
+
+The research-data-v1 package has 3,474 members (82,712,156 bytes), excludes the
+thesis and submission snapshots, and reconstructs all 21 cases byte-for-byte.
+Its 42 original archives and 338 candidate dispositions are verified. Use
+studies/npm-review-v5-data-release-v1.json for the distribution receipt. Earlier
+local evidence ZIPs remain private and must not be substituted for this release.
