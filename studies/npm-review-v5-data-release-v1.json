@@ -4,7 +4,7 @@
   "release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v1",
   "scope": "research_data_only",
   "repository_visibility": "private_unchanged",
-  "publication_status": "prepared_for_upload",
+  "publication_status": "uploaded_and_remote_asset_hashes_verified",
   "local_directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261119-v1",
   "archive": {
     "name": "npm-update-security-study-research-data-v1.zip",
@@ -33,5 +33,34 @@
     "development-only tests",
     "private environment and Git metadata"
   ],
-  "history_status": "Earlier thesis commits retained; no history rewrite authorized."
+  "history_status": "Earlier thesis commits retained; no history rewrite authorized.",
+  "release_id": 450873532,
+  "published_at": "2026-11-19T04:19:42Z",
+  "release_target": "2f42ece54db1df485e07d777413216a7192d6c93",
+  "remote_assets": [
+    {
+      "name": "npm-update-security-study-research-data-v1.zip",
+      "size": 82712156,
+      "state": "uploaded",
+      "digest": "sha256:7d38896b35d7464b0650840ae6417b1cb636ad77a19f7a0f9a46f9f532ab94c0"
+    },
+    {
+      "name": "PACKAGE_MANIFEST.json",
+      "size": 886746,
+      "state": "uploaded",
+      "digest": "sha256:686771a17e48dc6130c114781e6f82863da9b2cf2a3f904ab122ae8f1a8a530a"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 283,
+      "state": "uploaded",
+      "digest": "sha256:532936e1509e67055265d752dd43f43f61ee0684a34ddf5448ad9bf9304df8c3"
+    },
+    {
+      "name": "validation.json",
+      "size": 1969,
+      "state": "uploaded",
+      "digest": "sha256:87d6b1639839a930faae38d65950f05ee71ec4900062d42cd22d17b9d325888e"
+    }
+  ]
 }

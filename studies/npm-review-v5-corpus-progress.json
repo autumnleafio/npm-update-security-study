@@ -6349,6 +6349,7 @@
     "repository_visibility": "unchanged_private",
     "older_private_archives_include_thesis": true,
     "release_manifest": "studies/npm-review-v5-data-release-v1.json",
-    "research_data_release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v1"
+    "research_data_release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v1",
+    "status": "research_data_uploaded_and_verified_thesis_history_retained"
   }
 }
