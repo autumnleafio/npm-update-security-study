@@ -4,6 +4,15 @@ Research workspace for evidence-grounded security review of real npm version
 updates. Compare source-based LLM findings with GuardDog's independent local
 source analysis, and evaluate the support and temporal accuracy of explanations.
 
+## Source acquisition catalog
+
+The [selected package source catalog](studies/npm-review-v5-source-catalog.md)
+lists all 21 release pairs (42 versions), their recorded download URLs and archive
+SHA-256 hashes. Its [JSON version](studies/npm-review-v5-source-catalog.json)
+distinguishes mirror downloads from official registry references. It contains
+provenance metadata; package archives and the complete local evidence tree are
+not included in this Git repository.
+
 ## Research design
 
 One base/head package release pair is one case. Both methods receive the same

@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "study_id": "npm-review-v5",
+  "scope": "Metadata-only acquisition catalog for the 21 selected release pairs (42 states).",
+  "selected_manifest": {
+    "path": "studies/npm-review-v5-selected-cases-v2.json",
+    "sha256": "189154af02816e4f6461a369020e261d18bd908f5917a29153120ddfba024a65"
+  },
+  "derived_from_local_index": {
+    "path": "results/npm-review-v5-corpus-20261113/provenance-package-20261119/selected-source-index-v1.json",
+    "sha256": "65f8cc9a85a07945820498871313b237eaf2bcdc04f82c355a6ef0047094a912"
+  },
+  "interpretation": [
+    "download_url records a successful acquisition of the hash-bound archive; official_url, when present, is distinct.",
+    "The receipt references identify retained local records under results/, which are not included in Git.",
+    "The source URLs are acquisition provenance, not a claim that downloads remain available or unchanged.",
+    "A matching hash verifies bytes; it does not establish author authorization, benignness or redistribution permission.",
+    "Package archives/source, model inputs/outputs and complete scoring evidence are not included in this metadata catalog."
+  ],
+  "package_count": 21,
+  "state_count": 42,
+  "states": [
+    {
+      "package": "@emilgroup/discount-sdk",
+      "case_id": "case-16cd96bf47e6a124fe064b13",
+      "state": "base",
+      "version": "1.5.0",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "cfd767718d171616f564c4f5496d89b350bca4acb6851901948e1d76be7ed481",
+      "archive_bytes": 62706,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/eligibility-20261114/recent-archives/8737204667a3966146749fe3-1.5.0.receipt.json",
+            "sha256": "a6e2e84999bde4763a7129f27252a6afc9c1c54f0cc41ba021b110417be0e6e3",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/eligibility-20261114/recent-archives/manifest.json",
+            "sha256": "e8b1abdb455b047361e88b902ee2975b1dbf7cbb3e494cac6f72932913d24fc9",
+            "json_pointer": "/archives/4"
+          },
+          "url": "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "@emilgroup/discount-sdk",
+      "case_id": "case-16cd96bf47e6a124fe064b13",
+      "state": "head",
+      "version": "1.5.1",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "032f3222239fa87e2aae53913f2e9c3311be9f6e6035e51a3473d5b133f339f5",
+      "archive_bytes": 4563,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/eligibility-20261114/recent-archives/8737204667a3966146749fe3-1.5.1.receipt.json",
+            "sha256": "2b3bd751d664bfddf5c07ad416a41eff6212dd6937864ec2d97fff7cdf4a7a15",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.1.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/eligibility-20261114/recent-archives/manifest.json",
+            "sha256": "e8b1abdb455b047361e88b902ee2975b1dbf7cbb3e494cac6f72932913d24fc9",
+            "json_pointer": "/archives/5"
+          },
+          "url": "https://registry.npmjs.org/@emilgroup/discount-sdk/-/discount-sdk-1.5.1.tgz"
+        }
+      ]
+    },
+    {
+      "package": "@nx/eslint",
+      "case_id": "case-530b0afe470be475dce1327e",
+      "state": "base",
+      "version": "21.4.1",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "ef69bbe11c997cbd4c5bcf6eaa1cd12e8d3d01645327221167045fc375fb9ee6",
+      "archive_bytes": 54387,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/@nx/eslint/-/eslint-21.4.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/@nx/eslint/-/eslint-21.4.1.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-nx-family-20261116/release-receipts.json",
+            "sha256": "b217241c9ae70a11a80678d5eefb6723954368786aca49e800119254042a5c55",
+            "json_pointer": "/8"
+          },
+          "url": "https://registry.npmjs.org/@nx/eslint/-/eslint-21.4.1.tgz",
+          "integrity": "sha512-2v9VVB63WXdN9dwAp6Sm1bpvTJ/x4220ywwTETRKn5clw/JkL4ZgGP4GGnJooiC7Psu7oNUNrT5D/bYtyCOLIA=="
+        }
+      ]
+    },
+    {
+      "package": "@nx/eslint",
+      "case_id": "case-530b0afe470be475dce1327e",
+      "state": "head",
+      "version": "21.5.0",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "e5fcae6a5eaebcf922fe7c139aac19f82aa478a9c3625bbe086dcfb2224db3eb",
+      "archive_bytes": 57732,
+      "recorded_download_urls": [
+        "https://repo.huaweicloud.com/repository/npm/@nx/eslint/-/eslint-21.5.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://repo.huaweicloud.com/repository/npm/@nx/eslint/-/eslint-21.5.0.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-alternate-provenance-20261116/alternate-recover-receipts.json",
+            "sha256": "097c683a2cd9374814a55100078a06b3b39a8b56eb2d600435c6bb5f6f9c2500",
+            "json_pointer": "/98"
+          },
+          "official_url": "https://registry.npmjs.org/@nx/eslint/-/eslint-21.5.0.tgz",
+          "expected_integrity": "sha512-ojqL4mXHgiElIa3ZkQG22ql45jsAg6z+tT/rI2oDT70efd6/YMA7nO2wnPl7II2A5K64K26TLuRrslWpuoBs1w==",
+          "actual_integrity": "sha512-ojqL4mXHgiElIa3ZkQG22ql45jsAg6z+tT/rI2oDT70efd6/YMA7nO2wnPl7II2A5K64K26TLuRrslWpuoBs1w=="
+        }
+      ]
+    },
+    {
+      "package": "@react-native-aria/overlays",
+      "case_id": "case-0b52cdb36a50918f5d53e220",
+      "state": "base",
+      "version": "0.3.15",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "64ee3cf8d2b0dd5012f5c33860c3cced0f17b1ad1aab0d79b015b25691dbdaad",
+      "archive_bytes": 46601,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/@react-native-aria/overlays/-/overlays-0.3.15.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/@react-native-aria/overlays/-/overlays-0.3.15.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-aria-family-20261116/release-receipts.json",
+            "sha256": "0001200262c24ffaddcb4df07c89b356d9ae58a896b0d4f8ae04833c5e0fb9fb",
+            "json_pointer": "/27"
+          },
+          "url": "https://registry.npmjs.org/@react-native-aria/overlays/-/overlays-0.3.15.tgz",
+          "integrity": "sha512-ialIMsXmiQe6A2cWv4O62nJs8raAEkC27BYUu0Z6BEWbhYn+3MhrujxFzsozJ6bwDZgsfNOqtfwk1ScXJxXjkQ=="
+        }
+      ]
+    },
+    {
+      "package": "@react-native-aria/overlays",
+      "case_id": "case-0b52cdb36a50918f5d53e220",
+      "state": "head",
+      "version": "0.3.16",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "883f464d87c8ee0f3353c3c41ef455834e39719194156b7dce6696a5f140ffac",
+      "archive_bytes": 49516,
+      "recorded_download_urls": [
+        "https://cdn.npmmirror.com/packages/%40react-native-aria%2Foverlays/0.3.16/overlays-0.3.16.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://cdn.npmmirror.com/packages/%40react-native-aria%2Foverlays/0.3.16/overlays-0.3.16.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-aria-family-20261116/release-receipts.json",
+            "sha256": "0001200262c24ffaddcb4df07c89b356d9ae58a896b0d4f8ae04833c5e0fb9fb",
+            "json_pointer": "/10"
+          },
+          "url": "https://cdn.npmmirror.com/packages/%40react-native-aria%2Foverlays/0.3.16/overlays-0.3.16.tgz",
+          "expected_integrity": "sha512-giKOUEvhuWgTLsKgy8R7QrSe/E+ZDO5QnUbPSL6gr/OrbOU8JBQ9WmUpxTv5EcdT5RvsK3Ebhizw9CYS0TYsew==",
+          "integrity": "sha512-giKOUEvhuWgTLsKgy8R7QrSe/E+ZDO5QnUbPSL6gr/OrbOU8JBQ9WmUpxTv5EcdT5RvsK3Ebhizw9CYS0TYsew=="
+        }
+      ]
+    },
+    {
+      "package": "@semantic-release/npm",
+      "case_id": "case-29892a42f68d0f0b785658ca",
+      "state": "base",
+      "version": "13.1.5",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "02ce69550da3fbb5d2e1fd4d9d4b8e1046146520aeafb00568da731e7067cdb8",
+      "archive_bytes": 9774,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.1.5.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.1.5.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/archives/93b2f7eeef15703df228f78c-13.1.5.receipt.json",
+            "sha256": "92d12cd4a2f4ee998cf97fa3ed199ad320e82322ae004db4e39db78b2fa80bc7",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.1.5.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.1.5.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/archives/manifest.json",
+            "sha256": "4f1844d1f60d7afa49e39fccb4cc7806bc2f098073473ff8dcb5b75f0092c6d9",
+            "json_pointer": "/archives/10"
+          },
+          "url": "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.1.5.tgz"
+        }
+      ]
+    },
+    {
+      "package": "@semantic-release/npm",
+      "case_id": "case-29892a42f68d0f0b785658ca",
+      "state": "head",
+      "version": "13.2.0",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "b96e2cc8389dbf40d3c408744e9d2c74247a6723e9a243da77e7b5f8068852ef",
+      "archive_bytes": 9892,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.2.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.2.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/archives/93b2f7eeef15703df228f78c-13.2.0.receipt.json",
+            "sha256": "b391e4fc393ff1fc314cd340c1c4825af9ce557a36f058055fb4ecff67a5e54b",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.2.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.2.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/archives/manifest.json",
+            "sha256": "4f1844d1f60d7afa49e39fccb4cc7806bc2f098073473ff8dcb5b75f0092c6d9",
+            "json_pointer": "/archives/11"
+          },
+          "url": "https://registry.npmjs.org/@semantic-release/npm/-/npm-13.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "@testing-library/jest-dom",
+      "case_id": "case-9f605cdb6d49af172c6e0115",
+      "state": "base",
+      "version": "7.0.0",
+      "stratum": "routine_update",
+      "archive_sha256": "399a1e3846fbed25c3d9a06839a5b7aaafd29586b50b6aa96dd979b35f3f7b53",
+      "archive_bytes": 62929,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/992d1d41b7f16e05aab2c5ee-7.0.0.receipt.json",
+            "sha256": "76ccee71765b152b8204b45ce8e35a5980cff01fb1581f1335e80abf6b17bf64",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/136"
+          },
+          "url": "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "@testing-library/jest-dom",
+      "case_id": "case-9f605cdb6d49af172c6e0115",
+      "state": "head",
+      "version": "7.0.1",
+      "stratum": "routine_update",
+      "archive_sha256": "8545c1b16bcc0ed4a61954838f2c06c3ba81671f011d49409cec10422532b583",
+      "archive_bytes": 62957,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/992d1d41b7f16e05aab2c5ee-7.0.1.receipt.json",
+            "sha256": "942e62c84e434cd84c7c39405713a28d2e0d693bfb8cb530b3fb1885918eefdc",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.1.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/137"
+          },
+          "url": "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-7.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "package": "argparse",
+      "case_id": "case-6c7b4510346bba12f8fb2303",
+      "state": "base",
+      "version": "3.0.3",
+      "stratum": "routine_update",
+      "archive_sha256": "7c398a6be5639c834c63e9f33e310ec592adbe9dc0d88dce4df3fca50a117051",
+      "archive_bytes": 39594,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/argparse/-/argparse-3.0.3.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/argparse/-/argparse-3.0.3.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/ab25a67072b917611b3765a8-3.0.3.receipt.json",
+            "sha256": "9e49b951336b098034760a569358cff8a69d5b7007ccb7db4179a3290ab043f8",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/argparse/-/argparse-3.0.3.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/argparse/-/argparse-3.0.3.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/80"
+          },
+          "url": "https://registry.npmjs.org/argparse/-/argparse-3.0.3.tgz"
+        }
+      ]
+    },
+    {
+      "package": "argparse",
+      "case_id": "case-6c7b4510346bba12f8fb2303",
+      "state": "head",
+      "version": "3.0.4",
+      "stratum": "routine_update",
+      "archive_sha256": "564125ffdf5f0f8ef934e89d725b0cf564b45add3f310276fd35a10a996a81e2",
+      "archive_bytes": 39772,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/ab25a67072b917611b3765a8-3.0.4.receipt.json",
+            "sha256": "cfa8bfc50282014349e53ba9783f89f533daab87f45579b40c03e2fd8540b919",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/81"
+          },
+          "url": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz"
+        }
+      ]
+    },
+    {
+      "package": "brace-expansion",
+      "case_id": "case-1ee1fdeec68c87a3610d24ce",
+      "state": "base",
+      "version": "1.1.21",
+      "stratum": "routine_update",
+      "archive_sha256": "d56cc19743e0521ebe46964412a5a4b247749036de7af3a9f78dd384f58fdb56",
+      "archive_bytes": 7924,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/a1638f39545ab4c4cb847a9b-1.1.21.receipt.json",
+            "sha256": "067e1c2c2639b26026152a8466d8c0e2f11b2f39f43205b4e74985da2aed8397",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/72"
+          },
+          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz"
+        }
+      ]
+    },
+    {
+      "package": "brace-expansion",
+      "case_id": "case-1ee1fdeec68c87a3610d24ce",
+      "state": "head",
+      "version": "1.1.22",
+      "stratum": "routine_update",
+      "archive_sha256": "ebb87e60228c95fbac20668052d13ab3bd17c12c76f80d59b720ef1aa871af97",
+      "archive_bytes": 11525,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/a1638f39545ab4c4cb847a9b-1.1.22.receipt.json",
+            "sha256": "c1c90d79bdfd30fc3f2df9e16003075f281223d172b62d33e5ef299bf90d990b",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/73"
+          },
+          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz"
+        }
+      ]
+    },
+    {
+      "package": "commander",
+      "case_id": "case-a08177858b56a398e61b7b58",
+      "state": "base",
+      "version": "15.0.0",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "632c1e039b31e98fa79c4fae5b10a5ffbbf9df0f21c9ffb3d74e95734b30696f",
+      "archive_bytes": 52736,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/commander/-/commander-15.0.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/commander/-/commander-15.0.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/fc2dff6ac3e4ca52fececa9c-15.0.0.receipt.json",
+            "sha256": "a2d853d8cd7d94a95c7996ca70b396144d433aa8ad6ef028379c17885b0bd981",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/commander/-/commander-15.0.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/commander/-/commander-15.0.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/2"
+          },
+          "url": "https://registry.npmjs.org/commander/-/commander-15.0.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "commander",
+      "case_id": "case-a08177858b56a398e61b7b58",
+      "state": "head",
+      "version": "15.1.0",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "308f16a324f6d0c889c1a388858868d84e1b4eb4e2bf856caa001f01c1c55bdf",
+      "archive_bytes": 52575,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/commander/-/commander-15.1.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/commander/-/commander-15.1.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/fc2dff6ac3e4ca52fececa9c-15.1.0.receipt.json",
+            "sha256": "bb9cbe66f4bec3b21b692e13e85842dedfcb2529c4ed122a423a252be04085a0",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/commander/-/commander-15.1.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/commander/-/commander-15.1.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/3"
+          },
+          "url": "https://registry.npmjs.org/commander/-/commander-15.1.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "dotenv",
+      "case_id": "case-6a1e0054f68e7bbd907b1765",
+      "state": "base",
+      "version": "18.0.9",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "d3a797ba2dea4970b314e65156703965e83cc5f926ffec6648b9540f9ad5715a",
+      "archive_bytes": 15409,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/dotenv/-/dotenv-18.0.9.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.9.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/0261167f888c18cb662484a7-18.0.9.receipt.json",
+            "sha256": "e5fb59843490163a006c994d573aff033187a1bf80764ee9f0935b87d8799702",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.9.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.9.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/22"
+          },
+          "url": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.9.tgz"
+        }
+      ]
+    },
+    {
+      "package": "dotenv",
+      "case_id": "case-6a1e0054f68e7bbd907b1765",
+      "state": "head",
+      "version": "18.0.10",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "20a0bc8a1cf06b168161a943ddb0ec557482af479dfa3023db2118399ec0a3b7",
+      "archive_bytes": 16623,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/dotenv/-/dotenv-18.0.10.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.10.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/0261167f888c18cb662484a7-18.0.10.receipt.json",
+            "sha256": "f32f96d53ad913110829e196229704fa30f6a076388bea0c8ce514b5e9a8c8d2",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.10.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.10.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/23"
+          },
+          "url": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.10.tgz"
+        }
+      ]
+    },
+    {
+      "package": "ejs",
+      "case_id": "case-7dda4843783e7d4e973ddf5e",
+      "state": "base",
+      "version": "7.0.1",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "cde66e88cf9012a34f4cd4fa126e9d0cdff1c58e27b2eb383fe70e9a4183609a",
+      "archive_bytes": 51464,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/ejs/-/ejs-7.0.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/ejs/-/ejs-7.0.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/8d23dfc14ff99b827d05d764-7.0.1.receipt.json",
+            "sha256": "3bfdeee071796162132e3ed3cd34579494c52d0a8e0f7fc94f972a4c3502a811",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/ejs/-/ejs-7.0.1.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/ejs/-/ejs-7.0.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/110"
+          },
+          "url": "https://registry.npmjs.org/ejs/-/ejs-7.0.1.tgz"
+        }
+      ]
+    },
+    {
+      "package": "ejs",
+      "case_id": "case-7dda4843783e7d4e973ddf5e",
+      "state": "head",
+      "version": "7.0.2",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "1e77def2bb9a66761aded08e3354b02d92f1b15e791596fd74992fd7bef34adf",
+      "archive_bytes": 60774,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/ejs/-/ejs-7.0.2.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/ejs/-/ejs-7.0.2.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/8d23dfc14ff99b827d05d764-7.0.2.receipt.json",
+            "sha256": "f48ea4a5129329779f34646bfd90aa95f034dac13d10d4f4db1b64d57764d8bd",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/ejs/-/ejs-7.0.2.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/ejs/-/ejs-7.0.2.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/111"
+          },
+          "url": "https://registry.npmjs.org/ejs/-/ejs-7.0.2.tgz"
+        }
+      ]
+    },
+    {
+      "package": "esbuild",
+      "case_id": "case-517e38cd61ebc191929c8c1a",
+      "state": "base",
+      "version": "0.28.1",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "eb8ef756f8299d16d5c8b35678606d715ba29923f500db7b37c181310eed40a5",
+      "archive_bytes": 34131,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/esbuild/-/esbuild-0.28.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/58515e9681237126916ae976-0.28.1.receipt.json",
+            "sha256": "7238791e239b2d745851d28888657e4729de9e0a4537528d03f233ec1e314291",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.1.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/130"
+          },
+          "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.1.tgz"
+        }
+      ]
+    },
+    {
+      "package": "esbuild",
+      "case_id": "case-517e38cd61ebc191929c8c1a",
+      "state": "head",
+      "version": "0.28.2",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "e045f94c235c7adc50e77ba2a579c7bec41b496b6b47c3a7845f7c1e19959a88",
+      "archive_bytes": 34207,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/58515e9681237126916ae976-0.28.2.receipt.json",
+            "sha256": "a3e6a858edbe49034dfe09104f5dcaaa7f032ee6616f9c12a23f78f251961b83",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/131"
+          },
+          "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz"
+        }
+      ]
+    },
+    {
+      "package": "eslint-config-prettier",
+      "case_id": "case-2b116fce7450afbadbd7dadc",
+      "state": "base",
+      "version": "9.1.0",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "73c907366ecd714f031d719d1273a082dea87fe7d9744694e19761e5b50f964d",
+      "archive_bytes": 5886,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/eslint-config-prettier/-/eslint-config-prettier-9.1.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/eslint-config-prettier/-/eslint-config-prettier-9.1.0.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-eslint-family-20261116/release-receipts.json",
+            "sha256": "437b5d202b2a5ad745494ef77f99b627481a8226ce0da1aeec2be03f94d6b590",
+            "json_pointer": "/14"
+          },
+          "url": "https://registry.npmjs.org/eslint-config-prettier/-/eslint-config-prettier-9.1.0.tgz",
+          "integrity": "sha512-NSWl5BFQWEPi1j4TjVNItzYV7dZXZ+wP6I6ZhrBGpChQhZRUaElihE9uRRkcbRnNb76UMKDF3r+WTmNcGPKsqw=="
+        }
+      ]
+    },
+    {
+      "package": "eslint-config-prettier",
+      "case_id": "case-2b116fce7450afbadbd7dadc",
+      "state": "head",
+      "version": "9.1.1",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "31204fbbc097677d518e1c01d88cf24b491ef29cc8f56d1ef2b81e5ccc8440e2",
+      "archive_bytes": 596899,
+      "recorded_download_urls": [
+        "https://repo.huaweicloud.com/repository/npm/eslint-config-prettier/-/eslint-config-prettier-9.1.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://repo.huaweicloud.com/repository/npm/eslint-config-prettier/-/eslint-config-prettier-9.1.1.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-alternate-provenance-20261116/alternate-recover-receipts.json",
+            "sha256": "097c683a2cd9374814a55100078a06b3b39a8b56eb2d600435c6bb5f6f9c2500",
+            "json_pointer": "/92"
+          },
+          "official_url": "https://registry.npmjs.org/eslint-config-prettier/-/eslint-config-prettier-9.1.1.tgz",
+          "expected_integrity": "sha512-jeeI5lD4PrC1NPaugxD+JcFvelVATpVMRyK7MoW/QPLlwDjvZoOwq39SDRdiKzYIOjPG6nxOeXRHk3cFYj/psg==",
+          "actual_integrity": "sha512-jeeI5lD4PrC1NPaugxD+JcFvelVATpVMRyK7MoW/QPLlwDjvZoOwq39SDRdiKzYIOjPG6nxOeXRHk3cFYj/psg=="
+        }
+      ]
+    },
+    {
+      "package": "globals",
+      "case_id": "case-d545d1deb8a93086738371bf",
+      "state": "base",
+      "version": "17.13.0",
+      "stratum": "routine_update",
+      "archive_sha256": "15936de26c4d05dd209f3ee5bd4a3303742a1634935b6286327fc86890550602",
+      "archive_bytes": 30717,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/globals/-/globals-17.13.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/globals/-/globals-17.13.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/274f2e9a4b40fb846cba14b3-17.13.0.receipt.json",
+            "sha256": "4e9b09cf4b933ccffe4d977d65e8524b3836da037b662a909431abbcf167c81a",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/globals/-/globals-17.13.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/globals/-/globals-17.13.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/88"
+          },
+          "url": "https://registry.npmjs.org/globals/-/globals-17.13.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "globals",
+      "case_id": "case-d545d1deb8a93086738371bf",
+      "state": "head",
+      "version": "17.14.0",
+      "stratum": "routine_update",
+      "archive_sha256": "f3a6553027bf179810faaf195be033c4aae7b74a9358fd70e6fe16c7a23bf441",
+      "archive_bytes": 31037,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/globals/-/globals-17.14.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/globals/-/globals-17.14.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/274f2e9a4b40fb846cba14b3-17.14.0.receipt.json",
+            "sha256": "f2ca0149d0c914c9ffcc52e1f6cc86d384a8e967e2c23dfbd6de76366101134d",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/globals/-/globals-17.14.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/globals/-/globals-17.14.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/89"
+          },
+          "url": "https://registry.npmjs.org/globals/-/globals-17.14.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "iconv-lite",
+      "case_id": "case-ab71c548ff9a5d5a2d605cd0",
+      "state": "base",
+      "version": "0.7.2",
+      "stratum": "routine_update",
+      "archive_sha256": "61d46769e71f9235ae4d2f5652e5742e3beb83fb096a9d84247103624e8da03e",
+      "archive_bytes": 189646,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/2e27a62bdab3ec83ed474cca-0.7.2.receipt.json",
+            "sha256": "fffbd1e3c2c6cb8f641fa3dec0172ac1757e6238f6c19211d05715fcd30be1d4",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/54"
+          },
+          "url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz"
+        }
+      ]
+    },
+    {
+      "package": "iconv-lite",
+      "case_id": "case-ab71c548ff9a5d5a2d605cd0",
+      "state": "head",
+      "version": "0.7.3",
+      "stratum": "routine_update",
+      "archive_sha256": "40789b7733e230a0439e07075fe2f37819f4a47ee7115fe17188451fab8e3941",
+      "archive_bytes": 189859,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/2e27a62bdab3ec83ed474cca-0.7.3.receipt.json",
+            "sha256": "53d458c82b967b58480a6afdf53d6b746c1a08266280bf1794bfc96763a3e941",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/55"
+          },
+          "url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz"
+        }
+      ]
+    },
+    {
+      "package": "is",
+      "case_id": "case-1db9f08af579d5ec0e411a04",
+      "state": "base",
+      "version": "3.3.0",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "153c0e6de38b978a0f94e0adcfd923304501b44bd9600db3f6678c1cd753f50a",
+      "archive_bytes": 11979,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/is/-/is-3.3.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/is/-/is-3.3.0.tgz",
+          "recorded_status": "registry_digest_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-group-review-20261116/registry-receipts.json",
+            "sha256": "2d90ded7b5fde14b96b2aede5cee28b92d32649c0e7bc2c29fb8e9f0ae86e7aa",
+            "json_pointer": "/45"
+          },
+          "url": "https://registry.npmjs.org/is/-/is-3.3.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/is/-/is-3.3.0.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-small-buckets-20261116/release-receipts.json",
+            "sha256": "f4f59b424db40e55560d29030a6588a26c92eee36023d900ad9ae844a5114d67",
+            "json_pointer": "/10"
+          },
+          "url": "https://registry.npmjs.org/is/-/is-3.3.0.tgz",
+          "integrity": "sha512-nW24QBoPcFGGHJGUwnfpI7Yc5CdqWNdsyHQszVE/z2pKHXzh7FZ5GWhJqSyaQ9wMkQnsTx+kAI8bHlCX4tKdbg=="
+        }
+      ]
+    },
+    {
+      "package": "is",
+      "case_id": "case-1db9f08af579d5ec0e411a04",
+      "state": "head",
+      "version": "3.3.1",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "64460493dd468fb4803357baeed6fee87b3628b4dd6c28201e6cd4fa691cea9d",
+      "archive_bytes": 53661,
+      "recorded_download_urls": [
+        "https://repo.huaweicloud.com/repository/npm/is/-/is-3.3.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://repo.huaweicloud.com/repository/npm/is/-/is-3.3.1.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-alternate-provenance-20261116/alternate-recover-receipts.json",
+            "sha256": "097c683a2cd9374814a55100078a06b3b39a8b56eb2d600435c6bb5f6f9c2500",
+            "json_pointer": "/109"
+          },
+          "official_url": "https://registry.npmjs.org/is/-/is-3.3.1.tgz",
+          "expected_integrity": "sha512-i/2oW22W0I6IPVpwYl5bm7qTbYD97KQ5JkN482jOE+LrLl5LV9jgevLv/g5upMEPL6W1ta5fGNv++hHFjq5CZg==",
+          "actual_integrity": "sha512-i/2oW22W0I6IPVpwYl5bm7qTbYD97KQ5JkN482jOE+LrLl5LV9jgevLv/g5upMEPL6W1ta5fGNv++hHFjq5CZg=="
+        }
+      ]
+    },
+    {
+      "package": "ky",
+      "case_id": "case-d0b12e2bb8aac39acb83ffc3",
+      "state": "base",
+      "version": "2.1.0",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "fbebae87fe4cebeec6e38bb700716158eb92ba0b3ef3a523b7182488d9951a85",
+      "archive_bytes": 115193,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/ky/-/ky-2.1.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/ky/-/ky-2.1.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/archives/2076584e3f0868e790b7c979-2.1.0.receipt.json",
+            "sha256": "3f530caa08644ab8999f49f2e154b815dd91feeb1d826a3168bd41902bcb5718",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/ky/-/ky-2.1.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/ky/-/ky-2.1.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/archives/manifest.json",
+            "sha256": "4f1844d1f60d7afa49e39fccb4cc7806bc2f098073473ff8dcb5b75f0092c6d9",
+            "json_pointer": "/archives/2"
+          },
+          "url": "https://registry.npmjs.org/ky/-/ky-2.1.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "ky",
+      "case_id": "case-d0b12e2bb8aac39acb83ffc3",
+      "state": "head",
+      "version": "2.2.0",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "0ec981cc23fc9f4619a61d90646220476dd61f56383cf6d510f469de7908f98a",
+      "archive_bytes": 159837,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/ky/-/ky-2.2.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/ky/-/ky-2.2.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/archives/2076584e3f0868e790b7c979-2.2.0.receipt.json",
+            "sha256": "1302c53053b8276dba599e5c1cb0b2b6e4514983d29b8dab88299a1b04cbe9bd",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/ky/-/ky-2.2.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/ky/-/ky-2.2.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/archives/manifest.json",
+            "sha256": "4f1844d1f60d7afa49e39fccb4cc7806bc2f098073473ff8dcb5b75f0092c6d9",
+            "json_pointer": "/archives/3"
+          },
+          "url": "https://registry.npmjs.org/ky/-/ky-2.2.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "ng-ui-library",
+      "case_id": "case-79a6da0704156ae5e0825582",
+      "state": "base",
+      "version": "1.0.986",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "5de5f2ffcbe803cf466af3fbb145b455da34bb44e85f0c9c2b5fda18ded1fe6f",
+      "archive_bytes": 53992,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.986.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.986.tgz",
+          "recorded_status": "verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/origin-review-20261114/archives/60079fa313deeb096625eb7a-base.receipt.json",
+            "sha256": "70c739783f13ed9b9db6e6a741813eb875d4259d48f5d6d87f85e7cea20fb943",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.986.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.986.tgz",
+          "recorded_status": "verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/origin-review-20261114/archives/manifest.json",
+            "sha256": "da92eb49a50b21b4876a21a028deb725e5fe8e1e5cc83cef32d8af3afb6d1221",
+            "json_pointer": "/rows/21"
+          },
+          "url": "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.986.tgz"
+        }
+      ]
+    },
+    {
+      "package": "ng-ui-library",
+      "case_id": "case-79a6da0704156ae5e0825582",
+      "state": "head",
+      "version": "1.0.987",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "5915a59e34e91b880845ee196b26a44cf8f9617dce180b2d2b8750db9725f6db",
+      "archive_bytes": 57004,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.987.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.987.tgz",
+          "recorded_status": "verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/origin-review-20261114/archives/60079fa313deeb096625eb7a-head.receipt.json",
+            "sha256": "dbddc21a11614cdf9d6b5f5b38ea7f33638d6aa5af2843f953c37c7cbcbf54f0",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.987.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.987.tgz",
+          "recorded_status": "verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/origin-review-20261114/archives/manifest.json",
+            "sha256": "da92eb49a50b21b4876a21a028deb725e5fe8e1e5cc83cef32d8af3afb6d1221",
+            "json_pointer": "/rows/22"
+          },
+          "url": "https://registry.npmjs.org/ng-ui-library/-/ng-ui-library-1.0.987.tgz"
+        }
+      ]
+    },
+    {
+      "package": "nock",
+      "case_id": "case-b5aa7ea60da3cb9b18b110b1",
+      "state": "base",
+      "version": "15.0.5",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "fceb698698fec077e2d1a656b58db7ed5df3fe520526113fe86650d13d1b2a9a",
+      "archive_bytes": 48813,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/nock/-/nock-15.0.5.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/nock/-/nock-15.0.5.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/network-mocking-followup/archives/a40e5d8484f17e80c026e7f3-15.0.5.receipt.json",
+            "sha256": "ff851744ae2acca4144586eb4e164feadef1fd20044f37ee2a4692fcfb61b1bc",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/nock/-/nock-15.0.5.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/nock/-/nock-15.0.5.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/network-mocking-followup/archives/manifest.json",
+            "sha256": "e29f7efd625e325162a95998e2e8f679d3f9a6b3a42d69529eefc0ede7d1fe42",
+            "json_pointer": "/archives/0"
+          },
+          "url": "https://registry.npmjs.org/nock/-/nock-15.0.5.tgz"
+        }
+      ]
+    },
+    {
+      "package": "nock",
+      "case_id": "case-b5aa7ea60da3cb9b18b110b1",
+      "state": "head",
+      "version": "15.0.6",
+      "stratum": "legitimate_risk_looking_behavior",
+      "archive_sha256": "1b8345108a6d667c5fe9fa34851ec39b4771f310cfae5243db33d331d4179bf4",
+      "archive_bytes": 48693,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/nock/-/nock-15.0.6.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/nock/-/nock-15.0.6.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/network-mocking-followup/archives/a40e5d8484f17e80c026e7f3-15.0.6.receipt.json",
+            "sha256": "bc15f216ea81d2860d890cbdf7de23b698e19d2ce85cca7282a6d6dd463ef478",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/nock/-/nock-15.0.6.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/nock/-/nock-15.0.6.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/network-mocking-followup/archives/manifest.json",
+            "sha256": "e29f7efd625e325162a95998e2e8f679d3f9a6b3a42d69529eefc0ede7d1fe42",
+            "json_pointer": "/archives/1"
+          },
+          "url": "https://registry.npmjs.org/nock/-/nock-15.0.6.tgz"
+        }
+      ]
+    },
+    {
+      "package": "ora",
+      "case_id": "case-450ac05ad747ac707c5334da",
+      "state": "base",
+      "version": "9.4.1",
+      "stratum": "routine_update",
+      "archive_sha256": "6c29a82c18fc7aa83e838c5091e0b3a468846fb6f7866a6814301f6db341661b",
+      "archive_bytes": 11145,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/ora/-/ora-9.4.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/ora/-/ora-9.4.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/major-archives/1ec63275753fb19a54e664a8-9.4.1.receipt.json",
+            "sha256": "63ceeb77813dea40d395395a8132e0ecc12e540a27f0b5d52f2b78bbd8b72ded",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/ora/-/ora-9.4.1.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/ora/-/ora-9.4.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/major-archives/manifest.json",
+            "sha256": "ce03f32e2d2bf3bf7b0a84e09bb4a3d6652486f6a7476acfd0bcf4c78d0cee61",
+            "json_pointer": "/archives/4"
+          },
+          "url": "https://registry.npmjs.org/ora/-/ora-9.4.1.tgz"
+        }
+      ]
+    },
+    {
+      "package": "ora",
+      "case_id": "case-450ac05ad747ac707c5334da",
+      "state": "head",
+      "version": "10.0.0",
+      "stratum": "routine_update",
+      "archive_sha256": "515e665ee74b8ef571618842f757b605eaa54aff072dbbc3956a3157fac1d7bb",
+      "archive_bytes": 14483,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/ora/-/ora-10.0.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/ora/-/ora-10.0.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/major-archives/1ec63275753fb19a54e664a8-10.0.0.receipt.json",
+            "sha256": "263630e99e32345a910cc86733638dcf7eab50b2178d882f9dd991200eb4c505",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/ora/-/ora-10.0.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/ora/-/ora-10.0.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/major-archives/manifest.json",
+            "sha256": "ce03f32e2d2bf3bf7b0a84e09bb4a3d6652486f6a7476acfd0bcf4c78d0cee61",
+            "json_pointer": "/archives/5"
+          },
+          "url": "https://registry.npmjs.org/ora/-/ora-10.0.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "qs",
+      "case_id": "case-861e6271d3eac4eabac5dacc",
+      "state": "base",
+      "version": "6.17.0",
+      "stratum": "routine_update",
+      "archive_sha256": "487620f8ece3b44ad77b1b6fb3ec6090a1d8f36aabde505840436a3afc38c23a",
+      "archive_bytes": 91371,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/qs/-/qs-6.17.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/qs/-/qs-6.17.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/351573d8d5d08010146c74bb-6.17.0.receipt.json",
+            "sha256": "2709597c597f336f22f6b0fe97cecd99ff96f8bc9a6a60ec513ccc1f6092f6b0",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/qs/-/qs-6.17.0.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/qs/-/qs-6.17.0.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/48"
+          },
+          "url": "https://registry.npmjs.org/qs/-/qs-6.17.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "qs",
+      "case_id": "case-861e6271d3eac4eabac5dacc",
+      "state": "head",
+      "version": "6.17.1",
+      "stratum": "routine_update",
+      "archive_sha256": "b7405805e2055f9900dd48c42d226ed4ab51f5f43459ba4781c3f6f6763ed3de",
+      "archive_bytes": 92904,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/351573d8d5d08010146c74bb-6.17.1.receipt.json",
+            "sha256": "59818dd0d449da32dd4b76d7aae981778dc245f9f03688cb920e5d7a0c650d20",
+            "json_pointer": ""
+          },
+          "url": "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz"
+        },
+        {
+          "download_url": "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz",
+          "recorded_status": "downloaded_integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/archives/manifest.json",
+            "sha256": "c4473668e5edc2155c537661ce63d591a0d4e5820b01a3adf55bc3b258ff7090",
+            "json_pointer": "/archives/49"
+          },
+          "url": "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz"
+        }
+      ]
+    },
+    {
+      "package": "wrap-ansi",
+      "case_id": "case-02c488919b3ee0128690e91e",
+      "state": "base",
+      "version": "9.0.0",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "e4310dfb0beffdd424f8a275b8bc5657b00df421e064f7b01171ca71da3d9072",
+      "archive_bytes": 4287,
+      "recorded_download_urls": [
+        "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-9.0.0.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-9.0.0.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-debug-family-20261116/release-receipts.json",
+            "sha256": "3e741e9eda5e6c58cd3d04385111c8c5e71feb1b176e182d02b16c1615dff680",
+            "json_pointer": "/18"
+          },
+          "url": "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-9.0.0.tgz",
+          "integrity": "sha512-G8ura3S+3Z2G+mkgNRq8dqaFZAuxfsxpBB8OCTGRTCtp+l/v9nbFNmCUP1BZMts3G1142MsZfn6eeUKrr4PD1Q=="
+        },
+        {
+          "download_url": "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-9.0.0.tgz",
+          "recorded_status": "registry_digest_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-group-review-20261116/registry-receipts.json",
+            "sha256": "2d90ded7b5fde14b96b2aede5cee28b92d32649c0e7bc2c29fb8e9f0ae86e7aa",
+            "json_pointer": "/41"
+          },
+          "url": "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-9.0.0.tgz"
+        }
+      ]
+    },
+    {
+      "package": "wrap-ansi",
+      "case_id": "case-02c488919b3ee0128690e91e",
+      "state": "head",
+      "version": "9.0.1",
+      "stratum": "documented_harmful_update",
+      "archive_sha256": "d23ae4094f903b6fe394f91f3f6fdd545f8f62e663a291d03ebdeb158a30de63",
+      "archive_bytes": 31023,
+      "recorded_download_urls": [
+        "https://repo.huaweicloud.com/repository/npm/wrap-ansi/-/wrap-ansi-9.0.1.tgz"
+      ],
+      "acquisition_records": [
+        {
+          "download_url": "https://repo.huaweicloud.com/repository/npm/wrap-ansi/-/wrap-ansi-9.0.1.tgz",
+          "recorded_status": "integrity_verified",
+          "receipt": {
+            "path": "results/npm-review-v5-corpus-20261113/supplementary-alternate-provenance-20261116/alternate-recover-receipts.json",
+            "sha256": "097c683a2cd9374814a55100078a06b3b39a8b56eb2d600435c6bb5f6f9c2500",
+            "json_pointer": "/68"
+          },
+          "official_url": "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-9.0.1.tgz",
+          "expected_integrity": "sha512-n84lsZmcV2vUTRThlsxQhujZcDja2KIPCsEKZYP04cGtceS1vXTCboD7/zIJcZgEL9r3PdYrIX5KqX/DDWyMKw==",
+          "actual_integrity": "sha512-n84lsZmcV2vUTRThlsxQhujZcDja2KIPCsEKZYP04cGtceS1vXTCboD7/zIJcZgEL9r3PdYrIX5KqX/DDWyMKw=="
+        }
+      ]
+    }
+  ]
+}
