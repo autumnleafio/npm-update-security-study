@@ -242,3 +242,10 @@ submission-preparation-20261119/validation-v9.json. Remaining work is actual
 declaration/student number, any required personal reflection, accepted submission
 format, marker access and the actual video/live demonstration. The thesis stays
 local and ignored; release files are unchanged. Do not upload manuscript snapshots.
+
+The user-supplied author name and student number have been added only to the local
+report. Current presentation snapshots are integrated-manuscript-v7.md and
+submission-guide-v11.md, bound by reporting validation-v7 and preparation
+validation-v10. The scientific body is unchanged from v6. Do not copy identity
+values into tracked documents or release assets. The official declaration remains
+incomplete; no signature or attestation has been supplied.
