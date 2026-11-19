@@ -805,8 +805,10 @@ No secrets or authenticated application environment are mounted into scan
 containers. Keep acquisition separate from offline analysis, and preserve the
 original archive and provenance. Historical attack material is research data,
 not a runnable experiment; it must not be mixed with local development test data
-or automatically published. Verify redistribution rights and submission access
-before bundling third-party data. The small synthetic development pair in
+or automatically published. Preserve licence declarations and embedded notices,
+include the separate notice supplement and retain documented gaps when packaging
+third-party data. University consultation is optional rather than a research gate;
+this handling is not a determination of full redistribution compliance. The small synthetic development pair in
 tests/data/guarddog-smoke is distinct from the acquired research corpus. Its code
 is inspected as text only and is not installed, imported or run.
 
@@ -972,7 +974,8 @@ assessment quality.
 The [submission guide](manuscript/submission.md) now provides a verified offline
 reproduction procedure and demonstration outline. Both the current checkout and a
 separate temporary copy reproduce the saved summary byte-for-byte. A private ZIP
-revision 2 also passes the same check after extraction and includes all 42 selected
+revision 3 also passes the same check after extraction, adds the notice supplement
+and current manuscript, and includes all 42 selected
 archives and 338 candidate dispositions. The declared provenance supplement is
 complete; final distribution and report assembly remain unfinished. Code/data release preparation and the
 recorded or live demonstration remain separate submission tasks. Public access to private source/result artifacts has

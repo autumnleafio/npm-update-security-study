@@ -159,7 +159,7 @@ The manuscript retains all 21 case rows in three four-column appendix tables,
 captioned result tables in order, saved collection diagnostics and a
 question-to-measure mapping. This revision changes no experiment or annotation;
 critical-revision-v1.json records its scope and remaining submission work.
-Submission preparation is recorded in submission-preparation-20261119/validation-v7.json
+Submission preparation is recorded in submission-preparation-20261119/validation-v8.json
 and manuscript/submission.md. Both the existing checkout and a separate temporary
 copy reproduce summary-v3 byte-for-byte using saved artifacts, with no API/target
 execution. The 2,200-file dependency inventory covers reconstruction, not a complete
@@ -167,22 +167,26 @@ provenance/distribution package. The 42-state notice inventory has six root-noti
 absences (overlays, discount-sdk and ng-ui-library). notice-review-20261119 recovers
 the overlays base-commit MIT text and records 16 embedded Apache-notice files per
 state. Official metadata confirms discount-sdk's differing declarations; the pinned
-ng-ui-library base root has no notice file. Handling of the latter two package-specific notice issues remains unconfirmed; these are not new case eligibility failures.
-notice-review-20261119/review-v2.json completes the scoped public notice search:
-all 185 entries and three READMEs at the ng-ui-library base commit were checked;
-SDK package-level Unlicense does not override selected head 1.5.1 ISC. No additional
-owner-specific notice was recovered. A version-specific notice companion and an
-unsent university question are prepared. Do not repeat these searches without new
-evidence. Keep assessment-only access distinct from public publication; neither
-route is approved by the notice record. Report editing can continue independently.
-The current reproduction-package-20261119-v2 ZIP has 3,511 members and passes all 21
-cases after extraction. provenance-package-20261119 binds all 42 selected archives
+ng-ui-library base root has no notice file. The scoped search is complete.
+notice-review-20261119/review-v3.json and notices/README.md now record the handling:
+preserve original declarations and embedded notices; supply separately labelled
+ISC/Unlicense reference texts; retain missing owner/year information as a limitation.
+Never fill the ISC template placeholders with inferred identities. The user withdrew
+the mandatory university-consultation gate; do not restore it or block research or
+local packaging on that basis. Notice documentation is complete, not a legal
+determination that all redistribution conditions are satisfied. Actual delivery and
+public publication are separate actions. No inquiry or approval has been claimed.
+The current reproduction-package-20261119-v3 ZIP has 3,546 members and passes all 21
+cases after extraction. It adds the separate notice supplement, standard reference
+texts and current manuscript. Its 3,507 unchanged prior members retain original
+research sources and scores; only the package README and manuscript/guide copies
+replace earlier presentation files. Earlier ZIP revisions remain unchanged. provenance-package-20261119 binds all 42 selected archives
 (1,564 regular-file observations) to frozen inventories and acquisition records.
 It includes 338 candidate dispositions (82 eligible, 256 excluded, 21 selected)
 and all structured direct review-file references. The declared selected-source and
 candidate-disposition supplement is complete; not every rejected package's raw
 source or historical workspace file is included. Revision 1 is immutable history.
-The draft is private and not distribution-cleared. Do not reopen completed source,
+The draft is local; no legal clearance or external delivery is asserted. Do not reopen completed source,
 selection or packaging checks without changed evidence or a changed delivery package.
 Do not rewrite sources or invent copyright owners. The user explicitly excluded
 Word conversion on 2026-11-19. Continue with the English Markdown manuscript;
@@ -194,13 +198,13 @@ delivery or submission is claimed. Existing ZIPs retain packaging-time snapshots
 Do not repeat completed portability checks without a changed package or new concern.
 Use the reporting ledger and these document roles. Continue
 critical revision, actual personal management evidence where required, submission
-formatting, release-rights review and demonstration preparation. Do not invent
+formatting, actual submission access and demonstration preparation. Do not invent
 supervisor feedback, hours or independent adjudication. The integrated draft is
 not a complete submission; no case collection or annotation batch remains.
 Do not rerun completed conditions or present collection completion as accuracy.
 Current authoritative machine fields are execution_protocol, main_collection and
 current_work; earlier checkpoint flags are historical. Keep criteria/baseline output
 out of model requests. No independent adjudication or human capacity is established.
-Changed inputs/models require fresh fit binding. Keep source data
-private until distribution rights/notice handling are checked. No retired scanner,
+Changed inputs/models require fresh fit binding. No source-data publication is
+performed by notice preparation; preserve the documented limitations. No retired scanner,
 fixture repository or experiment needs restoration.

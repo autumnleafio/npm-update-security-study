@@ -298,8 +298,9 @@ temporary copy reproduce the 21-case summary byte-for-byte. The observed depende
 inventory contains 2,200 files (125,538,607 bytes); it covers reconstruction, not
 all selection/provenance or submission materials.
 
-The current private evidence ZIP (revision 2) contains 3,511 members (83,006,822 compressed bytes)
-and reproduces the summary byte-for-byte after extraction. The
+The current private evidence ZIP (revision 3) contains 3,546 members (83,146,585 compressed bytes)
+and reproduces the summary byte-for-byte after extraction. It adds the notice
+supplement and current manuscript while preserving the original research artifacts. The
 [submission guide](manuscript/submission.md#verified-local-evidence-archive)
 links the draft, inventory and verification receipt. It includes all 42 selected
 original archives and all 338 candidate dispositions, with acquisition and direct
@@ -307,12 +308,13 @@ review-record mappings. This completes the declared provenance supplement, not
 every rejected package's raw source or every historical workspace artifact. No
 source archive has been uploaded.
 
-The notice follow-up recovered overlays' MIT text at the recorded base commit and
-preserved its embedded Apache-related notices. The discount-sdk declaration change
-and ng-ui-library owner/notice question remain explicit. Final distribution review,
-front matter and the recorded/arranged live demonstration are
-unfinished. No additional model API or target execution was used.
-See the [current preparation receipt](results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v4.json).
+The [notice supplement](notices/README.md) preserves original declarations and
+includes separately labelled ISC/Unlicense reference texts. Missing package-specific
+notices remain disclosed; no owner/year was invented. Notice documentation is
+complete and university consultation is not a required research/packaging gate.
+This does not assert legal clearance or actual delivery. Final front matter,
+submission access and the recorded/arranged live demonstration remain unfinished.
+See the [current preparation receipt](results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v8.json).
 
 ## OpenAI development and connection environment
 

@@ -2190,7 +2190,7 @@
     "remaining_selection_work": [],
     "remaining": [
       "Complete academic review of the Markdown manuscript, actual declaration/student number and any required personal reflection. Assemble the chosen submission format; Word conversion is explicitly excluded.",
-      "Confirm the assessment-only evidence delivery route using the prepared university question; the scoped public notice search is complete. Add the notice record and final report to a new marker-access package and verify only that changed package. Existing ZIP revision 2 remains a local verified draft.",
+      "Complete final report/front matter and provide marker access to the verified evidence ZIP revision 3. Notice documentation is complete; preserve disclosed gaps. University consultation is optional, not a prerequisite to research or local packaging. Verify again only if the final delivered package changes.",
       "Record the prepared demonstration or arrange the live demonstration, then provide the actual submission access details."
     ],
     "next_existing_bucket": "submission_access_formatting_and_demonstration",
@@ -3123,11 +3123,11 @@
     }
   },
   "submission_preparation": {
-    "status": "notice_search_complete_assessment_route_unconfirmed",
+    "status": "notice_documentation_complete_v3_package_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v7.json",
-      "sha256": "4897d927efe0f7e1ee3213ef763d493a0d295ff7259bd181a2843d55568ad163"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v8.json",
+      "sha256": "3e68ba9512cf7a0e4a7944d8372b88474480efe9bf9c234f757b6c541371ff3d"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3149,19 +3149,19 @@
     "demo_recorded": false,
     "submission_ready": false,
     "notice_followup": {
-      "path": "results/npm-review-v5-corpus-20261113/notice-review-20261119/review-v2.json",
-      "sha256": "38ca8bbec0c3fc166741daf0f343b3c1feb3ecb97b11da2e4a0785ce885f91e2"
+      "path": "results/npm-review-v5-corpus-20261113/notice-review-20261119/review-v3.json",
+      "sha256": "15dc716e0ca18929af6c0d1934afaf4e83691620c51d58d748df6b7179bdaa91"
     },
     "private_archive": {
-      "path": "results/npm-review-v5-corpus-20261113/reproduction-package-20261119-v2/npm-update-security-study-evidence-DRAFT-v2.zip",
-      "sha256": "6a040184a91eb3fa681adc72a37c45114feece128c84c6332c48c251ecca53d8"
+      "path": "results/npm-review-v5-corpus-20261113/reproduction-package-20261119-v3/npm-update-security-study-evidence-DRAFT-v3.zip",
+      "sha256": "e0de57601b6e54edaf463bbf9d686e08f565425bcc4e9eebb9725cee696fe698"
     },
     "private_archive_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reproduction-package-20261119-v2/validation-v2.json",
-      "sha256": "963164d9fc836feedd04b06f78d3b1006766a92a309d434f442e855323afc614"
+      "path": "results/npm-review-v5-corpus-20261113/reproduction-package-20261119-v3/validation-v3.json",
+      "sha256": "e352e8c62f94ac8f0f83410b427b2ac384abab29cc698294a9dc6b09886741f0"
     },
-    "private_archive_members": 3511,
-    "private_archive_bytes": 83006822,
+    "private_archive_members": 3546,
+    "private_archive_bytes": 83146585,
     "private_archive_extraction_verified": true,
     "package_scope": "private_reproduction_and_selected_provenance_draft",
     "final_submission_package_assembled": false,
@@ -3182,12 +3182,16 @@
     "word_export_status": "excluded_by_explicit_user_instruction",
     "evidence_example_narration_prepared": true,
     "package_notice_record": {
-      "path": "results/npm-review-v5-corpus-20261113/notice-review-20261119/PACKAGE_NOTICE_RECORD-v1.md",
-      "sha256": "d99a352bbd694d9f27c5661aa51c003787d0dd7ce4475018e31b3c2151f54f27"
+      "path": "notices/README.md",
+      "sha256": "f41868a908c04855afb1c1ba6400a04de6557c9fe1c45a6fdb5ecae0ea335275"
     },
     "notice_search_complete_for_declared_scope": true,
     "assessment_delivery_basis_confirmed": false,
     "university_question_prepared": true,
-    "external_messages_sent": 0
+    "external_messages_sent": 0,
+    "notice_documentation_complete": true,
+    "university_consultation_required": false,
+    "legal_clearance_asserted": false,
+    "missing_package_specific_notices_resolved": false
   }
 }

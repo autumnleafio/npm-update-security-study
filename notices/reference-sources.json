@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Standard licence reference texts, separate from original package notices",
+  "sources": [
+    {
+      "license_id": "ISC",
+      "reference_text": {
+        "path": "notices/ISC-reference.txt",
+        "sha256": "521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53"
+      },
+      "upstream_url": "https://raw.githubusercontent.com/spdx/license-list-data/ab9b0904b43db6f4b67431efd8821feb821f1c8b/json/details/ISC.json",
+      "upstream_commit": "ab9b0904b43db6f4b67431efd8821feb821f1c8b",
+      "package_specific_notice": false
+    },
+    {
+      "license_id": "Unlicense",
+      "reference_text": {
+        "path": "notices/Unlicense-reference.txt",
+        "sha256": "0bdebfeda07d45dada625ae1317c6f833186e798b171d0db640bcf32e92a8240"
+      },
+      "upstream_url": "https://raw.githubusercontent.com/spdx/license-list-data/ab9b0904b43db6f4b67431efd8821feb821f1c8b/json/details/Unlicense.json",
+      "upstream_commit": "ab9b0904b43db6f4b67431efd8821feb821f1c8b",
+      "package_specific_notice": false
+    }
+  ]
+}
