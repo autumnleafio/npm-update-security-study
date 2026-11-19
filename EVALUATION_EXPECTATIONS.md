@@ -911,12 +911,15 @@ preparation history. Their old pending statuses are superseded by the final
 explicit dispositions, not by retrospective claims that unresolved source facts
 became known. All selected pairs retain exact source/input/count bindings.
 
-1. Critically revise the local manuscript and check its argument,
-   citations and chapter coverage against the assessment rubric. Preserve the
-   recorded denominators and uncertainty; no case collection or scoring remains.
-2. Complete any personal management reflection from actual records and assemble
-   the submission document, including declaration, student number and formatting.
-3. Prepare reproducibility access and the recorded or live demonstration.
+The local manuscript's evidence/coherence review is complete, recorded in
+reporting-20261119/validation-v6.json. The frozen results and annotations are
+unchanged. The remaining submission sequence is:
+
+1. Complete any required personal management reflection from actual records and
+   assemble the submission document, including declaration, student number and formatting.
+2. Give markers access to the verified research-data release or submit the same
+   data ZIP separately from the thesis. A private GitHub link alone is insufficient.
+3. Supply the recording or arrange the live demonstration and complete submission.
 
 All 21 single-pass responses and baseline pairs are complete and verified. Acquisition
 completion does not establish detector performance. The
@@ -939,8 +942,8 @@ condition should be regenerated or replaced based on its apparent quality.
 
 The local manuscript contains Abstract, Introduction, Related Work,
 Methodology, Results, Discussion, Threats to Validity, Project Process, Conclusion
-and References. It is a complete first scientific draft, not a submission-ready
-report. Table M1 derives from the frozen case manifest; result tables and numeric
+and References. Its evidence/coherence review is complete; final personal/front-matter and
+submission preparation remain incomplete. Table M1 derives from the frozen case manifest; result tables and numeric
 outcomes derive from
 [summary-v3](results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v3.json),
 with exact claim/source links in the
@@ -966,8 +969,8 @@ criteria and active annotations; these clarify existing scores without adding
 observations. Word conversion is excluded at the user's request; the editable
 report remains Markdown.
 
-The remaining report work is critical revision of the integrated draft, any
-required personal management reflection from actual records, and preparation of
+The local evidence/coherence review is complete. Remaining report work is any
+required personal management reflection from actual records and preparation of
 the submission document with its declaration, student number and final formatting.
 A chapter-to-rubric check must distinguish a drafted section from demonstrated
 assessment quality.
@@ -998,14 +1001,14 @@ which contributes 80% of the module. The system-development alternative has
 separate requirements/design, implementation and testing sections; it is not an
 additional checklist to impose on the research route.
 
-| Report section / assessed criterion | Weight | Existing evidence to use | Work required before claiming completion |
+| Report section / assessed criterion | Weight | Existing evidence to use | Review status and remaining work |
 | --- | ---: | --- | --- |
-| Introduction and specification | 5% | Draft background, aim, RQ1/RQ2, objectives and bounded contribution | Check alignment of the opening claims with the reported evidence |
-| Literature review | 15% | Draft synthesis of five close papers, threat-context sources and versioned references | Critically review coverage and novelty boundaries; incorporate actual available feedback |
-| Methodology | 30% | Draft sampling/allocation, evidence scope, implementation, frozen execution, annotation, formulas and ethical handling | Verify explanation sufficiency and cross-chapter consistency; retain construct-validity limits |
-| Results and discussion | 30% | All 21 cases assessed; integrated results, discussion and validity with verified tables | Critically review inference strength, partial alerts and uncertainty against the stated methods |
-| Conclusion | 5% | Draft answers to both research questions and a bounded contribution statement | Align with the final introduction and results; retain the limits on general detection and human reviewer benefit |
-| Structure and presentation | 10% | Research design, provenance and case-level evidence | Produce a coherent report with references/appendices and a clear video or arranged live demonstration |
+| Introduction and specification | 5% | Draft background, aim, RQ1/RQ2, objectives and bounded contribution | Opening claims checked against the recorded outcomes; retain the bounded scope |
+| Literature review | 15% | Draft synthesis of five close papers, threat-context sources and versioned references | Focused coverage and novelty boundaries checked against primary sources; evaluate any later substantive feedback |
+| Methodology | 30% | Draft sampling/allocation, evidence scope, implementation, frozen execution, annotation, formulas and ethical handling | Annotation units, pairing and aggregation clarified; construct-validity limits retained |
+| Results and discussion | 30% | All 21 cases assessed; integrated results, discussion and validity with verified tables | Tables and main numbers checked; partial alerts and uncertainty retained without changing scores |
+| Conclusion | 5% | Draft answers to both research questions and a bounded contribution statement | Conclusion aligned with introduction and results; general detection and reviewer benefit remain unestablished |
+| Structure and presentation | 10% | Research design, provenance and case-level evidence | Chapter structure, references, appendix rows and links checked; final submission layout and video/live demonstration remain |
 | Quality of management | 5% | Draft project-process account grounded in implementation decisions and validation records | Add any required personal reflection and actual supervisor/feedback evidence; do not infer these from commits |
 
 The report's methodology plus results/discussion account for 60%; with literature

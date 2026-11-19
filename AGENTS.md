@@ -226,3 +226,19 @@ thesis and submission snapshots, and reconstructs all 21 cases byte-for-byte.
 Its 42 original archives and 338 candidate dispositions are verified. Use
 studies/npm-review-v5-data-release-v1.json for the distribution receipt. Earlier
 local evidence ZIPs remain private and must not be substituted for this release.
+
+## Local manuscript final review (2026-11-19)
+
+The evidence/coherence review is complete in reporting-20261119/validation-v6.json;
+integrated-manuscript-v6.md is the current local snapshot. Eight existing tables
+are unchanged, all 63 appendix case rows match summary-v3, 118 evidence pins match,
+and seven primary papers/reports were rechecked. The revision explains annotation
+units, pairing, weighting and model-version limits; it records the verified
+data-only release. Neither the frozen experiment nor annotations changed.
+This is not independent adjudication or final submission/layout approval. Do not
+restart the completed review or recollect outputs without a concrete new issue.
+The current local guide is submission-guide-v10.md, bound by
+submission-preparation-20261119/validation-v9.json. Remaining work is actual
+declaration/student number, any required personal reflection, accepted submission
+format, marker access and the actual video/live demonstration. The thesis stays
+local and ignored; release files are unchanged. Do not upload manuscript snapshots.

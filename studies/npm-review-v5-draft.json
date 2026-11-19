@@ -2189,11 +2189,11 @@
     },
     "remaining_selection_work": [],
     "remaining": [
-      "Complete academic review of the Markdown manuscript, actual declaration/student number and any required personal reflection. Assemble the chosen submission format; Word conversion is explicitly excluded.",
-      "Complete final report/front matter and provide marker access to the separate research-data release (excluding the thesis). Notice documentation is complete; preserve disclosed gaps. University consultation is optional, not a prerequisite to research or local packaging. Verify again only if the final delivered package changes.",
-      "Record the prepared demonstration or arrange the live demonstration, then provide the actual submission access details."
+      "Complete the actual declaration, eight-digit student number, any required personal management reflection and accepted submission format. Word conversion remains excluded.",
+      "Provide and verify marker access to research-data-v1, or submit the same verified data ZIP alongside the separate thesis. The repository remains private.",
+      "Record the prepared demonstration or arrange the live demonstration, then submit the report and the required access details."
     ],
-    "next_existing_bucket": "submission_access_formatting_and_demonstration",
+    "next_existing_bucket": "personal_front_matter_marker_access_and_demonstration",
     "current_limits": "policies/npm-review-gpt-6.1-sol-limits-20261117.json",
     "input_limit_review": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/validation.json",
     "legitimate_comparison_extension": "studies/npm-review-v5-legitimate-extension.json",
@@ -2209,7 +2209,7 @@
     "remaining_cases": 0,
     "remaining_quality_cases": 0,
     "remaining_collection_cases": 0,
-    "reporting_status": "scientific_manuscript_with_traceable_scoring_examples"
+    "reporting_status": "local_manuscript_evidence_and_coherence_review_complete"
   },
   "supplementary_debug_family_checkpoint": {
     "status": "debug_duckdb_source_dependence_and_recovery_route_reviewed_all_heads_provenance_held",
@@ -3067,7 +3067,7 @@
     ]
   },
   "reporting": {
-    "status": "scientific_manuscript_with_traceable_scoring_examples",
+    "status": "local_manuscript_evidence_and_coherence_review_complete",
     "document": "manuscript/report.md",
     "sections": [
       "evidence-grounded-security-review-of-npm-dependency-updates-an-empirical-comparison-of-an-llm-and-an-open-source-static-analyzer",
@@ -3084,12 +3084,12 @@
       "appendix-a-complete-case-results"
     ],
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v5.json",
-      "sha256": "f42a6be0cee86e25c8d64dbe48c94e2d5d1a1c2be5e7d4e8d24812e48abf1624"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v6.json",
+      "sha256": "bc84f4d8e9f9fe810298002f946b7b33a91da0b71aebc8dbb79a78bc3cc04a8c"
     },
     "manuscript_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/integrated-manuscript-v5.md",
-      "sha256": "4fa6baf61dec17a83633e341b60531e338ab56d7f1c570316d1c53267b2cc647"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/integrated-manuscript-v6.md",
+      "sha256": "d78c2c00167b02fec4174b38765fe74d7455fb09db505880765f26af9543dea5"
     },
     "source_summary": {
       "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v3.json",
@@ -3100,8 +3100,8 @@
       "sha256": "1174a573ef4dcc64ecbf6c57927c3e39b5eea16607e7d5e144d72983d5f7d79a"
     },
     "prior_reporting_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v4.json",
-      "sha256": "1095412ce088f844252decf77e766e1272df44a70f4af5e83295e260a0c57102"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v5.json",
+      "sha256": "f42a6be0cee86e25c8d64dbe48c94e2d5d1a1c2be5e7d4e8d24812e48abf1624"
     },
     "tables_generated_from_saved_artifacts": true,
     "frozen_experiment_changed": false,
@@ -3121,14 +3121,19 @@
       "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/worked-examples-v1.json",
       "sha256": "6f4181a7020f6f0c1da41419cdfee244e0caa7e68a0f5ca5e55a21ddb0d42da1"
     },
-    "distribution": "local_only_not_part_of_research_data_release"
+    "distribution": "local_only_not_part_of_research_data_release",
+    "final_review": {
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/final-review-v1.json",
+      "sha256": "31129937e64b9b0bb7a90069381b97efd366295cc369eba2ed1c651cff099ee2"
+    },
+    "final_evidence_and_coherence_review_complete": true
   },
   "submission_preparation": {
-    "status": "notice_documentation_complete_v3_package_verified",
+    "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v8.json",
-      "sha256": "3e68ba9512cf7a0e4a7944d8372b88474480efe9bf9c234f757b6c541371ff3d"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v9.json",
+      "sha256": "e54b885eab7785c2a6bd20aee0fd155bb6e013714cb72103cb887bb4153631f8"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3194,7 +3199,17 @@
     "university_consultation_required": false,
     "legal_clearance_asserted": false,
     "missing_package_specific_notices_resolved": false,
-    "distribution": "local_only_not_part_of_research_data_release"
+    "distribution": "local_only_not_part_of_research_data_release",
+    "prior_preparation_validation": {
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v8.json",
+      "sha256": "3e68ba9512cf7a0e4a7944d8372b88474480efe9bf9c234f757b6c541371ff3d"
+    },
+    "guide_snapshot": {
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/submission-guide-v10.md",
+      "sha256": "afe897866c2018423e34ffdc01f27b25bebf76c891c28aa970fe2541efcdaebb"
+    },
+    "research_data_release": "studies/npm-review-v5-data-release-v1.json",
+    "marker_access_verified": false
   },
   "distribution": {
     "scope": "research_data_only",
