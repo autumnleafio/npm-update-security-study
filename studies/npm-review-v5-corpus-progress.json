@@ -6228,12 +6228,12 @@
       "appendix-a-complete-case-results"
     ],
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v7.json",
-      "sha256": "55cbb54273865e289f2cde42420a1fa547f0c7287e64a78d9baffb984438da20"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261120/validation-v8.json",
+      "sha256": "4c8e80aa4e5e51f6be23d27d09f5454772d67fd6fea3cc4655767bd2b9e3d7b2"
     },
     "manuscript_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/integrated-manuscript-v7.md",
-      "sha256": "cab06342124ca9b063e7c620d8c597b60ee2637eb05fd5724a4c436fc8c743cd"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261120/integrated-manuscript-v8.md",
+      "sha256": "1347a4ee894820ecbf14fa6a30b221722e6ec386b2fa9063498359c647b0928b"
     },
     "source_summary": {
       "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v3.json",
@@ -6244,8 +6244,8 @@
       "sha256": "1174a573ef4dcc64ecbf6c57927c3e39b5eea16607e7d5e144d72983d5f7d79a"
     },
     "prior_reporting_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v6.json",
-      "sha256": "bc84f4d8e9f9fe810298002f946b7b33a91da0b71aebc8dbb79a78bc3cc04a8c"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v7.json",
+      "sha256": "55cbb54273865e289f2cde42420a1fa547f0c7287e64a78d9baffb984438da20"
     },
     "tables_generated_from_saved_artifacts": true,
     "frozen_experiment_changed": false,
@@ -6271,7 +6271,8 @@
       "sha256": "31129937e64b9b0bb7a90069381b97efd366295cc369eba2ed1c651cff099ee2"
     },
     "final_evidence_and_coherence_review_complete": true,
-    "identity_fields_added_locally": true
+    "identity_fields_added_locally": true,
+    "baseline_configuration_clarified": true
   },
   "submission_preparation": {
     "status": "local_report_review_complete_data_release_verified",

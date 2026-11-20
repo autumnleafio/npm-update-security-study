@@ -249,3 +249,10 @@ submission-guide-v11.md, bound by reporting validation-v7 and preparation
 validation-v10. The scientific body is unchanged from v6. Do not copy identity
 values into tracked documents or release assets. The official declaration remains
 incomplete; no signature or attestation has been supplied.
+
+The 2026-11-20 local clarification explicitly documents default rule selection,
+the distinction between 55 registered rules and file-specific applicability, and
+`--no-sandbox` with Docker isolation. All 42 saved commands were checked; results
+and scoring are unchanged. The latest local snapshot and receipt are
+reporting-20261120/integrated-manuscript-v8.md and validation-v8.json. The guide
+remains submission-guide-v11.md. Do not publish manuscript copies.
