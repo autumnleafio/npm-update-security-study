@@ -6278,8 +6278,8 @@
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v10.json",
-      "sha256": "55896d8ed1026cd0ad781ba49ca3ac24c7c4e556911ddc4d7aad82abe2f3e42d"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261123/validation-v11.json",
+      "sha256": "71b9e5a2121230d2e354dbc4d6c57423abe31774d90fb29011e87c30f2436671"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -6347,12 +6347,12 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "prior_preparation_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v9.json",
-      "sha256": "e54b885eab7785c2a6bd20aee0fd155bb6e013714cb72103cb887bb4153631f8"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v10.json",
+      "sha256": "55896d8ed1026cd0ad781ba49ca3ac24c7c4e556911ddc4d7aad82abe2f3e42d"
     },
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/submission-guide-v11.md",
-      "sha256": "6f602bf10c001bb9da9e51d81f65d1278f69f62d0e763d5cd95a8a0c6185a1d4"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261123/submission-guide-v12.md",
+      "sha256": "ca8d6ec98bab7aad7afbe9c0db240cdd15ac57e4ced9b0d530a5bf496783b063"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v1.json",
     "marker_access_verified": false,
@@ -6362,12 +6362,14 @@
     "scope": "research_data_only",
     "thesis_in_git": false,
     "thesis_location": "local_ignored_manuscript_directory",
-    "historical_thesis_commits": "retained_pending_separate_history_rewrite_authorization",
+    "historical_thesis_commits": "removed_from_published_branch_and_tag_history_20261123",
     "research_data_document": "RESEARCH_DATA.md",
     "repository_visibility": "unchanged_private",
     "older_private_archives_include_thesis": true,
     "release_manifest": "studies/npm-review-v5-data-release-v1.json",
     "research_data_release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v1",
-    "status": "research_data_uploaded_and_verified_thesis_history_retained"
+    "status": "research_data_uploaded_and_verified_thesis_history_cleaned",
+    "history_cleanup_receipt": "studies/npm-review-v5-data-release-v1.json",
+    "historical_removal_scope": "Reachable branch/tag history; cached or third-party copies are not covered."
   }
 }

@@ -33,10 +33,10 @@
     "development-only tests",
     "private environment and Git metadata"
   ],
-  "history_status": "Earlier thesis commits retained; no history rewrite authorized.",
+  "history_status": "Authorized manuscript removal verified in published branch/tag history on 2026-11-23; cached or third-party copies are not covered.",
   "release_id": 450873532,
   "published_at": "2026-11-19T04:19:42Z",
-  "release_target": "2f42ece54db1df485e07d777413216a7192d6c93",
+  "release_target": "aae0aa6ffabde204cb0c4401fb2937a43cff872f",
   "remote_assets": [
     {
       "name": "npm-update-security-study-research-data-v1.zip",
@@ -62,5 +62,28 @@
       "state": "uploaded",
       "digest": "sha256:87d6b1639839a930faae38d65950f05ee71ec4900062d42cd22d17b9d325888e"
     }
-  ]
+  ],
+  "original_release_target": "2f42ece54db1df485e07d777413216a7192d6c93",
+  "history_cleanup": {
+    "date": "2026-11-23",
+    "authorization": "Explicit user request",
+    "removed_paths": [
+      "manuscript/report.md",
+      "manuscript/submission.md"
+    ],
+    "rewritten_commits": 7,
+    "updated_refs": [
+      "refs/heads/main",
+      "refs/tags/research-data-v1"
+    ],
+    "rewritten_main_before_documentation": "34a18a9d3d887cb589a2bdcffedf5a4700585b21",
+    "fresh_remote_mirror_verified": true,
+    "other_advertised_refs_unchanged": true,
+    "current_research_tree_unchanged": true,
+    "release_tag_tree_unchanged": true,
+    "release_assets_unchanged": true,
+    "private_backup_outside_checkout": true,
+    "scientific_manuscript_unchanged": true,
+    "scope_limit": "Reachable branch/tag history; no guarantee about GitHub caches, known old commit URLs or third-party copies."
+  }
 }

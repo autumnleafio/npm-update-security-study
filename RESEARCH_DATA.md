@@ -55,8 +55,16 @@ notices, separately labelled reference texts and the remaining notice limitation
 
 ## Local thesis and Git history
 
-`manuscript/` remains on the author's machine and is ignored by Git. Its two
-previously tracked files were removed from the current branch without changing
-their local contents. This protects future commits and the research-data release.
-It does not erase earlier commits containing the thesis. Historical removal requires
-a separately authorized history rewrite; no such removal is claimed here.
+`manuscript/` remains local and Git-ignored. On 2026-11-23, the author authorized
+removing its two formerly tracked files from published Git history. Seven commits
+were rewritten, and `main` and the `research-data-v1` tag were updated. A fresh
+remote mirror verified that the files are absent from reachable branch/tag history;
+other branches, the archive tag and advertised pull-request refs were unchanged.
+
+The current research tree, release-tag tree and four release assets were preserved.
+Local manuscript and Git-history backups remain private outside this checkout;
+never push backup refs or merge the old history back into the published branch.
+Historical receipts retain their original commit identifiers as provenance. The
+release manifest records the updated tag target separately from the original one.
+This does not guarantee erasure from GitHub caches, previously known commit URLs,
+or copies held by others.

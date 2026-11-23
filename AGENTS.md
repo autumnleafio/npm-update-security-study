@@ -218,8 +218,15 @@ Use the separate research-data release described in RESEARCH_DATA.md. Preserve
 original research bytes, provenance, scoring revisions and notice limitations.
 Do not change repository visibility. Removing files from the current tree does
 not remove earlier Git history; never claim complete historical removal without
-checking it. Any history rewrite must be separately authorized and preserve local
-manuscript files and backups. The old local ZIPs remain unchanged.
+checking it. On 2026-11-23 the scoped history cleanup was completed with explicit
+user authorization: seven commits were rewritten to remove manuscript/, with main and the
+research-data-v1 tag updated. A fresh remote mirror verifies absence from reachable
+branch/tag history. Other branches, the archive tag and advertised PR refs are
+unchanged. Local manuscript and history backups remain private outside the checkout.
+Do not push backup refs or merge pre-cleanup history into main. Historical receipts
+retain original commit identifiers; use the release manifest for the current tag
+target. GitHub caches, known old commit URLs and third-party copies are outside the
+verified removal scope. The old local ZIPs remain unchanged.
 
 The research-data-v1 package has 3,474 members (82,712,156 bytes), excludes the
 thesis and submission snapshots, and reconstructs all 21 cases byte-for-byte.
@@ -256,3 +263,9 @@ the distinction between 55 registered rules and file-specific applicability, and
 and scoring are unchanged. The latest local snapshot and receipt are
 reporting-20261120/integrated-manuscript-v8.md and validation-v8.json. The guide
 remains submission-guide-v11.md. Do not publish manuscript copies.
+
+The 2026-11-23 publication cleanup updates only the local submission guide's Git
+history note. Its current snapshot is submission-preparation-20261123/
+submission-guide-v12.md, bound by validation-v11.json in that directory. The
+scientific manuscript remains reporting-20261120/integrated-manuscript-v8.md;
+all scoring evidence and the four research-data release assets are unchanged.
