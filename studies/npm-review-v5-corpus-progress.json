@@ -6294,7 +6294,7 @@
     "guide": "manuscript/submission.md",
     "validation": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/validation-v17.json",
-      "sha256": "faa5b9bd16aa8f491568de7bf25880ed06785c34055e455fe21fbe1cc181d569"
+      "sha256": "d2876f0c95d55118ac62fef8954a934296076ef82f4cd01f2dbf1506f761f1e2"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -6361,19 +6361,15 @@
     "legal_clearance_asserted": false,
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
-    "prior_preparation_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/validation-v16.json",
-      "sha256": "7aff32c8c17709738dca5b0004cb8e09a85f259c9a9801d962ef8827bd0ab665"
-    },
     "guide_snapshot": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/submission-guide-v17.md",
-      "sha256": "218eed0b9b3732615539d7e5037cbd2f09efb6c8ea03face54bd64f7a0da03ec"
+      "sha256": "61d5d5552f433ee08a476a4dd78538340e6929296f1cd037133d473d7c377644"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v2.json",
     "marker_access_verified": false,
     "author_and_student_number_added_locally": true,
-    "declaration_identity_fields_prefilled_locally": true,
-    "declaration_completed": false
+    "declaration_completed": false,
+    "declaration_method": "all_fields_handwritten_on_blank_original_then_scanned"
   },
   "distribution": {
     "scope": "research_data_only",
