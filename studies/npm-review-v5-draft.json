@@ -3149,8 +3149,8 @@
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/validation-v14.json",
-      "sha256": "5db9a4b1f5b715465d5fb92802e3c1e3642baaf44a71d213573d960b82350a38"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/validation-v17.json",
+      "sha256": "faa5b9bd16aa8f491568de7bf25880ed06785c34055e455fe21fbe1cc181d569"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3218,16 +3218,18 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "prior_preparation_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/validation-v13.json",
-      "sha256": "5a11d72c22478d8b12fa0e20361e3bfd3cb2c6d6b3c139adec28a5afae4a0151"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/validation-v16.json",
+      "sha256": "7aff32c8c17709738dca5b0004cb8e09a85f259c9a9801d962ef8827bd0ab665"
     },
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/submission-guide-v14.md",
-      "sha256": "69f37a038216fee4d0eb17603d11d62fb21d003d1ce1bfd1004bc2d3c61e4cbe"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/submission-guide-v17.md",
+      "sha256": "218eed0b9b3732615539d7e5037cbd2f09efb6c8ea03face54bd64f7a0da03ec"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v2.json",
     "marker_access_verified": false,
-    "author_and_student_number_added_locally": true
+    "author_and_student_number_added_locally": true,
+    "declaration_identity_fields_prefilled_locally": true,
+    "declaration_completed": false
   },
   "distribution": {
     "scope": "research_data_only",

@@ -306,3 +306,21 @@ all three diagrams, retaining arrows at destination boxes. Current reporting
 validation is reporting-20261124/validation-v11.json with its self-contained
 figure-layout-v2/report.md snapshot. The unchanged guide is bound by submission
 preparation validation-v14.json. Text, results and data releases are unchanged.
+
+The official declaration now has a local prefilled copy at
+manuscript/submission-declaration.docx, rendered and checked as one page. Only
+confirmed module/title/identity fields were filled; year, date and signature
+remain blank and the proofreading checkbox is unchanged. The current guide is
+submission-preparation-20261124/submission-guide-v15.md with validation-v15.json.
+Keep the form private. This edit does not authorize converting the thesis to Word.
+
+The declaration date has since been filled with the user-requested
+16 December 2026; this is not a recorded signing event. Year and signature remain
+blank. The current guide is submission-guide-v16.md in submission-preparation-20261124,
+bound by validation-v16.json. The dated copy was rendered and checked as one page.
+
+The declaration year field is now filled with the user-specified value; the
+signature remains blank. The current guide is submission-guide-v17.md in
+submission-preparation-20261124, bound by validation-v17.json. The updated form
+was rendered and visually checked as one page; no institutional interpretation
+of the year field has been independently verified. Keep the form local.
