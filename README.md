@@ -96,7 +96,7 @@ route labels and qualifications in the final protocol and case-level reporting.
 first case was preserved unchanged. **All 21 cases now have complete source-grounded
 annotations for both methods and verified aggregate results; no cases remain pending.**
 Two individual mechanism judgments remain explicitly unresolved. See the
-[complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md), the
+[current assessment and audit](results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md), the
 [collection checkpoint](results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md)
 and [frozen protocol](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
 Financial analysis remains outside the thesis.
@@ -264,15 +264,19 @@ API key. Criteria and baseline results are not mounted into that container.
 All 21 cases now have one complete LLM answer and complete baseline base/head
 outputs. Each case passed collection verification, scoring-packet reconstruction
 and inclusion in the complete 21-case roster. All 21 cases (G=7, C=7, R=7) are now
-assessed for both methods. The active analysis-roster-v3/summary-v3 reconstruct all
-packets, recompute scores and verify two append-only temporal corrections. Original
+assessed for both methods. The active analysis-roster-v4/summary-v4 reconstruct all
+packets and recompute scores with two temporal revisions and one claim-support
+correction. LLM claim groups now number 237 supported, 2 contradicted and 1
+unresolved; prior aggregates remain available. Original
 outputs and frozen criteria are unchanged. The LLM fully captures 14/16 shared
 mechanism checkpoints; GuardDog fully captures 0/16 but provides supported adverse
 alerts in four of seven harmful cases. These are different measures: zero full
 mechanism capture does not mean no useful warning or zero case detection. LLM
-context coverage is 40/49, with compound-item measurement limitations. One LLM and
+context coverage is 40/49. A separately labelled post-hoc input-availability
+analysis excludes two items requiring unsupplied verification and gives 40/47.
+This does not replace the primary measure or remove compound-item limitations. One LLM and
 one baseline claim group remain unresolved. The
-[complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md)
+[current assessment and audit](results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md)
 records all counts, source-conflicting claims, uncertainty and sampling limits.
 The research design, scoring criteria and evidence map remain in
 [EVALUATION_EXPECTATIONS.md](EVALUATION_EXPECTATIONS.md). No case collection or

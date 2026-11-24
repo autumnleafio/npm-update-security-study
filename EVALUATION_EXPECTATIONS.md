@@ -929,9 +929,11 @@ mechanism capture is 14/16 for the LLM and 0/16 for GuardDog, but GuardDog has
 supported adverse alerts in four of seven harmful cases. The latter descriptive
 count exposes useful partial findings; neither measure is binary classification
 accuracy. Compound full-capture criteria can create a floor for concise rules.
-The LLM covers 40/49 context items. NG-T1 includes acquisition/provenance evidence
-outside its input, and other compound items omit specific subdetails despite useful
-related explanations. These are measurement limitations, not automatically false
+The primary LLM context result remains 40/49. A 2026-11-24 post-hoc screen of
+all 65 items excludes NG-T1's acquisition verification and NG-C2's separate
+resolver verification from a supplementary denominator, yielding 40/47. Those
+completed checks were not supplied to the model. Other compound items still
+require details beyond useful related explanations. These are measurement limitations, not automatically false
 risk reasoning. One LLM extra-mechanism claim and one dependency-mediated baseline
 claim remain unresolved. Supplementary records do not alter the frozen denominator.
 No independent adjudication or repeated-generation stability is established.
@@ -945,9 +947,9 @@ Methodology, Results, Discussion, Threats to Validity, Project Process, Conclusi
 and References. Its evidence/coherence review is complete; final personal/front-matter and
 submission preparation remain incomplete. Table M1 derives from the frozen case manifest; result tables and numeric
 outcomes derive from
-[summary-v3](results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v3.json),
+[summary-v4](results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json),
 with exact claim/source links in the
-[active annotation roster](results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v3.json).
+[active annotation roster](results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v4.json).
 The [complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md)
 contains all 21 case rows and the two unresolved judgments. The
 [descriptive alert-presence record](results/npm-review-v5-corpus-20261113/main-scoring-20261118/descriptive-alert-presence-v1.json)
@@ -1036,3 +1038,15 @@ Criteria - Level 7 - June 2023* (pp. 1–5), and *Project submission declaration
 (revised Apr14)*, together with the submission text supplied on 2026-11-13.
 The example marks in the workbooks are not marks awarded to this project.
 Original course files and declaration fields remain unchanged.
+
+## Post-collection scoring audit (2026-11-24)
+
+The active v4 aggregate corrects @nx/eslint X5: the answer's nonempty raw stdout
+condition agrees with the UTF-8 source check. The earlier trim/Buffer rationale
+was a scoring error. Claim totals are 237 supported, 2 contradicted and 1
+unresolved for the LLM; GuardDog remains 35/24/1. The 300-group consistency review
+and mechanical reconstruction do not establish independent agreement.
+The [audit](results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md)
+records the correction, all 65 eligibility decisions and unchanged primary counts.
+The 40/47 sensitivity analysis is retrospective; original criteria and results
+remain available. No case, model output or baseline scan was regenerated.

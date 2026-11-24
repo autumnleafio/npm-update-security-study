@@ -6,13 +6,13 @@ contain manuscript copies and must not be uploaded.
 
 ## Download and scope
 
-Download the [research-data-v1 GitHub Release](https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v1).
+Download the [research-data-v2 GitHub Release](https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v2).
 The repository remains private; readers need repository access to download it.
 A release upload is not a change to public visibility or an academic submission.
 
 The release assets are:
 
-- `npm-update-security-study-research-data-v1.zip`: evidence and offline reconstruction code.
+- `npm-update-security-study-research-data-v2.zip`: evidence and offline reconstruction code.
 - `PACKAGE_MANIFEST.json`: paths, sizes and SHA-256 hashes of archive members.
 - `validation.json`: extraction, integrity and reproduction checks.
 - `SHA256SUMS`: checksums for the three assets above.
@@ -39,19 +39,27 @@ python3 -B REPRODUCE.py
 ```
 
 The check reconstructs all 21 cases and compares the complete aggregate JSON
-byte-for-byte with the saved `summary-v3.json`. No model API call, detector rerun
+byte-for-byte with the saved `summary-v4.json`. No model API call, detector rerun
 or target execution is needed. Do not install, import, build or execute acquired
 npm source artifacts; they include harmful research specimens.
 
 Within the extracted archive, start with `README.md`,
 `studies/npm-review-v5-selected-cases-v2.json`, the source catalog, and
-`results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md`.
+`results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md`.
 The archive mirrors repository-relative paths so saved evidence references resolve.
 The [source catalog](studies/npm-review-v5-source-catalog.md) also exposes the
 acquisition URLs and archive hashes directly in GitHub without downloading the ZIP.
 
 See [notices/README.md](notices/README.md) for original declarations, recovered
 notices, separately labelled reference texts and the remaining notice limitations.
+
+The v2 release corrects one @nx/eslint claim-support judgment and retains the
+original annotation history. Current LLM counts are 237 supported, 2 contradicted
+and 1 unresolved. Frozen primary coverage remains 14/16 mechanisms and 40/49
+context items. A separately labelled post-hoc input-availability analysis yields
+40/47 context coverage. The audit checks 300 claim groups and 65 item decisions;
+it is not independent adjudication. The unchanged v1 release preserves the older
+v3 aggregate; `REPRODUCE-v3.py` also reproduces that history in the v2 package.
 
 ## Local thesis and Git history
 

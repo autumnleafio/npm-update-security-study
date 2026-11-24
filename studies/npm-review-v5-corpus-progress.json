@@ -5315,7 +5315,7 @@
   },
   "current_work": {
     "status": "main_case_assessment_and_analysis_complete",
-    "checkpoint": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md",
+    "checkpoint": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md",
     "selection_manifest": "studies/npm-review-v5-selected-cases-v2.json",
     "selection_frozen": true,
     "counts": {
@@ -5327,7 +5327,7 @@
     "remaining_selection_work": [],
     "remaining": [
       "Complete the actual declaration, any required personal management reflection and accepted submission format; user-supplied author and student number are already recorded locally. Word conversion remains excluded.",
-      "Provide and verify marker access to research-data-v1, or submit the same verified data ZIP alongside the separate thesis. The repository remains private.",
+      "Provide and verify marker access to research-data-v2, or submit the same verified data ZIP alongside the separate thesis. The repository remains private.",
       "Record the prepared demonstration or arrange the live demonstration, then submit the report and the required access details."
     ],
     "next_existing_bucket": "personal_front_matter_marker_access_and_demonstration",
@@ -6080,7 +6080,7 @@
     "analysis_roster": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/analysis-roster.json",
     "summary": "results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/summary.json",
     "remaining_cases": 0,
-    "quality_scoring_checkpoint": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md",
+    "quality_scoring_checkpoint": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md",
     "collection_summary_is_historical": true
   },
   "output_validation": {
@@ -6152,20 +6152,20 @@
       "routine_update": 7
     },
     "checkpoint": {
-      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md",
-      "sha256": "40f1754c11c9fb942a115b5066d4c7c21cda89b4a2243c68232ec231b021673b"
+      "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md",
+      "sha256": "d465042d591d617026297f3aee164a5b98f66e2e5a9334c3e415bff77451b9fa"
     },
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/validation-v3.json",
-      "sha256": "45be5f3105777cdf32e1b3fd17bcd83e5e7c1f64be1039c3be1e6d3ea2581b97"
+      "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/validation.json",
+      "sha256": "f017cdc2d979da09603b57c63c3b93c69ea71f3e3ce80e197d768852af80e7b0"
     },
     "analysis_roster": {
-      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v3.json",
-      "sha256": "49eda0f7761167046282d940811eccdbbe463675157f4e362fdc24a95a00f0d0"
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v4.json",
+      "sha256": "3391661e26af621875c3de83cd67bae4bcee0609e821ff712dab79d14f183e64"
     },
     "summary": {
-      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v3.json",
-      "sha256": "fec977f1e1b3fa67f65bc79cb87d341cdd14f99ff30e04cc9b570058b13de8b7"
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json",
+      "sha256": "b4be6e713cb73245230cad5b8706af4e58a9f4076a2f9982b7a5182a1c74e53f"
     },
     "descriptive_alert_presence": {
       "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/descriptive-alert-presence-v1.json",
@@ -6205,10 +6205,22 @@
     "independent_adjudication_claimed": false,
     "measurement_limitations": [
       "Frozen full-mechanism capture has a floor for concise rule outputs; report supported partial alerts alongside it.",
-      "Nine compound context items are incomplete, including NG-T1 provenance content outside model input; incompleteness is not necessarily false reasoning.",
+      "Primary context is 40/49; retrospective input-availability exclusion of NG-T1 and NG-C2 yields 40/47. Compound-item strictness and annotation subjectivity remain.",
       "One additional LLM mechanism and one baseline dependency-mediated access claim remain unresolved.",
       "Single source-grounded annotation set; no independent adjudication or inter-rater agreement."
-    ]
+    ],
+    "prior_validation": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/validation-v3.json",
+      "sha256": "45be5f3105777cdf32e1b3fd17bcd83e5e7c1f64be1039c3be1e6d3ea2581b97"
+    },
+    "scoring_audit": {
+      "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/validation.json",
+      "sha256": "f017cdc2d979da09603b57c63c3b93c69ea71f3e3ce80e197d768852af80e7b0"
+    },
+    "post_hoc_sensitivity": {
+      "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/sensitivity-summary.json",
+      "sha256": "d0f0ce1cf39bfe2ab57b0a455a303d7811469490fcd2473d16a5f29c76c6c909"
+    }
   },
   "reporting": {
     "status": "local_manuscript_evidence_and_coherence_review_complete",
@@ -6228,24 +6240,24 @@
       "appendix-a-complete-case-results"
     ],
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261120/validation-v8.json",
-      "sha256": "4c8e80aa4e5e51f6be23d27d09f5454772d67fd6fea3cc4655767bd2b9e3d7b2"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261124/validation-v9.json",
+      "sha256": "bcc836365c153b3fe6237c734aabfbdfd2f0b6d5c2d625d81581cd73e7c86216"
     },
     "manuscript_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261120/integrated-manuscript-v8.md",
-      "sha256": "1347a4ee894820ecbf14fa6a30b221722e6ec386b2fa9063498359c647b0928b"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261124/integrated-manuscript-v9.md",
+      "sha256": "61f26d57ae06201e0969a11c56ac182a340bdb9782552f627ebacc1bb152cb83"
     },
     "source_summary": {
-      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v3.json",
-      "sha256": "fec977f1e1b3fa67f65bc79cb87d341cdd14f99ff30e04cc9b570058b13de8b7"
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json",
+      "sha256": "b4be6e713cb73245230cad5b8706af4e58a9f4076a2f9982b7a5182a1c74e53f"
     },
     "evidence_bindings": {
       "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/evidence-bindings-v1.json",
       "sha256": "1174a573ef4dcc64ecbf6c57927c3e39b5eea16607e7d5e144d72983d5f7d79a"
     },
     "prior_reporting_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/validation-v7.json",
-      "sha256": "55cbb54273865e289f2cde42420a1fa547f0c7287e64a78d9baffb984438da20"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261120/validation-v8.json",
+      "sha256": "4c8e80aa4e5e51f6be23d27d09f5454772d67fd6fea3cc4655767bd2b9e3d7b2"
     },
     "tables_generated_from_saved_artifacts": true,
     "frozen_experiment_changed": false,
@@ -6272,14 +6284,15 @@
     },
     "final_evidence_and_coherence_review_complete": true,
     "identity_fields_added_locally": true,
-    "baseline_configuration_clarified": true
+    "baseline_configuration_clarified": true,
+    "scoring_audit_integrated": true
   },
   "submission_preparation": {
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261123/validation-v11.json",
-      "sha256": "71b9e5a2121230d2e354dbc4d6c57423abe31774d90fb29011e87c30f2436671"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/validation-v12.json",
+      "sha256": "fc705219469fe5c5a65b37c4a8335a63c86a244ab1dbcd3ea7c7b08cddfbd771"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -6347,14 +6360,14 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "prior_preparation_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/validation-v10.json",
-      "sha256": "55896d8ed1026cd0ad781ba49ca3ac24c7c4e556911ddc4d7aad82abe2f3e42d"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261123/validation-v11.json",
+      "sha256": "71b9e5a2121230d2e354dbc4d6c57423abe31774d90fb29011e87c30f2436671"
     },
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261123/submission-guide-v12.md",
-      "sha256": "ca8d6ec98bab7aad7afbe9c0db240cdd15ac57e4ced9b0d530a5bf496783b063"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/submission-guide-v13.md",
+      "sha256": "6e9d85e7924e5ca66c70db722ea0cddd0a519a4667393188689b630ec1cf205c"
     },
-    "research_data_release": "studies/npm-review-v5-data-release-v1.json",
+    "research_data_release": "studies/npm-review-v5-data-release-v2.json",
     "marker_access_verified": false,
     "author_and_student_number_added_locally": true
   },
@@ -6366,9 +6379,9 @@
     "research_data_document": "RESEARCH_DATA.md",
     "repository_visibility": "unchanged_private",
     "older_private_archives_include_thesis": true,
-    "release_manifest": "studies/npm-review-v5-data-release-v1.json",
-    "research_data_release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v1",
-    "status": "research_data_uploaded_and_verified_thesis_history_cleaned",
+    "release_manifest": "studies/npm-review-v5-data-release-v2.json",
+    "research_data_release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v2",
+    "status": "corrected_research_data_prepared_and_extraction_verified",
     "history_cleanup_receipt": "studies/npm-review-v5-data-release-v1.json",
     "historical_removal_scope": "Reachable branch/tag history; cached or third-party copies are not covered."
   }

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "tag": "research-data-v2",
+  "release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v2",
+  "scope": "research_data_only",
+  "repository_visibility": "private_unchanged",
+  "publication_status": "prepared_and_extracted_copy_verified",
+  "local_directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261124-v2",
+  "archive": {
+    "name": "npm-update-security-study-research-data-v2.zip",
+    "sha256": "4013b6955e2f2221bc45f9c8a9251dcc0eb34df19adbb7e3be7ff380081ba0ee",
+    "bytes": 82836942,
+    "members": 3488
+  },
+  "validation": {
+    "path": "results/npm-review-v5-corpus-20261113/research-data-release-20261124-v2/validation.json",
+    "sha256": "62e74e8e5a8ab22c729a5ea133239b45e615c748736bd16a60661e9741a641e8"
+  },
+  "audit_validation": {
+    "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/validation.json",
+    "sha256": "f017cdc2d979da09603b57c63c3b93c69ea71f3e3ce80e197d768852af80e7b0"
+  },
+  "previous_release": "studies/npm-review-v5-data-release-v1.json",
+  "historical_release_unchanged": true,
+  "assets": [
+    {
+      "name": "npm-update-security-study-research-data-v2.zip",
+      "size": 82836942,
+      "sha256": "4013b6955e2f2221bc45f9c8a9251dcc0eb34df19adbb7e3be7ff380081ba0ee"
+    },
+    {
+      "name": "PACKAGE_MANIFEST.json",
+      "size": 884670,
+      "sha256": "3cbfa664e1d823dc87834cfb7fa418cdf99da6544f6e8266f17335b31c49c243"
+    },
+    {
+      "name": "validation.json",
+      "size": 743,
+      "sha256": "62e74e8e5a8ab22c729a5ea133239b45e615c748736bd16a60661e9741a641e8"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 283,
+      "sha256": "8fd3157fc8bb7e76ecadc60a2643c8c46a5f3ae99271b12158daf0d81d64977c"
+    }
+  ]
+}

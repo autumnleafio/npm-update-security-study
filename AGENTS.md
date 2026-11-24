@@ -269,3 +269,23 @@ history note. Its current snapshot is submission-preparation-20261123/
 submission-guide-v12.md, bound by validation-v11.json in that directory. The
 scientific manuscript remains reporting-20261120/integrated-manuscript-v8.md;
 all scoring evidence and the four research-data release assets are unchanged.
+
+## Scoring audit amendment (2026-11-24)
+
+Use main-scoring-20261118/analysis-roster-v4.json and summary-v4.json; the current
+checkpoint and validation are under scoring-audit-20261124. NX X5 was incorrectly
+marked contradicted: explicit UTF-8 output makes the claimed nonempty raw-output
+condition accurate. Revision 2 corrects support, without changing coverage or
+temporal status. LLM groups are 237/2/0/1, GuardDog 35/24/0/1 (S/C/U/R).
+Earlier v3 aggregates and annotations are immutable history. Full primary capture
+remains 14/16 and 0/16, with supported baseline alerts in four harmful cases.
+Primary LLM context remains 40/49. A post-hoc screen of all 65 frozen items excludes
+NG-T1 and NG-C2 because they require completed acquisition/resolver checks outside
+the input; supplementary context is 40/47. Never present that as preregistered or
+replace the frozen primary denominator. The internal 300-group consistency review
+is not independent or blind adjudication; integrity checks do not prove semantics.
+The current local manuscript is reporting-20261124/integrated-manuscript-v9.md,
+bound by validation-v9.json; the guide is submission-preparation-20261124/
+submission-guide-v13.md, bound by validation-v12.json. Do not publish these files.
+research-data-v1 retains the old v3 package; the revised data-only v2 package is
+tracked separately. No API calls, target execution or new observations are needed.
