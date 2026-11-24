@@ -3148,7 +3148,7 @@
     "guide": "manuscript/submission.md",
     "validation": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/validation-v12.json",
-      "sha256": "fc705219469fe5c5a65b37c4a8335a63c86a244ab1dbcd3ea7c7b08cddfbd771"
+      "sha256": "a402ad48d53fa64b7b6d083ddf0046e28484682ee048851bf25418f34d8797f5"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3221,7 +3221,7 @@
     },
     "guide_snapshot": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/submission-guide-v13.md",
-      "sha256": "6e9d85e7924e5ca66c70db722ea0cddd0a519a4667393188689b630ec1cf205c"
+      "sha256": "acd0e7fc7d354105861ebf018d6b876a8cf692d12f859ad9c630448e059e934d"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v2.json",
     "marker_access_verified": false,
@@ -3237,7 +3237,7 @@
     "older_private_archives_include_thesis": true,
     "release_manifest": "studies/npm-review-v5-data-release-v2.json",
     "research_data_release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v2",
-    "status": "corrected_research_data_prepared_and_extraction_verified",
+    "status": "corrected_research_data_uploaded_and_verified",
     "history_cleanup_receipt": "studies/npm-review-v5-data-release-v1.json",
     "historical_removal_scope": "Reachable branch/tag history; cached or third-party copies are not covered."
   }

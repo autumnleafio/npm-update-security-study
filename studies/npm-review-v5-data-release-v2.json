@@ -4,7 +4,7 @@
   "release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v2",
   "scope": "research_data_only",
   "repository_visibility": "private_unchanged",
-  "publication_status": "prepared_and_extracted_copy_verified",
+  "publication_status": "uploaded_and_remote_asset_hashes_verified",
   "local_directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261124-v2",
   "archive": {
     "name": "npm-update-security-study-research-data-v2.zip",
@@ -26,22 +26,40 @@
     {
       "name": "npm-update-security-study-research-data-v2.zip",
       "size": 82836942,
-      "sha256": "4013b6955e2f2221bc45f9c8a9251dcc0eb34df19adbb7e3be7ff380081ba0ee"
+      "sha256": "4013b6955e2f2221bc45f9c8a9251dcc0eb34df19adbb7e3be7ff380081ba0ee",
+      "github_asset_id": 785231672,
+      "github_digest": "sha256:4013b6955e2f2221bc45f9c8a9251dcc0eb34df19adbb7e3be7ff380081ba0ee",
+      "download_url": "https://github.com/autumnleafio/npm-update-security-study/releases/download/research-data-v2/npm-update-security-study-research-data-v2.zip"
     },
     {
       "name": "PACKAGE_MANIFEST.json",
       "size": 884670,
-      "sha256": "3cbfa664e1d823dc87834cfb7fa418cdf99da6544f6e8266f17335b31c49c243"
+      "sha256": "3cbfa664e1d823dc87834cfb7fa418cdf99da6544f6e8266f17335b31c49c243",
+      "github_asset_id": 785231671,
+      "github_digest": "sha256:3cbfa664e1d823dc87834cfb7fa418cdf99da6544f6e8266f17335b31c49c243",
+      "download_url": "https://github.com/autumnleafio/npm-update-security-study/releases/download/research-data-v2/PACKAGE_MANIFEST.json"
     },
     {
       "name": "validation.json",
       "size": 743,
-      "sha256": "62e74e8e5a8ab22c729a5ea133239b45e615c748736bd16a60661e9741a641e8"
+      "sha256": "62e74e8e5a8ab22c729a5ea133239b45e615c748736bd16a60661e9741a641e8",
+      "github_asset_id": 785231674,
+      "github_digest": "sha256:62e74e8e5a8ab22c729a5ea133239b45e615c748736bd16a60661e9741a641e8",
+      "download_url": "https://github.com/autumnleafio/npm-update-security-study/releases/download/research-data-v2/validation.json"
     },
     {
       "name": "SHA256SUMS",
       "size": 283,
-      "sha256": "8fd3157fc8bb7e76ecadc60a2643c8c46a5f3ae99271b12158daf0d81d64977c"
+      "sha256": "8fd3157fc8bb7e76ecadc60a2643c8c46a5f3ae99271b12158daf0d81d64977c",
+      "github_asset_id": 785231669,
+      "github_digest": "sha256:8fd3157fc8bb7e76ecadc60a2643c8c46a5f3ae99271b12158daf0d81d64977c",
+      "download_url": "https://github.com/autumnleafio/npm-update-security-study/releases/download/research-data-v2/SHA256SUMS"
     }
-  ]
+  ],
+  "release_id": 456196638,
+  "published_at": "2026-11-24T01:25:37Z",
+  "release_target_commit": "5e5cdaff393a7898a8545e692e6148a7d1991fe2",
+  "remote_assets_verified": true,
+  "verification_method": "GitHub SHA-256 asset digests and sizes matched all four local assets; historical v1 asset digests unchanged",
+  "thesis_published": false
 }
