@@ -300,3 +300,9 @@ the report; do not publish it in Git or research-data releases. Figure images we
 visually checked, not the final paginated submission. The current local guide is
 submission-preparation-20261124/submission-guide-v14.md, bound by validation-v13.json.
 The v2 research-data release and scoring audit are unchanged.
+
+The subsequent figure-only correction removes arrowheads at merge junctions in
+all three diagrams, retaining arrows at destination boxes. Current reporting
+validation is reporting-20261124/validation-v11.json with its self-contained
+figure-layout-v2/report.md snapshot. The unchanged guide is bound by submission
+preparation validation-v14.json. Text, results and data releases are unchanged.
