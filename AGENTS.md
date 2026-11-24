@@ -289,3 +289,14 @@ bound by validation-v9.json; the guide is submission-preparation-20261124/
 submission-guide-v13.md, bound by validation-v12.json. Do not publish these files.
 research-data-v1 retains the old v3 package; the revised data-only v2 package is
 tracked separately. No API calls, target execution or new observations are needed.
+
+## Local thesis figures (2026-11-24)
+
+The current local manuscript snapshot is reporting-20261124/integrated-manuscript-v10.md,
+bound by validation-v10.json. It adds three explanatory figures: workflow, candidate
+selection and the existing ora scoring example. Eight tables and all results are
+unchanged. Keep manuscript/figures/ (PNG, SVG and rendering sources) private with
+the report; do not publish it in Git or research-data releases. Figure images were
+visually checked, not the final paginated submission. The current local guide is
+submission-preparation-20261124/submission-guide-v14.md, bound by validation-v13.json.
+The v2 research-data release and scoring audit are unchanged.
