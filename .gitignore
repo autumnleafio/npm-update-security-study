@@ -15,3 +15,6 @@ evidence-diff-report*.md
 
 # Keep the thesis and submission materials local; distribute research data separately.
 /manuscript/
+
+# macOS folder metadata
+.DS_Store
