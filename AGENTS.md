@@ -308,6 +308,11 @@ figure-layout-v2/report.md snapshot. The unchanged guide is bound by submission
 preparation validation-v14.json. Text, results and data releases are unchanged.
 
 The declaration will be completed entirely by hand on a printed blank original,
-then scanned and inserted as the report's first page. Completion and signing
-remain pending. Keep the declaration private. The current local guide is
-submission-preparation-20261124/submission-guide-v17.md, bound by validation-v17.json.
+then scanned and inserted before the report cover. Completion and signing remain
+pending. The user selected PDF: manuscript/report.pdf is the 33-page local report,
+with a cover, linked contents, bookmarks, page numbers, three figures and eight
+tables. Text coverage and layout checks passed; the combined submission still
+awaits the declaration. Keep the PDF, build script and guide private with the
+manuscript. The current guide and validation are submission-preparation-20261125/
+submission-guide.md and validation.json. The Markdown body and research results
+are unchanged. Word conversion remains excluded.

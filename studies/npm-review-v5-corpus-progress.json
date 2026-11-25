@@ -5326,7 +5326,7 @@
     },
     "remaining_selection_work": [],
     "remaining": [
-      "Complete the actual declaration, any required personal management reflection and accepted submission format; user-supplied author and student number are already recorded locally. Word conversion remains excluded.",
+      "Complete the declaration by hand, scan it and prepend it to the prepared local PDF; check the combined submission file and portal upload acceptance. Word conversion remains excluded.",
       "Provide and verify marker access to research-data-v2, or submit the same verified data ZIP alongside the separate thesis. The repository remains private.",
       "Record the prepared demonstration or arrange the live demonstration, then submit the report and the required access details."
     ],
@@ -6293,8 +6293,8 @@
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/validation-v17.json",
-      "sha256": "d2876f0c95d55118ac62fef8954a934296076ef82f4cd01f2dbf1506f761f1e2"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261125/validation.json",
+      "sha256": "86a927d7e0a739de73982d5178a5a8facb4a09c5a6053bd3aa6fc59668e51967"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -6344,7 +6344,7 @@
     "selected_original_archives_included": 42,
     "candidate_dispositions_included": 338,
     "word_document_created": false,
-    "visual_render_qa_completed": false,
+    "visual_render_qa_completed": true,
     "word_export_requested": false,
     "word_export_status": "excluded_by_explicit_user_instruction",
     "evidence_example_narration_prepared": true,
@@ -6362,14 +6362,22 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261124/submission-guide-v17.md",
-      "sha256": "61d5d5552f433ee08a476a4dd78538340e6929296f1cd037133d473d7c377644"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261125/submission-guide.md",
+      "sha256": "dbb4310726726e12c1521ee88406f2704ed787edf3a501fdcdf6af4a90a5f367"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v2.json",
     "marker_access_verified": false,
     "author_and_student_number_added_locally": true,
     "declaration_completed": false,
-    "declaration_method": "all_fields_handwritten_on_blank_original_then_scanned"
+    "declaration_method": "all_fields_handwritten_on_blank_original_then_scanned",
+    "pdf_created_locally": true,
+    "pdf_pages": 33,
+    "visual_render_qa_scope": "report_pdf_without_handwritten_declaration",
+    "submission_format": "PDF",
+    "pdf": {
+      "path": "manuscript/report.pdf",
+      "sha256": "f1898a79d5423f3bbeb2071917785d663a6125d1a3ab220d16c2d9e61d5b0e7b"
+    }
   },
   "distribution": {
     "scope": "research_data_only",
