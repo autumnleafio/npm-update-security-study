@@ -3150,7 +3150,7 @@
     "guide": "manuscript/submission.md",
     "validation": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261125/validation.json",
-      "sha256": "86a927d7e0a739de73982d5178a5a8facb4a09c5a6053bd3aa6fc59668e51967"
+      "sha256": "eebc1ba08c0a075ca36eb26394e617a532d269748e09afe37296dc91520c2037"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3232,7 +3232,7 @@
     "submission_format": "PDF",
     "pdf": {
       "path": "manuscript/report.pdf",
-      "sha256": "f1898a79d5423f3bbeb2071917785d663a6125d1a3ab220d16c2d9e61d5b0e7b"
+      "sha256": "24f701517dff22183a0c2d8ed0ee74a8bb2b4212b2f36f38adb51c16ee8369f0"
     }
   },
   "distribution": {
