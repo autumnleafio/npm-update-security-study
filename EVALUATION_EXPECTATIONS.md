@@ -617,12 +617,15 @@ by this experiment.
 
 Scoring requires checking the source and explanations, not accepting an automatic
 judge as truth. Keep evidence quotations, judgments and disagreements auditable.
-Randomize/anonymize answer presentation where practical; formatting may reveal
-method identity, so do not promise complete scorer blinding. A second independent
-rater on a predefined stratified subset is desirable if available; do not invent
-agreement statistics or make this an extra permission gate. With a single rater,
-report that limitation and conduct a delayed blinded rescore of the predetermined
-stratified subset where feasible, reporting any smaller available subset. Sensitivity analyses must retain unresolved labels.
+The planning guidance allowed anonymized presentation, an independent subset
+assessment or a delayed blinded rescore where feasible. None is documented as
+completed in the present study; formatting also reveals method identity. The
+current single annotation set is supported by source-linked rationales, preserved
+corrections and internal consistency checks, with independent reliability left
+unmeasured. An external expert is unavailable and is not a completion gate.
+Do not report agreement statistics or represent the internal review as blinded.
+Sensitivity analyses must retain unresolved labels and distinguish hypothetical
+assignments from corrections to the official annotations.
 
 Use paired case tables and distributions, not a single "AI wins" percentage.
 Show strata and capability-scope breakdowns, package/campaign clustering, all
@@ -1050,3 +1053,22 @@ The [audit](results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPO
 records the correction, all 65 eligibility decisions and unchanged primary counts.
 The 40/47 sensitivity analysis is retrospective; original criteria and results
 remain available. No case, model output or baseline scan was regenerated.
+
+
+## Final interpretation and reliability clarification (2026-11-30)
+
+Supported adverse-alert presence is reported symmetrically: LLM 7/7 harmful
+cases, GuardDog 4/7. This remains a post-hoc descriptive summary, separate from
+the frozen all-elements checkpoint measure (14/16 and 0/16), and is not binary
+classification recall. The local report now lists all 16 unchanged checkpoint
+definitions. Output granularity and single-set semantic annotation remain
+limitations; computational reproduction does not establish independent agreement.
+
+The [interpretation-sensitivity record](studies/npm-review-v5-interpretation-sensitivity-20261130.json)
+varies only the behavioral label of the borderline ora O7 group. Retaining
+contradicted gives 237/2/0/1; treating it as unresolved gives 237/1/0/2; treating
+it as supported gives 238/1/0/1 (supported/contradicted/unsupported/unresolved).
+These hypothetical assignments leave primary mechanism and context counts
+unchanged. They do not replace annotations, measure inter-rater agreement or
+bound undiscovered errors. All original evidence and the v2 archive remain
+unchanged; this supplementary calculation is recorded separately in the repository.

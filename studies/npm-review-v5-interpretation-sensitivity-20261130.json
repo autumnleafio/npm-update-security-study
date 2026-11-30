@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "purpose": "post_hoc_single_claim_interpretation_sensitivity",
+  "summary": {
+    "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json",
+    "sha256": "b4be6e713cb73245230cad5b8706af4e58a9f4076a2f9982b7a5182a1c74e53f"
+  },
+  "annotation": {
+    "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/case-450ac05ad747ac707c5334da/revision-1/annotation.json",
+    "sha256": "129386f10f3de126d5a0ba50e94e104fbbce584e635ab0bcfe7acd0e46b8aa9f"
+  },
+  "claim_id": "O7",
+  "verbatim_quote": "Its promise wrapper also preserves action results/errors when status-output handling fails",
+  "retained_status": "contradicted",
+  "assumptions": "Vary only the behavioral support label of the existing single deduplication group. Keep its span, group identity, temporal status, all other labels and all checkpoint mappings fixed. Alternatives are hypothetical and do not change annotations.",
+  "scenarios": [
+    {
+      "ora_O7_assumed_status": "contradicted",
+      "pooled_claim_groups": {
+        "supported": 237,
+        "contradicted": 2,
+        "unsupported": 0,
+        "unresolved": 1
+      },
+      "total": 240,
+      "risk_capture": "14/16",
+      "context_coverage": "40/49"
+    },
+    {
+      "ora_O7_assumed_status": "unresolved",
+      "pooled_claim_groups": {
+        "supported": 237,
+        "contradicted": 1,
+        "unsupported": 0,
+        "unresolved": 2
+      },
+      "total": 240,
+      "risk_capture": "14/16",
+      "context_coverage": "40/49"
+    },
+    {
+      "ora_O7_assumed_status": "supported",
+      "pooled_claim_groups": {
+        "supported": 238,
+        "contradicted": 1,
+        "unsupported": 0,
+        "unresolved": 1
+      },
+      "total": 240,
+      "risk_capture": "14/16",
+      "context_coverage": "40/49"
+    }
+  ],
+  "independent_adjudication": false,
+  "annotation_error_rate_estimated": false,
+  "scientific_annotations_changed": false,
+  "api_calls": 0,
+  "target_execution": false
+}

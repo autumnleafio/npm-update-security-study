@@ -311,14 +311,19 @@ preparation validation-v14.json. Text, results and data releases are unchanged.
 
 The declaration will be completed entirely by hand on a printed blank original,
 then scanned and inserted before the report cover. Completion and signing remain
-pending. The user selected PDF: manuscript/report.pdf is the 33-page local report,
-with a cover, linked contents, bookmarks, page numbers, three figures and eight
+pending. The user selected PDF: manuscript/report.pdf is the 35-page local report,
+with a cover, linked contents, bookmarks, page numbers, three figures and nine
 tables. Text coverage and layout checks passed; the combined submission still
 awaits the declaration. Keep the PDF, build script and guide private with the
-manuscript. The current guide and validation are submission-preparation-20261130/
-submission-guide.md and validation.json. The manuscript snapshot and validation
-are reporting-20261130/report.md and validation.json. Two access paragraphs now
-describe the public release; research results are unchanged. Anonymous access
+manuscript. Current reporting and preparation receipts are respectively under
+reporting-20261130-critical-revision/ and submission-preparation-20261130-critical-revision/.
+The final critical revision separates warning presence from complete capture,
+adds the 16 unchanged checkpoint definitions and methodological references, and
+clarifies single-set annotation reliability. The supplementary ora label-sensitivity
+record changes no official annotation or primary count. No independent or blinded
+adjudication is claimed; an external expert is unavailable and is not a completion
+gate. Preserve this limitation rather than inventing agreement or reopening the
+experiment. The public research-data archives are unchanged. Anonymous access
 to the repository and all eight release assets is verified in
 studies/npm-review-v5-publication-20261130.json; no marker invitation is needed.
 Word conversion remains excluded.

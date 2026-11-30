@@ -5345,7 +5345,7 @@
     "remaining_cases": 0,
     "remaining_quality_cases": 0,
     "remaining_collection_cases": 0,
-    "reporting_status": "local_manuscript_evidence_and_coherence_review_complete"
+    "reporting_status": "local_manuscript_critical_revision_checked"
   },
   "supplementary_debug_family_checkpoint": {
     "status": "debug_duckdb_source_dependence_and_recovery_route_reviewed_all_heads_provenance_held",
@@ -6222,7 +6222,7 @@
     }
   },
   "reporting": {
-    "status": "local_manuscript_evidence_and_coherence_review_complete",
+    "status": "local_manuscript_critical_revision_checked",
     "document": "manuscript/report.md",
     "sections": [
       "evidence-grounded-security-review-of-npm-dependency-updates-an-empirical-comparison-of-an-llm-and-an-open-source-static-analyzer",
@@ -6236,15 +6236,16 @@
       "project-process",
       "conclusion",
       "references",
-      "appendix-a-complete-case-results"
+      "appendix-a-complete-case-results",
+      "appendix-b-risk-checkpoint-definitions"
     ],
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130/validation.json",
-      "sha256": "500479a631dccae3b3b1fdd0d138224c7ab6cbdcff90b33cb7e7f4fc486767e9"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-critical-revision/validation.json",
+      "sha256": "3a58539566d3dc9576bb5fea69b4a59b9304610ba9ef5148b57f08052862bc16"
     },
     "manuscript_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130/report.md",
-      "sha256": "97616b0448350e49421546e4f8a48f0125b95b06b1744bb3d59c5aaafbe331f0"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-critical-revision/report.md",
+      "sha256": "44bb83b4526b17d8b2bb933e4ec8e4a3d5e34854504ab25549f864777b1de55a"
     },
     "source_summary": {
       "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json",
@@ -6255,8 +6256,8 @@
       "sha256": "1174a573ef4dcc64ecbf6c57927c3e39b5eea16607e7d5e144d72983d5f7d79a"
     },
     "prior_reporting_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261124/validation-v11.json",
-      "sha256": "b9c9983a91bdd9b661f727bf1b689da5c707deaf67728743a9fd0ef5760a526f"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130/validation.json",
+      "sha256": "500479a631dccae3b3b1fdd0d138224c7ab6cbdcff90b33cb7e7f4fc486767e9"
     },
     "tables_generated_from_saved_artifacts": true,
     "frozen_experiment_changed": false,
@@ -6286,14 +6287,20 @@
     "baseline_configuration_clarified": true,
     "scoring_audit_integrated": true,
     "local_figure_count": 3,
-    "local_table_count": 8
+    "local_table_count": 9,
+    "interpretation_sensitivity": {
+      "path": "studies/npm-review-v5-interpretation-sensitivity-20261130.json",
+      "sha256": "7044cb6a5f9d29e3c50244125b203d8d90f8ae1ed143c47119160291ce14b07e"
+    },
+    "independent_adjudication_claimed": false,
+    "expert_review_required": false
   },
   "submission_preparation": {
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130/validation.json",
-      "sha256": "4fcb0c8302ee198ec54804bb06187e8ea1e099405a9b0da44e5c013d73844bae"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-critical-revision/validation.json",
+      "sha256": "418e335e883be8d817e8001c0cd0d46025cf5848d6c2d0aac03a97b521ba37e1"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -6361,8 +6368,8 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130/submission-guide.md",
-      "sha256": "7eaaccee5924600394b527a1dd7cf12f2d7cbe589fbb859a6ad21458e1ce92af"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-critical-revision/submission-guide.md",
+      "sha256": "b88964eca1c0db36f2e62c9fc66190d4555c62c2c50a910520231d9d0f3c61d6"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v2.json",
     "marker_access_verified": true,
@@ -6370,12 +6377,12 @@
     "declaration_completed": false,
     "declaration_method": "all_fields_handwritten_on_blank_original_then_scanned",
     "pdf_created_locally": true,
-    "pdf_pages": 33,
+    "pdf_pages": 35,
     "visual_render_qa_scope": "report_pdf_without_handwritten_declaration",
     "submission_format": "PDF",
     "pdf": {
       "path": "manuscript/report.pdf",
-      "sha256": "80d0d24f8ae42ff6e2263c3f58cb13362e4878aa51804ef7766be128ed63c371"
+      "sha256": "7c26d95a653a8cd00b0ead41c7bcc1231ad8e96df6dda49febc34101109cadf5"
     },
     "marker_access_basis": "anonymous_public_repository_and_release_asset_access_verified_20261130",
     "publication": {
