@@ -79,3 +79,18 @@ Historical receipts retain their original commit identifiers as provenance. The
 release manifest records the updated tag target separately from the original one.
 This does not guarantee erasure from GitHub caches, previously known commit URLs,
 or copies held by others.
+
+
+## Prepared supplementary package (not yet published)
+
+The [v3 package record](studies/npm-review-v5-data-release-v3.json) describes a
+locally prepared and extraction-verified standalone archive. It adds GPT-6.2 Sol
+responses and source-linked assessments on the same 21 cases: 42 LLM answers in
+total, with the original 42 GuardDog scans reused. No new independent cases or
+repeated-generation stability evidence are added. Both primary and supplementary
+aggregates reproduce byte-for-byte with `python3 -B REPRODUCE.py` in the extracted
+v3 archive. Thesis and submission files remain excluded.
+
+The public v1/v2 releases remain unchanged and do not contain this supplement.
+The v3 archive has not been uploaded. Use its validation receipt and SHA256SUMS
+before a later release; do not substitute an older thesis-containing private ZIP.

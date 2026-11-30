@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "tag": "research-data-v3",
+  "publication_status": "prepared_locally_not_published",
+  "scope": "research_data_only_with_supplementary_model_comparison",
+  "local_directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-verified",
+  "archive": {
+    "bytes": 91812363,
+    "members": 3788,
+    "name": "npm-update-security-study-research-data-v3.zip",
+    "sha256": "e2f8f69f62c63017fe10c13248daa07c7240f8e810778b133dc783a740edd4a6"
+  },
+  "validation": {
+    "path": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-verified/validation.json",
+    "sha256": "b67c9fdd7325060e4c87c1da247ad1204c486c0e37d4dff933d8ddbede8e0b27"
+  },
+  "historical_releases_unchanged": true,
+  "primary_cases": 21,
+  "supplementary_cases": 21,
+  "new_independent_cases": 0,
+  "llm_answers": 42,
+  "baseline_state_scans": 42,
+  "thesis_included": false,
+  "private_submission_materials_included": false,
+  "assets": [
+    {
+      "name": "npm-update-security-study-research-data-v3.zip",
+      "bytes": 91812363,
+      "sha256": "e2f8f69f62c63017fe10c13248daa07c7240f8e810778b133dc783a740edd4a6"
+    },
+    {
+      "name": "PACKAGE_MANIFEST.json",
+      "bytes": 963655,
+      "sha256": "fe03c12304187bc33911d266252eb9dbe67a773b5d93eead4f2b05fbf75a6dc6"
+    },
+    {
+      "name": "validation.json",
+      "bytes": 871,
+      "sha256": "b67c9fdd7325060e4c87c1da247ad1204c486c0e37d4dff933d8ddbede8e0b27"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 283,
+      "sha256": "2f11c312b86f79d916c92d5c1d4579a247e345de1dcc883a643d6c146cc2a73c"
+    }
+  ],
+  "previous_local_preparation": {
+    "directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3",
+    "archive": {
+      "bytes": 91384325,
+      "members": 3781,
+      "name": "npm-update-security-study-research-data-v3.zip",
+      "sha256": "e74c9036145d536dc5cded7a8cd4008005b8a1cc4db63dc137256faf826c9958"
+    },
+    "validation": {
+      "path": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3/validation.json",
+      "sha256": "feb1c29eec86214543e09206a99016bcfeef4ce16a545bac9368e0e6990f5ec1"
+    }
+  },
+  "recheck": {
+    "path": "studies/npm-review-v5-model-extension-recheck-20261130.json",
+    "sha256": "b68ac4eb85241908c7c17962ab3f9b88c73903eb127fddae96769a43893a908d"
+  }
+}

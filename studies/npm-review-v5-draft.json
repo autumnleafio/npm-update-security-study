@@ -2208,7 +2208,13 @@
     "remaining_cases": 0,
     "remaining_quality_cases": 0,
     "remaining_collection_cases": 0,
-    "reporting_status": "local_manuscript_critical_revision_checked"
+    "reporting_status": "local_manuscript_critical_revision_checked",
+    "supplementary_status": "complete_locally_publication_pending",
+    "remaining_supplementary_work": [
+      "Assess all 21 complete new answers against the unchanged source criteria, including the recorded preliminary discrepancy.",
+      "Compare case-level findings and report limitations before revising the private manuscript.",
+      "Prepare and verify a research-data supplement after assessment; the original public releases are unchanged."
+    ]
   },
   "supplementary_debug_family_checkpoint": {
     "status": "debug_duckdb_source_dependence_and_recovery_route_reviewed_all_heads_provenance_held",
@@ -3096,12 +3102,12 @@
       "appendix-b-risk-checkpoint-definitions"
     ],
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-critical-revision/validation.json",
-      "sha256": "3a58539566d3dc9576bb5fea69b4a59b9304610ba9ef5148b57f08052862bc16"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-model-recheck/validation.json",
+      "sha256": "9e37d45703f3f2e1d46dab52f33edf3692918e9aba22512cfc8cc46b54a40827"
     },
     "manuscript_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-critical-revision/report.md",
-      "sha256": "44bb83b4526b17d8b2bb933e4ec8e4a3d5e34854504ab25549f864777b1de55a"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-model-recheck/report.md",
+      "sha256": "59b755906d542f3c76c23d40adb80bbae3104f33524de08f5444448ffd592fc0"
     },
     "source_summary": {
       "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json",
@@ -3112,8 +3118,8 @@
       "sha256": "1174a573ef4dcc64ecbf6c57927c3e39b5eea16607e7d5e144d72983d5f7d79a"
     },
     "prior_reporting_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130/validation.json",
-      "sha256": "500479a631dccae3b3b1fdd0d138224c7ab6cbdcff90b33cb7e7f4fc486767e9"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-model-extension/validation.json",
+      "sha256": "9e3850b8cc1179e0d735560a66118a6a6fee84a40d5b4ea9d925d97f2e1dab2f"
     },
     "tables_generated_from_saved_artifacts": true,
     "frozen_experiment_changed": false,
@@ -3149,14 +3155,19 @@
       "sha256": "7044cb6a5f9d29e3c50244125b203d8d90f8ae1ed143c47119160291ce14b07e"
     },
     "independent_adjudication_claimed": false,
-    "expert_review_required": false
+    "expert_review_required": false,
+    "supplementary_summary": {
+      "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/summary-v3.json",
+      "sha256": "dfa3db3f4d391db19e6ba9dbabcbbd0a4be219df054a4a18d636d2b858ccb0e5"
+    },
+    "primary_tables_unchanged": true
   },
   "submission_preparation": {
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-critical-revision/validation.json",
-      "sha256": "418e335e883be8d817e8001c0cd0d46025cf5848d6c2d0aac03a97b521ba37e1"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-model-recheck/validation.json",
+      "sha256": "c9b487a5c542217f7ebecff3993ed36e6b88ebc58dfe2f8e014b85a486ccb473"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3244,7 +3255,8 @@
     "publication": {
       "path": "studies/npm-review-v5-publication-20261130.json",
       "sha256": "c8df859a3782df9dffbdd2cdb871eb0dee6a2c072597d9936164b367f0196b29"
-    }
+    },
+    "supplementary_data_publication_pending": true
   },
   "distribution": {
     "scope": "research_data_only",
@@ -3263,5 +3275,9 @@
       "path": "studies/npm-review-v5-publication-20261130.json",
       "sha256": "c8df859a3782df9dffbdd2cdb871eb0dee6a2c072597d9936164b367f0196b29"
     }
+  },
+  "supplementary_model_extension": {
+    "path": "studies/npm-review-v5-model-extension-20261130.json",
+    "sha256": "a5a6429135fc3da8c0e18f9586b2542d254d21ff82e809cfb114722dd051e730"
   }
 }

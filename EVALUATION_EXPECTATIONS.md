@@ -1072,3 +1072,64 @@ These hypothetical assignments leave primary mechanism and context counts
 unchanged. They do not replace annotations, measure inter-rater agreement or
 bound undiscovered errors. All original evidence and the v2 archive remain
 unchanged; this supplementary calculation is recorded separately in the repository.
+
+
+## Supplementary model extension (2026-11-30)
+
+A separately frozen extension evaluates GPT-6.2 Sol on all 21 original cases at
+medium reasoning with the unchanged 16,384-token output allowance. The serialized
+request differs only in model identifier; input, instructions, aliases, source
+scope and frozen criteria are preserved. All exact new-model inputs passed native
+count validation. Original GPT-6.1 Sol results and saved GuardDog scans remain intact.
+The [extension record](studies/npm-review-v5-model-extension-20261130.json) binds
+the plan, protocol and collection contract. One complete answer per case is
+scheduled, with no automatic retry, uncertain-outcome resend or replacement of
+a completed answer. Incomplete outputs are not scored. New answers require new
+source-linked annotations under the same criteria; old LLM judgments are not reused.
+
+Report paired case-level improvements, regressions, omissions and unresolved
+claims. Retain 16 risk and 49 context items, with the previously documented
+47-item context sensitivity separate. The extension is designed after seeing the
+primary results; it is not part of the original prospective experiment. One output
+per model does not separate model differences from generation variation. Provider
+execution date and GPT-6.2's documented internal placement of top-level instructions
+also differ. Neither a weights-only causal effect nor broad cross-family
+generalization is claimed. Monetary execution controls remain outside the thesis.
+
+
+### Supplementary assessment outcome
+
+All 21 new responses are assessed against the unchanged criteria and original
+source. Fixed risk capture remains 14/16, with identical item decisions. Context
+capture is 36/49 (previously defined availability sensitivity 36/47), compared
+with 40/49 (40/47) originally. Four compound context items are now incomplete:
+WA-C2, OVERLAYS-C2, NXE-C1 and NG-C1. The last includes a contradicted description
+of a prefetch link as a stylesheet. A correct form-action branch independently
+satisfies NG-R1. Both models have supported adverse alerts in all seven harmful
+cases; this is separate from complete-mechanism capture.
+
+New response-specific claim groups are 175 supported, one contradicted and one
+unresolved. The deeper is mechanism remains unresolved. These 177 groups are not
+paired observations of the original 240 groups; segmentation and expressed scope
+differ. The extension's per-case determinate support mean is 99.60%, with
+unresolved-label sensitivity 99.01–99.60%, not a confidence interval or proof of
+model improvement. The old ECP/ora wording problems are not repeated, while
+context omissions persist or increase. Extra source-supported concerns are
+recorded in a separate adjudication overlay without changing frozen denominators.
+
+Use the active roster-v2, summary-v3 and recheck pins in the extension status record. All
+packets and scores reconstruct offline; GuardDog annotations and primary results
+are unchanged. One annotation set is internally checked, without independent
+agreement. The private manuscript and data supplement report this as exploratory
+model-version evidence rather than a replacement primary experiment.
+
+
+### Internal comparison recheck
+
+The [paired recheck](studies/npm-review-v5-model-extension-recheck-20261130.json)
+retains all fixed risk/context decisions and the 175/1/0/1 behavioral counts.
+It corrects the is extra mechanism's temporal status to unresolved, matching the
+same uncertainty in the original assessment. New temporal counts are 149
+supported and one unresolved, not 150 supported. Use extension analysis-roster-v2
+and summary-v3; earlier artifacts remain immutable history. This targeted internal
+review does not establish independent annotation reliability.

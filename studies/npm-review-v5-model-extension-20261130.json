@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "purpose": "supplementary_model_extension_status",
+  "model": "gpt-6.2-sol",
+  "status": "complete_locally_publication_pending",
+  "date": "2026-11-30",
+  "plan": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/plan.json",
+    "sha256": "b5ecaaae9fe4e96f91c62852190da36a78831a045d5cf4392380c7b5c79ae7aa"
+  },
+  "protocol": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/protocol.json",
+    "sha256": "347bee73a0ad0febe0d02e3581172e13afb85164d4670ae1a9182412354d4474"
+  },
+  "collection_contract": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/collection-contract.json",
+    "sha256": "c8b150170a06ea0ee869bf4d772210c6827cc003ac75b0f664408109f32aac28"
+  },
+  "fit_validation": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/fit-validation.json",
+    "sha256": "8ca990092940a4e6dbfb3c57affec1afd39f7596cf09c599902ca4951b71ff43"
+  },
+  "cases": 21,
+  "reasoning_effort": "medium",
+  "max_output_tokens": 16384,
+  "original_experiment_unchanged": true,
+  "original_model": "gpt-6.1-sol",
+  "primary_results_already_known": true,
+  "source_prompt_criteria_unchanged": true,
+  "collector_tests_passed": 20,
+  "extension_tests_passed": 14,
+  "new_annotations_complete": 21,
+  "independent_adjudication": false,
+  "response_stability_measured": false,
+  "remaining": [
+    "Publish the separately validated v3 research-data package or deliver its ZIP with submission; the thesis stays private."
+  ],
+  "reproduction": "Extract the verified v3 data ZIP and run python3 -B REPRODUCE.py. For a local checkout use npm_review_extension_analysis.py with explicit --roster analysis-roster-v2.json and its pinned SHA-256 from this record. No API calls or target execution are needed.",
+  "collection_validation": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/collection-validation.json",
+    "sha256": "262f14c792d867f560ab6e1ffaefdef27a05b5637ac2082ba1d14931cfb94b82"
+  },
+  "complete_answers": 21,
+  "generation_requests": 21,
+  "native_count_requests": 21,
+  "retries": 0,
+  "failed_conditions": 0,
+  "scoring_packets_verified": 21,
+  "new_annotations_pending": 0,
+  "preliminary_review": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/preliminary-source-review.json",
+    "sha256": "33f6bd66d64e8fc1e792ee80b89652fe640a7f3e22477612de9b5c5a2a413eaf"
+  },
+  "analysis_roster": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/analysis-roster-v2.json",
+    "sha256": "92cc31388719c1987eeda61016b9dff1bf777f95c3fe08d597df3e304a33d8df"
+  },
+  "summary": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/summary-v3.json",
+    "sha256": "dfa3db3f4d391db19e6ba9dbabcbbd0a4be219df054a4a18d636d2b858ccb0e5"
+  },
+  "annotation_audit": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/annotation-audit.json",
+    "sha256": "ba336898426c09985c021d932724e1b7d535b25d9a998013d1f790ac88261c45"
+  },
+  "checkpoint": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/CHECKPOINT.md",
+    "sha256": "2bf6b8927460d2539c4853c903878c68d660f4c1f4c575b0b38f092d3bf5fc68"
+  },
+  "additional_findings": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/additional-findings-adjudication.json",
+    "sha256": "8cf3f4b5d1a596e5c98ffdeb4835b8394213b86c55acc0314afa71cdcbae2626"
+  },
+  "results": {
+    "risk_capture": [
+      14,
+      16
+    ],
+    "context_coverage": [
+      36,
+      49
+    ],
+    "context_availability_sensitivity": [
+      36,
+      47
+    ],
+    "claim_groups": {
+      "supported": 175,
+      "contradicted": 1,
+      "unsupported": 0,
+      "unresolved": 1
+    },
+    "supported_harmful_case_alerts": [
+      7,
+      7
+    ],
+    "changed_fixed_risk_items": 0,
+    "context_captured_to_missed": 4,
+    "justified_recommendations": 15,
+    "no_action_score": 6,
+    "temporal_counts": {
+      "supported": 149,
+      "contradicted": 0,
+      "unsupported": 0,
+      "unresolved": 1
+    }
+  },
+  "tests_passed": 74,
+  "reporting_validation": {
+    "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-model-recheck/validation.json",
+    "sha256": "9e37d45703f3f2e1d46dab52f33edf3692918e9aba22512cfc8cc46b54a40827"
+  },
+  "data_package_record": {
+    "path": "studies/npm-review-v5-data-release-v3.json",
+    "sha256": "aa461efe8708579592faa35321a2df2c0e16e8541db6ff4a11261688574e2201"
+  },
+  "offline_reconstruction_complete": true,
+  "manuscript_updated": true,
+  "pdf_updated": true,
+  "api_calls_during_assessment": 0,
+  "target_execution": false,
+  "recheck": {
+    "path": "studies/npm-review-v5-model-extension-recheck-20261130.json",
+    "sha256": "b68ac4eb85241908c7c17962ab3f9b88c73903eb127fddae96769a43893a908d"
+  }
+}

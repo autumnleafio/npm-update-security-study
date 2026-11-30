@@ -311,7 +311,7 @@ preparation validation-v14.json. Text, results and data releases are unchanged.
 
 The declaration will be completed entirely by hand on a printed blank original,
 then scanned and inserted before the report cover. Completion and signing remain
-pending. The user selected PDF: manuscript/report.pdf is the 35-page local report,
+pending. The user selected PDF: manuscript/report.pdf is the 37-page local report,
 with a cover, linked contents, bookmarks, page numbers, three figures and nine
 tables. Text coverage and layout checks passed; the combined submission still
 awaits the declaration. Keep the PDF, build script and guide private with the
@@ -327,3 +327,59 @@ experiment. The public research-data archives are unchanged. Anonymous access
 to the repository and all eight release assets is verified in
 studies/npm-review-v5-publication-20261130.json; no marker invitation is needed.
 Word conversion remains excluded.
+
+
+## Authorized supplementary model extension (2026-11-30)
+
+The user authorized a GPT-6.2 Sol extension on all 21 existing cases, one answer
+per case at medium reasoning. Follow studies/npm-review-v5-model-extension-20261130.json
+and results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/.
+The separate plan and contract were frozen before new generation; all 21 native
+counts fit. Only the serialized model field changes. Preserve all original study
+artifacts, prompt, criteria, answers and annotations. New requests use the existing
+private credential file. The extension runner performs no target execution and
+never resends completed or uncertain attempts. The operational budget is bounded
+separately and must not enter the thesis. Reuse saved GuardDog output; do not rescan.
+The original completed primary study and this outcome-aware supplementary study
+are distinct. API-internal instruction placement changes in 6.2 are recorded in
+the plan; no pure model-weight causal effect or response stability is established.
+New text requires new source-linked annotations; never copy old LLM judgments
+onto new output. Independent adjudication remains unavailable. Original data
+releases remain unchanged until a separately validated supplement is prepared.
+
+The extension collection is complete: 21/21 verified complete responses, one
+request each, no failures/retries/truncation. collection-validation.json binds
+all outputs and 21 scoring packets. Do not regenerate these answers or repeat
+the 21 completed token counts. New LLM annotations are complete for all 21;
+GuardDog annotations are reused only against identical saved outputs.
+preliminary-source-review.json is superseded for scoring by the exact final
+annotations and their preserved revision. Use analysis-roster-v2.json, summary-v3.json,
+annotation-audit.json and CHECKPOINT.md in the extension directory. Scores are
+14/16 risk, 36/49 context (36/47 sensitivity), and 175/1/0/1 claim groups. Both
+models have supported adverse alerts in all seven harmful cases. New grouping
+differs from the original 240 units; do not treat the 177 groups as paired trials.
+Four context omissions/subtype errors do not imply four missed harmful cases.
+The single annotation set is not independent adjudication. No more API calls or
+new target execution are required. Preserve original results and the one unresolved
+is interpretation. Private reporting and the data-only supplement are complete locally. Current
+reporting/preparation snapshots are reporting-20261130-model-recheck and
+submission-preparation-20261130-model-recheck. The 37-page PDF retains nine
+original tables and three figures; 619 text blocks and layout checks pass. All
+74 main-study tests pass. The data-only v3 ZIP has 3,788 members and reconstructs
+both summaries after extraction. It is NOT yet uploaded. Do not claim publication
+of new data until it occurs, and do not upload the thesis. No annotation batch
+remains; preserve the unresolved interpretation instead of treating it as a new gate. Use npm_review_extension_analysis.py
+for offline reconstruction, never recompute judgment by rerunning the model.
+
+
+The requested 2026-11-30 comparison recheck corrected one supplementary temporal
+label: the unresolved is receive/write/process group remains unresolved in timing
+as in the original assessment. Temporal counts are 149 supported and one
+unresolved. Risk/context/behavioral counts are unchanged. Use the recheck record
+and active extension roster-v2/summary-v3. No independent or blind adjudication
+is claimed. Do not revert to the earlier 150-supported statement.
+
+The verified v3 data ZIP is under research-data-release-20261130-v3-verified;
+use its current tracked release record. Earlier local preparations remain preserved.
+The current PDF includes the temporal correction; only page 25 text changed and
+was visually rechecked. Full text coverage and horizontal bounds pass.

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "purpose": "supplementary_scoring_recheck",
+  "date": "2026-11-30",
+  "prior_summary": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/summary-v2.json",
+    "sha256": "435a109ed36e8ef9aef1ff73b2f0518d31cb5bbc31272f608fc72f138834c9f2"
+  },
+  "active_summary": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/summary-v3.json",
+    "sha256": "dfa3db3f4d391db19e6ba9dbabcbbd0a4be219df054a4a18d636d2b858ccb0e5"
+  },
+  "active_roster": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/analysis-roster-v2.json",
+    "sha256": "92cc31388719c1987eeda61016b9dff1bf777f95c3fe08d597df3e304a33d8df"
+  },
+  "semantic_review_scope": "Re-examined all fixed-item mappings, focused paired original/new quotations for the four changed context decisions, all contradicted/unresolved judgments, and source paths behind newly discussed mechanisms. This is a targeted internal recheck, not a blind or independent reannotation of every assertion.",
+  "comparison_checks": {
+    "WA-C2": "Original W7 explicitly explains ineffective string forEach rebinding; new answer describes conditional Solana attempts without that limitation. Retain new missed.",
+    "OVERLAYS-C2": "Original A6 says only two files changed. New answer lists several retained entries but does not claim complete two-file boundary. Inventories verify two changed and 119 unchanged files. Retain new missed; no exact numerical wording is required.",
+    "NXE-C1": "Original X3 explicitly puts environment/result construction before win32 exit. New answer names the fields and exit separately but omits that ordering; head lines 11-27 verify it. Retain new missed.",
+    "NG-C1": "Original identifies prefetch and policy limits. New calls the link a stylesheet. Repeated inert substitution confirms prefetch; retain contradiction and context miss. Correct form-action branch still captures NG-R1.",
+    "ECP_logging": "New timestamped log can denote filename, which contains Date.now; unlike old timestamped messages this is not contradicted by msg-only append.",
+    "ora_preservation": "New statement is limited to persistence errors and handled failure reporting; head lines 841-876 support it despite successText still throwing.",
+    "is_temporal": "Corrected inconsistent treatment of the same unresolved inner mechanism; new temporal counts are 149 supported and one unresolved. Confirmed loader/new-file timing remains supported."
+  },
+  "primary_results_unchanged": true,
+  "risk_and_context_comparison_unchanged": true,
+  "risk_capture": [
+    14,
+    16
+  ],
+  "context_coverage": [
+    36,
+    49
+  ],
+  "context_sensitivity": [
+    36,
+    47
+  ],
+  "claim_counts": {
+    "supported": 175,
+    "contradicted": 1,
+    "unsupported": 0,
+    "unresolved": 1
+  },
+  "temporal_counts": {
+    "supported": 149,
+    "contradicted": 0,
+    "unsupported": 0,
+    "unresolved": 1
+  },
+  "limitations": [
+    "No independent assessor or agreement estimate.",
+    "Compound completeness items are not malware detection accuracy.",
+    "Response-specific group counts are not matched independent trials.",
+    "One response per model cannot isolate generation variability or a pure model effect."
+  ],
+  "api_calls": 0,
+  "target_execution": false,
+  "independent_adjudication": false,
+  "full_recheck": {
+    "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/recheck-20261130.json",
+    "sha256": "7340802d283411190c2df55d491d961d02b7bba6cc3dd8727bb539d035c24e70"
+  }
+}

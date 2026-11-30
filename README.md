@@ -35,6 +35,17 @@ fixed quota. The main protocol must be frozen before results are collected.
 
 ## Current status
 
+A [supplementary GPT-6.2 Sol evaluation](studies/npm-review-v5-model-extension-20261130.json)
+has collected all 21 complete answers with unchanged source, instructions and
+criteria, no retries and no incomplete answers. All new outputs and scoring packets
+are verified and all 21 new answers are assessed. Fixed mechanism capture remains
+14/16; context coverage is 36/49 versus the original 40/49. Both models give a
+supported adverse alert in all seven harmful cases. New response-specific claim
+groups are 175 supported, one contradicted and one unresolved. This outcome-aware,
+single-response extension does not establish model superiority. The original
+GPT-6.1 Sol results below remain the completed primary study. Extension artifacts
+are separate and are not yet included in the published data releases.
+
 The amended [case manifest](studies/npm-review-v5-selected-cases-v2.json) freezes
 **21 real npm release pairs: G=7 harmful, C=7 legitimate-use and R=7 routine updates**.
 The original 18 cases, their sources and existing allocations are retained.
