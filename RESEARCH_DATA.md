@@ -94,3 +94,9 @@ v3 archive. Thesis and submission files remain excluded.
 The public v1/v2 releases remain unchanged and do not contain this supplement.
 The v3 archive has not been uploaded. Use its validation receipt and SHA256SUMS
 before a later release; do not substitute an older thesis-containing private ZIP.
+
+
+The active v3 package additionally includes the is static-verification audit and
+append-only amendments for both models. It reproduces current primary summary-v5,
+supplementary summary-v4 and their aligned comparison. Public v2 and earlier local
+v3 preparations retain prior annotations; use the current tracked package hash.

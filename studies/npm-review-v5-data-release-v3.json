@@ -3,16 +3,16 @@
   "tag": "research-data-v3",
   "publication_status": "prepared_locally_not_published",
   "scope": "research_data_only_with_supplementary_model_comparison",
-  "local_directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-verified",
+  "local_directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-is-audit",
   "archive": {
-    "bytes": 91812363,
-    "members": 3788,
+    "bytes": 93586270,
+    "members": 3817,
     "name": "npm-update-security-study-research-data-v3.zip",
-    "sha256": "e2f8f69f62c63017fe10c13248daa07c7240f8e810778b133dc783a740edd4a6"
+    "sha256": "b2d80377c9d5df955fa3b4beee672a547546ff2881879fc047a9638f73b9d0d9"
   },
   "validation": {
-    "path": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-verified/validation.json",
-    "sha256": "b67c9fdd7325060e4c87c1da247ad1204c486c0e37d4dff933d8ddbede8e0b27"
+    "path": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-is-audit/validation.json",
+    "sha256": "85b26681a89ee39a5da1337e63d552f236b0fa52e52e7b0a418c44ecd6274a02"
   },
   "historical_releases_unchanged": true,
   "primary_cases": 21,
@@ -25,23 +25,23 @@
   "assets": [
     {
       "name": "npm-update-security-study-research-data-v3.zip",
-      "bytes": 91812363,
-      "sha256": "e2f8f69f62c63017fe10c13248daa07c7240f8e810778b133dc783a740edd4a6"
+      "sha256": "b2d80377c9d5df955fa3b4beee672a547546ff2881879fc047a9638f73b9d0d9",
+      "bytes": 93586270
     },
     {
       "name": "PACKAGE_MANIFEST.json",
-      "bytes": 963655,
-      "sha256": "fe03c12304187bc33911d266252eb9dbe67a773b5d93eead4f2b05fbf75a6dc6"
+      "sha256": "4703a7e490c50eb7a9091f4604aa60e841158fd6fa2396053ddc2c1badb472cb",
+      "bytes": 970287
     },
     {
       "name": "validation.json",
-      "bytes": 871,
-      "sha256": "b67c9fdd7325060e4c87c1da247ad1204c486c0e37d4dff933d8ddbede8e0b27"
+      "sha256": "85b26681a89ee39a5da1337e63d552f236b0fa52e52e7b0a418c44ecd6274a02",
+      "bytes": 871
     },
     {
       "name": "SHA256SUMS",
-      "bytes": 283,
-      "sha256": "2f11c312b86f79d916c92d5c1d4579a247e345de1dcc883a643d6c146cc2a73c"
+      "sha256": "f4b15e126caf48a57f9452a647d090ad05921a129c21d949c8f6783983b74219",
+      "bytes": 283
     }
   ],
   "previous_local_preparation": {
@@ -60,5 +60,24 @@
   "recheck": {
     "path": "studies/npm-review-v5-model-extension-recheck-20261130.json",
     "sha256": "b68ac4eb85241908c7c17962ab3f9b88c73903eb127fddae96769a43893a908d"
+  },
+  "prior_local_preparations": [
+    {
+      "local_directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-verified",
+      "archive": {
+        "bytes": 91812363,
+        "members": 3788,
+        "name": "npm-update-security-study-research-data-v3.zip",
+        "sha256": "e2f8f69f62c63017fe10c13248daa07c7240f8e810778b133dc783a740edd4a6"
+      },
+      "validation": {
+        "path": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-verified/validation.json",
+        "sha256": "b67c9fdd7325060e4c87c1da247ad1204c486c0e37d4dff933d8ddbede8e0b27"
+      }
+    }
+  ],
+  "is_verification": {
+    "path": "studies/npm-review-v5-is-mechanism-audit-20261130.json",
+    "sha256": "ac2b0aef87453ecbc47104816e81fc3cc2eb9fd26b155bd93e70f03b7a7bb5b9"
   }
 }

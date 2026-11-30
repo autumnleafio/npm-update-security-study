@@ -2178,7 +2178,7 @@
   },
   "current_work": {
     "status": "main_case_assessment_and_analysis_complete",
-    "checkpoint": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md",
+    "checkpoint": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/CHECKPOINT.md",
     "selection_manifest": "studies/npm-review-v5-selected-cases-v2.json",
     "selection_frozen": true,
     "counts": {
@@ -2196,7 +2196,7 @@
     "current_limits": "policies/npm-review-gpt-6.1-sol-limits-20261117.json",
     "input_limit_review": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/validation.json",
     "legitimate_comparison_extension": "studies/npm-review-v5-legitimate-extension.json",
-    "scope": "All 21 saved cases have complete annotations for both methods and verified aggregate results. Two individual mechanism judgments remain explicitly unresolved. Frozen inputs, criteria and outputs are unchanged; case assessment completion is not thesis completion.",
+    "scope": "All 21 original and 21 supplementary saved answers are assessed. The is conditional mechanism is now statically verified for both; one baseline rc-dependent claim remains unresolved. Frozen inputs, criteria and outputs are unchanged.",
     "selection_checkpoint": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md",
     "generation_design": "single_pass_per_case",
     "planned_llm_conditions": 21,
@@ -2211,9 +2211,7 @@
     "reporting_status": "local_manuscript_critical_revision_checked",
     "supplementary_status": "complete_locally_publication_pending",
     "remaining_supplementary_work": [
-      "Assess all 21 complete new answers against the unchanged source criteria, including the recorded preliminary discrepancy.",
-      "Compare case-level findings and report limitations before revising the private manuscript.",
-      "Prepare and verify a research-data supplement after assessment; the original public releases are unchanged."
+      "Publish the verified current v3 data ZIP or supply it with submission; keep thesis private."
     ]
   },
   "supplementary_debug_family_checkpoint": {
@@ -3013,20 +3011,20 @@
       "routine_update": 7
     },
     "checkpoint": {
-      "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md",
-      "sha256": "d465042d591d617026297f3aee164a5b98f66e2e5a9334c3e415bff77451b9fa"
+      "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/CHECKPOINT.md",
+      "sha256": "12ffea4f27f1265081f83a21b110c4588e5fa6418cb60a1b05008ba04d84ea77"
     },
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/validation.json",
-      "sha256": "f017cdc2d979da09603b57c63c3b93c69ea71f3e3ce80e197d768852af80e7b0"
+      "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/validation.json",
+      "sha256": "2481650f3e2b5fc767463231340a5589593a642834406703bfcf9e269e963f8e"
     },
     "analysis_roster": {
-      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v4.json",
-      "sha256": "3391661e26af621875c3de83cd67bae4bcee0609e821ff712dab79d14f183e64"
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v5.json",
+      "sha256": "d251e929643286bcebbfe9c94d6e29ec5065fd9788c60d9332f7d4c166d01c0f"
     },
     "summary": {
-      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json",
-      "sha256": "b4be6e713cb73245230cad5b8706af4e58a9f4076a2f9982b7a5182a1c74e53f"
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v5.json",
+      "sha256": "6919c50ce48d027ff3448dc4280167704f27c1a34bab3fd3756e797ab707fd38"
     },
     "descriptive_alert_presence": {
       "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/descriptive-alert-presence-v1.json",
@@ -3057,7 +3055,7 @@
     ],
     "pending_case_ids": [],
     "unresolved_claim_groups": {
-      "llm-source": 1,
+      "llm-source": 0,
       "guarddog-local-source": 1
     },
     "api_calls": 0,
@@ -3067,12 +3065,12 @@
     "measurement_limitations": [
       "Frozen full-mechanism capture has a floor for concise rule outputs; report supported partial alerts alongside it.",
       "Primary context is 40/49; retrospective input-availability exclusion of NG-T1 and NG-C2 yields 40/47. Compound-item strictness and annotation subjectivity remain.",
-      "One additional LLM mechanism and one baseline dependency-mediated access claim remain unresolved.",
+      "One baseline dependency-mediated access claim remains unresolved; the additional LLM is mechanism is now statically verified.",
       "Single source-grounded annotation set; no independent adjudication or inter-rater agreement."
     ],
     "prior_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/validation-v3.json",
-      "sha256": "45be5f3105777cdf32e1b3fd17bcd83e5e7c1f64be1039c3be1e6d3ea2581b97"
+      "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/validation.json",
+      "sha256": "f017cdc2d979da09603b57c63c3b93c69ea71f3e3ce80e197d768852af80e7b0"
     },
     "scoring_audit": {
       "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/validation.json",
@@ -3081,6 +3079,10 @@
     "post_hoc_sensitivity": {
       "path": "results/npm-review-v5-corpus-20261113/scoring-audit-20261124/sensitivity-summary.json",
       "sha256": "d0f0ce1cf39bfe2ab57b0a455a303d7811469490fcd2473d16a5f29c76c6c909"
+    },
+    "is_verification": {
+      "path": "studies/npm-review-v5-is-mechanism-audit-20261130.json",
+      "sha256": "ac2b0aef87453ecbc47104816e81fc3cc2eb9fd26b155bd93e70f03b7a7bb5b9"
     }
   },
   "reporting": {
@@ -3102,24 +3104,24 @@
       "appendix-b-risk-checkpoint-definitions"
     ],
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-model-recheck/validation.json",
-      "sha256": "9e37d45703f3f2e1d46dab52f33edf3692918e9aba22512cfc8cc46b54a40827"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-is-verification/validation.json",
+      "sha256": "9850ce2110ea769c240114504b4c90ec4509054fc40793eda1cbd2c967954d83"
     },
     "manuscript_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-model-recheck/report.md",
-      "sha256": "59b755906d542f3c76c23d40adb80bbae3104f33524de08f5444448ffd592fc0"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-is-verification/report.md",
+      "sha256": "786a2c31e7accb11953e3b05664b67b31a197af61c61facd23ccd0b98bf65336"
     },
     "source_summary": {
-      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json",
-      "sha256": "b4be6e713cb73245230cad5b8706af4e58a9f4076a2f9982b7a5182a1c74e53f"
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v5.json",
+      "sha256": "6919c50ce48d027ff3448dc4280167704f27c1a34bab3fd3756e797ab707fd38"
     },
     "evidence_bindings": {
       "path": "results/npm-review-v5-corpus-20261113/reporting-20261119/evidence-bindings-v1.json",
       "sha256": "1174a573ef4dcc64ecbf6c57927c3e39b5eea16607e7d5e144d72983d5f7d79a"
     },
     "prior_reporting_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-model-extension/validation.json",
-      "sha256": "9e3850b8cc1179e0d735560a66118a6a6fee84a40d5b4ea9d925d97f2e1dab2f"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-model-recheck/validation.json",
+      "sha256": "9e37d45703f3f2e1d46dab52f33edf3692918e9aba22512cfc8cc46b54a40827"
     },
     "tables_generated_from_saved_artifacts": true,
     "frozen_experiment_changed": false,
@@ -3151,23 +3153,24 @@
     "local_figure_count": 3,
     "local_table_count": 9,
     "interpretation_sensitivity": {
-      "path": "studies/npm-review-v5-interpretation-sensitivity-20261130.json",
-      "sha256": "7044cb6a5f9d29e3c50244125b203d8d90f8ae1ed143c47119160291ce14b07e"
+      "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/ora-sensitivity.json",
+      "sha256": "65ce10452162e42206f00c66a4611dba4c0942bbb1458e736777eab492cff8b4"
     },
     "independent_adjudication_claimed": false,
     "expert_review_required": false,
     "supplementary_summary": {
-      "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/summary-v3.json",
-      "sha256": "dfa3db3f4d391db19e6ba9dbabcbbd0a4be219df054a4a18d636d2b858ccb0e5"
+      "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/summary-v4.json",
+      "sha256": "101ac0a3844e661c94e9a0390884547a0d67c5c2fd8927eafcefd3ae7e954eea"
     },
-    "primary_tables_unchanged": true
+    "primary_tables_unchanged": false,
+    "is_verification_integrated": true
   },
   "submission_preparation": {
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-model-recheck/validation.json",
-      "sha256": "c9b487a5c542217f7ebecff3993ed36e6b88ebc58dfe2f8e014b85a486ccb473"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-is-verification/validation.json",
+      "sha256": "749726c02baa74d4782e4cc99078477d1d41a17979398936b3b23fae32677211"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3235,8 +3238,8 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-critical-revision/submission-guide.md",
-      "sha256": "b88964eca1c0db36f2e62c9fc66190d4555c62c2c50a910520231d9d0f3c61d6"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-is-verification/submission-guide.md",
+      "sha256": "a5bac20fdb8bd9d5718e8ec7c4e1dcf3aee2d17cb45f062f58806754e37feda6"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v2.json",
     "marker_access_verified": true,
@@ -3244,12 +3247,12 @@
     "declaration_completed": false,
     "declaration_method": "all_fields_handwritten_on_blank_original_then_scanned",
     "pdf_created_locally": true,
-    "pdf_pages": 35,
+    "pdf_pages": 37,
     "visual_render_qa_scope": "report_pdf_without_handwritten_declaration",
     "submission_format": "PDF",
     "pdf": {
       "path": "manuscript/report.pdf",
-      "sha256": "7c26d95a653a8cd00b0ead41c7bcc1231ad8e96df6dda49febc34101109cadf5"
+      "sha256": "0bbac7c48d14f6c976c75acac8d831daceb05405e597a5a362d201ef49f6f6f7"
     },
     "marker_access_basis": "anonymous_public_repository_and_release_asset_access_verified_20261130",
     "publication": {
@@ -3278,6 +3281,10 @@
   },
   "supplementary_model_extension": {
     "path": "studies/npm-review-v5-model-extension-20261130.json",
-    "sha256": "a5a6429135fc3da8c0e18f9586b2542d254d21ff82e809cfb114722dd051e730"
+    "sha256": "de09fb3a55904c7f7dd59651bfd57310d06a8ed2a9a983a206ba20f4f810b37b"
+  },
+  "is_mechanism_verification": {
+    "path": "studies/npm-review-v5-is-mechanism-audit-20261130.json",
+    "sha256": "ac2b0aef87453ecbc47104816e81fc3cc2eb9fd26b155bd93e70f03b7a7bb5b9"
   }
 }

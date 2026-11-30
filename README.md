@@ -41,7 +41,8 @@ criteria, no retries and no incomplete answers. All new outputs and scoring pack
 are verified and all 21 new answers are assessed. Fixed mechanism capture remains
 14/16; context coverage is 36/49 versus the original 40/49. Both models give a
 supported adverse alert in all seven harmful cases. New response-specific claim
-groups are 175 supported, one contradicted and one unresolved. This outcome-aware,
+groups are 176 supported, one contradicted and none unresolved after the shared
+[is source verification](studies/npm-review-v5-is-mechanism-audit-20261130.json). This outcome-aware,
 single-response extension does not establish model superiority. The original
 GPT-6.1 Sol results below remain the completed primary study. Extension artifacts
 are separate and are not yet included in the published data releases.
@@ -111,8 +112,9 @@ route labels and qualifications in the final protocol and case-level reporting.
 (42 state scans) are complete and verified under the frozen protocol. The completed
 first case was preserved unchanged. **All 21 cases now have complete source-grounded
 annotations for both methods and verified aggregate results; no cases remain pending.**
-Two individual mechanism judgments remain explicitly unresolved. See the
-[current assessment and audit](results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md), the
+One baseline dependency-mediated judgment remains unresolved; the additional is
+mechanism is now statically verified for both LLM configurations. See the
+[current assessment and audit](results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/CHECKPOINT.md), the
 [collection checkpoint](results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md)
 and [frozen protocol](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
 Financial analysis remains outside the thesis.
@@ -280,19 +282,17 @@ API key. Criteria and baseline results are not mounted into that container.
 All 21 cases now have one complete LLM answer and complete baseline base/head
 outputs. Each case passed collection verification, scoring-packet reconstruction
 and inclusion in the complete 21-case roster. All 21 cases (G=7, C=7, R=7) are now
-assessed for both methods. The active analysis-roster-v4/summary-v4 reconstruct all
-packets and recompute scores with two temporal revisions and one claim-support
-correction. LLM claim groups now number 237 supported, 2 contradicted and 1
-unresolved; prior aggregates remain available. Original
+assessed for both methods. The active analysis-roster-v5/summary-v5 reconstruct all
+packets, retaining earlier corrections and the new is mechanism verification.
+LLM claim groups now number 238 supported, 2 contradicted and none unresolved; prior aggregates remain available. Original
 outputs and frozen criteria are unchanged. The LLM fully captures 14/16 shared
 mechanism checkpoints; GuardDog fully captures 0/16 but provides supported adverse
 alerts in four of seven harmful cases. These are different measures: zero full
 mechanism capture does not mean no useful warning or zero case detection. LLM
 context coverage is 40/49. A separately labelled post-hoc input-availability
 analysis excludes two items requiring unsupplied verification and gives 40/47.
-This does not replace the primary measure or remove compound-item limitations. One LLM and
-one baseline claim group remain unresolved. The
-[current assessment and audit](results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md)
+This does not replace the primary measure or remove compound-item limitations. One baseline claim group remains unresolved. The
+[current assessment and audit](results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/CHECKPOINT.md)
 records all counts, source-conflicting claims, uncertainty and sampling limits.
 The research design, scoring criteria and evidence map remain in
 [EVALUATION_EXPECTATIONS.md](EVALUATION_EXPECTATIONS.md). No case collection or
@@ -304,7 +304,8 @@ annotation batch remains. Do not regenerate completed conditions.
 including all 42 selected source archives, the 338 candidate dispositions, frozen
 conditions, saved outputs, annotations and the offline reconstruction procedure.
 The thesis, submission guide and their snapshots are excluded from that release.
-Original experimental artifacts and unresolved judgments are retained unchanged.
+Original experimental artifacts and earlier annotations are preserved; corrected
+judgments are recorded in append-only revisions.
 
 The [notice supplement](notices/README.md) preserves original declarations and
 includes separately labelled ISC/Unlicense reference texts. Missing package-specific

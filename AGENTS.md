@@ -377,9 +377,36 @@ label: the unresolved is receive/write/process group remains unresolved in timin
 as in the original assessment. Temporal counts are 149 supported and one
 unresolved. Risk/context/behavioral counts are unchanged. Use the recheck record
 and active extension roster-v2/summary-v3. No independent or blind adjudication
-is claimed. Do not revert to the earlier 150-supported statement.
+is claimed. This was the earlier recheck state; the later static verification below supersedes it.
 
 The verified v3 data ZIP is under research-data-release-20261130-v3-verified;
 use its current tracked release record. Earlier local preparations remain preserved.
 The current PDF includes the temporal correction; only page 25 text changed and
 was visually rechecked. Full text coverage and horizontal bounds pass.
+
+
+## Current is verification and scoring amendment (2026-11-30)
+
+The user authorized additional static analysis of is. This supersedes the earlier
+instruction to retain its unresolved interpretation. is-mechanism-audit-20261130
+now binds the inert AST/literal decoding, 89 encoder/decoder checks and manually
+reviewed message/JSON.data/base64/outputFile/returned-path/spawn chain. The specimen
+was not executed. It supports conditional capability, not successful effects or
+whole-program reachability on an arbitrary host. No new API calls are needed.
+
+Current primary roster/summary are main-scoring-20261118/analysis-roster-v5.json
+and summary-v5.json: 238/2/0/0 claims and 185 supported temporal groups. Current
+supplementary roster/summary are analysis-roster-v3.json and summary-v4.json:
+176/1/0/0 claims and 150 supported temporal groups. The extension's frozen parent
+remains historical primary summary-v4; use the is audit's comparison.json and
+reproduce.py for the aligned current comparison. Both model groups were revised,
+not just one. Risk/context, responses, grouping and GuardDog remain unchanged.
+The baseline rc-related judgment remains unresolved. Preserve every older revision.
+
+Current reporting/preparation snapshots are reporting-20261130-is-verification
+and submission-preparation-20261130-is-verification. The local PDF is 37 pages,
+620 checked text blocks, nine tables and three figures; all 63 appendix rows match
+the current primary summary. The current data-only v3 ZIP is under
+research-data-release-20261130-v3-is-audit, with 3,817 members and both amended
+analyses reproduced after extraction. It remains unpublished. The older public v2
+predates these changes. Keep the thesis private. All 74 main-study tests pass.

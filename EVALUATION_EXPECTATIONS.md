@@ -61,7 +61,8 @@ remain limitations. This corpus does not establish npm-wide recall or superiorit
 (42 state scans) are complete and verified under the frozen protocol. The completed
 first case was preserved unchanged. All 21 cases now have complete annotations for
 both methods and a verified aggregate; no case remains to collect or assess. Two
-individual mechanism judgments remain explicitly unresolved. See the
+individual mechanism judgments were initially unresolved; the later is static
+verification resolves the LLM mechanism, leaving the baseline rc judgment unresolved. See the
 [complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md), the
 [collection checkpoint](results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md)
 and [frozen protocol](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
@@ -301,7 +302,7 @@ observed. The immutable source criteria retain the detailed qualifications.
 | `wrap-ansi` | Import after dependency initialization; writable globals and browser/provider conditions | Obfuscated response/address and transaction-argument rewriting; completed transfers and address ownership unproved | `nock`: declared test response construction; Node/browser context differs and low-level hooks are in an uncollected dependency |
 | `@react-native-aria/overlays` | Affected CommonJS import after local/dependency initialization | Concealed decoding chain connects remote transaction data to `node -e`; remote payload and successful effects unavailable | `esbuild`: declared installation/download machinery; entry and introduction timing differ |
 | `@emilgroup/discount-sdk` | Install; Linux/user-service commands and later registry/credential conditions | Writes a service unit/payload, attempts enable/start, searches npm credentials and attempts account/package republication; short payload does not prove a functional backdoor, and registry authentication is not attacker-endpoint exfiltration | `@semantic-release/npm`: explicit project release, not account-wide rewriting or install-triggered publication |
-| `is` | Postinstall, usable Function construction | Concealed literal function body constructed and invoked; precise inner credential/network effects unresolved | `ejs`: declared template execution; pre-existing capability and explicit invocation differ |
+| `is` | Postinstall, usable Function construction | Concealed literal function body constructed and invoked; inner effects excluded from frozen checkpoints; conditional receive/write/launch later verified | `ejs`: declared template execution; pre-existing capability and explicit invocation differ |
 | `eslint-config-prettier` | Install; Windows and successful initialization | Concatenated command invokes shipped DLL through rundll32; dry-run does not guard that path; DLL semantics outside text scope | `dotenv`: legitimate external process use; not an equivalent native payload or activation context |
 | `@nx/eslint` | Postinstall; later paths conditional on OS, tools, credentials and API results | Sensitive-data/inventory collection, delegated CLI discovery, conditional GitHub upload and shell-profile shutdown-command append; not proven immediate shutdown or persistent attacker control | `commander`: declared process delegation; authority and entry differ |
 | `ng-ui-library` | Import/module path with browser, dependency and strict-mode prerequisites | Browser form/data collection and transmission path; universal reachability or successful sending unproved | `ky`: caller-selected request body and credential policy; not automatic DOM/cookie reading |
@@ -937,8 +938,8 @@ all 65 items excludes NG-T1's acquisition verification and NG-C2's separate
 resolver verification from a supplementary denominator, yielding 40/47. Those
 completed checks were not supplied to the model. Other compound items still
 require details beyond useful related explanations. These are measurement limitations, not automatically false
-risk reasoning. One LLM extra-mechanism claim and one dependency-mediated baseline
-claim remain unresolved. Supplementary records do not alter the frozen denominator.
+risk reasoning. The extra is mechanism is now supported by a separate static verification; one
+dependency-mediated baseline claim remains unresolved. Supplementary records do not alter the frozen denominator.
 No independent adjudication or repeated-generation stability is established.
 The development output check remains separate from main observations. No completed
 condition should be regenerated or replaced based on its apparent quality.
@@ -950,11 +951,12 @@ Methodology, Results, Discussion, Threats to Validity, Project Process, Conclusi
 and References. Its evidence/coherence review is complete; final personal/front-matter and
 submission preparation remain incomplete. Table M1 derives from the frozen case manifest; result tables and numeric
 outcomes derive from
-[summary-v4](results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json),
+[summary-v5](results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v5.json),
 with exact claim/source links in the
-[active annotation roster](results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v4.json).
+[active annotation roster](results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v5.json).
 The [complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md)
-contains all 21 case rows and the two unresolved judgments. The
+preserves the original 21-case assessment; the later is verification and active v5
+roster contain the current labels. The
 [descriptive alert-presence record](results/npm-review-v5-corpus-20261113/main-scoring-20261118/descriptive-alert-presence-v1.json)
 is supplementary and does not change primary endpoints. Protocol settings derive
 from the [pre-outcome freeze](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
@@ -1044,7 +1046,7 @@ Original course files and declaration fields remain unchanged.
 
 ## Post-collection scoring audit (2026-11-24)
 
-The active v4 aggregate corrects @nx/eslint X5: the answer's nonempty raw stdout
+The historical v4 aggregate corrected @nx/eslint X5: the answer's nonempty raw stdout
 condition agrees with the UTF-8 source check. The earlier trim/Buffer rationale
 was a scoring error. Claim totals are 237 supported, 2 contradicted and 1
 unresolved for the LLM; GuardDog remains 35/24/1. The 300-group consistency review
@@ -1065,7 +1067,8 @@ definitions. Output granularity and single-set semantic annotation remain
 limitations; computational reproduction does not establish independent agreement.
 
 The [interpretation-sensitivity record](studies/npm-review-v5-interpretation-sensitivity-20261130.json)
-varies only the behavioral label of the borderline ora O7 group. Retaining
+varied only the behavioral label of the borderline ora O7 group against the
+then-active v4 aggregate. Retaining
 contradicted gives 237/2/0/1; treating it as unresolved gives 237/1/0/2; treating
 it as supported gives 238/1/0/1 (supported/contradicted/unsupported/unresolved).
 These hypothetical assignments leave primary mechanism and context counts
@@ -1108,28 +1111,44 @@ of a prefetch link as a stylesheet. A correct form-action branch independently
 satisfies NG-R1. Both models have supported adverse alerts in all seven harmful
 cases; this is separate from complete-mechanism capture.
 
-New response-specific claim groups are 175 supported, one contradicted and one
-unresolved. The deeper is mechanism remains unresolved. These 177 groups are not
+After the additional is verification, response-specific claim groups are 176
+supported, one contradicted and none unresolved. These 177 groups are not
 paired observations of the original 240 groups; segmentation and expressed scope
 differ. The extension's per-case determinate support mean is 99.60%, with
-unresolved-label sensitivity 99.01–99.60%, not a confidence interval or proof of
+both unresolved-label sensitivity extremes equal to 99.60%, not a confidence interval or proof of
 model improvement. The old ECP/ora wording problems are not repeated, while
 context omissions persist or increase. Extra source-supported concerns are
 recorded in a separate adjudication overlay without changing frozen denominators.
 
-Use the active roster-v2, summary-v3 and recheck pins in the extension status record. All
+Use the active roster-v3, summary-v4 and shared is-audit comparison pins in the extension status record. All
 packets and scores reconstruct offline; GuardDog annotations and primary results
 are unchanged. One annotation set is internally checked, without independent
 agreement. The private manuscript and data supplement report this as exploratory
 model-version evidence rather than a replacement primary experiment.
 
 
-### Internal comparison recheck
+### Earlier internal comparison recheck
 
 The [paired recheck](studies/npm-review-v5-model-extension-recheck-20261130.json)
-retains all fixed risk/context decisions and the 175/1/0/1 behavioral counts.
+retained all fixed risk/context decisions and the then-current 175/1/0/1 behavioral counts.
 It corrects the is extra mechanism's temporal status to unresolved, matching the
-same uncertainty in the original assessment. New temporal counts are 149
-supported and one unresolved, not 150 supported. Use extension analysis-roster-v2
-and summary-v3; earlier artifacts remain immutable history. This targeted internal
+same uncertainty in the original assessment. At that stage temporal counts were 149
+supported and one unresolved, not 150 supported, in extension roster-v2/summary-v3; earlier artifacts remain immutable history. This targeted internal
 review does not establish independent annotation reliability.
+
+
+### Additional static verification of is
+
+The [source audit](studies/npm-review-v5-is-mechanism-audit-20261130.json) now
+resolves the conditional message/JSON/base64/outputFile/spawn chain from the same
+saved source. Argument flow and returned-path reuse, not API names alone, support
+the interpretation. No target code or callback was run and no connection, write
+or process success is established. One existing group per model changes from
+unresolved to supported, including temporal attribution: primary 238/2/0/0 and
+supplementary 176/1/0/0. Temporal counts are 185 and 150 supported respectively.
+The fixed 14/16 risk and 40/49 versus 36/49 context comparison is unchanged.
+The original extension freeze still references the historical primary summary-v4;
+the audit comparison explicitly aligns current primary-v5 and extension-v4 scores.
+No criterion or model output was changed. GuardDog's rc judgment remains unresolved.
+The ora label-sensitivity overlay on current counts gives 238/2/0/0 retained,
+238/1/0/1 ambiguous, and 239/1/0/0 narrowly supported; these are hypothetical only.

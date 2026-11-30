@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "purpose": "shared_is_mechanism_scoring_amendment",
+  "date": "2026-11-30",
+  "status": "source_scoring_reporting_and_package_verified",
+  "bindings": {
+    "evidence_manifest": {
+      "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/manifest.json",
+      "sha256": "eaa3897fa5bcc30dee45df26d441af5e4000dd89d8ed01e561dd3e7cc264e742"
+    },
+    "previous_primary_summary": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v4.json",
+      "sha256": "b4be6e713cb73245230cad5b8706af4e58a9f4076a2f9982b7a5182a1c74e53f"
+    },
+    "previous_supplementary_summary": {
+      "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/summary-v3.json",
+      "sha256": "dfa3db3f4d391db19e6ba9dbabcbbd0a4be219df054a4a18d636d2b858ccb0e5"
+    },
+    "primary_revision": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/case-1db9f08af579d5ec0e411a04/revision-0001/revision.json",
+      "sha256": "6f0eb1f3eaa8dc3fc6dc1f30ba82ef35994f148334e3b212c507c50ffa6d2b90"
+    },
+    "primary_roster": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v5.json",
+      "sha256": "d251e929643286bcebbfe9c94d6e29ec5065fd9788c60d9332f7d4c166d01c0f"
+    },
+    "primary_summary": {
+      "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v5.json",
+      "sha256": "6919c50ce48d027ff3448dc4280167704f27c1a34bab3fd3756e797ab707fd38"
+    },
+    "supplementary_revision": {
+      "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/scoring/case-1db9f08af579d5ec0e411a04/revision-0002/revision.json",
+      "sha256": "26945f5c5987bc71a93621c12acf151b7af2a24070a1194f6f9a65b62e90fa98"
+    },
+    "supplementary_roster": {
+      "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/analysis-roster-v3.json",
+      "sha256": "7ba0bb45c5e68d2fd16c98136fd838cf758daaa096e10555a8d4cd2291be00a3"
+    },
+    "supplementary_summary": {
+      "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/summary-v4.json",
+      "sha256": "101ac0a3844e661c94e9a0390884547a0d67c5c2fd8927eafcefd3ae7e954eea"
+    }
+  },
+  "comparison": {
+    "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/comparison.json",
+    "sha256": "e18396de6e90053a2c116306b99396511923f972c2b77fc2dde137453ccee310"
+  },
+  "static_verification": {
+    "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/verification.json",
+    "sha256": "54048fc7e2017b5e325b1a4100ba6cb13d90582789720fe056f813a1af48e858"
+  },
+  "checkpoint": {
+    "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/CHECKPOINT.md",
+    "sha256": "12ffea4f27f1265081f83a21b110c4588e5fa6418cb60a1b05008ba04d84ea77"
+  },
+  "reproduction_script": {
+    "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/reproduce.py",
+    "sha256": "86845d6d4f65a2514f1de300a1dc3fed6b0af95992d93ad50799d8943eb84093"
+  },
+  "ora_sensitivity": {
+    "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/ora-sensitivity.json",
+    "sha256": "65ce10452162e42206f00c66a4611dba4c0942bbb1458e736777eab492cff8b4"
+  },
+  "claim_counts": {
+    "gpt-6.1-sol": [
+      238,
+      2,
+      0,
+      0
+    ],
+    "gpt-6.2-sol": [
+      176,
+      1,
+      0,
+      0
+    ]
+  },
+  "temporal_supported": {
+    "gpt-6.1-sol": 185,
+    "gpt-6.2-sol": 150
+  },
+  "risk_context_decisions_unchanged": true,
+  "guarddog_unchanged": true,
+  "target_execution": false,
+  "api_calls": 0,
+  "independent_adjudication": false,
+  "successful_external_effects_observed": false,
+  "validation": {
+    "path": "results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/validation.json",
+    "sha256": "2481650f3e2b5fc767463231340a5589593a642834406703bfcf9e269e963f8e"
+  },
+  "reporting_validation": {
+    "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-is-verification/validation.json",
+    "sha256": "9850ce2110ea769c240114504b4c90ec4509054fc40793eda1cbd2c967954d83"
+  },
+  "prepared_data_validation": {
+    "path": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-is-audit/validation.json",
+    "sha256": "85b26681a89ee39a5da1337e63d552f236b0fa52e52e7b0a418c44ecd6274a02"
+  },
+  "tests_passed": 74,
+  "appendix_rows_checked": 63,
+  "decoder_roundtrips": 89,
+  "pdf_pages": 37
+}
