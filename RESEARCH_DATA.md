@@ -7,8 +7,11 @@ contain manuscript copies and must not be uploaded.
 ## Download and scope
 
 Download the [research-data-v2 GitHub Release](https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v2).
-The repository remains private; readers need repository access to download it.
-A release upload is not a change to public visibility or an academic submission.
+The repository and both research-data releases are public as of 30 November 2026.
+No GitHub account or invitation is needed to access the code or download the data.
+The thesis and submission materials remain local and are not published.
+Anonymous access was verified for the repository and all eight release assets;
+see [the publication record](studies/npm-review-v5-publication-20261130.json).
 
 The release assets are:
 

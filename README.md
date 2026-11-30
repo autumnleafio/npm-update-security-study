@@ -4,6 +4,11 @@ Research workspace for evidence-grounded security review of real npm version
 updates. Compare source-based LLM findings with GuardDog's independent local
 source analysis, and evaluate the support and temporal accuracy of explanations.
 
+The code and research data are publicly accessible. Download the verified
+[research-data-v2 release](https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v2)
+and follow [RESEARCH_DATA.md](RESEARCH_DATA.md) for offline reproduction.
+The thesis and submission materials are not included.
+
 ## Source acquisition catalog
 
 The [selected package source catalog](studies/npm-review-v5-source-catalog.md)

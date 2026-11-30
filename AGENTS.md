@@ -216,7 +216,9 @@ Keep manuscript/ and all reporting/submission draft snapshots local and ignored.
 Do not upload the earlier private evidence ZIP revisions: they contain the thesis.
 Use the separate research-data release described in RESEARCH_DATA.md. Preserve
 original research bytes, provenance, scoring revisions and notice limitations.
-Do not change repository visibility. Removing files from the current tree does
+The user authorized public visibility on 2026-11-30; the repository and both
+data releases are now public. Keep thesis/submission files local and ignored.
+Removing files from the current tree does
 not remove earlier Git history; never claim complete historical removal without
 checking it. On 2026-11-23 the scoped history cleanup was completed with explicit
 user authorization: seven commits were rewritten to remove manuscript/, with main and the
@@ -313,6 +315,10 @@ pending. The user selected PDF: manuscript/report.pdf is the 33-page local repor
 with a cover, linked contents, bookmarks, page numbers, three figures and eight
 tables. Text coverage and layout checks passed; the combined submission still
 awaits the declaration. Keep the PDF, build script and guide private with the
-manuscript. The current guide and validation are submission-preparation-20261125/
-submission-guide.md and validation.json. The Markdown body and research results
-are unchanged. Word conversion remains excluded.
+manuscript. The current guide and validation are submission-preparation-20261130/
+submission-guide.md and validation.json. The manuscript snapshot and validation
+are reporting-20261130/report.md and validation.json. Two access paragraphs now
+describe the public release; research results are unchanged. Anonymous access
+to the repository and all eight release assets is verified in
+studies/npm-review-v5-publication-20261130.json; no marker invitation is needed.
+Word conversion remains excluded.
