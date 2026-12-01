@@ -2,7 +2,7 @@
   "schema_version": 1,
   "purpose": "supplementary_model_extension_status",
   "model": "gpt-6.2-sol",
-  "status": "complete_locally_publication_pending",
+  "status": "complete_published",
   "date": "2026-11-30",
   "plan": {
     "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/plan.json",
@@ -32,9 +32,7 @@
   "new_annotations_complete": 21,
   "independent_adjudication": false,
   "response_stability_measured": false,
-  "remaining": [
-    "Publish the separately validated v3 research-data package or deliver its ZIP with submission; the thesis stays private."
-  ],
+  "remaining": [],
   "reproduction": "Run python3 -B REPRODUCE.py from the active data ZIP, or is-mechanism-audit-20261130/reproduce.py from a complete checkout. Its comparison aligns the current primary-v5 and supplementary-v4 aggregates while retaining the frozen historical parent.",
   "collection_validation": {
     "path": "results/npm-review-v5-corpus-20261113/model-extension-20261130-gpt-6.2-sol/collection-validation.json",
@@ -112,7 +110,7 @@
   },
   "data_package_record": {
     "path": "studies/npm-review-v5-data-release-v3.json",
-    "sha256": "f708d06e6c3a1fa2fce88391da0749d4a634587d40f9622555374a161b5fbda2"
+    "sha256": "6b9aeecd971dd027a92fb4c26bd659bbb9e5046d88faf8335c1cc95f0f371d1f"
   },
   "offline_reconstruction_complete": true,
   "manuscript_updated": true,
@@ -134,5 +132,9 @@
   "is_verification": {
     "path": "studies/npm-review-v5-is-mechanism-audit-20261130.json",
     "sha256": "ac2b0aef87453ecbc47104816e81fc3cc2eb9fd26b155bd93e70f03b7a7bb5b9"
+  },
+  "publication": {
+    "path": "studies/npm-review-v5-publication-20261201.json",
+    "sha256": "d63e88730d51b63e5b9368045809357491068cb040b4a324b4aef8b8061923b1"
   }
 }

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-01",
+  "verified_at_utc": "2026-12-01T00:53:05.932296+00:00",
+  "tag": "research-data-v3",
+  "release_id": 464130757,
+  "url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v3",
+  "published_at": "2026-12-01T00:52:20Z",
+  "target_commit": "3f4d4fc14aed3f70a5ca0466165583b7fa4b074c",
+  "anonymous_access_verified": true,
+  "assets": [
+    {
+      "name": "npm-update-security-study-research-data-v3.zip",
+      "url": "https://github.com/autumnleafio/npm-update-security-study/releases/download/research-data-v3/npm-update-security-study-research-data-v3.zip",
+      "asset_id": 815134119,
+      "bytes": 93586270,
+      "sha256": "b2d80377c9d5df955fa3b4beee672a547546ff2881879fc047a9638f73b9d0d9",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "PACKAGE_MANIFEST.json",
+      "url": "https://github.com/autumnleafio/npm-update-security-study/releases/download/research-data-v3/PACKAGE_MANIFEST.json",
+      "asset_id": 815134144,
+      "bytes": 970287,
+      "sha256": "4703a7e490c50eb7a9091f4604aa60e841158fd6fa2396053ddc2c1badb472cb",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "validation.json",
+      "url": "https://github.com/autumnleafio/npm-update-security-study/releases/download/research-data-v3/validation.json",
+      "asset_id": 815134137,
+      "bytes": 871,
+      "sha256": "85b26681a89ee39a5da1337e63d552f236b0fa52e52e7b0a418c44ecd6274a02",
+      "anonymous_download_verified": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "url": "https://github.com/autumnleafio/npm-update-security-study/releases/download/research-data-v3/SHA256SUMS",
+      "asset_id": 815134138,
+      "bytes": 283,
+      "sha256": "f4b15e126caf48a57f9452a647d090ad05921a129c21d949c8f6783983b74219",
+      "anonymous_download_verified": true
+    }
+  ],
+  "historical_releases": [
+    {
+      "tag": "research-data-v1",
+      "release_id": 450873532,
+      "published_at": "2026-11-19T04:19:42Z",
+      "assets": [
+        {
+          "name": "npm-update-security-study-research-data-v1.zip",
+          "id": 766190868,
+          "digest": "sha256:7d38896b35d7464b0650840ae6417b1cb636ad77a19f7a0f9a46f9f532ab94c0",
+          "bytes": 82712156
+        },
+        {
+          "name": "PACKAGE_MANIFEST.json",
+          "id": 766190871,
+          "digest": "sha256:686771a17e48dc6130c114781e6f82863da9b2cf2a3f904ab122ae8f1a8a530a",
+          "bytes": 886746
+        },
+        {
+          "name": "SHA256SUMS",
+          "id": 766190869,
+          "digest": "sha256:532936e1509e67055265d752dd43f43f61ee0684a34ddf5448ad9bf9304df8c3",
+          "bytes": 283
+        },
+        {
+          "name": "validation.json",
+          "id": 766190874,
+          "digest": "sha256:87d6b1639839a930faae38d65950f05ee71ec4900062d42cd22d17b9d325888e",
+          "bytes": 1969
+        }
+      ]
+    },
+    {
+      "tag": "research-data-v2",
+      "release_id": 456196638,
+      "published_at": "2026-11-24T01:25:37Z",
+      "assets": [
+        {
+          "name": "npm-update-security-study-research-data-v2.zip",
+          "id": 785231672,
+          "digest": "sha256:4013b6955e2f2221bc45f9c8a9251dcc0eb34df19adbb7e3be7ff380081ba0ee",
+          "bytes": 82836942
+        },
+        {
+          "name": "PACKAGE_MANIFEST.json",
+          "id": 785231671,
+          "digest": "sha256:3cbfa664e1d823dc87834cfb7fa418cdf99da6544f6e8266f17335b31c49c243",
+          "bytes": 884670
+        },
+        {
+          "name": "SHA256SUMS",
+          "id": 785231669,
+          "digest": "sha256:8fd3157fc8bb7e76ecadc60a2643c8c46a5f3ae99271b12158daf0d81d64977c",
+          "bytes": 283
+        },
+        {
+          "name": "validation.json",
+          "id": 785231674,
+          "digest": "sha256:62e74e8e5a8ab22c729a5ea133239b45e615c748736bd16a60661e9741a641e8",
+          "bytes": 743
+        }
+      ]
+    }
+  ],
+  "thesis_uploaded": false,
+  "api_model_calls": 0,
+  "target_execution": false
+}

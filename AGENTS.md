@@ -410,3 +410,17 @@ the current primary summary. The current data-only v3 ZIP is under
 research-data-release-20261130-v3-is-audit, with 3,817 members and both amended
 analyses reproduced after extraction. It remains unpublished. The older public v2
 predates these changes. Keep the thesis private. All 74 main-study tests pass.
+
+
+## Research-data v3 publication (2026-12-01)
+
+The user authorized publication of the prepared v3 package. All four assets are
+now public under research-data-v3, pinned to commit
+3f4d4fc14aed3f70a5ca0466165583b7fa4b074c. Anonymous downloads of every asset
+match the recorded sizes and SHA-256 hashes; use
+studies/npm-review-v5-publication-20261201.json and the current v3 release record.
+This supersedes earlier publication-pending status. Public v1/v2 and the verified
+v3 package bytes are unchanged. Preparation-time receipts inside the package
+remain historical and are not rewritten. Thesis and submission files remain
+local and ignored. No new model calls, target execution or research scoring
+changes occurred.

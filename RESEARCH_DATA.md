@@ -1,31 +1,31 @@
 # Research data and reproduction
 
-The thesis and submission guide are local documents, excluded from new Git
-commits and this research-data release. Earlier local evidence ZIP revisions
-contain manuscript copies and must not be uploaded.
+The thesis and submission guide are local documents, excluded from Git commits
+and research-data releases. Earlier private evidence ZIP revisions contain the
+thesis and must not be uploaded.
 
 ## Download and scope
 
-Download the [research-data-v2 GitHub Release](https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v2).
-The repository and both research-data releases are public as of 30 November 2026.
-No GitHub account or invitation is needed to access the code or download the data.
-The thesis and submission materials remain local and are not published.
-Anonymous access was verified for the repository and all eight release assets;
-see [the publication record](studies/npm-review-v5-publication-20261130.json).
+Download the [research-data-v3 GitHub Release](https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v3),
+published on 1 December 2026. The repository and all three research-data releases
+are public. No GitHub account or invitation is needed. Anonymous downloads of all
+four v3 assets were verified against their recorded sizes and SHA-256 hashes; see
+[the publication record](studies/npm-review-v5-publication-20261201.json).
 
 The release assets are:
 
-- `npm-update-security-study-research-data-v2.zip`: evidence and offline reconstruction code.
+- `npm-update-security-study-research-data-v3.zip`: evidence and offline reconstruction code.
 - `PACKAGE_MANIFEST.json`: paths, sizes and SHA-256 hashes of archive members.
 - `validation.json`: extraction, integrity and reproduction checks.
 - `SHA256SUMS`: checksums for the three assets above.
 
 The archive includes all 21 selected cases (7 harmful, 7 legitimate-use and 7 routine),
 42 original source archives, acquisition/provenance records, 338 candidate
-dispositions, frozen experimental conditions and criteria, 21 saved LLM answers,
-42 GuardDog state scans, active annotations with revision history and aggregate
-results. It is not a complete mirror of every rejected source or historical file.
-Original research artifact bytes and both unresolved judgments are preserved.
+dispositions, frozen experimental conditions and criteria, 42 saved LLM answers
+(21 each for GPT-6.1 Sol and GPT-6.2 Sol), the reused 42 GuardDog state scans,
+annotations with revision history and aggregate results. These are the same 21
+cases, not 42 independent cases. It is not a complete mirror of every rejected
+source or historical workspace file.
 
 Excluded: thesis and submission documents, reporting/submission draft snapshots,
 private configuration, Git metadata and development-only tests. Historical data
@@ -41,14 +41,15 @@ into an empty directory and run from its root:
 python3 -B REPRODUCE.py
 ```
 
-The check reconstructs all 21 cases and compares the complete aggregate JSON
-byte-for-byte with the saved `summary-v4.json`. No model API call, detector rerun
-or target execution is needed. Do not install, import, build or execute acquired
-npm source artifacts; they include harmful research specimens.
+The check verifies member hashes and reproduces the historical primary summary-v4,
+current primary summary-v5, supplementary summary-v4 and their aligned comparison.
+The summaries reproduce byte-for-byte from saved evidence. No model API call,
+detector rerun or target execution is needed. Do not install, import, build or
+execute acquired npm source artifacts; they include harmful research specimens.
 
 Within the extracted archive, start with `README.md`,
 `studies/npm-review-v5-selected-cases-v2.json`, the source catalog, and
-`results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md`.
+`results/npm-review-v5-corpus-20261113/is-mechanism-audit-20261130/CHECKPOINT.md`.
 The archive mirrors repository-relative paths so saved evidence references resolve.
 The [source catalog](studies/npm-review-v5-source-catalog.md) also exposes the
 acquisition URLs and archive hashes directly in GitHub without downloading the ZIP.
@@ -56,13 +57,24 @@ acquisition URLs and archive hashes directly in GitHub without downloading the Z
 See [notices/README.md](notices/README.md) for original declarations, recovered
 notices, separately labelled reference texts and the remaining notice limitations.
 
-The v2 release corrects one @nx/eslint claim-support judgment and retains the
-original annotation history. Current LLM counts are 237 supported, 2 contradicted
-and 1 unresolved. Frozen primary coverage remains 14/16 mechanisms and 40/49
-context items. A separately labelled post-hoc input-availability analysis yields
-40/47 context coverage. The audit checks 300 claim groups and 65 item decisions;
-it is not independent adjudication. The unchanged v1 release preserves the older
-v3 aggregate; `REPRODUCE-v3.py` also reproduces that history in the v2 package.
+## Current amendments and historical releases
+
+The [v3 package record](studies/npm-review-v5-data-release-v3.json) identifies the
+verified standalone archive. It includes the supplementary model evaluation and
+shared is static-verification audit, with append-only amendments for both models.
+Current primary claim groups are 238 supported, 2 contradicted, 0 unsupported and
+0 unresolved; supplementary groups are 176/1/0/0. One baseline dependency-mediated
+judgment remains unresolved. Both LLM configurations capture 14/16 fixed mechanism
+checkpoints; context coverage is 40/49 for the primary model and 36/49 for the
+supplementary model. Their separately labelled input-availability sensitivities
+are 40/47 and 36/47. No independent adjudication, generation stability or general
+model superiority is established.
+
+Public v1/v2 remain unchanged. V2 retains primary summary-v4 (237/2/0/1 claims)
+and does not include the supplementary model or later is amendment. Earlier
+annotations and preparation-time publication fields inside v3 remain historical;
+the external publication record documents the subsequent upload. The thesis is
+not included in any public data release.
 
 ## Local thesis and Git history
 
@@ -79,24 +91,3 @@ Historical receipts retain their original commit identifiers as provenance. The
 release manifest records the updated tag target separately from the original one.
 This does not guarantee erasure from GitHub caches, previously known commit URLs,
 or copies held by others.
-
-
-## Prepared supplementary package (not yet published)
-
-The [v3 package record](studies/npm-review-v5-data-release-v3.json) describes a
-locally prepared and extraction-verified standalone archive. It adds GPT-6.2 Sol
-responses and source-linked assessments on the same 21 cases: 42 LLM answers in
-total, with the original 42 GuardDog scans reused. No new independent cases or
-repeated-generation stability evidence are added. Both primary and supplementary
-aggregates reproduce byte-for-byte with `python3 -B REPRODUCE.py` in the extracted
-v3 archive. Thesis and submission files remain excluded.
-
-The public v1/v2 releases remain unchanged and do not contain this supplement.
-The v3 archive has not been uploaded. Use its validation receipt and SHA256SUMS
-before a later release; do not substitute an older thesis-containing private ZIP.
-
-
-The active v3 package additionally includes the is static-verification audit and
-append-only amendments for both models. It reproduces current primary summary-v5,
-supplementary summary-v4 and their aligned comparison. Public v2 and earlier local
-v3 preparations retain prior annotations; use the current tracked package hash.

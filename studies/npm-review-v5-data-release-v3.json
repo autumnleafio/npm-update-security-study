@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "tag": "research-data-v3",
-  "publication_status": "prepared_locally_not_published",
+  "publication_status": "published_public_anonymous_download_verified",
   "scope": "research_data_only_with_supplementary_model_comparison",
   "local_directory": "results/npm-review-v5-corpus-20261113/research-data-release-20261130-v3-is-audit",
   "archive": {
@@ -79,5 +79,12 @@
   "is_verification": {
     "path": "studies/npm-review-v5-is-mechanism-audit-20261130.json",
     "sha256": "ac2b0aef87453ecbc47104816e81fc3cc2eb9fd26b155bd93e70f03b7a7bb5b9"
-  }
+  },
+  "publication": {
+    "path": "studies/npm-review-v5-publication-20261201.json",
+    "sha256": "d63e88730d51b63e5b9368045809357491068cb040b4a324b4aef8b8061923b1"
+  },
+  "release_url": "https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v3",
+  "published_at": "2026-12-01T00:52:20Z",
+  "tag_target_commit": "3f4d4fc14aed3f70a5ca0466165583b7fa4b074c"
 }

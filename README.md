@@ -5,7 +5,7 @@ updates. Compare source-based LLM findings with GuardDog's independent local
 source analysis, and evaluate the support and temporal accuracy of explanations.
 
 The code and research data are publicly accessible. Download the verified
-[research-data-v2 release](https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v2)
+[research-data-v3 release](https://github.com/autumnleafio/npm-update-security-study/releases/tag/research-data-v3)
 and follow [RESEARCH_DATA.md](RESEARCH_DATA.md) for offline reproduction.
 The thesis and submission materials are not included.
 
@@ -44,8 +44,8 @@ supported adverse alert in all seven harmful cases. New response-specific claim
 groups are 176 supported, one contradicted and none unresolved after the shared
 [is source verification](studies/npm-review-v5-is-mechanism-audit-20261130.json). This outcome-aware,
 single-response extension does not establish model superiority. The original
-GPT-6.1 Sol results below remain the completed primary study. Extension artifacts
-are separate and are not yet included in the published data releases.
+GPT-6.1 Sol results below remain the completed primary study. Extension artifacts remain separate from the primary experiment and are included
+in the published research-data-v3 release.
 
 The amended [case manifest](studies/npm-review-v5-selected-cases-v2.json) freezes
 **21 real npm release pairs: G=7 harmful, C=7 legitimate-use and R=7 routine updates**.
