@@ -437,8 +437,9 @@ declaration, demonstration and actual submission remain pending. Keep all
 manuscript files and reporting snapshots local and ignored.
 
 
-Video preparation now uses submission-preparation-20261201-video/validation.json
-and the English narration/page sequence in the local submission guide. An
+Video preparation now uses submission-preparation-20261201-video/validation-v2.json
+and the integrated English narration/screen-cue script in the local submission
+guide. Follow phrase-based cues; bracketed actions are not spoken. An
 extracted public v3 copy passed offline reconstruction in demo-rehearsal-20261201;
 no API call or npm target execution occurred. The eight-minute outline is an
 editing target, not a course requirement. Recording and delivery remain pending.
