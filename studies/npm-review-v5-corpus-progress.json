@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "study_id": "npm-review-v5-draft",
-  "status": "case_and_control_selection_complete_main_protocol_pending",
-  "checked_date": "2026-11-17",
+  "status": "main_and_supplementary_assessment_complete_data_published",
+  "checked_date": "2026-12-01",
   "main_cases_selected": 21,
-  "main_model_answers": 0,
-  "main_guarddog_runs": 0,
+  "main_model_answers": 21,
+  "main_guarddog_runs": 42,
   "additional_spend": null,
   "artifact_directory": "results/npm-review-v5-corpus-20261113/",
   "normal_frame": {
@@ -69,11 +69,7 @@
       "public_frame": 12
     }
   },
-  "remaining": [
-    "Bind the frozen selected source inputs and bounded criteria to final main collection and scoring.",
-    "Complete development/scoring-capacity validation and freeze the full model, prompt, environment, output and recovery protocol before main outcomes.",
-    "Collect, score, analyze and report independent method results; case selection must not change based on outcomes."
-  ],
+  "remaining": [],
   "popular_candidates": [
     {
       "package": "chalk",
@@ -4019,11 +4015,7 @@
     "status": "case_control_task_complete",
     "remaining": "Main execution protocol and research reporting are separate work."
   },
-  "necessary_followup": [
-    "Bind the frozen selected source inputs and bounded criteria to final main collection and scoring.",
-    "Complete development/scoring-capacity validation and freeze the full model, prompt, environment, output and recovery protocol before main outcomes.",
-    "Collect, score, analyze and report independent method results; case selection must not change based on outcomes."
-  ],
+  "necessary_followup": [],
   "active_source_assurance": "results/npm-review-v5-corpus-20261113/archive-verification-20261114/provenance-matrix.json",
   "source_assurance_checkpoint": {
     "additional_explicit_provenance_holds": 12,
@@ -5325,11 +5317,8 @@
       "N": 21
     },
     "remaining_selection_work": [],
-    "remaining": [
-      "Complete the declaration by hand, scan it and prepend it to the prepared local PDF; check the combined submission file and portal upload acceptance. Word conversion remains excluded.",
-      "Record the prepared demonstration or arrange the live demonstration, then submit the report and the required access details."
-    ],
-    "next_existing_bucket": "handwritten_declaration_and_demonstration",
+    "remaining": [],
+    "next_existing_bucket": null,
     "current_limits": "policies/npm-review-gpt-6.1-sol-limits-20261117.json",
     "input_limit_review": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/validation.json",
     "legitimate_comparison_extension": "studies/npm-review-v5-legitimate-extension.json",
@@ -5347,7 +5336,8 @@
     "remaining_collection_cases": 0,
     "reporting_status": "local_manuscript_critical_revision_checked",
     "supplementary_status": "complete_published",
-    "remaining_supplementary_work": []
+    "remaining_supplementary_work": [],
+    "submission_tracking": "Private submission materials; no remaining research collection or annotation batch."
   },
   "supplementary_debug_family_checkpoint": {
     "status": "debug_duckdb_source_dependence_and_recovery_route_reviewed_all_heads_provenance_held",
@@ -5725,7 +5715,7 @@
   },
   "selection_frozen": true,
   "selected_case_manifest": "studies/npm-review-v5-selected-cases-v2.json",
-  "historical_checkpoint_note": "Earlier checkpoint objects preserve their then-current counts/status. Current_work and final_case_selection own present selection status. Unresolved scientific facts now have explicit exclusions, not falsely resolved evidence.",
+  "historical_checkpoint_note": "Current status is given by the top-level completion counters, current_work, execution_protocol and main_scoring. Dated checkpoint objects preserve their then-current counts/status and are not outstanding work. Original sources, criteria, outputs and annotation revisions remain unchanged.",
   "original_final_case_selection": {
     "status": "case_and_control_selection_complete",
     "checkpoint": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/CHECKPOINT.md",
@@ -6453,5 +6443,6 @@
   "is_mechanism_verification": {
     "path": "studies/npm-review-v5-is-mechanism-audit-20261130.json",
     "sha256": "ac2b0aef87453ecbc47104816e81fc3cc2eb9fd26b155bd93e70f03b7a7bb5b9"
-  }
+  },
+  "main_guarddog_runs_unit": "individual state scans: 21 base/head pairs"
 }

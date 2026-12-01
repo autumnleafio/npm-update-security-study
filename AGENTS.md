@@ -16,6 +16,19 @@ failures, criteria and outputs; unfavorable results must remain reportable.
 Some immutable preparation receipts mention removed files as past checks; those
 references are not prerequisites to recreate the removed experiments.
 
+## Current documentation authority
+
+README.md presents completed results and their interpretation. DEVELOPMENT.md
+retains implementation commands and dated validation history; its preparation-time
+statuses are not outstanding tasks. RESEARCH_DATA.md's authoritative artifact index
+identifies the current primary summary-v5, supplementary summary-v4 and shared is
+comparison in public v3. policies/README.md distinguishes unchanged development
+templates from the actual frozen policy. Preserve their original bytes and hashes.
+The live ledgers' top-level completion counters must agree with current_work and
+main_scoring. Keep administrative submission status private. Later amendments
+below supersede earlier snapshot/status descriptions; do not revive historical
+pending collection, scoring, publication or manuscript tasks.
+
 ## Single-repository execution
 
 All required project code and development data live in this repository. Neither

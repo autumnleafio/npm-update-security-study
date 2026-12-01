@@ -57,6 +57,36 @@ acquisition URLs and archive hashes directly in GitHub without downloading the Z
 See [notices/README.md](notices/README.md) for original declarations, recovered
 notices, separately labelled reference texts and the remaining notice limitations.
 
+## Authoritative artifact index
+
+The following paths are relative to `results/npm-review-v5-corpus-20261113/`
+inside the extracted **v3** archive. They are archive locations, not GitHub file
+links. Use these versions for the current reported results.
+
+| Role | Path within that directory |
+| --- | --- |
+| Main protocol frozen before outcomes | `protocol-freeze-20261118/protocol.json` |
+| Frozen scoring policy | `protocol-freeze-20261118/scoring-policy.json` |
+| Frozen case criteria index | `protocol-freeze-20261118/criteria-manifest.json` |
+| Current primary annotations | `main-scoring-20261118/analysis-roster-v5.json` |
+| Current primary aggregate | `main-scoring-20261118/summary-v5.json` |
+| Current supplementary annotations | `model-extension-20261130-gpt-6.2-sol/analysis-roster-v3.json` |
+| Current supplementary aggregate | `model-extension-20261130-gpt-6.2-sol/summary-v4.json` |
+| Aligned current model comparison | `is-mechanism-audit-20261130/comparison.json` |
+| Shared static verification and amendment | `is-mechanism-audit-20261130/CHECKPOINT.md` |
+| Post-hoc primary warning-presence count | `main-scoring-20261118/descriptive-alert-presence-v1.json` |
+
+The tracked [audit record](studies/npm-review-v5-is-mechanism-audit-20261130.json)
+binds the current analysis files by hash. The live progress ledgers' `current_work`,
+`execution_protocol` and `main_scoring` fields identify completed work; dated
+preparation checkpoints retain their then-current status. `draft_not_frozen` in
+[development policy templates](policies/README.md) does not describe the frozen
+main policy, whose status is `frozen_before_main_outcomes`. These templates and
+historical receipts are preserved without relabelling their original contents.
+
+Reconstruction verifies integrity and calculation from saved annotations. It does
+not establish independent semantic agreement or prove all annotations correct.
+
 ## Current amendments and historical releases
 
 The [v3 package record](studies/npm-review-v5-data-release-v3.json) identifies the
@@ -64,9 +94,14 @@ verified standalone archive. It includes the supplementary model evaluation and
 shared is static-verification audit, with append-only amendments for both models.
 Current primary claim groups are 238 supported, 2 contradicted, 0 unsupported and
 0 unresolved; supplementary groups are 176/1/0/0. One baseline dependency-mediated
-judgment remains unresolved. Both LLM configurations capture 14/16 fixed mechanism
+judgment remains unresolved. Both LLM configurations give supported adverse alerts
+in 7/7 harmful cases, compared with GuardDog's 4/7. These are post-hoc descriptive
+counts, not binary classification recall. Both LLM configurations capture 14/16 fixed mechanism
 checkpoints; context coverage is 40/49 for the primary model and 36/49 for the
-supplementary model. Their separately labelled input-availability sensitivities
+supplementary model. GuardDog captures 0/16 complete checkpoints under the strict
+all-elements rubric; this describes explanation completeness, not absence of
+useful warnings. Output granularity and the joint-review versus separate-scan
+interfaces limit comparisons of these scores. Their separately labelled input-availability sensitivities
 are 40/47 and 36/47. No independent adjudication, generation stability or general
 model superiority is established.
 

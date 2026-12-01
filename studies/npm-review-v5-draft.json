@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "study_id": "npm-review-v5-draft",
-  "status": "protocol_frozen_main_collection_complete_scoring_pending",
+  "status": "main_and_supplementary_assessment_complete_data_published",
   "executable": false,
   "frozen": false,
   "main_cases": [
@@ -1177,7 +1177,7 @@
       "stratum": "documented_harmful_update"
     }
   ],
-  "main_answers_collected": 0,
+  "main_answers_collected": 21,
   "sampling_seed": "npm-review-20261113",
   "independence_unit": "package_and_compromise_campaign",
   "conditions": [
@@ -2188,11 +2188,8 @@
       "N": 21
     },
     "remaining_selection_work": [],
-    "remaining": [
-      "Complete the declaration by hand, scan it and prepend it to the prepared local PDF; check the combined submission file and portal upload acceptance. Word conversion remains excluded.",
-      "Record the prepared demonstration or arrange the live demonstration, then submit the report and the required access details."
-    ],
-    "next_existing_bucket": "handwritten_declaration_and_demonstration",
+    "remaining": [],
+    "next_existing_bucket": null,
     "current_limits": "policies/npm-review-gpt-6.1-sol-limits-20261117.json",
     "input_limit_review": "results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/validation.json",
     "legitimate_comparison_extension": "studies/npm-review-v5-legitimate-extension.json",
@@ -2210,7 +2207,8 @@
     "remaining_collection_cases": 0,
     "reporting_status": "local_manuscript_critical_revision_checked",
     "supplementary_status": "complete_published",
-    "remaining_supplementary_work": []
+    "remaining_supplementary_work": [],
+    "submission_tracking": "Private submission materials; no remaining research collection or annotation batch."
   },
   "supplementary_debug_family_checkpoint": {
     "status": "debug_duckdb_source_dependence_and_recovery_route_reviewed_all_heads_provenance_held",
@@ -2588,7 +2586,7 @@
     "main_detector_runs": 0,
     "remaining_selection_work": []
   },
-  "historical_checkpoint_note": "Earlier checkpoint objects preserve their then-current counts/status. Current_work and final_case_selection own present selection status. Unresolved scientific facts now have explicit exclusions, not falsely resolved evidence.",
+  "historical_checkpoint_note": "Current status is given by the top-level completion counters, current_work, execution_protocol and main_scoring. Dated checkpoint objects preserve their then-current counts/status and are not outstanding work. Original sources, criteria, outputs and annotation revisions remain unchanged.",
   "original_final_case_selection": {
     "status": "case_and_control_selection_complete",
     "checkpoint": "results/npm-review-v5-corpus-20261113/final-case-selection-20261116/CHECKPOINT.md",
@@ -3309,5 +3307,6 @@
   "is_mechanism_verification": {
     "path": "studies/npm-review-v5-is-mechanism-audit-20261130.json",
     "sha256": "ac2b0aef87453ecbc47104816e81fc3cc2eb9fd26b155bd93e70f03b7a7bb5b9"
-  }
+  },
+  "manifest_role": "Mutable non-executable study ledger; the legacy filename and frozen=false describe this ledger, not the frozen execution protocol referenced by execution_protocol."
 }

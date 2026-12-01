@@ -2,8 +2,14 @@
 
 This document defines the current research questions, methods and claim boundaries,
 with the scientific manuscript maintained separately in a local, Git-ignored directory.
-The README and progress ledger record execution status. Criteria and incident
-reports are kept out of model and baseline inputs.
+The README and progress ledger record execution status. All 21 primary and 21
+supplementary answers are assessed. Use the
+[current artifact index](RESEARCH_DATA.md#authoritative-artifact-index) for the
+frozen policy, current rosters and amended aggregates. Dated development and
+collection checkpoints describe their original stage, not outstanding work.
+Paths beginning `results/` are evidence locations rather than GitHub tree links.
+The current analysis paths are in the public data archive; some historical
+development-only receipts are excluded from its declared distribution scope. Criteria and incident reports are kept out of method inputs.
 
 ## Frozen cases and comparison allocation (amended 2026-11-17 JST)
 
@@ -51,7 +57,7 @@ candidate ledger has 338 rows, 82 eligible candidates and zero pending selection
 decisions; separate report/version ledgers are different units. The original
 326-row ledger, historical limits and counts are preserved.
 
-See the [extension checkpoint](results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md)
+See the extension checkpoint (`results/npm-review-v5-corpus-20261113/legitimate-extension-20261117/CHECKPOINT.md`)
 for source citations, signed-registry checks, all candidate dispositions and
 offline verification of the 21 bundles. Source/availability/input-size bias,
 GuardDog discovery overlap, imperfect contrasts and the small harmful denominator
@@ -63,9 +69,9 @@ first case was preserved unchanged. All 21 cases now have complete annotations f
 both methods and a verified aggregate; no case remains to collect or assess. Two
 individual mechanism judgments were initially unresolved; the later is static
 verification resolves the LLM mechanism, leaving the baseline rc judgment unresolved. See the
-[complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md), the
-[collection checkpoint](results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md)
-and [frozen protocol](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
+complete assessment (`results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md`), the
+collection checkpoint (`results/npm-review-v5-corpus-20261113/main-collection-20261118/remaining-20261118/verified/CHECKPOINT.md`)
+and frozen protocol (`results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json`).
 Financial analysis remains outside the thesis.
 
 ## Research purpose
@@ -360,10 +366,10 @@ eligibility checks; preserve this roster as the earlier frozen revision. Increas
 case count alone would not remove the identified biases.
 
 Evidence: [current roster](studies/npm-review-v5-selected-cases-v2.json),
-[recent triage](results/npm-review-v5-corpus-20261113/sampling-revision-20261114/recent-report-triage.json),
-[report/archive crosswalk](results/npm-review-v5-corpus-20261113/public-report-frame-20261116/artifacts/source-recovery-crosswalk.json),
-[selection closure](results/npm-review-v5-corpus-20261113/final-case-selection-20261116/frame-closure.json),
-[SDK source criteria](results/npm-review-v5-corpus-20261113/archive-verification-20261114/recent-source-decisions.json),
+recent triage (`results/npm-review-v5-corpus-20261113/sampling-revision-20261114/recent-report-triage.json`),
+report/archive crosswalk (`results/npm-review-v5-corpus-20261113/public-report-frame-20261116/artifacts/source-recovery-crosswalk.json`),
+selection closure (`results/npm-review-v5-corpus-20261113/final-case-selection-20261116/frame-closure.json`),
+SDK source criteria (`results/npm-review-v5-corpus-20261113/archive-verification-20261114/recent-source-decisions.json`),
 and the per-case source-criteria references in the roster. Historical checkpoint
 statuses describe their creation time; current eligibility is owned by the frozen
 roster. This assessment does not rewrite those records or experimental inputs.
@@ -535,7 +541,7 @@ selection, source scope, checkpoint contents or the initial request bytes. Retri
 for eligible failed attempts remain within the same condition; a completed answer
 must not be regenerated. Do not claim response stability from a single assessment.
 
-The [single-pass checkpoint](results/npm-review-v5-corpus-20261113/single-pass-20261117/CHECKPOINT.md)
+The single-pass checkpoint (`results/npm-review-v5-corpus-20261113/single-pass-20261117/CHECKPOINT.md`)
 supersedes the historical 33-condition execution proposal while retaining its
 source/count evidence. The current schedule has 21 initial and zero repeat
 conditions, with 42 baseline state scans for the same 21 paired cases.
@@ -653,8 +659,8 @@ case/criteria freezing, main-collection binding and versioned adjudication
 overlays remained pending at that checkpoint. Repetition analysis is now outside
 the main study. Development cross-case
 aggregation is now implemented as described below. See the
-[scoring checkpoint](results/npm-review-v5-corpus-20261113/scoring-development-20261115/CHECKPOINT.md)
-and [operational annotation contract](README.md#saved-output-scoring-development).
+scoring checkpoint (`results/npm-review-v5-corpus-20261113/scoring-development-20261115/CHECKPOINT.md`)
+and [operational annotation contract](DEVELOPMENT.md#saved-output-scoring-development).
 
 A roster-bound descriptive aggregator now validates multiple saved development
 assessments and recomputes their metrics. The initial-case roster explicitly
@@ -672,7 +678,7 @@ descriptive calculations. Sixteen new checks bring scoring/analysis validation t
 41 tests; the five-case demonstration and every score in it are synthetic. Direct
 and Compose summaries are byte-identical. This does not freeze the corpus or
 validate main-study analysis. See the
-[analysis checkpoint](results/npm-review-v5-corpus-20261113/analysis-development-20261115/CHECKPOINT.md).
+analysis checkpoint (`results/npm-review-v5-corpus-20261113/analysis-development-20261115/CHECKPOINT.md`).
 
 The historical synthetic repetition helper and receipts remain auditable development
 work. They are not part of the current main protocol and require no further main
@@ -708,7 +714,7 @@ that validation was undefined. The complete main results below supersede that
 historical availability status. The unknown-status mapping was corrected in the
 current scorer; earlier validation artifacts remain unchanged. Software runtime
 is not a measurement of reviewer scoring capacity. See the
-[checkpoint](results/npm-review-v5-corpus-20261113/main-analysis-20261118/CHECKPOINT.md).
+checkpoint (`results/npm-review-v5-corpus-20261113/main-analysis-20261118/CHECKPOINT.md`).
 
 ## Execution design independent of CI (2026-11-15)
 
@@ -752,7 +758,7 @@ validity: [hosted runners](https://docs.github.com/en/actions/reference/runners/
 [secure workflow use](https://docs.github.com/en/actions/reference/security/secure-use),
 [artifact retention](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
 The original development implementation below is historical; the current main
-protocol was frozen on 2026-11-18 before the first main outcome. A development-only implementation now
+protocol was frozen on 2026-11-18 before the first main outcome. At the earlier checkpoint, a development-only implementation
 validates input hashing, readable source/diff rendering, mock response handling and
 saved-output summaries in network-disabled Docker. The expanded OpenAI suite now has 67 passing tests; direct Docker
 and Compose generate identical input bundles on the recorded arm64 image. The API
@@ -761,8 +767,10 @@ connection diagnostic; the source-pair generation runner remains mock-only. Afte
 saved the key, one count request reported 19 input tokens and one generation to
 gpt-6.1-sol/medium returned completed OK (19 input / 5 output tokens), without
 retry. This verifies access for that fixed short request only. No research sources
-were submitted. Full-case native fit, main scoring/collection and a GitHub-hosted
-launch remain unvalidated. The earlier keyless checkpoint is preserved.
+were submitted. Full-case native fit and main scoring/collection were not yet validated at that
+checkpoint; their later completion is recorded in the current artifact index.
+A GitHub-hosted launch was not established by that diagnostic. The earlier
+keyless checkpoint is preserved.
 
 A separate development input-count preflight now binds the provider request to
 the verified preparation manifest and a hashed, explicitly documented limits file.
@@ -773,9 +781,9 @@ not fit measurements and are not retried automatically. Saved receipts can be
 verified offline without a key. This path never generates a review or changes
 case eligibility. Its 18 added tests use synthetic replies; the network-disabled
 Compose verifier was also exercised. No new native count was collected. See the
-[preflight implementation checkpoint](results/npm-review-v5-corpus-20261113/openai-preflight-20261115/CHECKPOINT.md).
-The eventual main request/limits contract must be fixed before the actual fit
-screen; development bundles and caller-supplied test limits cannot clear it.
+preflight implementation checkpoint (`results/npm-review-v5-corpus-20261113/openai-preflight-20261115/CHECKPOINT.md`).
+The subsequent main request/limits contract was frozen separately; development
+bundles and caller-supplied test limits alone could not clear the main fit screen.
 
 The development artifact contract records all readable UTF-8 files, explicit
 non-text omissions, source hashes, a readable ordinary diff, request/configuration
@@ -784,9 +792,10 @@ It preserves completed outputs and separate failure receipts; incomplete/refused
 text is not retained as an answer. Unknown submission outcomes require an explicit
 recovery decision. Its synthetic usage counts are not native measurements. Main
 case provenance, aliases/common scope, frozen-criteria binding and scoring still
-need integration. Development output/retry settings must not silently become the
-main protocol. See the preserved [keyless implementation checkpoint](results/npm-review-v5-corpus-20261113/openai-offline-20261115/CHECKPOINT.md)
-and the later [connection diagnostic](results/npm-review-v5-corpus-20261113/openai-connection-20261115/CHECKPOINT.md).
+needed integration at that development checkpoint; the later main integration
+and protocol freeze completed it. Development output/retry settings must not silently become the
+main protocol. See the preserved keyless implementation checkpoint (`results/npm-review-v5-corpus-20261113/openai-offline-20261115/CHECKPOINT.md`)
+and the later connection diagnostic (`results/npm-review-v5-corpus-20261113/openai-connection-20261115/CHECKPOINT.md`).
 The latter is an operational validation record, not a scored main result.
 
 The API interface follows the official [Responses reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
@@ -901,7 +910,7 @@ controlled thesis evaluation feasible within the available source-review capacit
 other ecosystems are safe. Findings must not be generalized to PyPI or GitHub
 Actions without separate validation.
 
-## Current status and completion sequence
+## Current study status
 
 The additive case/control selection is complete: **G=7, C=7, R=7, N=21**.
 The active ledger is
@@ -915,19 +924,15 @@ preparation history. Their old pending statuses are superseded by the final
 explicit dispositions, not by retrospective claims that unresolved source facts
 became known. All selected pairs retain exact source/input/count bindings.
 
-The local manuscript's evidence/coherence review is complete, recorded in
-reporting-20261119/validation-v6.json. The frozen results and annotations are
-unchanged. The remaining submission sequence is:
-
-1. Complete any required personal management reflection from actual records and
-   assemble the submission document, including declaration, student number and formatting.
-2. Give markers access to the verified research-data release or submit the same
-   data ZIP separately from the thesis. A private GitHub link alone is insufficient.
-3. Supply the recording or arrange the live demonstration and complete submission.
+Collection and scoring are complete for the primary and supplementary studies.
+Research data are publicly available in v3; no invitation is required. Submission
+assembly and administrative tasks are tracked privately and do not constitute
+remaining experimental work. The [artifact index](RESEARCH_DATA.md#authoritative-artifact-index)
+identifies the current primary v5, supplementary v4 and aligned comparison.
 
 All 21 single-pass responses and baseline pairs are complete and verified. Acquisition
 completion does not establish detector performance. The
-[complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md)
+complete assessment (`results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md`)
 contains all 21 assessed cases (G=7, C=7, R=7), with no pending cases. Full shared
 mechanism capture is 14/16 for the LLM and 0/16 for GuardDog, but GuardDog has
 supported adverse alerts in four of seven harmful cases. The latter descriptive
@@ -948,18 +953,18 @@ condition should be regenerated or replaced based on its apparent quality.
 
 The local manuscript contains Abstract, Introduction, Related Work,
 Methodology, Results, Discussion, Threats to Validity, Project Process, Conclusion
-and References. Its evidence/coherence review is complete; final personal/front-matter and
-submission preparation remain incomplete. Table M1 derives from the frozen case manifest; result tables and numeric
+and References. Its result interpretation follows the distinctions below; private submission
+status is outside this public research plan. Table M1 derives from the frozen case manifest; result tables and numeric
 outcomes derive from
-[summary-v5](results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v5.json),
+summary-v5 (`results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v5.json`),
 with exact claim/source links in the
-[active annotation roster](results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v5.json).
-The [complete assessment](results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md)
+active annotation roster (`results/npm-review-v5-corpus-20261113/main-scoring-20261118/analysis-roster-v5.json`).
+The complete assessment (`results/npm-review-v5-corpus-20261113/main-scoring-20261118/FINAL_CHECKPOINT.md`)
 preserves the original 21-case assessment; the later is verification and active v5
 roster contain the current labels. The
-[descriptive alert-presence record](results/npm-review-v5-corpus-20261113/main-scoring-20261118/descriptive-alert-presence-v1.json)
+descriptive alert-presence record (`results/npm-review-v5-corpus-20261113/main-scoring-20261118/descriptive-alert-presence-v1.json`)
 is supplementary and does not change primary endpoints. Protocol settings derive
-from the [pre-outcome freeze](results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json).
+from the pre-outcome freeze (`results/npm-review-v5-corpus-20261113/protocol-freeze-20261118/protocol.json`).
 
 Table R1 is restricted to the seven harmful cases because the 16 shared risk
 checkpoints are applicable there. Table R2 uses all 21 cases. Table R3 describes saved collection metadata; Appendix A
@@ -976,23 +981,11 @@ criteria and active annotations; these clarify existing scores without adding
 observations. Word conversion is excluded at the user's request; the editable
 report remains Markdown.
 
-The local evidence/coherence review is complete. Remaining report work is any
-required personal management reflection from actual records and preparation of
-the submission document with its declaration, student number and final formatting.
-A chapter-to-rubric check must distinguish a drafted section from demonstrated
-assessment quality.
-The local submission guide now provides a verified offline
-reproduction procedure and demonstration outline. Both the current checkout and a
-separate temporary copy reproduce the saved summary byte-for-byte. A private ZIP
-revision 3 also passes the same check after extraction, adds the notice supplement
-and current manuscript, and includes all 42 selected
-archives and 338 candidate dispositions. The declared provenance supplement is
-complete. That local ZIP includes the thesis and must not be uploaded to GitHub.
-The separately scoped research-data release excludes manuscript and submission
-materials; see [RESEARCH_DATA.md](RESEARCH_DATA.md). Report assembly and the
-recorded or live demonstration remain separate submission tasks. Repository-relative
-results links resolve after extracting the research-data release. GitHub access
-follows the repository visibility; a private release does not establish public access.
+The public [research-data release](RESEARCH_DATA.md) provides source provenance,
+frozen conditions, original answers, annotation revisions and offline reproduction.
+The thesis and submission materials are excluded. Do not substitute earlier private
+packaging snapshots, which contain manuscript copies, for the public release.
+Computational reproduction does not independently validate semantic judgments.
 
 ## MSc assessment alignment and completion work (2026-11-13)
 
@@ -1051,7 +1044,7 @@ condition agrees with the UTF-8 source check. The earlier trim/Buffer rationale
 was a scoring error. Claim totals are 237 supported, 2 contradicted and 1
 unresolved for the LLM; GuardDog remains 35/24/1. The 300-group consistency review
 and mechanical reconstruction do not establish independent agreement.
-The [audit](results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md)
+The audit (`results/npm-review-v5-corpus-20261113/scoring-audit-20261124/CHECKPOINT.md`)
 records the correction, all 65 eligibility decisions and unchanged primary counts.
 The 40/47 sensitivity analysis is retrospective; original criteria and results
 remain available. No case, model output or baseline scan was regenerated.
