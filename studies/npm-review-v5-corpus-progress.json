@@ -6312,8 +6312,8 @@
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v4.json",
-      "sha256": "f9a7e78fe479f2e269e93705c7fa08c7934dca81ba54a0534771a85a3b991c52"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v5.json",
+      "sha256": "5f7856fb5a19b14c15c9e74c8ff60d861e2e652a99ee834ae0cc20bb05651fe0"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -6381,8 +6381,8 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v4.md",
-      "sha256": "906231818689803140a13bfbe3b3a37f7667d937b4bce1824b39009c87e0b5a0"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v5.md",
+      "sha256": "05c9cf96562685bc7be99fa7c0852f7df67860e81fc3896063f21ad2b328b7d6"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v3.json",
     "marker_access_verified": true,
@@ -6410,8 +6410,17 @@
     "demo_narration_prepared": true,
     "demo_rehearsed": false,
     "demo_screen_cues_integrated": true,
-    "demo_mode": "read_only_ora_source_answer_assessment_walkthrough",
-    "demo_evidence_verified": true
+    "demo_mode": "six_slides_with_read_only_ora_source_answer_assessment_walkthrough",
+    "demo_evidence_verified": true,
+    "presentation": {
+      "path": "manuscript/slides/npm-update-security-study.pptx",
+      "sha256": "f6d3096ee0864d01c94b83471b0dfed9e8186ebc7046d6ab4f2098146ded56d7"
+    },
+    "slide_pdf": {
+      "path": "manuscript/slides/npm-update-security-study.pdf",
+      "sha256": "e18a166a86953c8032a403c9349cf85e07b5df8a60dcca092afed1c8726be69b"
+    },
+    "presentation_slides": 6
   },
   "distribution": {
     "scope": "research_data_only",

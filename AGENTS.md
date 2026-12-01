@@ -437,7 +437,7 @@ declaration, demonstration and actual submission remain pending. Keep all
 manuscript files and reporting snapshots local and ignored.
 
 
-Video preparation now uses submission-preparation-20261201-video/validation-v4.json
+Video preparation now uses submission-preparation-20261201-video/validation-v5.json
 and the integrated English narration/screen-cue script in the local submission
 guide. Follow phrase-based cues; bracketed actions are not spoken. The video now
 shows ora base/head source, the saved GPT-6.1 Sol answer, a labelled O7 annotation
@@ -446,3 +446,11 @@ The earlier successful offline reconstruction remains a historical check; it is
 not the current demonstration. The eight-minute outline is an editing target,
 not a course requirement. Rehearsing the revised sequence, recording and delivery
 remain pending. The manuscript/PDF and scientific results are unchanged.
+
+The current video presentation is manuscript/slides/npm-update-security-study.pptx
+with six editable English slides and synchronized speaker notes. A matching
+six-page slide PDF is available locally. The guide links each slide and retains
+the ora editor walkthrough. All six slides were visually checked and their
+result values and note presence verified. Keep the deck, slide PDF, notes and
+script private with the thesis. No research output, annotation or public data
+release changed. Recording and rehearsal of the new slide sequence are pending.
