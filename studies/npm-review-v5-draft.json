@@ -3168,8 +3168,8 @@
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v3.json",
-      "sha256": "bbb7a6328d9a8c12958a0ad6635815936d703726e22613bf03d21252c904c9f1"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v4.json",
+      "sha256": "f9a7e78fe479f2e269e93705c7fa08c7934dca81ba54a0534771a85a3b991c52"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3237,8 +3237,8 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v3.md",
-      "sha256": "47f7360bcd3d207952fbbc97de556e86032fc210f27d9e2f3dedb77ba635f9d2"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v4.md",
+      "sha256": "906231818689803140a13bfbe3b3a37f7667d937b4bce1824b39009c87e0b5a0"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v3.json",
     "marker_access_verified": true,

@@ -437,7 +437,7 @@ declaration, demonstration and actual submission remain pending. Keep all
 manuscript files and reporting snapshots local and ignored.
 
 
-Video preparation now uses submission-preparation-20261201-video/validation-v3.json
+Video preparation now uses submission-preparation-20261201-video/validation-v4.json
 and the integrated English narration/screen-cue script in the local submission
 guide. Follow phrase-based cues; bracketed actions are not spoken. The video now
 shows ora base/head source, the saved GPT-6.1 Sol answer, a labelled O7 annotation
