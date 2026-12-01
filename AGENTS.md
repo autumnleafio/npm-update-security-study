@@ -437,7 +437,7 @@ declaration, demonstration and actual submission remain pending. Keep all
 manuscript files and reporting snapshots local and ignored.
 
 
-Video preparation now uses submission-preparation-20261201-video/validation-v6.json
+Video preparation now uses submission-preparation-20261201-video/validation-v7.json
 and the integrated English narration in the local submission guide. The video is
 self-contained in eight slides: ora source excerpts, the saved model claim and
 its existing assessment are embedded. No editor, terminal or browser switch is
@@ -452,3 +452,7 @@ slide PDF has eight pages. All slides were visually checked. Code excerpts retai
 source tokens and original line numbers, with display whitespace adapted and
 omissions marked. Keep the deck, PDF, notes and script private with the thesis.
 No research-data release changed. Earlier preparation receipts are historical.
+
+The local presentation cover includes the user-supplied student number. Keep the
+identity value in private manuscript files only. Exported slide numbers have been
+checked as 1–8; narration and scientific content are unchanged.
