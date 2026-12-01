@@ -3168,8 +3168,8 @@
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v5.json",
-      "sha256": "5f7856fb5a19b14c15c9e74c8ff60d861e2e652a99ee834ae0cc20bb05651fe0"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v6.json",
+      "sha256": "cce8fe01c87d41e1b6ecac7c6710146266a050b7229b4913dec429dfe3c33aa0"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3237,8 +3237,8 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v5.md",
-      "sha256": "05c9cf96562685bc7be99fa7c0852f7df67860e81fc3896063f21ad2b328b7d6"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v6.md",
+      "sha256": "7dcf0919c0fb5655b61ce8b14a9649d43d89dfd27fe957b02dc0d27197c1f055"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v3.json",
     "marker_access_verified": true,
@@ -3265,18 +3265,20 @@
     },
     "demo_narration_prepared": true,
     "demo_rehearsed": false,
-    "demo_screen_cues_integrated": true,
-    "demo_mode": "six_slides_with_read_only_ora_source_answer_assessment_walkthrough",
+    "demo_screen_cues_integrated": false,
+    "demo_mode": "slides_only_saved_source_answer_assessment_walkthrough",
     "demo_evidence_verified": true,
     "presentation": {
       "path": "manuscript/slides/npm-update-security-study.pptx",
-      "sha256": "f6d3096ee0864d01c94b83471b0dfed9e8186ebc7046d6ab4f2098146ded56d7"
+      "sha256": "e21f771456c3763fbd5bcf9eed6087df479431d9afd74e0ad868b481a3aba1c5"
     },
     "slide_pdf": {
       "path": "manuscript/slides/npm-update-security-study.pdf",
-      "sha256": "e18a166a86953c8032a403c9349cf85e07b5df8a60dcca092afed1c8726be69b"
+      "sha256": "cde5e5881ea6be71e8783c2974ee10acf3c67414181abaf31619a60c1367e182"
     },
-    "presentation_slides": 6
+    "presentation_slides": 8,
+    "demo_slide_narration_integrated": true,
+    "demo_external_application_switching_required": false
   },
   "distribution": {
     "scope": "research_data_only",
