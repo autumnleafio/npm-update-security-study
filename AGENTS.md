@@ -437,7 +437,7 @@ declaration, demonstration and actual submission remain pending. Keep all
 manuscript files and reporting snapshots local and ignored.
 
 
-Video preparation now uses submission-preparation-20261201-video/validation-v8.json
+Video preparation now uses submission-preparation-20261201-video/validation-v9.json
 and the integrated English narration in the local submission guide. The video is
 self-contained in eight slides. The primary example is the documented harmful
 wrap-ansi update: source-supported mechanisms, saved findings and frozen checkpoint
@@ -460,3 +460,10 @@ The local presentation cover includes the user-supplied student number. Keep the
 identity value in private manuscript files only. Exported slide numbers have been
 checked as 1–8. Narration follows the current example sequence; scores and the
 scientific manuscript are unchanged.
+
+In the presentation, lead with both methods producing a supported warning in
+wrap-ansi, then compare the additional source-connected information and gaps.
+Full-capture counts describe explanation completeness; the strict rubric favors
+detailed outputs and is not an overall detector ranking. Preserve the limitations
+from reporting granularity and different review interfaces. The manuscript
+already states these measurement and comparator limitations.

@@ -3168,8 +3168,8 @@
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v8.json",
-      "sha256": "e3838b6e98cb05f66e0ec68461c45b685f08c8216c110b858f4ceaefaa72b512"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v9.json",
+      "sha256": "aee2c935902999f037b7c9c4303eebc758ab12bcf8518bc39a3817b348f24471"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3237,8 +3237,8 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v8.md",
-      "sha256": "592abb2dceab510e39b47a3a719354ac9f7ee4b3c71123d917a7cb0d2263fa25"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v9.md",
+      "sha256": "440289bfd690df9458d3e6f13807914fc464eeff5c734b8cc5d6dd0cf0bc6f99"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v3.json",
     "marker_access_verified": true,
@@ -3270,18 +3270,19 @@
     "demo_evidence_verified": true,
     "presentation": {
       "path": "manuscript/slides/npm-update-security-study.pptx",
-      "sha256": "d34bf05215f5c7e587e450a5957c0d04b9c03b24f6c0fe5d3f99174dbdbd5799"
+      "sha256": "ce9ff6a2a4f7f50081cf7382f5f358371d5fe492c6c588c0539ea1d29ff301fd"
     },
     "slide_pdf": {
       "path": "manuscript/slides/npm-update-security-study.pdf",
-      "sha256": "8ef32ff8a6dff1ab350bf23b233e19e0268a9850f9afb7fff4bf62c68aea2c43"
+      "sha256": "4a6f5b586ba12123f1a86eec376c42ddb4f1c46e0e26b2939f15c42c269b570c"
     },
     "presentation_slides": 8,
     "demo_slide_narration_integrated": true,
     "demo_external_application_switching_required": false,
     "presentation_student_number_added": true,
     "demo_primary_example": "wrap-ansi",
-    "demo_normal_update_contrast": "ora"
+    "demo_normal_update_contrast": "ora",
+    "demo_comparison_framing": "supported_warning_first_explanation_detail_second_not_detector_ranking"
   },
   "distribution": {
     "scope": "research_data_only",
