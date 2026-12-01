@@ -424,3 +424,22 @@ v3 package bytes are unchanged. Preparation-time receipts inside the package
 remain historical and are not rewritten. Thesis and submission files remain
 local and ignored. No new model calls, target execution or research scoring
 changes occurred.
+
+
+The local report and submission guide now identify the published v3 release,
+its archive hash and the 1 December anonymous-download verification. Current
+reporting/preparation receipts are reporting-20261201-publication/validation.json
+and submission-preparation-20261201-publication/validation.json. The regenerated
+PDF remains 37 pages with 620 checked text blocks, nine tables and three figures.
+Pages 17 and 35 were visually checked; the other 35 pages are pixel-identical
+to the prior reviewed PDF. Scientific results and tables are unchanged. The
+declaration, demonstration and actual submission remain pending. Keep all
+manuscript files and reporting snapshots local and ignored.
+
+
+Video preparation now uses submission-preparation-20261201-video/validation.json
+and the English narration/page sequence in the local submission guide. An
+extracted public v3 copy passed offline reconstruction in demo-rehearsal-20261201;
+no API call or npm target execution occurred. The eight-minute outline is an
+editing target, not a course requirement. Recording and delivery remain pending.
+The manuscript/PDF and scientific results are unchanged by video preparation.

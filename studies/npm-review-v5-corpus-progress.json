@@ -6246,12 +6246,12 @@
       "appendix-b-risk-checkpoint-definitions"
     ],
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-is-verification/validation.json",
-      "sha256": "9850ce2110ea769c240114504b4c90ec4509054fc40793eda1cbd2c967954d83"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261201-publication/validation.json",
+      "sha256": "3f2f75b65237053a389cf0f95fefaa0a666846b0327f1bebaffb248c60c0a5e8"
     },
     "manuscript_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-is-verification/report.md",
-      "sha256": "786a2c31e7accb11953e3b05664b67b31a197af61c61facd23ccd0b98bf65336"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261201-publication/report.md",
+      "sha256": "2b8f3c416912f83c824996d8c2a96b53588d9ba32604f76a80e927fcf17a63a7"
     },
     "source_summary": {
       "path": "results/npm-review-v5-corpus-20261113/main-scoring-20261118/summary-v5.json",
@@ -6262,8 +6262,8 @@
       "sha256": "1174a573ef4dcc64ecbf6c57927c3e39b5eea16607e7d5e144d72983d5f7d79a"
     },
     "prior_reporting_validation": {
-      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-model-recheck/validation.json",
-      "sha256": "9e37d45703f3f2e1d46dab52f33edf3692918e9aba22512cfc8cc46b54a40827"
+      "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-is-verification/validation.json",
+      "sha256": "9850ce2110ea769c240114504b4c90ec4509054fc40793eda1cbd2c967954d83"
     },
     "tables_generated_from_saved_artifacts": true,
     "frozen_experiment_changed": false,
@@ -6305,14 +6305,15 @@
       "sha256": "101ac0a3844e661c94e9a0390884547a0d67c5c2fd8927eafcefd3ae7e954eea"
     },
     "primary_tables_unchanged": false,
-    "is_verification_integrated": true
+    "is_verification_integrated": true,
+    "published_v3_availability_integrated": true
   },
   "submission_preparation": {
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-is-verification/validation.json",
-      "sha256": "749726c02baa74d4782e4cc99078477d1d41a17979398936b3b23fae32677211"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation.json",
+      "sha256": "4324c0a9e932a17b9b11dff5f572fb6377ac993cccc46059d4675194bafebe9c"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -6380,8 +6381,8 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261130-is-verification/submission-guide.md",
-      "sha256": "a5bac20fdb8bd9d5718e8ec7c4e1dcf3aee2d17cb45f062f58806754e37feda6"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide.md",
+      "sha256": "ad03a1ef47df4f5e31005d1b7c3005530b51a6d9eeaceeb5cd020071a577f5a9"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v3.json",
     "marker_access_verified": true,
@@ -6394,14 +6395,20 @@
     "submission_format": "PDF",
     "pdf": {
       "path": "manuscript/report.pdf",
-      "sha256": "0bbac7c48d14f6c976c75acac8d831daceb05405e597a5a362d201ef49f6f6f7"
+      "sha256": "f135780013bac36e53cb99f146eb113254b9be98c8e8924c92ae289c35daffbe"
     },
     "marker_access_basis": "anonymous_public_repository_and_v3_release_asset_access_verified_20261201",
     "publication": {
       "path": "studies/npm-review-v5-publication-20261201.json",
       "sha256": "d63e88730d51b63e5b9368045809357491068cb040b4a324b4aef8b8061923b1"
     },
-    "supplementary_data_publication_pending": false
+    "supplementary_data_publication_pending": false,
+    "demonstration_rehearsal": {
+      "path": "results/npm-review-v5-corpus-20261113/demo-rehearsal-20261201/validation.json",
+      "sha256": "5a7959ab7bb689e9862114bcfa43b728f8efcd500cca00e48b2f2e4ce00ab4e7"
+    },
+    "demo_narration_prepared": true,
+    "demo_rehearsed": true
   },
   "distribution": {
     "scope": "research_data_only",
@@ -6423,7 +6430,7 @@
   },
   "supplementary_model_extension": {
     "path": "studies/npm-review-v5-model-extension-20261130.json",
-    "sha256": "2d34cb8669fb88374d9e5c0f5c0c2021cf224066282f1aff4d95857e212db40b"
+    "sha256": "a655da18c46a7c70ba92a81f8c1ca12f664bad931b2417a3e0e9a4e9ddf70723"
   },
   "is_mechanism_verification": {
     "path": "studies/npm-review-v5-is-mechanism-audit-20261130.json",

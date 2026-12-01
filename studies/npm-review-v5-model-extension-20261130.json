@@ -105,8 +105,8 @@
   },
   "tests_passed": 74,
   "reporting_validation": {
-    "path": "results/npm-review-v5-corpus-20261113/reporting-20261130-is-verification/validation.json",
-    "sha256": "9850ce2110ea769c240114504b4c90ec4509054fc40793eda1cbd2c967954d83"
+    "path": "results/npm-review-v5-corpus-20261113/reporting-20261201-publication/validation.json",
+    "sha256": "3f2f75b65237053a389cf0f95fefaa0a666846b0327f1bebaffb248c60c0a5e8"
   },
   "data_package_record": {
     "path": "studies/npm-review-v5-data-release-v3.json",
