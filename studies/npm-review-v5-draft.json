@@ -3168,8 +3168,8 @@
     "status": "local_report_review_complete_data_release_verified",
     "guide": "manuscript/submission.md",
     "validation": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v7.json",
-      "sha256": "c71a165f41718510fda6a84bebfff80ca8d0435b1fe92b6bdaa5e0479941742f"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/validation-v8.json",
+      "sha256": "e3838b6e98cb05f66e0ec68461c45b685f08c8216c110b858f4ceaefaa72b512"
     },
     "notice_inventory": {
       "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261119/notice-inventory-v1.json",
@@ -3237,8 +3237,8 @@
     "missing_package_specific_notices_resolved": false,
     "distribution": "local_only_not_part_of_research_data_release",
     "guide_snapshot": {
-      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v6.md",
-      "sha256": "7dcf0919c0fb5655b61ce8b14a9649d43d89dfd27fe957b02dc0d27197c1f055"
+      "path": "results/npm-review-v5-corpus-20261113/submission-preparation-20261201-video/submission-guide-v8.md",
+      "sha256": "592abb2dceab510e39b47a3a719354ac9f7ee4b3c71123d917a7cb0d2263fa25"
     },
     "research_data_release": "studies/npm-review-v5-data-release-v3.json",
     "marker_access_verified": true,
@@ -3270,16 +3270,18 @@
     "demo_evidence_verified": true,
     "presentation": {
       "path": "manuscript/slides/npm-update-security-study.pptx",
-      "sha256": "5e0b7745c8d2712824460bfa21e3ad8ec4c5afac0e998994deeb535446746afd"
+      "sha256": "d34bf05215f5c7e587e450a5957c0d04b9c03b24f6c0fe5d3f99174dbdbd5799"
     },
     "slide_pdf": {
       "path": "manuscript/slides/npm-update-security-study.pdf",
-      "sha256": "7d099d2e6338f6b08c5033964ab3204d20a2540cdd28ae0fddd011ca73274a01"
+      "sha256": "8ef32ff8a6dff1ab350bf23b233e19e0268a9850f9afb7fff4bf62c68aea2c43"
     },
     "presentation_slides": 8,
     "demo_slide_narration_integrated": true,
     "demo_external_application_switching_required": false,
-    "presentation_student_number_added": true
+    "presentation_student_number_added": true,
+    "demo_primary_example": "wrap-ansi",
+    "demo_normal_update_contrast": "ora"
   },
   "distribution": {
     "scope": "research_data_only",

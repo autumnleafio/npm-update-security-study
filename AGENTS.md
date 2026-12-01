@@ -437,10 +437,12 @@ declaration, demonstration and actual submission remain pending. Keep all
 manuscript files and reporting snapshots local and ignored.
 
 
-Video preparation now uses submission-preparation-20261201-video/validation-v7.json
+Video preparation now uses submission-preparation-20261201-video/validation-v8.json
 and the integrated English narration in the local submission guide. The video is
-self-contained in eight slides: ora source excerpts, the saved model claim and
-its existing assessment are embedded. No editor, terminal or browser switch is
+self-contained in eight slides. The primary example is the documented harmful
+wrap-ansi update: source-supported mechanisms, saved findings and frozen checkpoint
+results. Ora is one brief, explicitly normal-update contrast about explanation
+correctness. No editor, terminal or browser switch is
 required. The script and speaker notes contain slide headings and spoken English
 only, without file-opening or screen-switch instructions. The eight-minute outline
 is a rehearsal target, not a course requirement. Recording, rehearsal and delivery
@@ -448,11 +450,13 @@ remain pending. The scientific manuscript, source evidence and scores are unchan
 
 The current local presentation is manuscript/slides/npm-update-security-study.pptx,
 with eight editable English slides and narration-only speaker notes; the matching
-slide PDF has eight pages. All slides were visually checked. Code excerpts retain
-source tokens and original line numbers, with display whitespace adapted and
-omissions marked. Keep the deck, PDF, notes and script private with the thesis.
+slide PDF has eight pages. All slides were visually checked. The wrap-ansi code fragments
+retain original tokens and cite head index.js:11; omissions are marked. These
+fragments illustrate obfuscation only, while the diagram summarizes the frozen
+full-source interpretation. Keep the deck, PDF, notes and script private with the thesis.
 No research-data release changed. Earlier preparation receipts are historical.
 
 The local presentation cover includes the user-supplied student number. Keep the
 identity value in private manuscript files only. Exported slide numbers have been
-checked as 1–8; narration and scientific content are unchanged.
+checked as 1–8. Narration follows the current example sequence; scores and the
+scientific manuscript are unchanged.
