@@ -437,10 +437,12 @@ declaration, demonstration and actual submission remain pending. Keep all
 manuscript files and reporting snapshots local and ignored.
 
 
-Video preparation now uses submission-preparation-20261201-video/validation-v2.json
+Video preparation now uses submission-preparation-20261201-video/validation-v3.json
 and the integrated English narration/screen-cue script in the local submission
-guide. Follow phrase-based cues; bracketed actions are not spoken. An
-extracted public v3 copy passed offline reconstruction in demo-rehearsal-20261201;
-no API call or npm target execution occurred. The eight-minute outline is an
-editing target, not a course requirement. Recording and delivery remain pending.
-The manuscript/PDF and scientific results are unchanged by video preparation.
+guide. Follow phrase-based cues; bracketed actions are not spoken. The video now
+shows ora base/head source, the saved GPT-6.1 Sol answer, a labelled O7 annotation
+extract and the reported case result. No command is run in this revised video.
+The earlier successful offline reconstruction remains a historical check; it is
+not the current demonstration. The eight-minute outline is an editing target,
+not a course requirement. Rehearsing the revised sequence, recording and delivery
+remain pending. The manuscript/PDF and scientific results are unchanged.
