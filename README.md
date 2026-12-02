@@ -11,6 +11,11 @@ LLM malware detection itself is new, or establish an overall detector ranking.
 
 ## Current status
 
+The study is complete and this repository is maintained for access and
+reproducibility. No new experiment or collection run is scheduled. Published
+releases and scientific records are retained; implementation examples in
+[DEVELOPMENT.md](DEVELOPMENT.md) are references, not outstanding tasks.
+
 **Collection and assessment are complete for all 21 cases.** The primary study
 contains 21 GPT-6.1 Sol answers and 42 GuardDog state scans (base and head for each
 case). A separate supplementary evaluation contains 21 GPT-6.2 Sol answers on the

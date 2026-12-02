@@ -34,6 +34,11 @@ those files or dependencies of the saved-result reconstruction.
 
 ## Offline reproduction
 
+Published archives and their hashes remain stable after study completion.
+A temporary extracted copy may be removed after verification; preserve the original
+ZIP and any separate validation receipt. Removing a duplicate extraction does not
+remove the source evidence or require a new release.
+
 Verify the downloaded assets with `shasum -a 256 -c SHA256SUMS`. Extract the ZIP
 into an empty directory and run from its root:
 

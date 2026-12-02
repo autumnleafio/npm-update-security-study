@@ -987,7 +987,7 @@ The thesis and submission materials are excluded. Do not substitute earlier priv
 packaging snapshots, which contain manuscript copies, for the public release.
 Computational reproduction does not independently validate semantic judgments.
 
-## MSc assessment alignment and completion work (2026-11-13)
+## MSc assessment alignment
 
 The supplied CSC40098 evaluation guide and both sample marksheets support the
 research-focused route for the current question. This is a fit assessment, not
@@ -1001,18 +1001,18 @@ which contributes 80% of the module. The system-development alternative has
 separate requirements/design, implementation and testing sections; it is not an
 additional checklist to impose on the research route.
 
-| Report section / assessed criterion | Weight | Existing evidence to use | Review status and remaining work |
+| Report section / assessed criterion | Weight | Evidence in the report | Interpretation |
 | --- | ---: | --- | --- |
-| Introduction and specification | 5% | Draft background, aim, RQ1/RQ2, objectives and bounded contribution | Opening claims checked against the recorded outcomes; retain the bounded scope |
-| Literature review | 15% | Draft synthesis of five close papers, threat-context sources and versioned references | Focused coverage and novelty boundaries checked against primary sources; evaluate any later substantive feedback |
-| Methodology | 30% | Draft sampling/allocation, evidence scope, implementation, frozen execution, annotation, formulas and ethical handling | Annotation units, pairing and aggregation clarified; construct-validity limits retained |
+| Introduction and specification | 5% | Background, aim, RQ1/RQ2, objectives and bounded contribution | Opening claims checked against the recorded outcomes; retain the bounded scope |
+| Literature review | 15% | Synthesis of five close papers, threat-context sources and versioned references | Focused coverage and novelty boundaries checked against primary sources; no exhaustive systematic search is claimed |
+| Methodology | 30% | Sampling/allocation, evidence scope, implementation, frozen execution, annotation, formulas and ethical handling | Annotation units, pairing and aggregation clarified; construct-validity limits retained |
 | Results and discussion | 30% | All 21 cases assessed; integrated results, discussion and validity with verified tables | Tables and main numbers checked; partial alerts and uncertainty retained without changing scores |
-| Conclusion | 5% | Draft answers to both research questions and a bounded contribution statement | Conclusion aligned with introduction and results; general detection and reviewer benefit remain unestablished |
-| Structure and presentation | 10% | Research design, provenance and case-level evidence | Chapter structure, references, appendix rows and links checked; final submission layout and video/live demonstration remain |
-| Quality of management | 5% | Draft project-process account grounded in implementation decisions and validation records | Add any required personal reflection and actual supervisor/feedback evidence; do not infer these from commits |
+| Conclusion | 5% | Answers to both research questions and a bounded contribution statement | Conclusion aligned with introduction and results; general detection and reviewer benefit remain unestablished |
+| Structure and presentation | 10% | Research design, provenance and case-level evidence | Chapter structure, references, appendix rows and links checked; final delivery status is recorded privately |
+| Quality of management | 5% | Project-process account grounded in implementation decisions and validation records | Process reflection is based on actual records; no supervisor feedback or personal hours are inferred from commits |
 
 The report's methodology plus results/discussion account for 60%; with literature
-review they account for 75%. Prioritize defensible analysis over additional tool
+review they account for 75%. The evaluation prioritizes defensible analysis over additional tool
 features. Level 7 criteria emphasize independent critical judgment, evidence and
 coherent arguments; a novel algorithm or a favorable AI result is not itself a
 submission requirement. Software tests are supporting evidence, not a substitute

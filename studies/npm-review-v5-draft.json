@@ -3308,5 +3308,10 @@
     "path": "studies/npm-review-v5-is-mechanism-audit-20261130.json",
     "sha256": "ac2b0aef87453ecbc47104816e81fc3cc2eb9fd26b155bd93e70f03b7a7bb5b9"
   },
-  "manifest_role": "Mutable non-executable study ledger; the legacy filename and frozen=false describe this ledger, not the frozen execution protocol referenced by execution_protocol."
+  "manifest_role": "Mutable non-executable study ledger; the legacy filename and frozen=false describe this ledger, not the frozen execution protocol referenced by execution_protocol.",
+  "lifecycle": {
+    "state": "complete_preserved_for_reproducibility",
+    "maintenance": "No scheduled acquisition, generation or annotation work; original evidence, releases and revision history retained.",
+    "administrative_records": "Private submission guide; excluded from public research data."
+  }
 }

@@ -18,3 +18,7 @@ evidence-diff-report*.md
 
 # macOS folder metadata
 .DS_Store
+
+# Regenerable Python bytecode
+__pycache__/
+*.py[cod]

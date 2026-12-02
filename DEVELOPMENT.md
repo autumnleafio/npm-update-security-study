@@ -1,6 +1,7 @@
 # Development and implementation reference
 
 For completed results and current status, start with [README.md](README.md).
+The study is complete; no command on this page is a pending execution task.
 This page retains implementation commands and dated preparation checks previously
 listed there. Test counts describe those checkpoints, not a new validation run or
 research performance. Historical missing-output checks and development drafts do
